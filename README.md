@@ -1,6 +1,60 @@
-# AIDE Motion Video
+<p align="center">
+  <img src="docs/images/styles.jpg" alt="One title card, &quot;We are the maximalists&quot;, rendered in 72 of the 73 motion-graphics styles" width="100%">
+</p>
 
-**Drop a song, a voice-over, a script, or a transcript with screenshots → get a motion-graphics film or a narrated slide walkthrough, timed to every beat and every word.**
+<h1 align="center">Motion Video AI</h1>
+
+<p align="center">
+  <b>Turn a script, a voice-over, a song or a set of screenshots into a narrated, captioned video, timed to every word and every beat.</b>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-2563eb"></a>
+  <img alt="11 video types" src="https://img.shields.io/badge/video%20types-11-0f766e">
+  <img alt="73 styles" src="https://img.shields.io/badge/styles-73-9333ea">
+  <img alt="MCP server, 28 tools" src="https://img.shields.io/badge/MCP-28%20tools-db2777">
+  <img alt="Node 20 or later" src="https://img.shields.io/badge/node-%E2%89%A520-339933">
+  <img alt="Python 3.10 or later" src="https://img.shields.io/badge/python-%E2%89%A53.10-3776ab">
+</p>
+
+**Motion Video AI (MVAI)** is a web app, a frame-exact render engine and a set of Claude Code skills from the Government of Alberta.
+Give it narration or music and the content of the video; it measures the audio, drafts the storyboard with Claude, checks every
+heading and number against your text, and renders a 1080p film with burned-in captions and VTT/SRT files. People use the web app;
+agents use the REST API or the MCP server. Every video is private to the person who made it (and the admins) until they share it.
+
+<p align="center">
+  <img src="docs/images/app-home.jpg" alt="The MVAI start screen: four starting points (explainer, walkthrough or briefing; lyric film from a song; kinetic film from a script; connect an agent)" width="88%">
+  <br><sub>The start screen. Below it: the video types with their templates, the style gallery and your videos.</sub>
+</p>
+
+## What you can make
+
+### Narrated walkthroughs, briefings and explainers
+
+<img src="docs/images/walkthroughs.jpg" alt="Stills from three example walkthroughs: a claim tracker, a service briefing with risks to watch, and how to brief an agent" width="100%">
+
+2 to 25 minute slide videos from a JSON spec, or from a transcript and screenshots that Claude reads and turns into the spec:
+screenshots with zooms and callouts, charts, diagrams, icons and word-timed captions. Eleven ready video types (app walkthroughs,
+daily and budget briefings, systems diagrams, workflow explainers, showcase films, Academy lessons and more) each come with a
+template, instructions, an example and a schema, so an agent can fill one without design work. The three above are in
+[`gallery/walkthroughs/`](gallery/walkthroughs/) with their specs (all fictional organisations).
+See [docs/WALKTHROUGHS.md](docs/WALKTHROUGHS.md) and [docs/VIDEO-TYPES.md](docs/VIDEO-TYPES.md).
+
+### Lessons with a presenter
+
+<img src="docs/images/presenters.jpg" alt="The two AI presenters, Verity and Tristan, on a plain studio background" width="100%">
+
+The `academy-presenter` type: instructor-led Alberta AI Academy lessons taught by the AI presenters Verity and Tristan, lip-synced
+beside glass-panel motion graphics at 1080p60. Lip-sync is a paid step, so the job stops after the narration until its owner
+approves the narration and a budget. See [presenter/README.md](presenter/README.md).
+
+### Lyric and kinetic films in 73 styles
+
+The banner at the top is one title card in 72 of the styles. Drop a song and the words land on their sung timestamps and the cuts
+on measured beats; give it a voice-over or a script (ElevenLabs or Google voices) and the speech rhythm drives the same motion.
+Live previews play in the browser before anything renders. Browse every style in [`gallery/`](gallery/) (`gallery/index.html`).
+
+## How it works
 
 | Mode | You provide | You get |
 |---|---|---|
@@ -25,7 +79,7 @@ generalised so any team can make a film for any initiative.
 ## Quick start
 
 ```bash
-git clone <this repo> && cd <repo>
+git clone https://github.com/GovAlta/MVAI.git && cd MVAI
 ./setup.sh            # npm deps + Chromium, Python venv (librosa, faster-whisper), checks ffmpeg
 npm start             # → http://localhost:8080
 ```

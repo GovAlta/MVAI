@@ -1,0 +1,506 @@
+{
+  "kit": "goa-b27",
+  "theme": "b27-review",
+  "title": "Watershed Permit System business case review",
+  "voice": {
+    "name": "Eric"
+  },
+  "captions": false,
+  "style_check": "off",
+  "kit_options": {
+    "kicker": "Spring estimates · Briefing for the Minister"
+  },
+  "assets": {
+    "permitIcon": {
+      "upload": "permit-icon.png",
+      "kind": "screenshot"
+    }
+  },
+  "scenes": [
+    {
+      "type": "title",
+      "kicker": "Business case review",
+      "headline": "Watershed Permit System renewal",
+      "subtitle": "Rural Water Services, Ministry of Waterways",
+      "footer": "Spring estimates capital planning cycle",
+      "narration": "Hello. Thank you for joining this review of the assumptions behind the Watershed Permit System renewal."
+    },
+    {
+      "type": "outcomes",
+      "eyebrow": "1 · Introduction",
+      "headline": "Purpose of this review",
+      "cards": [
+        {
+          "kicker": "Outcome one",
+          "title": "A complete funding request"
+        },
+        {
+          "kicker": "Outcome two",
+          "title": "A smooth move to the new system"
+        }
+      ],
+      "lead": "To get there, we confirm three things with you:",
+      "chips": [
+        {
+          "text": "Our assumptions",
+          "icon": "document"
+        },
+        {
+          "text": "Scope of the renewal",
+          "icon": "signpost"
+        },
+        {
+          "text": "Permit holders and partner systems",
+          "icon": "permitIcon"
+        }
+      ],
+      "narration": "The program office wants two results: a complete funding request, and a smooth move to the new system. To do that, we confirm our assumptions, the scope of the renewal, and the permit holders and partner systems that the change touches."
+    },
+    {
+      "type": "agenda",
+      "eyebrow": "1 · Introduction",
+      "headline": "What this review covers",
+      "items": [
+        {
+          "label": "Our understanding of the program"
+        },
+        {
+          "label": "The permit systems today"
+        },
+        {
+          "label": "How we size the work"
+        },
+        {
+          "label": "Two ways to cost it"
+        },
+        {
+          "label": "Capital and operating split"
+        },
+        {
+          "label": "Delivery plan and dates"
+        },
+        {
+          "label": "What we need from you"
+        }
+      ],
+      "narration": "This review walks through our understanding of the program and the permit systems as they run today. Then it shows how we size the work and two ways to cost it. Last, it covers the split between capital and operating, the delivery plan, and what we need from you."
+    },
+    {
+      "type": "section",
+      "eyebrow": "Section 2",
+      "number": "02",
+      "headline": "The permit systems today",
+      "note": "These figures come from the system inventory as it stands this month. They change if a component is added or retired.",
+      "narration": "The next part describes the permit systems as they run today."
+    },
+    {
+      "type": "tiles",
+      "eyebrow": "2 · Systems today",
+      "headline": "Five measures that drive the estimate",
+      "tiles": [
+        {
+          "label": "Applications",
+          "value": "12",
+          "note": "In scope for the renewal."
+        },
+        {
+          "label": "Integrations",
+          "value": "41",
+          "note": "Links to other systems."
+        },
+        {
+          "label": "Lines of code",
+          "value": "2.4M",
+          "note": "An indicator of size."
+        },
+        {
+          "label": "Screens & forms",
+          "value": "3,215",
+          "note": "Used by staff and the public."
+        },
+        {
+          "label": "Open weaknesses",
+          "value": "386",
+          "note": "Known issues in the current code.",
+          "warn": true
+        }
+      ],
+      "narration": "Five measures drive the estimate. The first is the number of applications. The second is integrations, the links to other systems. The third is the amount of code, which shows the size of the system. The fourth is the screens and forms that staff and the public use every day to apply for, renew and amend a water permit. The last is the number of known weaknesses in the current code. Each one must be fixed or retired before the new system replaces the old one."
+    },
+    {
+      "type": "groupedbars",
+      "eyebrow": "2 · Systems today",
+      "kicker": "Source: service desk",
+      "headline": "Recent activity on the system",
+      "series": [
+        {
+          "name": "Requests raised"
+        },
+        {
+          "name": "Outages recorded"
+        }
+      ],
+      "groups": [
+        {
+          "label": "This year",
+          "values": [
+            612,
+            9
+          ]
+        },
+        {
+          "label": "Last year",
+          "values": [
+            845,
+            21
+          ],
+          "cue": "last year"
+        },
+        {
+          "label": "Two years ago",
+          "values": [
+            1033,
+            37
+          ],
+          "cue": "two years ago"
+        }
+      ],
+      "note": "Counts by calendar year from service desk request and outage records.",
+      "narration": "The service desk also tracks requests and outages. You can see the counts for this year so far, for last year, and for two years ago."
+    },
+    {
+      "type": "statement",
+      "eyebrow": "2 · Systems today",
+      "headline": "Check the scope, and tell us what is missing.",
+      "callout": "This is not your last chance to change it, but scope drives the estimate and the figures in the funding request.",
+      "calloutCue": "scope drives",
+      "narration": "Please check the scope, and tell us what is missing. Scope drives the estimate and the figures in the funding request."
+    },
+    {
+      "type": "facts",
+      "eyebrow": "3 · Sizing the work",
+      "headline": "What the record says about your systems",
+      "facts": [
+        {
+          "fact": "Four of the twelve applications still run on a platform that loses vendor support in two years.",
+          "why": "they must move first, or the renewal carries a support gap."
+        },
+        {
+          "fact": "Permit fees are calculated in three places, and the three results do not always agree.",
+          "why": "one fee service removes rework at the counter."
+        },
+        {
+          "fact": "Most integrations pass files overnight rather than calling a live service.",
+          "why": "overnight files delay a permit decision by a day."
+        },
+        {
+          "fact": "About a third of the screens are used fewer than ten times a year.",
+          "why": "they can be retired instead of rebuilt."
+        }
+      ],
+      "narration": "The system record shows four things. Some applications lose vendor support soon. Fees are calculated in three places. Most links to other systems pass files overnight. And many screens are rarely used, so they can be retired instead of rebuilt."
+    },
+    {
+      "type": "bignumber",
+      "eyebrow": "3 · Sizing the work",
+      "value": "4 to 6×",
+      "text": "faster delivery with small automated teams",
+      "callout": "Build is not the only cost of a system, but it is a large one, and it changes how we plan the renewal.",
+      "calloutCue": "build is not",
+      "narration": "Small teams with automated testing deliver four to six times faster than a traditional project team. Build is not the only cost of a system, but it is a large one."
+    },
+    {
+      "type": "comparebars",
+      "eyebrow": "4 · Costing",
+      "headline": "Three ways of costing the same system",
+      "columns": [
+        {
+          "label": "Business case submission",
+          "value": "$18.6M",
+          "amount": 18.6
+        },
+        {
+          "label": "Traditional estimate",
+          "value": "$22.9M",
+          "amount": 22.9
+        },
+        {
+          "label": "Automated team estimate",
+          "value": "$9.8M",
+          "amount": 9.8,
+          "highlight": true
+        }
+      ],
+      "delta": {
+        "text": "Difference, submission to automated team:",
+        "value": "−$8.8M",
+        "note": "Same scope, same quality checks.",
+        "cue": "difference"
+      },
+      "narration": "Here are three costs for the same system: the business case submission, the traditional estimate, and the automated team estimate. The difference is about eight point eight million dollars."
+    },
+    {
+      "type": "yearbars",
+      "eyebrow": "4 · Costing",
+      "headline": "Your request by year, as submitted",
+      "legend": {
+        "capital": "Capital (business case)",
+        "operating": "Operating (support plan)"
+      },
+      "summary": "Capital total $9.8M · operating total $3.2M",
+      "years": [
+        {
+          "label": "2027-28",
+          "capital": 6.1,
+          "operating": 0.9
+        },
+        {
+          "label": "2028-29",
+          "capital": 2.9,
+          "operating": 1.1
+        },
+        {
+          "label": "2029-30",
+          "capital": 0.8,
+          "operating": 1.2
+        }
+      ],
+      "narration": "Here is the request by year, as submitted. Most of the capital falls in the first year, and the operating amount grows slowly as the old system is retired."
+    },
+    {
+      "type": "mix",
+      "eyebrow": "4 · Costing",
+      "headline": "Capital and operating: as submitted and as we estimate it",
+      "rows": [
+        {
+          "label": "As submitted",
+          "note": "capital ask plus the support plan over three years",
+          "capital": 9.8,
+          "operating": 3.2
+        },
+        {
+          "label": "Program office estimate",
+          "note": "five years, with the operating rules applied line by line",
+          "capital": 6.4,
+          "operating": 7.1,
+          "cue": "program office estimate"
+        }
+      ],
+      "footnote": "Most renewals of this size end near one-third capital and two-thirds operating once the rules are applied.",
+      "narration": "As submitted, the request is mostly capital. In the program office estimate, with the operating rules applied, the split moves close to half and half."
+    },
+    {
+      "type": "drivers",
+      "eyebrow": "4 · Costing",
+      "headline": "Why the estimate moves for this renewal",
+      "drivers": [
+        {
+          "title": "Fee service built once",
+          "note": "replaces three separate fee calculations",
+          "amount": "$1.4M",
+          "direction": "down"
+        },
+        {
+          "title": "Contingency at fifteen percent",
+          "note": "falls by five points for each sign-off",
+          "amount": "$1.1M",
+          "direction": "up"
+        },
+        {
+          "title": "Hosting moved to the shared platform",
+          "note": "carried in the platform budget, not the program",
+          "amount": "$0.6M",
+          "direction": "down"
+        },
+        {
+          "title": "Integrations measured in the code",
+          "note": "nine links the case did not price",
+          "amount": "$0.4M",
+          "direction": "up"
+        }
+      ],
+      "narration": "Four things move the estimate. The fee service, built once, saves one point four million. Contingency adds one point one million. Shared hosting saves six hundred thousand, and integrations the case did not price add four hundred thousand."
+    },
+    {
+      "type": "linechart",
+      "eyebrow": "5 · Capital and operating",
+      "kicker": "Ten-year pressure",
+      "headline": "Operating funds have not kept pace",
+      "line": {
+        "name": "System running cost",
+        "values": [
+          68,
+          104,
+          160,
+          226,
+          290
+        ]
+      },
+      "flat": {
+        "name": "Operating allocation",
+        "value": 68
+      },
+      "yMax": 300,
+      "xLabels": [
+        "Year 1",
+        "Year 5",
+        "Year 10"
+      ],
+      "stat": {
+        "value": "2 to 3×",
+        "text": "Running costs often grow faster than inflation by this multiple.",
+        "cue": "two to three"
+      },
+      "body": "New systems often start with too little operating money for licences, hosting and support.",
+      "bodyCue": "new systems",
+      "goal": "Goal: lower long-term running cost and set the right level of support funding.",
+      "goalCue": "our goal",
+      "narration": "Running costs often grow two to three times faster than inflation, while the operating allocation stays flat. New systems often start with too little operating money for licences, hosting and support. Our goal is to lower the long-term running cost and set the right level of support funding. That means each licence, each hosting contract and each support agreement is priced for the full ten years, with inflation and growth included. The program office does not have to come back for more operating money two years after go-live. And the ministry can plan its own budget with confidence. We also show which costs stop when the old system is retired, so that the savings are visible."
+    },
+    {
+      "type": "stepcards",
+      "eyebrow": "6 · Next steps",
+      "headline": "Next steps and dates",
+      "cards": [
+        {
+          "title": "March 14",
+          "body": "Program office review of every document in the pack."
+        },
+        {
+          "title": "Late March",
+          "body": "Review of the material with the deputy minister."
+        },
+        {
+          "title": "Then",
+          "body": "Final package shared with you before it goes to the budget committee."
+        }
+      ],
+      "narration": "Please return your review by March fourteenth. In late March we review the material with the deputy minister. Then we share the final package with you before it goes to the budget committee."
+    },
+    {
+      "type": "table",
+      "eyebrow": "6 · Figures",
+      "headline": "Filed by fiscal year ($)",
+      "columns": [
+        "",
+        "2027-28",
+        "2028-29",
+        "2029-30",
+        "Three years"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Capital filed",
+            "$6.1M",
+            "$2.9M",
+            "$0.8M",
+            "$9.8M"
+          ]
+        },
+        {
+          "cells": [
+            "Operating filed",
+            "$0.9M",
+            "$1.1M",
+            "$1.2M",
+            "$3.2M"
+          ]
+        },
+        {
+          "cells": [
+            "Total filed",
+            "$7.0M",
+            "$4.0M",
+            "$2.0M",
+            "$13.0M"
+          ],
+          "total": true
+        },
+        {
+          "cells": [
+            "Asked, as submitted",
+            "$8.4M",
+            "$6.9M",
+            "$6.1M",
+            "$21.4M"
+          ],
+          "muted": true
+        }
+      ],
+      "narration": "By fiscal year, most of the capital falls in the first year. The total filed is thirteen million dollars over three years."
+    },
+    {
+      "type": "list",
+      "eyebrow": "6 · Next steps",
+      "headline": "What we ask of the program office",
+      "items": [
+        "Confirm the scope and the list of partner systems",
+        "Mark each requirement as kept, changed or removed",
+        "Name one contact for costing questions"
+      ],
+      "narration": "We ask three things. Confirm the scope and the partner systems. Mark each requirement as kept, changed or removed. Name one contact for costing questions."
+    },
+    {
+      "type": "cards",
+      "eyebrow": "6 · Feedback",
+      "headline": "Regional offices that responded",
+      "cards": [
+        {
+          "kicker": "North",
+          "name": "Northern Basins office",
+          "body": "Signed. Two forms added, one report removed."
+        },
+        {
+          "kicker": "South",
+          "name": "Southern Plains office",
+          "body": "Signed. Asked for a fee calculator in the first release."
+        },
+        {
+          "kicker": "Central",
+          "name": "Central Lakes office",
+          "body": "Comments on every document, not yet signed."
+        }
+      ],
+      "narration": "Three regional offices responded. The Northern Basins office signed. The Southern Plains office signed and asked for a fee calculator. The Central Lakes office commented and has not yet signed."
+    },
+    {
+      "type": "statgrid",
+      "eyebrow": "6 · Feedback",
+      "headline": "What came back",
+      "figures": [
+        {
+          "value": "3 of 4",
+          "label": "regional offices responded"
+        },
+        {
+          "value": "2",
+          "label": "requirement lists signed"
+        },
+        {
+          "value": "118",
+          "label": "comments, each answered"
+        },
+        {
+          "value": "$13.0M",
+          "label": "filed over three years"
+        },
+        {
+          "value": "$8.4M",
+          "label": "below the original request"
+        },
+        {
+          "value": "1",
+          "label": "decision for the deputy minister"
+        }
+      ],
+      "narration": "Three of four regional offices responded, and two signed their requirement lists. We answered one hundred and eighteen comments."
+    },
+    {
+      "type": "close",
+      "headline": "Thank you.",
+      "footer": "Rural Water Services, Ministry of Waterways",
+      "narration": "Thank you. Please send your questions to the program office."
+    }
+  ]
+}

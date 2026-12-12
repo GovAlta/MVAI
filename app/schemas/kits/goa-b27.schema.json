@@ -1,0 +1,2944 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "goa-b27 video spec",
+ "description": "Budget 2027 review / Minister briefing slide videos (engine/kits/goa-b27.js). Docs: docs/kits/goa-b27-b27.md.",
+ "type": "object",
+ "required": [
+  "kit",
+  "scenes"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "kit": {
+   "const": "goa-b27"
+  },
+  "theme": {
+   "enum": [
+    "b27-review",
+    "b27-minister"
+   ],
+   "default": "b27-review"
+  },
+  "title": {
+   "type": "string"
+  },
+  "subtitle": {
+   "type": "string"
+  },
+  "voice": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "provider": {
+     "type": "string",
+     "enum": ["elevenlabs", "google-ca", "google"],
+     "description": "Who voices the narration. elevenlabs (default for Unclassified, outside Canada); google-ca (Google Cloud Text-to-Speech in Montréal, in Canada: the default for Protected A and Protected B); google (Google global endpoint, cross-border, allowed up to Protected B)."
+    },
+    "model": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Google TTS model for google-ca / google (default gemini-3.1-flash-tts-preview, falling back to gemini-2.5-flash-tts). Ignored for elevenlabs (always eleven_v4)."
+    },
+    "name": {
+     "type": "string",
+     "description": "Voice name or id (see GET /api/v1/voices). ElevenLabs: name or id, engine always eleven_v4. Google: Charon, Kore, Puck, Aoede, Iapetus, Sulafat, Achird, Zephyr, Orus, Leda, Gacrux or Sadaltager (an ElevenLabs name is mapped: female to Kore, male to Charon).",
+     "default": "Matilda"
+    },
+    "speed": {
+     "type": "number",
+     "minimum": 0.8,
+     "maximum": 1.15,
+     "default": 1.0
+    },
+    "style": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 0.8,
+     "default": 0.2
+    }
+   }
+  },
+  "captions": {
+   "type": "boolean",
+   "default": false,
+   "description": "Burned-in captions. Keep false: the NARRATION band already shows the narration."
+  },
+  "style_check": {
+   "enum": [
+    "warn",
+    "strict",
+    "off"
+   ],
+   "default": "warn",
+   "description": "Writing checks on narration and on-screen text: ASD-STE100 Simplified Technical English (sentences of 25 words or fewer, instructions of 20 or fewer, active voice, approved simple words, no dashes or semicolon splices) and plain spoken-narration rules (no fragments, softeners, hype or rhetorical questions; numbers as words; acronyms spelled out once). warn (default) reports; strict refuses to build while an error remains; off skips. POST /api/v1/walkthrough/check runs them without building."
+  },
+  "kit_options": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [],
+   "properties": {
+    "kicker": {
+     "type": "string",
+     "description": "Minister theme: right-aligned header kicker, e.g. \"Spring estimates · Briefing for the Minister\"."
+    },
+    "signature": {
+     "type": "boolean",
+     "description": "false hides the Alberta signature everywhere."
+    },
+    "bandLabel": {
+     "type": "string",
+     "description": "Band label, default \"Narration\"."
+    },
+    "band": {
+     "type": "boolean",
+     "description": "false hides the NARRATION band everywhere."
+    },
+    "stepped": {
+     "type": "boolean",
+     "description": "Sample build-ins at 8 fps like the original mp4s."
+    }
+   }
+  },
+  "assets": {
+   "type": "object",
+   "description": "Images used by scenes, keyed by an id you choose. Exactly one source per asset.",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "https image (png, jpg, webp, svg)."
+     },
+     "data": {
+      "type": "string",
+      "description": "data:image/...;base64,... inline image."
+     },
+     "upload": {
+      "type": "string",
+      "description": "Name of a file sent with the job: in images[] ({name, base64} or {name, url}) on the JSON API and MCP, or as the multipart field `asset:<name>`."
+     },
+     "generate": {
+      "type": "string",
+      "description": "Prompt for an AI illustration (gpt-image via Ent Tools, processed in the US). Shown with an 'AI-generated illustration' label. Never use for screenshots, people who exist, logos or data."
+     },
+     "video": {
+      "description": "A screen recording or clip shown inside the image frame (camera moves and callouts work on it). A file name attached with the job, or an object.",
+      "oneOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "upload": {
+          "type": "string",
+          "description": "file attached with the job (mp4, webm, mov)"
+         },
+         "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "https URL of the clip"
+         },
+         "from": {
+          "type": "number",
+          "description": "start second in the clip"
+         },
+         "to": {
+          "type": "number",
+          "description": "end second in the clip"
+         },
+         "fps": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 30,
+          "default": 15
+         },
+         "playback": {
+          "enum": [
+           "once",
+           "loop",
+           "fit"
+          ],
+          "default": "once",
+          "description": "once: play then hold the last frame; loop; fit: stretch the clip to the scene's length"
+         },
+         "speed": {
+          "type": "number",
+          "default": 1
+         },
+         "start": {
+          "type": "number",
+          "default": 0,
+          "description": "seconds into the scene before the clip starts"
+         }
+        }
+       }
+      ]
+     },
+     "screenshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "url"
+      ],
+      "properties": {
+       "url": {
+        "type": "string",
+        "format": "uri"
+       },
+       "width": {
+        "type": "integer",
+        "default": 1600
+       },
+       "height": {
+        "type": "integer",
+        "default": 1000
+       },
+       "selectors": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        },
+        "description": "name → CSS selector; their boxes become named regions usable in `focus[].target`."
+       }
+      }
+     },
+     "kind": {
+      "enum": [
+       "screenshot",
+       "photo",
+       "illustration",
+       "diagram",
+       "logo",
+       "chart",
+       "vector"
+      ],
+      "default": "screenshot"
+     },
+     "alt": {
+      "type": "string",
+      "description": "What the image shows (accessibility and review)."
+     },
+     "credit": {
+      "type": "string",
+      "description": "Source or credit line shown small on screen."
+     },
+     "vector": {
+      "type": "string",
+      "description": "Built-in vector graphic: 'spot:<name>' (composed spot illustration) or 'icon:<name>' (any Lucide icon). Tinted to the theme. Browse with GET /api/v1/vectors?q=..."
+     }
+    }
+   }
+  },
+  "scenes": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "oneOf": [
+     {
+      "type": "object",
+      "title": "title",
+      "description": "Navy title slide: 240 px signature top left, block pinned to the band.",
+      "required": [
+       "type",
+       "headline"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "title"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Spoken verbatim; also the NARRATION band text unless `caption` is given."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 1,
+        "description": "Seconds, for a silent slide."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "id": {
+        "type": "string"
+       },
+       "eyebrow": {
+        "type": "string",
+        "description": "Review frame: \"N · Section\" eyebrow, 27/700/.12em caps, top left."
+       },
+       "headline": {
+        "type": "string",
+        "description": "Slide headline (h2 58 px on review content slides; h1 60 px on Minister slides)."
+       },
+       "headlineCue": {
+        "description": "Headline build (types where the headline builds). When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "ground": {
+        "enum": [
+         "white",
+         "navy"
+        ],
+        "description": "Review theme only: override the slide ground (title, section, statement, bignumber and close default to navy; all others white)."
+       },
+       "caption": {
+        "type": "string",
+        "description": "Band text instead of the spoken narration."
+       },
+       "band": {
+        "type": "boolean",
+        "description": "false hides the NARRATION band on this slide."
+       },
+       "logo": {
+        "type": "boolean",
+        "description": "false hides the Alberta signature on this slide."
+       },
+       "transition": {
+        "const": "cut"
+       },
+       "kicker": {
+        "type": "string",
+        "description": "27/700/.14em cyan caps line above the title."
+       },
+       "kickerCue": {
+        "description": "When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "subtitle": {
+        "type": "string",
+        "description": "30 px #9AD7F9 line (44ch)."
+       },
+       "subtitleCue": {
+        "description": "When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "footer": {
+        "type": "string",
+        "description": "26 px #CFEBFC text after the cyan dash, under a hairline."
+       },
+       "footerCue": {
+        "description": "When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "section",
+      "description": "Navy section opener.",
+      "required": [
+       "type",
+       "headline"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "section"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Spoken verbatim; also the NARRATION band text unless `caption` is given."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 1,
+        "description": "Seconds, for a silent slide."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "id": {
+        "type": "string"
+       },
+       "eyebrow": {
+        "type": "string",
+        "description": "Review frame: \"N · Section\" eyebrow, 27/700/.12em caps, top left."
+       },
+       "headline": {
+        "type": "string",
+        "description": "Slide headline (h2 58 px on review content slides; h1 60 px on Minister slides)."
+       },
+       "headlineCue": {
+        "description": "Headline build (types where the headline builds). When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "ground": {
+        "enum": [
+         "white",
+         "navy"
+        ],
+        "description": "Review theme only: override the slide ground (title, section, statement, bignumber and close default to navy; all others white)."
+       },
+       "caption": {
+        "type": "string",
+        "description": "Band text instead of the spoken narration."
+       },
+       "band": {
+        "type": "boolean",
+        "description": "false hides the NARRATION band on this slide."
+       },
+       "logo": {
+        "type": "boolean",
+        "description": "false hides the Alberta signature on this slide."
+       },
+       "transition": {
+        "const": "cut"
+       },
+       "number": {
+        "oneOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "number"
+         }
+        ],
+        "description": "Large numeral, e.g. \"03\" (120 px, cyan 35%)."
+       },
+       "note": {
+        "type": "string",
+        "description": "26 px note after a cyan dash (70ch)."
+       },
+       "noteCue": {
+        "description": "When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "statement",
+      "description": "Navy statement or ask.",
+      "required": [
+       "type",
+       "headline"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "statement"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Spoken verbatim; also the NARRATION band text unless `caption` is given."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 1,
+        "description": "Seconds, for a silent slide."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "id": {
+        "type": "string"
+       },
+       "eyebrow": {
+        "type": "string",
+        "description": "Review frame: \"N · Section\" eyebrow, 27/700/.12em caps, top left."
+       },
+       "headline": {
+        "type": "string",
+        "description": "Slide headline (h2 58 px on review content slides; h1 60 px on Minister slides)."
+       },
+       "headlineCue": {
+        "description": "Headline build (types where the headline builds). When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "ground": {
+        "enum": [
+         "white",
+         "navy"
+        ],
+        "description": "Review theme only: override the slide ground (title, section, statement, bignumber and close default to navy; all others white)."
+       },
+       "caption": {
+        "type": "string",
+        "description": "Band text instead of the spoken narration."
+       },
+       "band": {
+        "type": "boolean",
+        "description": "false hides the NARRATION band on this slide."
+       },
+       "logo": {
+        "type": "boolean",
+        "description": "false hides the Alberta signature on this slide."
+       },
+       "transition": {
+        "const": "cut"
+       },
+       "callout": {
+        "type": "string",
+        "description": "26 px text in the cyan-tint callout with a 6 px cyan rule (max 900 px)."
+       },
+       "calloutCue": {
+        "description": "When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "bignumber",
+      "description": "Navy big-number statement.",
+      "required": [
+       "type",
+       "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "bignumber"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Spoken verbatim; also the NARRATION band text unless `caption` is given."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 1,
+        "description": "Seconds, for a silent slide."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "id": {
+        "type": "string"
+       },
+       "eyebrow": {
+        "type": "string",
+        "description": "Review frame: \"N · Section\" eyebrow, 27/700/.12em caps, top left."
+       },
+       "headline": {
+        "type": "string",
+        "description": "Slide headline (h2 58 px on review content slides; h1 60 px on Minister slides)."
+       },
+       "headlineCue": {
+        "description": "Headline build (types where the headline builds). When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "ground": {
+        "enum": [
+         "white",
+         "navy"
+        ],
+        "description": "Review theme only: override the slide ground (title, section, statement, bignumber and close default to navy; all others white)."
+       },
+       "caption": {
+        "type": "string",
+        "description": "Band text instead of the spoken narration."
+       },
+       "band": {
+        "type": "boolean",
+        "description": "false hides the NARRATION band on this slide."
+       },
+       "logo": {
+        "type": "boolean",
+        "description": "false hides the Alberta signature on this slide."
+       },
+       "transition": {
+        "const": "cut"
+       },
+       "value": {
+        "type": "string",
+        "description": "The big figure, 190/800 cyan, e.g. \"4 to 6×\"."
+       },
+       "valueCue": {
+        "description": "Figure and its text build together. When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "text": {
+        "type": "string",
+        "description": "40/800 white text baseline-aligned beside the figure (20ch)."
+       },
+       "callout": {
+        "type": "string",
+        "description": "25 px text in the translucent callout (80ch)."
+       },
+       "calloutCue": {
+        "description": "When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "outcomes",
+      "description": "Outcome cards with a row of chips.",
+      "required": [
+       "type",
+       "cards"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "outcomes"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Spoken verbatim; also the NARRATION band text unless `caption` is given."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 1,
+        "description": "Seconds, for a silent slide."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "id": {
+        "type": "string"
+       },
+       "eyebrow": {
+        "type": "string",
+        "description": "Review frame: \"N · Section\" eyebrow, 27/700/.12em caps, top left."
+       },
+       "headline": {
+        "type": "string",
+        "description": "Slide headline (h2 58 px on review content slides; h1 60 px on Minister slides)."
+       },
+       "headlineCue": {
+        "description": "Headline build (types where the headline builds). When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "ground": {
+        "enum": [
+         "white",
+         "navy"
+        ],
+        "description": "Review theme only: override the slide ground (title, section, statement, bignumber and close default to navy; all others white)."
+       },
+       "caption": {
+        "type": "string",
+        "description": "Band text instead of the spoken narration."
+       },
+       "band": {
+        "type": "boolean",
+        "description": "false hides the NARRATION band on this slide."
+       },
+       "logo": {
+        "type": "boolean",
+        "description": "false hides the Alberta signature on this slide."
+       },
+       "transition": {
+        "const": "cut"
+       },
+       "cards": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 4,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "title"
+         ],
+         "properties": {
+          "kicker": {
+           "type": "string"
+          },
+          "title": {
+           "type": "string"
+          },
+          "cue": {
+           "description": "When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+           "oneOf": [
+            {
+             "type": "string",
+             "minLength": 1
+            },
+            {
+             "type": "number",
+             "minimum": 0
+            }
+           ]
+          }
+         }
+        }
+       },
+       "lead": {
+        "type": "string",
+        "description": "24 px #4A4F55 line above the chips."
+       },
+       "chips": {
+        "type": "array",
+        "minItems": 0,
+        "maxItems": 4,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "text"
+         ],
+         "properties": {
+          "text": {
+           "type": "string"
+          },
+          "icon": {
+           "oneOf": [
+            {
+             "type": "string"
+            },
+            {
+             "const": false
+            }
+           ],
+           "description": "Built-in icon (document, signpost, network, people, chart, shield, calendar, money, check, gear, building, clock) or an asset id; false for none."
+          }
+         }
+        }
+       },
+       "chipsCue": {
+        "description": "The lead line and all chips build together. When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "agenda",
+      "description": "Numbered agenda, two columns, column-major.",
+      "required": [
+       "type",
+       "items"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "agenda"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Spoken verbatim; also the NARRATION band text unless `caption` is given."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 1,
+        "description": "Seconds, for a silent slide."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "id": {
+        "type": "string"
+       },
+       "eyebrow": {
+        "type": "string",
+        "description": "Review frame: \"N · Section\" eyebrow, 27/700/.12em caps, top left."
+       },
+       "headline": {
+        "type": "string",
+        "description": "Slide headline (h2 58 px on review content slides; h1 60 px on Minister slides)."
+       },
+       "headlineCue": {
+        "description": "Headline build (types where the headline builds). When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "ground": {
+        "enum": [
+         "white",
+         "navy"
+        ],
+        "description": "Review theme only: override the slide ground (title, section, statement, bignumber and close default to navy; all others white)."
+       },
+       "caption": {
+        "type": "string",
+        "description": "Band text instead of the spoken narration."
+       },
+       "band": {
+        "type": "boolean",
+        "description": "false hides the NARRATION band on this slide."
+       },
+       "logo": {
+        "type": "boolean",
+        "description": "false hides the Alberta signature on this slide."
+       },
+       "transition": {
+        "const": "cut"
+       },
+       "items": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 14,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "label"
+         ],
+         "properties": {
+          "label": {
+           "type": "string"
+          },
+          "number": {
+           "type": "string",
+           "description": "Overrides the automatic \"01\"."
+          },
+          "cue": {
+           "description": "When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+           "oneOf": [
+            {
+             "type": "string",
+             "minLength": 1
+            },
+            {
+             "type": "number",
+             "minimum": 0
+            }
+           ]
+          }
+         }
+        }
+       },
+       "columns": {
+        "enum": [
+         1,
+         2
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "tiles",
+      "description": "Stat tiles, up to 6 across (5 in the template).",
+      "required": [
+       "type",
+       "tiles"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "tiles"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Spoken verbatim; also the NARRATION band text unless `caption` is given."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 1,
+        "description": "Seconds, for a silent slide."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "id": {
+        "type": "string"
+       },
+       "eyebrow": {
+        "type": "string",
+        "description": "Review frame: \"N · Section\" eyebrow, 27/700/.12em caps, top left."
+       },
+       "headline": {
+        "type": "string",
+        "description": "Slide headline (h2 58 px on review content slides; h1 60 px on Minister slides)."
+       },
+       "headlineCue": {
+        "description": "Headline build (types where the headline builds). When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "ground": {
+        "enum": [
+         "white",
+         "navy"
+        ],
+        "description": "Review theme only: override the slide ground (title, section, statement, bignumber and close default to navy; all others white)."
+       },
+       "caption": {
+        "type": "string",
+        "description": "Band text instead of the spoken narration."
+       },
+       "band": {
+        "type": "boolean",
+        "description": "false hides the NARRATION band on this slide."
+       },
+       "logo": {
+        "type": "boolean",
+        "description": "false hides the Alberta signature on this slide."
+       },
+       "transition": {
+        "const": "cut"
+       },
+       "tiles": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 6,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value"
+         ],
+         "properties": {
+          "label": {
+           "type": "string"
+          },
+          "value": {
+           "oneOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "number"
+            }
+           ]
+          },
+          "note": {
+           "type": "string"
+          },
+          "warn": {
+           "type": "boolean",
+           "description": "Red warning tile (#F6E7E8 / #9E2B33)."
+          },
+          "cue": {
+           "description": "When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+           "oneOf": [
+            {
+             "type": "string",
+             "minLength": 1
+            },
+            {
+             "type": "number",
+             "minimum": 0
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "stepcards",
+      "description": "Step cards; the last one inverted.",
+      "required": [
+       "type",
+       "cards"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "stepcards"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Spoken verbatim; also the NARRATION band text unless `caption` is given."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 1,
+        "description": "Seconds, for a silent slide."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "id": {
+        "type": "string"
+       },
+       "eyebrow": {
+        "type": "string",
+        "description": "Review frame: \"N · Section\" eyebrow, 27/700/.12em caps, top left."
+       },
+       "headline": {
+        "type": "string",
+        "description": "Slide headline (h2 58 px on review content slides; h1 60 px on Minister slides)."
+       },
+       "headlineCue": {
+        "description": "Headline build (types where the headline builds). When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "ground": {
+        "enum": [
+         "white",
+         "navy"
+        ],
+        "description": "Review theme only: override the slide ground (title, section, statement, bignumber and close default to navy; all others white)."
+       },
+       "caption": {
+        "type": "string",
+        "description": "Band text instead of the spoken narration."
+       },
+       "band": {
+        "type": "boolean",
+        "description": "false hides the NARRATION band on this slide."
+       },
+       "logo": {
+        "type": "boolean",
+        "description": "false hides the Alberta signature on this slide."
+       },
+       "transition": {
+        "const": "cut"
+       },
+       "cards": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 5,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "title"
+         ],
+         "properties": {
+          "kicker": {
+           "type": "string",
+           "description": "Default \"Step N\"."
+          },
+          "title": {
+           "type": "string"
+          },
+          "body": {
+           "type": "string"
+          },
+          "cue": {
+           "description": "When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+           "oneOf": [
+            {
+             "type": "string",
+             "minLength": 1
+            },
+            {
+             "type": "number",
+             "minimum": 0
+            }
+           ]
+          }
+         }
+        }
+       },
+       "invertLast": {
+        "type": "boolean",
+        "default": true
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "groupedbars",
+      "description": "Grouped bar chart with a legend column; bars grow in per group (0, .2, .4 s).",
+      "required": [
+       "type",
+       "groups"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "groupedbars"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Spoken verbatim; also the NARRATION band text unless `caption` is given."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 1,
+        "description": "Seconds, for a silent slide."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "id": {
+        "type": "string"
+       },
+       "eyebrow": {
+        "type": "string",
+        "description": "Review frame: \"N · Section\" eyebrow, 27/700/.12em caps, top left."
+       },
+       "headline": {
+        "type": "string",
+        "description": "Slide headline (h2 58 px on review content slides; h1 60 px on Minister slides)."
+       },
+       "headlineCue": {
+        "description": "Headline build (types where the headline builds). When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "ground": {
+        "enum": [
+         "white",
+         "navy"
+        ],
+        "description": "Review theme only: override the slide ground (title, section, statement, bignumber and close default to navy; all others white)."
+       },
+       "caption": {
+        "type": "string",
+        "description": "Band text instead of the spoken narration."
+       },
+       "band": {
+        "type": "boolean",
+        "description": "false hides the NARRATION band on this slide."
+       },
+       "logo": {
+        "type": "boolean",
+        "description": "false hides the Alberta signature on this slide."
+       },
+       "transition": {
+        "const": "cut"
+       },
+       "kicker": {
+        "type": "string",
+        "description": "Source kicker over the right-column headline."
+       },
+       "note": {
+        "type": "string"
+       },
+       "series": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 4,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "name"
+         ],
+         "properties": {
+          "name": {
+           "type": "string"
+          },
+          "color": {
+           "type": "string"
+          },
+          "valueColor": {
+           "type": "string"
+          }
+         }
+        }
+       },
+       "groups": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 6,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "label",
+          "values"
+         ],
+         "properties": {
+          "label": {
+           "type": "string"
+          },
+          "values": {
+           "type": "array",
+           "minItems": 1,
+           "maxItems": 4,
+           "items": {
+            "type": "number"
+           }
+          },
+          "display": {
+           "type": "array",
+           "minItems": 1,
+           "maxItems": 4,
+           "items": {
+            "type": [
+             "string",
+             "number"
+            ]
+           }
+          },
+          "cue": {
+           "description": "When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+           "oneOf": [
+            {
+             "type": "string",
+             "minLength": 1
+            },
+            {
+             "type": "number",
+             "minimum": 0
+            }
+           ]
+          }
+         }
+        }
+       },
+       "legend": {
+        "type": "boolean",
+        "description": "The side legend (one swatch per series). Default: shown for 2 or more series, hidden for one series (the headline already names it). true forces it, false hides it."
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "comparebars",
+      "description": "Comparison columns with a delta strip.",
+      "required": [
+       "type",
+       "columns"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "comparebars"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Spoken verbatim; also the NARRATION band text unless `caption` is given."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 1,
+        "description": "Seconds, for a silent slide."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "id": {
+        "type": "string"
+       },
+       "eyebrow": {
+        "type": "string",
+        "description": "Review frame: \"N · Section\" eyebrow, 27/700/.12em caps, top left."
+       },
+       "headline": {
+        "type": "string",
+        "description": "Slide headline (h2 58 px on review content slides; h1 60 px on Minister slides)."
+       },
+       "headlineCue": {
+        "description": "Headline build (types where the headline builds). When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "ground": {
+        "enum": [
+         "white",
+         "navy"
+        ],
+        "description": "Review theme only: override the slide ground (title, section, statement, bignumber and close default to navy; all others white)."
+       },
+       "caption": {
+        "type": "string",
+        "description": "Band text instead of the spoken narration."
+       },
+       "band": {
+        "type": "boolean",
+        "description": "false hides the NARRATION band on this slide."
+       },
+       "logo": {
+        "type": "boolean",
+        "description": "false hides the Alberta signature on this slide."
+       },
+       "transition": {
+        "const": "cut"
+       },
+       "columns": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 5,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "label",
+          "amount"
+         ],
+         "properties": {
+          "label": {
+           "type": "string"
+          },
+          "value": {
+           "type": "string",
+           "description": "Displayed figure."
+          },
+          "amount": {
+           "type": "number"
+          },
+          "highlight": {
+           "type": "boolean"
+          },
+          "cue": {
+           "description": "When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+           "oneOf": [
+            {
+             "type": "string",
+             "minLength": 1
+            },
+            {
+             "type": "number",
+             "minimum": 0
+            }
+           ]
+          }
+         }
+        }
+       },
+       "delta": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "text"
+        ],
+        "properties": {
+         "text": {
+          "type": "string"
+         },
+         "value": {
+          "type": "string"
+         },
+         "note": {
+          "type": "string"
+         },
+         "cue": {
+          "description": "When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+          "oneOf": [
+           {
+            "type": "string",
+            "minLength": 1
+           },
+           {
+            "type": "number",
+            "minimum": 0
+           }
+          ]
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "linechart",
+      "description": "Line chart with a text column and the navy goal banner.",
+      "required": [
+       "type",
+       "line"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "linechart"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Spoken verbatim; also the NARRATION band text unless `caption` is given."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 1,
+        "description": "Seconds, for a silent slide."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "id": {
+        "type": "string"
+       },
+       "eyebrow": {
+        "type": "string",
+        "description": "Review frame: \"N · Section\" eyebrow, 27/700/.12em caps, top left."
+       },
+       "headline": {
+        "type": "string",
+        "description": "Slide headline (h2 58 px on review content slides; h1 60 px on Minister slides)."
+       },
+       "headlineCue": {
+        "description": "Headline build (types where the headline builds). When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "ground": {
+        "enum": [
+         "white",
+         "navy"
+        ],
+        "description": "Review theme only: override the slide ground (title, section, statement, bignumber and close default to navy; all others white)."
+       },
+       "caption": {
+        "type": "string",
+        "description": "Band text instead of the spoken narration."
+       },
+       "band": {
+        "type": "boolean",
+        "description": "false hides the NARRATION band on this slide."
+       },
+       "logo": {
+        "type": "boolean",
+        "description": "false hides the Alberta signature on this slide."
+       },
+       "transition": {
+        "const": "cut"
+       },
+       "kicker": {
+        "type": "string",
+        "description": "Chart kicker."
+       },
+       "line": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "values"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "values": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+           "type": "number"
+          }
+         }
+        }
+       },
+       "flat": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "value"
+        ],
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "value": {
+          "type": "number"
+         }
+        }
+       },
+       "yMin": {
+        "type": "number"
+       },
+       "yMax": {
+        "type": "number"
+       },
+       "xLabels": {
+        "type": "array",
+        "minItems": 0,
+        "maxItems": 6,
+        "items": {
+         "type": "string"
+        }
+       },
+       "chartCue": {
+        "description": "Line and flat bar grow in from the left. When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "stat": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+         "value": {
+          "type": "string"
+         },
+         "text": {
+          "type": "string"
+         },
+         "cue": {
+          "description": "When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+          "oneOf": [
+           {
+            "type": "string",
+            "minLength": 1
+           },
+           {
+            "type": "number",
+            "minimum": 0
+           }
+          ]
+         }
+        }
+       },
+       "body": {
+        "type": "string"
+       },
+       "bodyCue": {
+        "description": "When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "goal": {
+        "type": "string",
+        "description": "Text of the navy goal banner."
+       },
+       "goalCue": {
+        "description": "When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "yAxis": {
+        "description": "Optional value axis (the template has none): ticks with faint grid lines at the left of the chart, which narrows to make room. true picks about 4 even steps between yMin and yMax; or {ticks: [numbers]} / {step: number}.",
+        "oneOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "ticks": {
+            "type": "array",
+            "items": {
+             "type": "number"
+            },
+            "maxItems": 10
+           },
+           "step": {
+            "type": "number",
+            "exclusiveMinimum": 0
+           }
+          }
+         }
+        ]
+       },
+       "pointLabels": {
+        "description": "Optional value labels over the line points (22/700, primary colour), each fading in as the line reaches it. true formats line.values with yFormat; or one string per point (an empty string skips a point).",
+        "oneOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "array",
+          "items": {
+           "type": "string",
+           "maxLength": 16
+          }
+         }
+        ]
+       },
+       "yFormat": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Number format of the yAxis ticks and pointLabels, e.g. {\"prefix\": \"$\", \"suffix\": \"M\"}.",
+        "properties": {
+         "prefix": {
+          "type": "string",
+          "maxLength": 4
+         },
+         "suffix": {
+          "type": "string",
+          "maxLength": 6
+         },
+         "decimals": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "table",
+      "description": "Figures table (the Minister fiscal-year table).",
+      "required": [
+       "type",
+       "rows"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "table"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Spoken verbatim; also the NARRATION band text unless `caption` is given."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 1,
+        "description": "Seconds, for a silent slide."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "id": {
+        "type": "string"
+       },
+       "eyebrow": {
+        "type": "string",
+        "description": "Review frame: \"N · Section\" eyebrow, 27/700/.12em caps, top left."
+       },
+       "headline": {
+        "type": "string",
+        "description": "Slide headline (h2 58 px on review content slides; h1 60 px on Minister slides)."
+       },
+       "headlineCue": {
+        "description": "Headline build (types where the headline builds). When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "ground": {
+        "enum": [
+         "white",
+         "navy"
+        ],
+        "description": "Review theme only: override the slide ground (title, section, statement, bignumber and close default to navy; all others white)."
+       },
+       "caption": {
+        "type": "string",
+        "description": "Band text instead of the spoken narration."
+       },
+       "band": {
+        "type": "boolean",
+        "description": "false hides the NARRATION band on this slide."
+       },
+       "logo": {
+        "type": "boolean",
+        "description": "false hides the Alberta signature on this slide."
+       },
+       "transition": {
+        "const": "cut"
+       },
+       "columns": {
+        "type": "array",
+        "minItems": 0,
+        "maxItems": 8,
+        "items": {
+         "type": "string"
+        }
+       },
+       "rows": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 12,
+        "items": {
+         "oneOf": [
+          {
+           "type": "array",
+           "minItems": 1,
+           "maxItems": 8,
+           "items": {
+            "type": [
+             "string",
+             "number"
+            ]
+           }
+          },
+          {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "cells"
+           ],
+           "properties": {
+            "cells": {
+             "type": "array",
+             "minItems": 1,
+             "maxItems": 8,
+             "items": {
+              "type": [
+               "string",
+               "number"
+              ]
+             }
+            },
+            "total": {
+             "type": "boolean"
+            },
+            "muted": {
+             "type": "boolean"
+            },
+            "cue": {
+             "description": "When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+             "oneOf": [
+              {
+               "type": "string",
+               "minLength": 1
+              },
+              {
+               "type": "number",
+               "minimum": 0
+              }
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "list",
+      "description": "Bullet list with cyan dots (Minister list).",
+      "required": [
+       "type",
+       "items"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "list"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Spoken verbatim; also the NARRATION band text unless `caption` is given."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 1,
+        "description": "Seconds, for a silent slide."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "id": {
+        "type": "string"
+       },
+       "eyebrow": {
+        "type": "string",
+        "description": "Review frame: \"N · Section\" eyebrow, 27/700/.12em caps, top left."
+       },
+       "headline": {
+        "type": "string",
+        "description": "Slide headline (h2 58 px on review content slides; h1 60 px on Minister slides)."
+       },
+       "headlineCue": {
+        "description": "Headline build (types where the headline builds). When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "ground": {
+        "enum": [
+         "white",
+         "navy"
+        ],
+        "description": "Review theme only: override the slide ground (title, section, statement, bignumber and close default to navy; all others white)."
+       },
+       "caption": {
+        "type": "string",
+        "description": "Band text instead of the spoken narration."
+       },
+       "band": {
+        "type": "boolean",
+        "description": "false hides the NARRATION band on this slide."
+       },
+       "logo": {
+        "type": "boolean",
+        "description": "false hides the Alberta signature on this slide."
+       },
+       "transition": {
+        "const": "cut"
+       },
+       "items": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 12,
+        "items": {
+         "oneOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "text"
+           ],
+           "properties": {
+            "text": {
+             "type": "string"
+            },
+            "cue": {
+             "description": "When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+             "oneOf": [
+              {
+               "type": "string",
+               "minLength": 1
+              },
+              {
+               "type": "number",
+               "minimum": 0
+              }
+             ]
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "cards",
+      "description": "Left-rule cards (Minister cards).",
+      "required": [
+       "type",
+       "cards"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "cards"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Spoken verbatim; also the NARRATION band text unless `caption` is given."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 1,
+        "description": "Seconds, for a silent slide."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "id": {
+        "type": "string"
+       },
+       "eyebrow": {
+        "type": "string",
+        "description": "Review frame: \"N · Section\" eyebrow, 27/700/.12em caps, top left."
+       },
+       "headline": {
+        "type": "string",
+        "description": "Slide headline (h2 58 px on review content slides; h1 60 px on Minister slides)."
+       },
+       "headlineCue": {
+        "description": "Headline build (types where the headline builds). When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "ground": {
+        "enum": [
+         "white",
+         "navy"
+        ],
+        "description": "Review theme only: override the slide ground (title, section, statement, bignumber and close default to navy; all others white)."
+       },
+       "caption": {
+        "type": "string",
+        "description": "Band text instead of the spoken narration."
+       },
+       "band": {
+        "type": "boolean",
+        "description": "false hides the NARRATION band on this slide."
+       },
+       "logo": {
+        "type": "boolean",
+        "description": "false hides the Alberta signature on this slide."
+       },
+       "transition": {
+        "const": "cut"
+       },
+       "cards": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 8,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "name"
+         ],
+         "properties": {
+          "kicker": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "body": {
+           "type": "string"
+          },
+          "cue": {
+           "description": "When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+           "oneOf": [
+            {
+             "type": "string",
+             "minLength": 1
+            },
+            {
+             "type": "number",
+             "minimum": 0
+            }
+           ]
+          }
+         }
+        }
+       },
+       "lastRow": {
+        "enum": [
+         "center",
+         "left"
+        ],
+        "default": "center",
+        "description": "A partial last row (e.g. 4 figures in 3 columns) is centred under the full rows; left keeps the template layout. Full rows look best: 3, 6 or 9 figures; an even number of cards or facts."
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "statgrid",
+      "description": "Outlined 3-column stat grid (Minister stats).",
+      "required": [
+       "type",
+       "figures"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "statgrid"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Spoken verbatim; also the NARRATION band text unless `caption` is given."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 1,
+        "description": "Seconds, for a silent slide."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "id": {
+        "type": "string"
+       },
+       "eyebrow": {
+        "type": "string",
+        "description": "Review frame: \"N · Section\" eyebrow, 27/700/.12em caps, top left."
+       },
+       "headline": {
+        "type": "string",
+        "description": "Slide headline (h2 58 px on review content slides; h1 60 px on Minister slides)."
+       },
+       "headlineCue": {
+        "description": "Headline build (types where the headline builds). When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "ground": {
+        "enum": [
+         "white",
+         "navy"
+        ],
+        "description": "Review theme only: override the slide ground (title, section, statement, bignumber and close default to navy; all others white)."
+       },
+       "caption": {
+        "type": "string",
+        "description": "Band text instead of the spoken narration."
+       },
+       "band": {
+        "type": "boolean",
+        "description": "false hides the NARRATION band on this slide."
+       },
+       "logo": {
+        "type": "boolean",
+        "description": "false hides the Alberta signature on this slide."
+       },
+       "transition": {
+        "const": "cut"
+       },
+       "figures": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 9,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value"
+         ],
+         "properties": {
+          "value": {
+           "oneOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "number"
+            }
+           ]
+          },
+          "label": {
+           "type": "string"
+          },
+          "cue": {
+           "description": "When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+           "oneOf": [
+            {
+             "type": "string",
+             "minLength": 1
+            },
+            {
+             "type": "number",
+             "minimum": 0
+            }
+           ]
+          }
+         }
+        }
+       },
+       "lastRow": {
+        "enum": [
+         "center",
+         "left"
+        ],
+        "default": "center",
+        "description": "A partial last row (e.g. 4 figures in 3 columns) is centred under the full rows; left keeps the template layout. Full rows look best: 3, 6 or 9 figures; an even number of cards or facts."
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "facts",
+      "description": "FACTS block: 2-col fact cards with a 6 px blue left rule.",
+      "required": [
+       "type",
+       "facts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "facts"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Spoken verbatim; also the NARRATION band text unless `caption` is given."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 1,
+        "description": "Seconds, for a silent slide."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "id": {
+        "type": "string"
+       },
+       "eyebrow": {
+        "type": "string",
+        "description": "Review frame: \"N · Section\" eyebrow, 27/700/.12em caps, top left."
+       },
+       "headline": {
+        "type": "string",
+        "description": "Slide headline (h2 58 px on review content slides; h1 60 px on Minister slides)."
+       },
+       "headlineCue": {
+        "description": "Headline build (types where the headline builds). When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "ground": {
+        "enum": [
+         "white",
+         "navy"
+        ],
+        "description": "Review theme only: override the slide ground (title, section, statement, bignumber and close default to navy; all others white)."
+       },
+       "caption": {
+        "type": "string",
+        "description": "Band text instead of the spoken narration."
+       },
+       "band": {
+        "type": "boolean",
+        "description": "false hides the NARRATION band on this slide."
+       },
+       "logo": {
+        "type": "boolean",
+        "description": "false hides the Alberta signature on this slide."
+       },
+       "transition": {
+        "const": "cut"
+       },
+       "facts": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 6,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "fact"
+         ],
+         "properties": {
+          "fact": {
+           "type": "string",
+           "description": "26/700 navy fact."
+          },
+          "why": {
+           "type": "string",
+           "description": "22 px #4A4F55 line after the whyLabel."
+          },
+          "cue": {
+           "description": "When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+           "oneOf": [
+            {
+             "type": "string",
+             "minLength": 1
+            },
+            {
+             "type": "number",
+             "minimum": 0
+            }
+           ]
+          }
+         }
+        }
+       },
+       "whyLabel": {
+        "type": "string",
+        "description": "Prefix of the second line, default \"Why it matters: \"."
+       },
+       "lastRow": {
+        "enum": [
+         "center",
+         "left"
+        ],
+        "default": "center",
+        "description": "A partial last row (e.g. 4 figures in 3 columns) is centred under the full rows; left keeps the template layout. Full rows look best: 3, 6 or 9 figures; an even number of cards or facts."
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "drivers",
+      "description": "DRIVERS block: up/down cost-driver rows with a signed 30/800 amount.",
+      "required": [
+       "type",
+       "drivers"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "drivers"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Spoken verbatim; also the NARRATION band text unless `caption` is given."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 1,
+        "description": "Seconds, for a silent slide."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "id": {
+        "type": "string"
+       },
+       "eyebrow": {
+        "type": "string",
+        "description": "Review frame: \"N · Section\" eyebrow, 27/700/.12em caps, top left."
+       },
+       "headline": {
+        "type": "string",
+        "description": "Slide headline (h2 58 px on review content slides; h1 60 px on Minister slides)."
+       },
+       "headlineCue": {
+        "description": "Headline build (types where the headline builds). When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "ground": {
+        "enum": [
+         "white",
+         "navy"
+        ],
+        "description": "Review theme only: override the slide ground (title, section, statement, bignumber and close default to navy; all others white)."
+       },
+       "caption": {
+        "type": "string",
+        "description": "Band text instead of the spoken narration."
+       },
+       "band": {
+        "type": "boolean",
+        "description": "false hides the NARRATION band on this slide."
+       },
+       "logo": {
+        "type": "boolean",
+        "description": "false hides the Alberta signature on this slide."
+       },
+       "transition": {
+        "const": "cut"
+       },
+       "drivers": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 6,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "title"
+         ],
+         "properties": {
+          "title": {
+           "type": "string",
+           "description": "27/700 navy."
+          },
+          "note": {
+           "type": "string",
+           "description": "22 px #4A4F55."
+          },
+          "amount": {
+           "type": "string",
+           "description": "Displayed amount, e.g. \"$1.2M\"; a sign is added from direction unless it starts with +, - or −."
+          },
+          "direction": {
+           "enum": [
+            "up",
+            "down"
+           ],
+           "default": "up",
+           "description": "up = red rule and amount, down = green."
+          },
+          "cue": {
+           "description": "When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+           "oneOf": [
+            {
+             "type": "string",
+             "minLength": 1
+            },
+            {
+             "type": "number",
+             "minimum": 0
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "mix",
+      "description": "MIX block: 82 px 100% stacked capital/operating bars.",
+      "required": [
+       "type",
+       "rows"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "mix"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Spoken verbatim; also the NARRATION band text unless `caption` is given."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 1,
+        "description": "Seconds, for a silent slide."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "id": {
+        "type": "string"
+       },
+       "eyebrow": {
+        "type": "string",
+        "description": "Review frame: \"N · Section\" eyebrow, 27/700/.12em caps, top left."
+       },
+       "headline": {
+        "type": "string",
+        "description": "Slide headline (h2 58 px on review content slides; h1 60 px on Minister slides)."
+       },
+       "headlineCue": {
+        "description": "Headline build (types where the headline builds). When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "ground": {
+        "enum": [
+         "white",
+         "navy"
+        ],
+        "description": "Review theme only: override the slide ground (title, section, statement, bignumber and close default to navy; all others white)."
+       },
+       "caption": {
+        "type": "string",
+        "description": "Band text instead of the spoken narration."
+       },
+       "band": {
+        "type": "boolean",
+        "description": "false hides the NARRATION band on this slide."
+       },
+       "logo": {
+        "type": "boolean",
+        "description": "false hides the Alberta signature on this slide."
+       },
+       "transition": {
+        "const": "cut"
+       },
+       "rows": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 4,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "label",
+          "capital",
+          "operating"
+         ],
+         "properties": {
+          "label": {
+           "type": "string",
+           "description": "26/700 navy row label."
+          },
+          "note": {
+           "type": "string",
+           "description": "600 #4A4F55 note at the right of the label row."
+          },
+          "capital": {
+           "type": "number",
+           "minimum": 0
+          },
+          "operating": {
+           "type": "number",
+           "minimum": 0
+          },
+          "capitalText": {
+           "type": "string",
+           "description": "Overrides the formatted capital amount."
+          },
+          "operatingText": {
+           "type": "string"
+          },
+          "cue": {
+           "description": "When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+           "oneOf": [
+            {
+             "type": "string",
+             "minLength": 1
+            },
+            {
+             "type": "number",
+             "minimum": 0
+            }
+           ]
+          }
+         }
+        }
+       },
+       "unit": {
+        "type": "string",
+        "description": "Suffix for formatted amounts, default \"M\"."
+       },
+       "capitalWord": {
+        "type": "string",
+        "description": "Default \"capital\"."
+       },
+       "operatingWord": {
+        "type": "string",
+        "description": "Default \"operating\"."
+       },
+       "footnote": {
+        "type": "string",
+        "description": "23 px #6B7178 line under the bars (no build)."
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "yearbars",
+      "description": "REQUEST_BY_YEAR block: paired capital/operating column bars per fiscal year.",
+      "required": [
+       "type",
+       "years"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "yearbars"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Spoken verbatim; also the NARRATION band text unless `caption` is given."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 1,
+        "description": "Seconds, for a silent slide."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "id": {
+        "type": "string"
+       },
+       "eyebrow": {
+        "type": "string",
+        "description": "Review frame: \"N · Section\" eyebrow, 27/700/.12em caps, top left."
+       },
+       "headline": {
+        "type": "string",
+        "description": "Slide headline (h2 58 px on review content slides; h1 60 px on Minister slides)."
+       },
+       "headlineCue": {
+        "description": "Headline build (types where the headline builds). When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "ground": {
+        "enum": [
+         "white",
+         "navy"
+        ],
+        "description": "Review theme only: override the slide ground (title, section, statement, bignumber and close default to navy; all others white)."
+       },
+       "caption": {
+        "type": "string",
+        "description": "Band text instead of the spoken narration."
+       },
+       "band": {
+        "type": "boolean",
+        "description": "false hides the NARRATION band on this slide."
+       },
+       "logo": {
+        "type": "boolean",
+        "description": "false hides the Alberta signature on this slide."
+       },
+       "transition": {
+        "const": "cut"
+       },
+       "years": {
+        "type": "array",
+        "minItems": 0,
+        "maxItems": 8,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "label"
+         ],
+         "properties": {
+          "label": {
+           "type": "string",
+           "description": "Fiscal year, e.g. \"2027-28\"."
+          },
+          "capital": {
+           "type": "number",
+           "minimum": 0
+          },
+          "operating": {
+           "type": "number",
+           "minimum": 0
+          },
+          "capitalText": {
+           "type": "string"
+          },
+          "operatingText": {
+           "type": "string"
+          }
+         }
+        }
+       },
+       "legend": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+         "capital": {
+          "type": "string",
+          "description": "Default \"Capital\"."
+         },
+         "operating": {
+          "type": "string",
+          "description": "Default \"Operating\"."
+         }
+        }
+       },
+       "summary": {
+        "type": "string",
+        "description": "22 px text at the right of the legend row."
+       },
+       "unit": {
+        "type": "string",
+        "description": "Default \"M\"."
+       },
+       "emptyText": {
+        "type": "string",
+        "description": "Shown when years is empty."
+       },
+       "growCue": {
+        "description": "All bars grow together (dcGrowY .7 s). When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "close",
+      "description": "Navy thank-you slide.",
+      "required": [
+       "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "close"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Spoken verbatim; also the NARRATION band text unless `caption` is given."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 1,
+        "description": "Seconds, for a silent slide."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "id": {
+        "type": "string"
+       },
+       "eyebrow": {
+        "type": "string",
+        "description": "Review frame: \"N · Section\" eyebrow, 27/700/.12em caps, top left."
+       },
+       "headline": {
+        "type": "string",
+        "description": "Slide headline (h2 58 px on review content slides; h1 60 px on Minister slides)."
+       },
+       "headlineCue": {
+        "description": "Headline build (types where the headline builds). When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "ground": {
+        "enum": [
+         "white",
+         "navy"
+        ],
+        "description": "Review theme only: override the slide ground (title, section, statement, bignumber and close default to navy; all others white)."
+       },
+       "caption": {
+        "type": "string",
+        "description": "Band text instead of the spoken narration."
+       },
+       "band": {
+        "type": "boolean",
+        "description": "false hides the NARRATION band on this slide."
+       },
+       "logo": {
+        "type": "boolean",
+        "description": "false hides the Alberta signature on this slide."
+       },
+       "transition": {
+        "const": "cut"
+       },
+       "footer": {
+        "type": "string"
+       },
+       "footerCue": {
+        "description": "When this element builds in: an exact phrase of this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the slide start. Without it the element follows the template schedule (build k at 0, .34, .62, .90, 1.18, 1.46, 1.74 s).",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  "classification": {
+   "type": "string",
+   "default": "Unclassified",
+   "description": "Security classification, drawn on every frame and recorded with the job. Unclassified unless the requester specifies otherwise (e.g. \"Protected A\"). Protected B or higher stops the build unless external_processing_ok is true (narration is voiced outside Canada)."
+  },
+  "marking": {
+   "type": "boolean",
+   "default": true,
+   "description": "Draw the classification marking on screen."
+  },
+  "marking_pos": {
+   "enum": [
+    "top-right",
+    "top-left",
+    "bottom-right",
+    "bottom-left"
+   ],
+   "default": "top-right",
+   "description": "Where the classification pill sits on every frame (default top-right)."
+  },
+  "external_processing_ok": {
+   "type": "boolean",
+   "description": "The content owner approved external processing (ElevenLabs narration) for a Protected B or higher spec."
+  },
+  "music": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "asset": {
+     "type": "string"
+    },
+    "volume_db": {
+     "type": "number",
+     "default": -24
+    }
+   },
+   "description": "Music bed, looped and ducked under the voice (the source: gain 0.3 = -10.5 dB, 2 s fade in, 4 s fade out, sidechain ducking)."
+  },
+  "format": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "fps": {
+     "enum": [
+      24,
+      30,
+      60
+     ],
+     "default": 30
+    }
+   }
+  },
+  "meta": {
+   "type": "object",
+   "description": "Free-form metadata kept with the spec (not drawn). The engine builds its own TL.meta from title, subtitle, kicker, audience and type."
+  },
+  "kicker": {
+   "type": "string",
+   "description": "Film kicker (job metadata, passed to the kit as TL.meta.kicker)."
+  },
+  "audience": {
+   "type": "string",
+   "description": "Intended audience (job metadata, passed to the kit as TL.meta.audience)."
+  },
+  "type": {
+   "type": "string",
+   "description": "Video type label (job metadata, TL.meta.type), e.g. \"explainer\"."
+  },
+  "accent": {
+   "type": "string",
+   "description": "Base-engine accent colour override. This kit uses its own palette and ignores it."
+  },
+  "footer": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Base-engine footer text. This kit draws its own chrome and ignores it."
+  },
+  "progress": {
+   "type": "boolean",
+   "description": "Base-engine progress rail. This kit draws its own chrome and ignores it (goa-briefing: use kit_options.progress)."
+  },
+  "terms": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "names and acronyms accepted as they are by the narration check (e.g. a system called MAX)"
+  }
+ }
+}

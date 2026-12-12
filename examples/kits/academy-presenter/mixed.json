@@ -1,0 +1,111 @@
+{
+ "kit": "academy-presenter",
+ "title": "Verify, then trust · Alberta AI Academy (mixed lesson example)",
+ "presenter": "verity",
+ "gap": 0.9,
+ "parts": [
+  {
+   "part": "presenter",
+   "paragraphs": [
+    "Hi, I'm Verity. Before you use an AI answer, check where it came from. Let's look at one word that matters here."
+   ],
+   "scenes": [
+    {
+     "type": "panel",
+     "id": "open",
+     "from": 0.2,
+     "to": "END+0.5",
+     "chip": "Verify, then trust",
+     "title": "Check the *source*",
+     "at": "1:Verity-0.3",
+     "blocks": [
+      {
+       "type": "text-card",
+       "top": 230,
+       "height": 150,
+       "big": "Before you use it",
+       "small": "ask where each fact came from",
+       "cue": "1:check-0.2"
+      }
+     ]
+    }
+   ],
+   "blank_motion": [
+    -2
+   ]
+  },
+  {
+   "part": "lesson",
+   "theme": "academy-light",
+   "scenes": [
+    {
+     "type": "definition",
+     "id": "def",
+     "label": "Glossary",
+     "term": "Hallucination",
+     "part": "noun",
+     "definition": "An answer that sounds right but is not supported by any real source.",
+     "example": "The tool cited a report that does not exist.",
+     "definitionCue": "answer",
+     "exampleCue": "for",
+     "narration": "A hallucination is an answer that sounds right, but no real source supports it. For example, a tool can cite a report that does not exist."
+    },
+    {
+     "type": "quiz",
+     "counter": "Question 1 of 3",
+     "question": "Which part of a prompt tells the model what you want done?",
+     "options": [
+      "The role",
+      "The task",
+      "The context",
+      "The format"
+     ],
+     "answer": "B",
+     "seconds": 10,
+     "narration": "Quick quiz. Which part of a prompt tells the model what you want done? Is it the role, the task, the context or the format?",
+     "id": "quiz1"
+    },
+    {
+     "type": "quiz-answer",
+     "explanation": "The task is the instruction itself: summarize, draft, compare or check. Without it the model has to guess what you want.",
+     "notes": {
+      "A": "Who the model acts as",
+      "C": "What it needs to know",
+      "D": "How the answer should look"
+     },
+     "narration": "The answer is the task. It is the instruction itself: summarize, draft, compare or check. Without it, the model has to guess.",
+     "id": "answer1"
+    }
+   ]
+  },
+  {
+   "part": "presenter",
+   "presenter": "tristan",
+   "paragraphs": [
+    "I'm Tristan. In the next part, we'll practise checking sources together."
+   ],
+   "scenes": [
+    {
+     "type": "panel",
+     "id": "close",
+     "from": 0.2,
+     "to": "DUR+0.5",
+     "chip": "Up next",
+     "title": "Practise *together*",
+     "at": "1:Tristan-0.3",
+     "blocks": [
+      {
+       "type": "end-card",
+       "title": "See you in the practice",
+       "small": "Verity and Tristan are AI-generated instructors",
+       "cue": "1:practise-0.3"
+      }
+     ]
+    }
+   ],
+   "blank_motion": [
+    -2
+   ]
+  }
+ ]
+}

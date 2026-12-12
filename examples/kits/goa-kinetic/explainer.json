@@ -1,0 +1,296 @@
+{
+  "kit": "goa-kinetic",
+  "theme": "goa-dark",
+  "title": "Wetland Restoration Grants",
+  "voice": {
+    "name": "Matilda"
+  },
+  "captions": false,
+  "kit_options": {
+    "ministry": "Ministry of Lakes and Watersheds",
+    "name": "Wetland Restoration Grants",
+    "shortName": "Marsh Grants"
+  },
+  "scenes": [
+    {
+      "type": "problem",
+      "label": "The problem today",
+      "eyebrow": "Ministry of Lakes and Watersheds",
+      "headline": "Wetland Restoration Grants",
+      "headlineCue": "Wetland",
+      "statement": "Today, applications arrive by email and are tracked in spreadsheets.",
+      "statementCue": "Today",
+      "pains": [
+        {
+          "text": "Paper forms and scanned maps",
+          "cue": "paper"
+        },
+        {
+          "text": "No single view of every file",
+          "cue": "view"
+        },
+        {
+          "text": "Letters typed by hand",
+          "cue": "letters"
+        }
+      ],
+      "narration": "The Ministry of Lakes and Watersheds runs the Wetland Restoration Grants program, which pays landowners to restore drained wetlands. Today, applications arrive by email, on paper forms and scanned maps. Staff have no single view of every file, and decision letters are typed by hand."
+    },
+    {
+      "type": "how",
+      "label": "How the system works",
+      "steps": [
+        {
+          "label": "Apply",
+          "heading": "An application in ten minutes",
+          "cue": "apply",
+          "device": "form",
+          "screen": "Applicant portal · synthetic data",
+          "title": "Restoration grant application",
+          "items": [
+            "Landowner|Prairie Hollow Farms Ltd.",
+            "Site|NE-14-32-21-W4 · 6.2 ha",
+            "Project|Re-wet two drained sloughs"
+          ],
+          "button": "Submit application"
+        },
+        {
+          "label": "Intake",
+          "heading": "Every file in one intake queue",
+          "cue": "intake",
+          "device": "queue",
+          "screen": "Intake · synthetic data",
+          "title": "Open applications",
+          "columns": "File|Applicant|Status",
+          "items": [
+            "WRG-2026-0142|Prairie Hollow Farms Ltd.|New",
+            "WRG-2026-0139|Okafor Family Ranch|Site visit",
+            "WRG-2026-0131|Bluebill Creek Co-op|Scored"
+          ]
+        },
+        {
+          "label": "Score",
+          "heading": "Scored against the program rules",
+          "cue": "scores",
+          "device": "meter",
+          "screen": "Scoring · AI suggestions (example values)",
+          "title": "Suggested · a person decides",
+          "items": [
+            "Habitat value · high",
+            "Water storage · 4.1 ML",
+            "Landowner match · 30%",
+            "Site access · unclear"
+          ],
+          "values": [
+            0.91,
+            0.84,
+            0.77,
+            0.48
+          ]
+        },
+        {
+          "label": "Decide",
+          "heading": "A letter from an approved template",
+          "cue": "letter",
+          "device": "document",
+          "screen": "Decision letter · approved template",
+          "title": "Template wording only",
+          "items": [
+            "Thank you for applying to the Wetland Restoration Grants program.",
+            "Your project has been approved for up to $18,400.",
+            "A field officer will contact you to book a site visit."
+          ],
+          "footer": "Draft · a reviewer checks and sends"
+        },
+        {
+          "label": "Track",
+          "heading": "Every milestone on one timeline",
+          "cue": "milestone",
+          "device": "timeline",
+          "screen": "Project file · synthetic data",
+          "title": "Dates set from the program rules",
+          "items": [
+            "Approved",
+            "Site visit",
+            "Works complete",
+            "Final payment"
+          ]
+        }
+      ],
+      "narration": "Here's how the system works. A landowner can apply online in about ten minutes, describing the site and the project in plain terms. Each application lands in a single intake queue, so staff see every file in one place. The system then scores each file against the published program rules, and anything uncertain is held for a person. Once a reviewer decides, a decision letter is drafted from an approved template. Finally, every milestone, from the site visit to the final payment, is tracked on one timeline."
+    },
+    {
+      "type": "how",
+      "label": "How the system works",
+      "steps": [
+        {
+          "label": "Search",
+          "heading": "Every past grant is searchable",
+          "cue": "search",
+          "device": "search",
+          "screen": "Search · synthetic records",
+          "title": "Keyword ranking",
+          "query": "beaver dam analogue",
+          "items": [
+            "Bluebill Creek Co-op · 2025|Approved · $12,900",
+            "Willow Bend Farm · 2024|Completed",
+            "Okafor Family Ranch · 2023|Withdrawn"
+          ]
+        },
+        {
+          "label": "Report",
+          "heading": "Funding by region",
+          "cue": "managers",
+          "device": "chart",
+          "screen": "Program metrics · example values",
+          "title": "Approved funding by region",
+          "items": [
+            "North",
+            "Central",
+            "East",
+            "South",
+            "Foothills"
+          ],
+          "values": [
+            0.42,
+            0.78,
+            0.55,
+            0.31,
+            0.66
+          ]
+        },
+        {
+          "label": "Call",
+          "heading": "By phone, with a voice assistant",
+          "cue": "call",
+          "device": "voice",
+          "screen": "Assisted intake · voice channel",
+          "title": "Rowan, simulated contact centre agent",
+          "items": [
+            "\"Your reference is WRG-2026-0142. I'll read that back once more.\""
+          ]
+        },
+        {
+          "label": "Inspect",
+          "heading": "A checklist for the site visit",
+          "cue": "checklist",
+          "device": "list",
+          "screen": "Field visit · before you go",
+          "title": "Built from the application",
+          "items": [
+            "Confirm the drained area on the map",
+            "Photograph each outlet and ditch",
+            "Note any livestock crossings"
+          ]
+        },
+        {
+          "label": "Print",
+          "heading": "A summary card for the field office",
+          "cue": "summary",
+          "device": "card",
+          "screen": "Project summary · WRG-2026-0142",
+          "title": "Printed for the field office",
+          "items": [
+            "Prairie Hollow Farms Ltd. · NE-14-32-21-W4",
+            "Re-wet two drained sloughs · 6.2 ha",
+            "Approved up to $18,400 · works by September 2027"
+          ]
+        }
+      ],
+      "narration": "Staff can search every past grant by keyword, by watershed or by year. Program managers see where the funding goes, with totals by region. Landowners who prefer to call can talk to a voice assistant, which reads back their reference number. Before a site visit, the field officer gets a checklist built from the application. And each approved project gets a summary card that the field office can print."
+    },
+    {
+      "type": "ai",
+      "label": "How it uses artificial intelligence",
+      "headline": "Artificial intelligence is optional",
+      "points": [
+        {
+          "text": "Suggests a score and names the rule it used",
+          "cue": "suggests"
+        },
+        {
+          "text": "Drafts letters, but never sends them",
+          "cue": "drafts"
+        },
+        {
+          "text": "Staff accept or dismiss every suggestion",
+          "cue": "accepted"
+        }
+      ],
+      "assuranceTitle": "What must happen first",
+      "assuranceCue": "Before",
+      "assurance": [
+        {
+          "label": "Algorithmic impact assessment",
+          "cue": "algorithmic"
+        },
+        {
+          "label": "Privacy impact assessment",
+          "cue": "privacy"
+        }
+      ],
+      "held": "a named reviewer makes every decision",
+      "heldCue": "named",
+      "narration": "Artificial intelligence plays a small, supervised part. It suggests a score for each application and names the rule it used. It drafts letters, but it never sends them. Every suggestion can be accepted or dismissed by staff. Before it can be switched on, an algorithmic impact assessment and a privacy impact assessment must be complete, and a named reviewer makes every decision."
+    },
+    {
+      "type": "integrations",
+      "label": "Integrations this system needs",
+      "headline": "Integrations this system needs",
+      "caption": "Sign-in is live in the test environment; the other integrations are simulated.",
+      "source": {
+        "kind": "System",
+        "name": "Marsh Grants"
+      },
+      "systems": [
+        {
+          "name": "Provincial sign-in",
+          "mode": "live",
+          "cue": "sign"
+        },
+        {
+          "name": "Land titles registry",
+          "mode": "simulated",
+          "cue": "land"
+        },
+        {
+          "name": "Grants payment system",
+          "mode": "planned",
+          "cue": "payment"
+        },
+        {
+          "name": "Wetland inventory map",
+          "mode": "simulated",
+          "cue": "inventory"
+        },
+        {
+          "name": "Email",
+          "mode": "later",
+          "cue": "email"
+        }
+      ],
+      "narration": "In production, several integrations are needed. They include sign-in through the provincial account service, the land titles registry, the grants payment system, the wetland inventory map, and email. Sign-in is live in the test environment. The other integrations are simulated."
+    },
+    {
+      "type": "try",
+      "label": "Try it now",
+      "hold": 2,
+      "headline": "You can try this system now in the test environment",
+      "items": [
+        {
+          "text": "Submit an application as a landowner",
+          "cue": "landowner"
+        },
+        {
+          "text": "Switch to the reviewer role and decide it",
+          "cue": "switch"
+        }
+      ],
+      "url": "Test environment · synthetic data",
+      "urlCue": "environment#2",
+      "team": "Tell the build team. A ticket is logged, and the fix is ready for testing the next day.",
+      "teamCue": "tell",
+      "narration": "You can try this system now in the test environment. Sign in as a landowner and submit an application, then switch to the reviewer role and decide it. Everything in the test environment uses synthetic data. If you find anything that does not work, tell the build team. The team will log a ticket and fix it, with the change ready for testing the next day."
+    }
+  ]
+}

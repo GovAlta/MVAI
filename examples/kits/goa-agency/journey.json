@@ -1,0 +1,160 @@
+{
+ "kit": "goa-agency",
+ "theme": "agency-light",
+ "title": "Jasmine's new start (a citizen journey)",
+ "classification": "Unclassified",
+ "voice": {
+  "name": "Matilda"
+ },
+ "captions": true,
+ "kit_options": {
+  "series": "Citizen journey",
+  "host": "Future Government Institute",
+  "host_label": "Presented by"
+ },
+ "assets": {
+  "pic": {
+   "upload": "jasmine-picture.jpg"
+  },
+  "face": {
+   "upload": "jasmine-face.jpg"
+  }
+ },
+ "scenes": [
+  {
+   "type": "picture",
+   "id": "who",
+   "image": "pic",
+   "side": "right",
+   "focus": [
+    0.42,
+    0.3
+   ],
+   "kicker": "Citizen journey · For discussion",
+   "headline": "Jasmine's new start",
+   "subtitle": "One yes from Jasmine, and every ministry working from the same plan",
+   "name": "Jasmine",
+   "tags": [
+    "Single mum · Calgary",
+    "Two children under six"
+   ],
+   "credit": "Jasmine is fictional",
+   "narration": "Jasmine is a single mum in Calgary, with two children under six. Jasmine is fictional, and her story is a prompt for discussion."
+  },
+  {
+   "type": "picture",
+   "id": "wants",
+   "image": "pic",
+   "side": "right",
+   "focus": [
+    0.42,
+    0.3
+   ],
+   "transition": "cut",
+   "kicker": "What she wants",
+   "headline": "A new start this September",
+   "notes": [
+    {
+     "text": "A health-care aide course this September",
+     "icon": "graduation-cap",
+     "tone": "goal",
+     "cue": "health-care aide"
+    },
+    {
+     "text": "Then steady work with a pension",
+     "icon": "briefcase",
+     "tone": "goal",
+     "cue": "steady work"
+    }
+   ],
+   "narration": "After a hard few years, she wants a new start for the three of them. She plans a health-care aide course this September, then steady work with a pension."
+  },
+  {
+   "type": "picture",
+   "id": "pain",
+   "image": "pic",
+   "side": "right",
+   "focus": [
+    0.42,
+    0.3
+   ],
+   "transition": "cut",
+   "accent": "coral",
+   "kicker": "Today",
+   "headline": "Questions nobody answers together",
+   "notes": [
+    {
+     "text": "Will the funding come before fees are due?",
+     "tone": "question",
+     "cue": "Will the funding"
+    },
+    {
+     "text": "Is there really a childcare place?",
+     "tone": "question",
+     "cue": "Is there really"
+    },
+    {
+     "text": "Does she hand in her notice?",
+     "tone": "question",
+     "cue": "Does she hand"
+    }
+   ],
+   "hold": 1.2,
+   "narration": "Today her plan rests on questions nobody answers together. Will the funding come before fees are due? Is there really a childcare place? Does she hand in her notice? The questions land on her after the kids are in bed."
+  },
+  {
+   "type": "roundtable",
+   "id": "table",
+   "kicker": "Her roundtable",
+   "headline": "Every ministry, working from the same plan",
+   "person": {
+    "name": "Jasmine",
+    "tags": [
+     "Single mum · Calgary",
+     "Two children under six"
+    ],
+    "portrait": "face",
+    "goal": "A new start this September"
+   },
+   "legend": "Shaded: ministries at her roundtable",
+   "seats": [
+    {
+     "label": "Advanced Education",
+     "text": "A place on her course, and funding she can count on",
+     "cue": "Advanced Education"
+    },
+    {
+     "label": "Education and Childcare",
+     "text": "Childcare she can rely on from the first day of class",
+     "shaded": true,
+     "cue": "Education and Childcare"
+    },
+    {
+     "label": "Children and Family Services",
+     "text": "Family benefits and supports that keep pace",
+     "shaded": true,
+     "cue": "Children and Family Services"
+    },
+    {
+     "label": "Infrastructure",
+     "text": "The childcare spaces her plan depends on",
+     "shaded": true,
+     "cue": "Infrastructure"
+    },
+    {
+     "label": "Assisted Living and Social Services · Treasury Board and Finance",
+     "text": "Her income worked out once, for every program",
+     "shaded": true,
+     "cue": "Assisted Living"
+    },
+    {
+     "label": "Service Alberta · Technology and Innovation",
+     "text": "Less paperwork, and one person to call",
+     "cue": "Service Alberta"
+    }
+   ],
+   "hold": 1.5,
+   "narration": "Advanced Education holds a place on her course, and funding she can count on. Education and Childcare provides childcare she can rely on from the first day of class. Children and Family Services keeps her family benefits and supports in pace. Infrastructure builds the childcare spaces her plan depends on. Assisted Living and Social Services, with Treasury Board and Finance, works out her income once, for every program. Service Alberta, with Technology and Innovation, cuts the paperwork and gives her one person to call."
+  }
+ ]
+}

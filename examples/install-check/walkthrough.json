@@ -1,0 +1,34 @@
+{
+  "spec": {
+    "type": "walkthrough",
+    "title": "MVAI install check",
+    "theme": "slate",
+    "voice": {
+      "name": "Matilda"
+    },
+    "footer": "Example data",
+    "scenes": [
+      {
+        "type": "title",
+        "title": "Install check",
+        "narration": "This short film checks that MVAI can narrate, build and render.",
+        "icon": "circle-check"
+      },
+      {
+        "type": "chapter",
+        "title": "Narration, build, render",
+        "duration": 2.5,
+        "transition": "zoom"
+      },
+      {
+        "type": "cta",
+        "narration": "Your install of MVAI is working.",
+        "cta": {
+          "text": "MVAI is ready",
+          "link": "example.org"
+        }
+      }
+    ]
+  },
+  "auto_render": true
+}

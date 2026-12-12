@@ -1,0 +1,286 @@
+{
+  "type": "briefing",
+  "title": "Quarter three service update",
+  "subtitle": "Northfield Regional Services · July to September",
+  "audience": "Board members and senior leaders of a fictional regional service agency",
+  "voice": {
+    "name": "Matilda",
+    "speed": 1.0,
+    "style": 0.15
+  },
+  "theme": "civic",
+  "captions": true,
+  "progress": true,
+  "footer": "Example data — fictional organisation",
+  "assets": {
+    "service-map": {
+      "upload": "service-map.png",
+      "kind": "illustration",
+      "alt": "Stylised map of the Northfield region showing the Civic Centre, Eastgate Service Centre, Harlow Library Hub, Millbrook Depot and the dashed rural transit pilot route",
+      "credit": "Illustrative map, not to scale"
+    }
+  },
+  "scenes": [
+    {
+      "id": "title",
+      "type": "title",
+      "title": "Quarter three service update",
+      "subtitle": "Northfield Regional Services · July to September",
+      "narration": "This is the quarter three service update for Northfield Regional Services. It covers results, delivery, risks and one decision for the board. All changes compare with quarter two unless noted."
+    },
+    {
+      "id": "headline",
+      "type": "stats",
+      "title": "The quarter at a glance",
+      "narration": "We handled eighteen thousand, four hundred and twenty requests, up six percent. The median wait fell to three point two days. Satisfaction rose to eighty-seven percent. Nearly two in three requests now arrive online.",
+      "stats": [
+        {
+          "value": "18,420",
+          "label": "Requests handled",
+          "delta": "+6% vs Q2",
+          "cue": "eighteen thousand, four hundred"
+        },
+        {
+          "value": "3.2 days",
+          "label": "Median wait",
+          "delta": "−1.1 days",
+          "cue": "The median wait fell"
+        },
+        {
+          "value": "87%",
+          "label": "Resident satisfaction",
+          "delta": "+4 pts",
+          "cue": "Satisfaction rose"
+        },
+        {
+          "value": "64%",
+          "label": "Requests made online",
+          "delta": "+9 pts",
+          "cue": "Nearly two in three"
+        }
+      ]
+    },
+    {
+      "id": "channels",
+      "type": "chart",
+      "title": "Requests by channel",
+      "narration": "Online is now our largest channel by far, with eleven thousand, seven hundred and ninety requests. Phone and in-person requests both fell, but they still matter for residents without good internet access.",
+      "chart": {
+        "kind": "bar",
+        "unit": "requests",
+        "rows": [
+          [
+            "Online",
+            11790
+          ],
+          [
+            "Phone",
+            4050
+          ],
+          [
+            "In person",
+            2580
+          ]
+        ],
+        "highlight": "Online",
+        "cue": "Online is now our largest",
+        "source": "Northfield case system, Q3 (fictional)"
+      }
+    },
+    {
+      "id": "wait",
+      "type": "chart",
+      "title": "Median wait, last six months",
+      "narration": "Wait times dropped sharply from July, when Eastgate began longer opening hours. September closed at two point nine days, the lowest this year. July was also the month we changed permit intake.",
+      "chart": {
+        "kind": "line",
+        "unit": "days",
+        "rows": [
+          [
+            "Apr",
+            4.6
+          ],
+          [
+            "May",
+            4.4
+          ],
+          [
+            "Jun",
+            4.3
+          ],
+          [
+            "Jul",
+            3.6
+          ],
+          [
+            "Aug",
+            3.1
+          ],
+          [
+            "Sep",
+            2.9
+          ]
+        ],
+        "highlight": "Sep",
+        "cue": "dropped sharply from July",
+        "source": "Northfield case system (fictional)"
+      }
+    },
+    {
+      "id": "ch-delivery",
+      "type": "chapter",
+      "title": "What we delivered",
+      "kicker": "Delivery",
+      "narration": "Here is where our quarter three commitments stand. Two of the four are complete."
+    },
+    {
+      "id": "commitments",
+      "type": "bullets",
+      "title": "Quarter three commitments",
+      "narration": "Online booking for bulk waste pickup went live in August. Eastgate extended its hours as planned. The permit backlog is smaller, but still above target. The rural transit pilot needs a decision.",
+      "bullets": [
+        {
+          "text": "Online booking for bulk waste pickup",
+          "sub": "Live since August",
+          "mark": "check",
+          "cue": "Online booking for bulk waste"
+        },
+        {
+          "text": "Extended hours at Eastgate Service Centre",
+          "sub": "Open until 7 pm, Monday to Thursday",
+          "mark": "check",
+          "cue": "Eastgate extended its hours"
+        },
+        {
+          "text": "Permit backlog below 300 files",
+          "sub": "412 open files at quarter end",
+          "mark": "warn",
+          "cue": "still above target"
+        },
+        {
+          "text": "Rural transit pilot",
+          "sub": "Extension decision needed",
+          "mark": "open",
+          "cue": "needs a decision"
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "type": "image",
+      "image": "service-map",
+      "motion": "focus",
+      "title": "Where the changes happened",
+      "narration": "The longer hours at Eastgate served the east side of the river. Harlow Library Hub now offers drop-in help two days a week. The dashed line shows the rural transit pilot route.",
+      "focus": [
+        {
+          "cue": "The longer hours at Eastgate",
+          "region": [
+            0.7137,
+            0.162,
+            0.2301,
+            0.08
+          ],
+          "style": "box",
+          "zoom": 1.8
+        },
+        {
+          "cue": "Harlow Library Hub",
+          "region": [
+            0.2013,
+            0.682,
+            0.2022,
+            0.08
+          ],
+          "style": "box",
+          "zoom": 1.8
+        },
+        {
+          "cue": "rural transit pilot route",
+          "region": [
+            0.0512,
+            0.402,
+            0.3038,
+            0.536
+          ],
+          "style": "spotlight",
+          "label": "Pilot route",
+          "zoom": 1.4
+        }
+      ]
+    },
+    {
+      "id": "permits",
+      "type": "compare",
+      "title": "Permit process: before and after",
+      "narration": "We redesigned the permit intake in July. Before, every application was checked twice by hand. Now simple applications are checked once, and staff focus on the complex ones.",
+      "compare": {
+        "left": {
+          "title": "Before July",
+          "items": [
+            "Every file checked twice by hand",
+            "Paper forms scanned at the counter",
+            "Average 21 days to decision"
+          ]
+        },
+        "right": {
+          "title": "After July",
+          "items": [
+            "Simple files checked once",
+            "Online form with built-in checks",
+            "Average 14 days to decision"
+          ]
+        },
+        "cue": "Now simple applications"
+      }
+    },
+    {
+      "id": "ch-risks",
+      "type": "chapter",
+      "title": "Risks and decisions",
+      "kicker": "Looking ahead",
+      "narration": "Two risks and one decision need the board's attention."
+    },
+    {
+      "id": "risks",
+      "type": "bullets",
+      "title": "Risks to watch",
+      "narration": "First, three permit officer roles are vacant, which slows the backlog work. Second, winter usually adds about a fifth more road and waste requests. Both risks are on the corporate risk register.",
+      "bullets": [
+        {
+          "text": "Three permit officer vacancies",
+          "sub": "Recruitment under way; backlog work slower until filled",
+          "mark": "warn",
+          "cue": "three permit officer roles"
+        },
+        {
+          "text": "Seasonal winter demand",
+          "sub": "Road and waste requests usually rise about 20%",
+          "mark": "warn",
+          "cue": "winter usually adds"
+        }
+      ]
+    },
+    {
+      "id": "voice",
+      "type": "quote",
+      "narration": "Residents noticed the change. One survey comment sums it up.",
+      "quote": {
+        "text": "I booked the bulk pickup on my phone in two minutes. Last year it took three calls.",
+        "by": "Resident, quarter three survey (fictional)"
+      }
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "title": "Decision requested",
+      "narration": "We ask the board to decide whether to extend the rural transit pilot for six months. The full ridership data is in the board pack. If approved, the extension would run from November to April.",
+      "cta": {
+        "text": "Decide on a six-month pilot extension",
+        "detail": "Rural transit pilot · ridership data in the board pack",
+        "link": "northfield.example/board/q3"
+      },
+      "hold": 2
+    }
+  ]
+}

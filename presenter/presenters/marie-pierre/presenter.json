@@ -1,0 +1,80 @@
+{
+ "status": "ready",
+ "status_note": "2026-11-27: ready for French lessons (spec \"language\": \"fr\"): looks, voice and the French track (multilingual Whisper) done.",
+ "display_name": "Marie-Pierre",
+ "plate": "Instructrice générée par IA",
+ "plate_en": "AI-generated instructor",
+ "language": "fr",
+ "about": "AI instructor for the French lessons of the Alberta AI Academy.",
+ "voice": {
+  "provider": "elevenlabs",
+  "voice_id": "Hm53yZITJyai2acYac0B",
+  "name": "Marie-Pierre (Alberta AI Academy)",
+  "model": "eleven_v4",
+  "speed": 1.0,
+  "note": "a designed voice: it exists on the Ent Tools ElevenLabs account only, not on the fallback account"
+ },
+ "starter": "starters/level1.png",
+ "other_starters": [
+  "starters/level1_unsmiling.png",
+  "starters/level1_gesture_a.png",
+  "starters/level1_gesture_b.png"
+ ],
+ "refs": [
+  "refs/ref1.png",
+  "refs/ref2.png",
+  "refs/ref3.png",
+  "refs/ref4.png",
+  "refs/ref5.png",
+  "refs/ref6.png",
+  "refs/ref7.png",
+  "refs/ref8.png",
+  "refs/ref9.png",
+  "refs/ref10.png",
+  "refs/ref11.png",
+  "refs/ref12.png"
+ ],
+ "look": "short dark textured pixie cut, light freckles, small hoop earrings, black fine-knit V-neck sweater with a thin gold chain, seated, a hand on her knee, plain light-grey wall",
+ "framing": {
+  "face_x": 0.215,
+  "face_y": 0.385,
+  "face_h": 0.275
+ },
+ "wall_bgr": [
+  172.2,
+  168.3,
+  162.8
+ ],
+ "video_model": "minimax/h3/reference-to-video",
+ "face_luma": 98,
+ "pronoun": "her",
+ "prompt": "@Image1 is the first frame and the only reference: animate exactly this image. Same woman, same framing and size, seated, same plain flat light-grey studio wall filling the frame behind her. Medium shot from the waist up for the whole clip: never a close-up, no zoom in, no zoom out. The background never changes: no room, no lamps, no doorway, no furniture. She stays seated in the same place and never leaves the frame. @Audio1 is her voice. Use this exact audio unchanged as the soundtrack; do not re-voice, rewrite or re-time it. She says exactly: \"{text}\" She speaks it to the camera with precise, natural lip-sync on every syllable, warm and engaged. Natural blinking, small head movements, small natural hand gestures close to her body. Photorealistic, real skin texture and light freckles. Static locked-off camera on a tripod. No cuts, no music, no subtitles, no text.",
+ "looks": {
+  "2": {
+   "starter": "starters/level2.png",
+   "look": "short dark pixie cut, small hoop earrings, camel-tan blazer over a cream silk top, thin gold chain, seated square to the camera, hands folded in her lap, plain light-grey wall",
+   "face_luma": 98,
+   "variants": {
+    "unsmiling": "starters/level2_unsmiling.png",
+    "gesture_a": "starters/level2_gesture_a.png",
+    "gesture_b": "starters/level2_gesture_b.png"
+   }
+  },
+  "3": {
+   "starter": "starters/level3.png",
+   "look": "short dark pixie cut, small hoop earrings, deep burgundy wrap top, seated turned slightly to the right of the picture, forearms on her thighs, plain light-grey wall",
+   "face_luma": 98,
+   "variants": {
+    "unsmiling": "starters/level3_unsmiling.png",
+    "gesture_a": "starters/level3_gesture_a.png",
+    "gesture_b": "starters/level3_gesture_b.png"
+   }
+  }
+ },
+ "variants": {
+  "unsmiling": "starters/level1_unsmiling.png",
+  "gesture_a": "starters/level1_gesture_a.png",
+  "gesture_b": "starters/level1_gesture_b.png"
+ },
+ "looks_note": "2026-11-27, the owner (first called Marie-Claude, renamed Marie-Pierre the same day): French presenter, Levels 1-3, each with a smiling starter, an unsmiling one and two gesture shots. Made from the owner's five portraits with Gemini 3 Pro Image (Ent Tools): level 1 and levels 2-3 composed from the portraits with Verity's starter as the guide for camera, framing, wall and light only; variants edited from each level's starter with two portraits for the face. Every starter normalized to Verity's placement (face centre 0.273, 0.295, height 0.254, never scaled down). face_luma 98: the lighting gate's measure on the level-1 starter (97.3) scaled as Verity's (124 / 123); level 2 lifted 8% on the person (MediaPipe segmenter) to level 1's brightness; level 3 measures 101-104. Hands kept left of 47% of the normalized frame (43% once re-framed, where the panel mask starts) except the level-3 forearm at the very bottom.. Every starter's wall then matched in colour to Verity's level-1 starter (level 3 brightened about 8%, a gain on the whole frame). refs 6-12: the owner's second batch of portraits (2026-11-27)"
+}

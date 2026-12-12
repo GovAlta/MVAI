@@ -1,0 +1,88 @@
+{
+ "_about": "MVAI's official voices: named voices with fixed settings, usable by name in any spec (\"voice\": {\"name\": \"Verity\"}) or script video. Read by pipeline/deck_build.py, pipeline/presenter (the presenter track) and app/server.mjs (list_voices, create_video). settings (when given): exactly the voice_settings sent to ElevenLabs; a spec's own voice.speed or voice.style overrides that one field. These are the settings the Academy presenter bundle used for the owner-approved films (only speed is sent; ElevenLabs keeps each voice's own defaults for the rest). A voice without settings uses MVAI's standard ElevenLabs settings. defaults_for: the kits and video types whose specs get this voice when they name none.",
+ "voices": [
+  {
+   "name": "Verity",
+   "voice_id": "EST9Ui6982FZPSi7gCHi",
+   "provider": "elevenlabs",
+   "model": "eleven_v4",
+   "settings": {
+    "speed": 0.92
+   },
+   "presenter": "verity",
+   "side": "left",
+   "use_for": [
+    "academy-presenter",
+    "academy-lesson"
+   ],
+   "about": "Alberta AI Academy instructor (AI-generated). Warm, clear female voice (the ElevenLabs voice \"Elise\"). The presenter Verity, on the left of the frame."
+  },
+  {
+   "name": "Tristan",
+   "voice_id": "zs057lc0shdaAFXkm2Fm",
+   "provider": "elevenlabs",
+   "model": "eleven_v4",
+   "settings": {
+    "speed": 0.92
+   },
+   "presenter": "tristan",
+   "side": "right",
+   "use_for": [
+    "academy-presenter",
+    "academy-lesson"
+   ],
+   "about": "Alberta AI Academy instructor (AI-generated). Calm, friendly male voice. The presenter Tristan, on the right of the frame."
+  },
+  {
+   "name": "Simon",
+   "voice_id": "FyYFoP6qNryBV7G8rnI9",
+   "provider": "elevenlabs",
+   "model": "eleven_v4",
+   "defaults_for": [
+    "goa-academy",
+    "academy-lesson",
+    "academy-presenter"
+   ],
+   "use_for": [
+    "agency-explainer",
+    "academy-lesson",
+    "academy-presenter"
+   ],
+   "about": "Clear Canadian male narrator: the voice of the Agency 2026 films, and the default narrator for Academy content when a spec names no voice."
+  },
+  {
+   "name": "Marie-Pierre",
+   "voice_id": "Hm53yZITJyai2acYac0B",
+   "provider": "elevenlabs",
+   "model": "eleven_v4",
+   "settings": {
+    "speed": 1.0
+   },
+   "presenter": "marie-pierre",
+   "side": "left",
+   "language": "fr",
+   "use_for": [
+    "academy-presenter",
+    "academy-lesson"
+   ],
+   "about": "Alberta AI Academy instructor for the French lessons (AI-generated). Warm, confident Québec French female voice with clear articulation, made for MVAI with ElevenLabs Voice Design and saved on the Ent Tools account as \"Marie-Pierre (Alberta AI Academy)\" (the owner's choice, 2026-11-27, after the library voices Claudia and Amélie carried room echo). The presenter Marie-Pierre, on the left of the frame."
+  },
+  {
+   "name": "Michel",
+   "voice_id": "IPgYtHTNLjC7Bq7IPHrm",
+   "provider": "elevenlabs",
+   "model": "eleven_v4",
+   "settings": {
+    "speed": 1.0
+   },
+   "presenter": "michel",
+   "side": "right",
+   "language": "fr",
+   "use_for": [
+    "academy-presenter",
+    "academy-lesson"
+   ],
+   "about": "Alberta AI Academy instructor for the French lessons (AI-generated). Clear, professional Quebec French male voice (the ElevenLabs library voice \"Alexandre Boutin\"; the owner's choice, 2026-11-27). The presenter Michel, on the right of the frame."
+  }
+ ]
+}

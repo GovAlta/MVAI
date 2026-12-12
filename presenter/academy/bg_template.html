@@ -1,0 +1,17 @@
+<template>
+<style>
+#root{position:absolute;inset:0;--teal:#17b3ac;--gold:#f4a81d;--blue:#3f6df0;--rose:#ef5d7c}
+.plate{position:absolute;inset:0;background:linear-gradient(100deg,#b9bec3 0%,#bdc2c7 45%,#c9ced3 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.6}
+#b1{left:1040px;top:120px;width:520px;height:520px;background:var(--teal)} #b2{left:1400px;top:440px;width:560px;height:560px;background:var(--gold)}
+#b3{left:1080px;top:620px;width:460px;height:460px;background:var(--blue);opacity:.42} #b4{left:1520px;top:40px;width:380px;height:380px;background:var(--rose);opacity:.38}
+</style>
+<div id="root" data-composition-id="bg" data-width="1920" data-height="1080">
+<div id="bgc" class="clip" data-start="0" data-duration="319.36" data-layout-ignore><div class="plate"></div><div class="blob" id="b1"></div><div class="blob" id="b2"></div><div class="blob" id="b3"></div><div class="blob" id="b4"></div></div>
+</div>
+<script>
+const tl = gsap.timeline({paused:true});
+[["#b1",90,70],["#b2",-120,-60],["#b3",110,-90],["#b4",-70,100]].forEach(([s,x,y])=>{ for(let k=0;k<11;k++) tl.to(s,{x:k%2?0:x,y:k%2?0:y,duration:20,ease:"sine.inOut"},k*20); });
+window.__timelines["bg"] = tl;
+</script>
+</template>

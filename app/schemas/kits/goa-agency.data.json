@@ -1,0 +1,2671 @@
+{
+ "$defs": {
+  "big-number": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "value"
+   ],
+   "properties": {
+    "type": {
+     "const": "big-number"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1500,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Scene id (used in warnings and the lab sheet)"
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 32,
+     "description": "Scene label beside the Agency banner, mono caps"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Background; agency-dark swaps board to night and paper to navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Accent colour (highlighted mark, kicker, sparks); default: the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (default sweep)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true adds edge circuit traces (content screens have none by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 8,
+     "items": {
+      "type": "string",
+      "maxLength": 60
+     },
+     "description": "Headline words drawn in the accent; for bars, columns and ranking also item labels/names to highlight"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides the banner, logo, label and progress line"
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Mono caps line above the headline, in the accent"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 110,
+     "description": "Headline, Inter 800 84 px, shrinks to 60 and wraps to 2 lines (ellipsized beyond)"
+    },
+    "headlineCue": {
+     "description": "When the headline words rise (default 0.3 s): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "note": {
+     "type": "string",
+     "maxLength": 140,
+     "description": "One reading note under the chart, Inter 500 32 px, one line"
+    },
+    "noteCue": {
+     "description": "When the note and source appear (default 1.1 s): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "source": {
+     "type": "string",
+     "maxLength": 140,
+     "description": "Source line, small mono at the bottom, e.g. 'Source: Service Alberta, 2025'"
+    },
+    "prefix": {
+     "type": "string",
+     "maxLength": 6,
+     "description": "Added before every formatted value (e.g. '$')"
+    },
+    "suffix": {
+     "type": "string",
+     "maxLength": 12,
+     "description": "Added after every formatted value (e.g. '%', ' days')"
+    },
+    "decimals": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 3,
+     "description": "Decimals of formatted values (default: as written)"
+    },
+    "unit": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Small mono caption naming the unit (e.g. 'Median days')"
+    },
+    "value": {
+     "oneOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "string",
+       "maxLength": 16
+      }
+     ],
+     "description": "The hero value: a number, or a string like '9 min' or '87%'"
+    },
+    "display": {
+     "type": "string",
+     "maxLength": 24,
+     "description": "Shown instead of the formatted value; its first number counts up"
+    },
+    "valueCue": {
+     "description": "When the hero number counts in: Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "from": {
+     "oneOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "string",
+       "maxLength": 16
+      }
+     ],
+     "description": "The old value, shown above and struck through in maroon"
+    },
+    "fromDisplay": {
+     "type": "string",
+     "maxLength": 24,
+     "description": "Shown instead of the formatted value; its first number counts up"
+    },
+    "fromLabel": {
+     "type": "string",
+     "maxLength": 16,
+     "description": "Mono tag after the old value (e.g. 'Before')"
+    },
+    "fromCue": {
+     "description": "When the old value appears: Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "caption": {
+     "type": "string",
+     "maxLength": 90,
+     "description": "What the number means, Inter 800 58 px, 2 lines"
+    },
+    "captionCue": {
+     "description": "When the caption rises: Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "context": {
+     "type": "string",
+     "maxLength": 150,
+     "description": "A context line, Inter 500 40 px soft, 2 lines"
+    },
+    "motion": {
+     "enum": [
+      "count",
+      "roll"
+     ],
+     "description": "count (default) or roll the digits"
+    },
+    "icon": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Lucide icon name (e.g. 'shield-check')"
+    }
+   },
+   "description": "One hero stat that counts in with a spark, optional struck-through 'from' value above it"
+  },
+  "stats": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "items"
+   ],
+   "properties": {
+    "type": {
+     "const": "stats"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1500,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Scene id (used in warnings and the lab sheet)"
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 32,
+     "description": "Scene label beside the Agency banner, mono caps"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Background; agency-dark swaps board to night and paper to navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Accent colour (highlighted mark, kicker, sparks); default: the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (default sweep)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true adds edge circuit traces (content screens have none by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 8,
+     "items": {
+      "type": "string",
+      "maxLength": 60
+     },
+     "description": "Headline words drawn in the accent; for bars, columns and ranking also item labels/names to highlight"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides the banner, logo, label and progress line"
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Mono caps line above the headline, in the accent"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 110,
+     "description": "Headline, Inter 800 84 px, shrinks to 60 and wraps to 2 lines (ellipsized beyond)"
+    },
+    "headlineCue": {
+     "description": "When the headline words rise (default 0.3 s): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "note": {
+     "type": "string",
+     "maxLength": 140,
+     "description": "One reading note under the chart, Inter 500 32 px, one line"
+    },
+    "noteCue": {
+     "description": "When the note and source appear (default 1.1 s): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "source": {
+     "type": "string",
+     "maxLength": 140,
+     "description": "Source line, small mono at the bottom, e.g. 'Source: Service Alberta, 2025'"
+    },
+    "prefix": {
+     "type": "string",
+     "maxLength": 6,
+     "description": "Added before every formatted value (e.g. '$')"
+    },
+    "suffix": {
+     "type": "string",
+     "maxLength": 12,
+     "description": "Added after every formatted value (e.g. '%', ' days')"
+    },
+    "decimals": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 3,
+     "description": "Decimals of formatted values (default: as written)"
+    },
+    "unit": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Small mono caption naming the unit (e.g. 'Median days')"
+    },
+    "items": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 4,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "value"
+      ],
+      "properties": {
+       "value": {
+        "type": "number",
+        "description": "The number (counts up from 0)"
+       },
+       "display": {
+        "type": "string",
+        "maxLength": 24,
+        "description": "Shown instead of the formatted value; its first number counts up"
+       },
+       "prefix": {
+        "type": "string",
+        "maxLength": 6
+       },
+       "suffix": {
+        "type": "string",
+        "maxLength": 12
+       },
+       "decimals": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 3
+       },
+       "label": {
+        "type": "string",
+        "maxLength": 40,
+        "description": "What it counts, 2 lines"
+       },
+       "sub": {
+        "type": "string",
+        "maxLength": 80,
+        "description": "A soft line under the label, 3 lines"
+       },
+       "icon": {
+        "type": "string",
+        "maxLength": 40,
+        "description": "Lucide icon name (e.g. 'shield-check')"
+       },
+       "color": {
+        "enum": [
+         "purple",
+         "blue",
+         "lilac",
+         "pink",
+         "rose",
+         "coral",
+         "orange",
+         "yellow",
+         "green",
+         "cyan",
+         "maroon",
+         "navy"
+        ],
+        "description": "Mark colour for this item"
+       },
+       "cue": {
+        "description": "When this stat lands (uncued stats spread across the narration): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 120
+         },
+         {
+          "type": "number"
+         }
+        ]
+       }
+      },
+      "description": "One stat"
+     }
+    }
+   },
+   "description": "2–4 stats in a row on a bus; each pad lights and its number counts on its cue"
+  },
+  "bars": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "items"
+   ],
+   "properties": {
+    "type": {
+     "const": "bars"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1500,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Scene id (used in warnings and the lab sheet)"
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 32,
+     "description": "Scene label beside the Agency banner, mono caps"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Background; agency-dark swaps board to night and paper to navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Accent colour (highlighted mark, kicker, sparks); default: the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (default sweep)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true adds edge circuit traces (content screens have none by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 8,
+     "items": {
+      "type": "string",
+      "maxLength": 60
+     },
+     "description": "Headline words drawn in the accent; for bars, columns and ranking also item labels/names to highlight"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides the banner, logo, label and progress line"
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Mono caps line above the headline, in the accent"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 110,
+     "description": "Headline, Inter 800 84 px, shrinks to 60 and wraps to 2 lines (ellipsized beyond)"
+    },
+    "headlineCue": {
+     "description": "When the headline words rise (default 0.3 s): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "note": {
+     "type": "string",
+     "maxLength": 140,
+     "description": "One reading note under the chart, Inter 500 32 px, one line"
+    },
+    "noteCue": {
+     "description": "When the note and source appear (default 1.1 s): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "source": {
+     "type": "string",
+     "maxLength": 140,
+     "description": "Source line, small mono at the bottom, e.g. 'Source: Service Alberta, 2025'"
+    },
+    "prefix": {
+     "type": "string",
+     "maxLength": 6,
+     "description": "Added before every formatted value (e.g. '$')"
+    },
+    "suffix": {
+     "type": "string",
+     "maxLength": 12,
+     "description": "Added after every formatted value (e.g. '%', ' days')"
+    },
+    "decimals": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 3,
+     "description": "Decimals of formatted values (default: as written)"
+    },
+    "unit": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Small mono caption naming the unit (e.g. 'Median days')"
+    },
+    "chartCue": {
+     "description": "When the chart starts drawing (default just after the headline): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "items": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 8,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "label",
+       "value"
+      ],
+      "properties": {
+       "label": {
+        "type": "string",
+        "maxLength": 40,
+        "description": "Bar label, right-aligned, one line"
+       },
+       "value": {
+        "type": "number",
+        "minimum": 0,
+        "description": "The value (0 or more)"
+       },
+       "display": {
+        "type": "string",
+        "maxLength": 24,
+        "description": "Shown instead of the formatted value; its first number counts up"
+       },
+       "prefix": {
+        "type": "string",
+        "maxLength": 6
+       },
+       "suffix": {
+        "type": "string",
+        "maxLength": 12
+       },
+       "decimals": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 3
+       },
+       "highlight": {
+        "type": "boolean",
+        "description": "Draw this one in the accent, the others quieter"
+       },
+       "color": {
+        "enum": [
+         "purple",
+         "blue",
+         "lilac",
+         "pink",
+         "rose",
+         "coral",
+         "orange",
+         "yellow",
+         "green",
+         "cyan",
+         "maroon",
+         "navy"
+        ],
+        "description": "Mark colour for this item"
+       },
+       "cue": {
+        "description": "When this mark grows (default a quick stagger from chartCue): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 120
+         },
+         {
+          "type": "number"
+         }
+        ]
+       }
+      },
+      "description": "One mark"
+     }
+    },
+    "max": {
+     "type": "number",
+     "description": "Scale maximum (default the largest value)"
+    }
+   },
+   "description": "Horizontal bars growing as thick traces from a vertical bus, values at the ends"
+  },
+  "columns": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "items"
+   ],
+   "properties": {
+    "type": {
+     "const": "columns"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1500,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Scene id (used in warnings and the lab sheet)"
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 32,
+     "description": "Scene label beside the Agency banner, mono caps"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Background; agency-dark swaps board to night and paper to navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Accent colour (highlighted mark, kicker, sparks); default: the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (default sweep)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true adds edge circuit traces (content screens have none by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 8,
+     "items": {
+      "type": "string",
+      "maxLength": 60
+     },
+     "description": "Headline words drawn in the accent; for bars, columns and ranking also item labels/names to highlight"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides the banner, logo, label and progress line"
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Mono caps line above the headline, in the accent"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 110,
+     "description": "Headline, Inter 800 84 px, shrinks to 60 and wraps to 2 lines (ellipsized beyond)"
+    },
+    "headlineCue": {
+     "description": "When the headline words rise (default 0.3 s): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "note": {
+     "type": "string",
+     "maxLength": 140,
+     "description": "One reading note under the chart, Inter 500 32 px, one line"
+    },
+    "noteCue": {
+     "description": "When the note and source appear (default 1.1 s): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "source": {
+     "type": "string",
+     "maxLength": 140,
+     "description": "Source line, small mono at the bottom, e.g. 'Source: Service Alberta, 2025'"
+    },
+    "prefix": {
+     "type": "string",
+     "maxLength": 6,
+     "description": "Added before every formatted value (e.g. '$')"
+    },
+    "suffix": {
+     "type": "string",
+     "maxLength": 12,
+     "description": "Added after every formatted value (e.g. '%', ' days')"
+    },
+    "decimals": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 3,
+     "description": "Decimals of formatted values (default: as written)"
+    },
+    "unit": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Small mono caption naming the unit (e.g. 'Median days')"
+    },
+    "chartCue": {
+     "description": "When the chart starts drawing (default just after the headline): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "items": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 12,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "label",
+       "value"
+      ],
+      "properties": {
+       "label": {
+        "type": "string",
+        "maxLength": 12,
+        "description": "x label under the column, mono caps"
+       },
+       "value": {
+        "type": "number",
+        "minimum": 0,
+        "description": "The value (0 or more)"
+       },
+       "display": {
+        "type": "string",
+        "maxLength": 24,
+        "description": "Shown instead of the formatted value; its first number counts up"
+       },
+       "prefix": {
+        "type": "string",
+        "maxLength": 6
+       },
+       "suffix": {
+        "type": "string",
+        "maxLength": 12
+       },
+       "decimals": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 3
+       },
+       "highlight": {
+        "type": "boolean",
+        "description": "Draw this one in the accent, the others quieter"
+       },
+       "color": {
+        "enum": [
+         "purple",
+         "blue",
+         "lilac",
+         "pink",
+         "rose",
+         "coral",
+         "orange",
+         "yellow",
+         "green",
+         "cyan",
+         "maroon",
+         "navy"
+        ],
+        "description": "Mark colour for this item"
+       },
+       "cue": {
+        "description": "When this mark grows (default a quick stagger from chartCue): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 120
+         },
+         {
+          "type": "number"
+         }
+        ]
+       }
+      },
+      "description": "One mark"
+     }
+    },
+    "max": {
+     "type": "number",
+     "description": "Scale maximum"
+    },
+    "target": {
+     "type": "number",
+     "description": "Target value, drawn as a dashed maroon line"
+    },
+    "targetLabel": {
+     "type": "string",
+     "maxLength": 18,
+     "description": "Label on the target line (default the formatted target)"
+    },
+    "targetCue": {
+     "description": "When the target line draws: Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    }
+   },
+   "description": "Vertical columns growing from a baseline bus, optional dashed target line"
+  },
+  "line": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "series"
+   ],
+   "properties": {
+    "type": {
+     "const": "line"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1500,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Scene id (used in warnings and the lab sheet)"
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 32,
+     "description": "Scene label beside the Agency banner, mono caps"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Background; agency-dark swaps board to night and paper to navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Accent colour (highlighted mark, kicker, sparks); default: the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (default sweep)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true adds edge circuit traces (content screens have none by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 8,
+     "items": {
+      "type": "string",
+      "maxLength": 60
+     },
+     "description": "Headline words drawn in the accent; for bars, columns and ranking also item labels/names to highlight"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides the banner, logo, label and progress line"
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Mono caps line above the headline, in the accent"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 110,
+     "description": "Headline, Inter 800 84 px, shrinks to 60 and wraps to 2 lines (ellipsized beyond)"
+    },
+    "headlineCue": {
+     "description": "When the headline words rise (default 0.3 s): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "note": {
+     "type": "string",
+     "maxLength": 140,
+     "description": "One reading note under the chart, Inter 500 32 px, one line"
+    },
+    "noteCue": {
+     "description": "When the note and source appear (default 1.1 s): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "source": {
+     "type": "string",
+     "maxLength": 140,
+     "description": "Source line, small mono at the bottom, e.g. 'Source: Service Alberta, 2025'"
+    },
+    "prefix": {
+     "type": "string",
+     "maxLength": 6,
+     "description": "Added before every formatted value (e.g. '$')"
+    },
+    "suffix": {
+     "type": "string",
+     "maxLength": 12,
+     "description": "Added after every formatted value (e.g. '%', ' days')"
+    },
+    "decimals": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 3,
+     "description": "Decimals of formatted values (default: as written)"
+    },
+    "unit": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Small mono caption naming the unit (e.g. 'Median days')"
+    },
+    "chartCue": {
+     "description": "When the chart starts drawing (default just after the headline): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "series": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 3,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "values"
+      ],
+      "properties": {
+       "name": {
+        "type": "string",
+        "maxLength": 24,
+        "description": "Series name (legend and end label)"
+       },
+       "values": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 24,
+        "items": {
+         "type": "number"
+        }
+       },
+       "display": {
+        "type": "string",
+        "maxLength": 16,
+        "description": "End label instead of the last value"
+       },
+       "color": {
+        "enum": [
+         "purple",
+         "blue",
+         "lilac",
+         "pink",
+         "rose",
+         "coral",
+         "orange",
+         "yellow",
+         "green",
+         "cyan",
+         "maroon",
+         "navy"
+        ],
+        "description": "Mark colour for this item"
+       },
+       "cue": {
+        "description": "When this series starts drawing: Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 120
+         },
+         {
+          "type": "number"
+         }
+        ]
+       }
+      },
+      "description": "One series"
+     }
+    },
+    "labels": {
+     "type": "array",
+     "maxItems": 24,
+     "items": {
+      "type": "string",
+      "maxLength": 10
+     },
+     "description": "x labels, one per point (at most 12 shown)"
+    },
+    "min": {
+     "type": "number"
+    },
+    "max": {
+     "type": "number"
+    },
+    "marks": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "description": "Point indexes that get ring pads (first and last always do)"
+    },
+    "annotation": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "index",
+      "text"
+     ],
+     "properties": {
+      "index": {
+       "type": "integer",
+       "minimum": 0,
+       "description": "Point index"
+      },
+      "series": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 2
+      },
+      "text": {
+       "type": "string",
+       "maxLength": 90,
+       "description": "Callout text, 3 lines"
+      },
+      "cue": {
+       "description": "When the callout pops: Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+       "oneOf": [
+        {
+         "type": "string",
+         "maxLength": 120
+        },
+        {
+         "type": "number"
+        }
+       ]
+      }
+     },
+     "description": "A callout at one point"
+    }
+   },
+   "description": "1–3 series drawn on like signal traces, pads at key points, optional annotation callout"
+  },
+  "donut": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "segments"
+   ],
+   "properties": {
+    "type": {
+     "const": "donut"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1500,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Scene id (used in warnings and the lab sheet)"
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 32,
+     "description": "Scene label beside the Agency banner, mono caps"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Background; agency-dark swaps board to night and paper to navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Accent colour (highlighted mark, kicker, sparks); default: the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (default sweep)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true adds edge circuit traces (content screens have none by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 8,
+     "items": {
+      "type": "string",
+      "maxLength": 60
+     },
+     "description": "Headline words drawn in the accent; for bars, columns and ranking also item labels/names to highlight"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides the banner, logo, label and progress line"
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Mono caps line above the headline, in the accent"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 110,
+     "description": "Headline, Inter 800 84 px, shrinks to 60 and wraps to 2 lines (ellipsized beyond)"
+    },
+    "headlineCue": {
+     "description": "When the headline words rise (default 0.3 s): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "note": {
+     "type": "string",
+     "maxLength": 140,
+     "description": "One reading note under the chart, Inter 500 32 px, one line"
+    },
+    "noteCue": {
+     "description": "When the note and source appear (default 1.1 s): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "source": {
+     "type": "string",
+     "maxLength": 140,
+     "description": "Source line, small mono at the bottom, e.g. 'Source: Service Alberta, 2025'"
+    },
+    "prefix": {
+     "type": "string",
+     "maxLength": 6,
+     "description": "Added before every formatted value (e.g. '$')"
+    },
+    "suffix": {
+     "type": "string",
+     "maxLength": 12,
+     "description": "Added after every formatted value (e.g. '%', ' days')"
+    },
+    "decimals": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 3,
+     "description": "Decimals of formatted values (default: as written)"
+    },
+    "unit": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Small mono caption naming the unit (e.g. 'Median days')"
+    },
+    "chartCue": {
+     "description": "When the chart starts drawing (default just after the headline): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "segments": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 6,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "label",
+       "value"
+      ],
+      "properties": {
+       "label": {
+        "type": "string",
+        "maxLength": 36
+       },
+       "value": {
+        "type": "number",
+        "minimum": 0
+       },
+       "display": {
+        "type": "string",
+        "maxLength": 24,
+        "description": "Shown instead of the formatted value; its first number counts up"
+       },
+       "color": {
+        "enum": [
+         "purple",
+         "blue",
+         "lilac",
+         "pink",
+         "rose",
+         "coral",
+         "orange",
+         "yellow",
+         "green",
+         "cyan",
+         "maroon",
+         "navy"
+        ],
+        "description": "Mark colour for this item"
+       },
+       "cue": {
+        "description": "When this segment draws: Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 120
+         },
+         {
+          "type": "number"
+         }
+        ]
+       }
+      },
+      "description": "One segment"
+     }
+    },
+    "total": {
+     "type": "number",
+     "description": "Centre total (default the sum)"
+    },
+    "totalDisplay": {
+     "type": "string",
+     "maxLength": 24,
+     "description": "Shown instead of the formatted value; its first number counts up"
+    },
+    "totalLabel": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Mono caption under the total"
+    },
+    "show": {
+     "enum": [
+      "both",
+      "percent",
+      "value"
+     ],
+     "description": "Legend shows the share and the value (both, default), or one"
+    }
+   },
+   "description": "Share-of-total ring drawn segment by segment, legend with shares, centre total"
+  },
+  "gauge": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "value",
+    "goal"
+   ],
+   "properties": {
+    "type": {
+     "const": "gauge"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1500,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Scene id (used in warnings and the lab sheet)"
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 32,
+     "description": "Scene label beside the Agency banner, mono caps"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Background; agency-dark swaps board to night and paper to navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Accent colour (highlighted mark, kicker, sparks); default: the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (default sweep)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true adds edge circuit traces (content screens have none by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 8,
+     "items": {
+      "type": "string",
+      "maxLength": 60
+     },
+     "description": "Headline words drawn in the accent; for bars, columns and ranking also item labels/names to highlight"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides the banner, logo, label and progress line"
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Mono caps line above the headline, in the accent"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 110,
+     "description": "Headline, Inter 800 84 px, shrinks to 60 and wraps to 2 lines (ellipsized beyond)"
+    },
+    "headlineCue": {
+     "description": "When the headline words rise (default 0.3 s): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "note": {
+     "type": "string",
+     "maxLength": 140,
+     "description": "One reading note under the chart, Inter 500 32 px, one line"
+    },
+    "noteCue": {
+     "description": "When the note and source appear (default 1.1 s): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "source": {
+     "type": "string",
+     "maxLength": 140,
+     "description": "Source line, small mono at the bottom, e.g. 'Source: Service Alberta, 2025'"
+    },
+    "prefix": {
+     "type": "string",
+     "maxLength": 6,
+     "description": "Added before every formatted value (e.g. '$')"
+    },
+    "suffix": {
+     "type": "string",
+     "maxLength": 12,
+     "description": "Added after every formatted value (e.g. '%', ' days')"
+    },
+    "decimals": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 3,
+     "description": "Decimals of formatted values (default: as written)"
+    },
+    "unit": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Small mono caption naming the unit (e.g. 'Median days')"
+    },
+    "value": {
+     "type": "number"
+    },
+    "display": {
+     "type": "string",
+     "maxLength": 24,
+     "description": "Shown instead of the formatted value; its first number counts up"
+    },
+    "goal": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "goalDisplay": {
+     "type": "string",
+     "maxLength": 24,
+     "description": "Shown instead of the formatted value; its first number counts up"
+    },
+    "goalLabel": {
+     "type": "string",
+     "maxLength": 12,
+     "description": "Tag over the goal (default 'Goal')"
+    },
+    "startLabel": {
+     "type": "string",
+     "maxLength": 10,
+     "description": "Label at the start of the scale (default '0')"
+    },
+    "caption": {
+     "type": "string",
+     "maxLength": 50,
+     "description": "Over the number, 2 lines"
+    },
+    "context": {
+     "type": "string",
+     "maxLength": 160,
+     "description": "Left column body, 4 lines"
+    },
+    "valueCue": {
+     "description": "When the ticks light: Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "ticks": {
+     "type": "integer",
+     "minimum": 12,
+     "maximum": 60,
+     "description": "Number of ticks (default 40)"
+    },
+    "colors": {
+     "enum": [
+      "spectrum",
+      "accent"
+     ],
+     "description": "Lit ticks in the spectrum (default) or the accent"
+    }
+   },
+   "description": "Progress toward a goal: a semicircle of LED ticks that light up, the number in the middle"
+  },
+  "ranking": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "items"
+   ],
+   "properties": {
+    "type": {
+     "const": "ranking"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1500,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Scene id (used in warnings and the lab sheet)"
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 32,
+     "description": "Scene label beside the Agency banner, mono caps"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Background; agency-dark swaps board to night and paper to navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Accent colour (highlighted mark, kicker, sparks); default: the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (default sweep)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true adds edge circuit traces (content screens have none by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 8,
+     "items": {
+      "type": "string",
+      "maxLength": 60
+     },
+     "description": "Headline words drawn in the accent; for bars, columns and ranking also item labels/names to highlight"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides the banner, logo, label and progress line"
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Mono caps line above the headline, in the accent"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 110,
+     "description": "Headline, Inter 800 84 px, shrinks to 60 and wraps to 2 lines (ellipsized beyond)"
+    },
+    "headlineCue": {
+     "description": "When the headline words rise (default 0.3 s): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "note": {
+     "type": "string",
+     "maxLength": 140,
+     "description": "One reading note under the chart, Inter 500 32 px, one line"
+    },
+    "noteCue": {
+     "description": "When the note and source appear (default 1.1 s): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "source": {
+     "type": "string",
+     "maxLength": 140,
+     "description": "Source line, small mono at the bottom, e.g. 'Source: Service Alberta, 2025'"
+    },
+    "prefix": {
+     "type": "string",
+     "maxLength": 6,
+     "description": "Added before every formatted value (e.g. '$')"
+    },
+    "suffix": {
+     "type": "string",
+     "maxLength": 12,
+     "description": "Added after every formatted value (e.g. '%', ' days')"
+    },
+    "decimals": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 3,
+     "description": "Decimals of formatted values (default: as written)"
+    },
+    "unit": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Small mono caption naming the unit (e.g. 'Median days')"
+    },
+    "items": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 8,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "name",
+       "value"
+      ],
+      "properties": {
+       "name": {
+        "type": "string",
+        "maxLength": 44
+       },
+       "value": {
+        "type": "number",
+        "minimum": 0
+       },
+       "display": {
+        "type": "string",
+        "maxLength": 24,
+        "description": "Shown instead of the formatted value; its first number counts up"
+       },
+       "sub": {
+        "type": "string",
+        "maxLength": 30,
+        "description": "Soft text after the name"
+       },
+       "rank": {
+        "type": [
+         "integer",
+         "string"
+        ],
+        "description": "Badge text (default the position)"
+       },
+       "highlight": {
+        "type": "boolean"
+       },
+       "cue": {
+        "description": "When this row slots in: Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 120
+         },
+         {
+          "type": "number"
+         }
+        ]
+       }
+      },
+      "description": "One row, in rank order"
+     }
+    },
+    "order": {
+     "enum": [
+      "bottom-up",
+      "top-down"
+     ],
+     "description": "Rows slot in from the last rank up (default) or from #1 down"
+    },
+    "max": {
+     "type": "number"
+    }
+   },
+   "description": "Ranked list with rank badges on a bus, names, values and proportional bars"
+  },
+  "waffle": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "value"
+   ],
+   "properties": {
+    "type": {
+     "const": "waffle"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1500,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Scene id (used in warnings and the lab sheet)"
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 32,
+     "description": "Scene label beside the Agency banner, mono caps"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Background; agency-dark swaps board to night and paper to navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Accent colour (highlighted mark, kicker, sparks); default: the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (default sweep)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true adds edge circuit traces (content screens have none by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 8,
+     "items": {
+      "type": "string",
+      "maxLength": 60
+     },
+     "description": "Headline words drawn in the accent; for bars, columns and ranking also item labels/names to highlight"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides the banner, logo, label and progress line"
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Mono caps line above the headline, in the accent"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 110,
+     "description": "Headline, Inter 800 84 px, shrinks to 60 and wraps to 2 lines (ellipsized beyond)"
+    },
+    "headlineCue": {
+     "description": "When the headline words rise (default 0.3 s): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "note": {
+     "type": "string",
+     "maxLength": 140,
+     "description": "One reading note under the chart, Inter 500 32 px, one line"
+    },
+    "noteCue": {
+     "description": "When the note and source appear (default 1.1 s): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "source": {
+     "type": "string",
+     "maxLength": 140,
+     "description": "Source line, small mono at the bottom, e.g. 'Source: Service Alberta, 2025'"
+    },
+    "prefix": {
+     "type": "string",
+     "maxLength": 6,
+     "description": "Added before every formatted value (e.g. '$')"
+    },
+    "suffix": {
+     "type": "string",
+     "maxLength": 12,
+     "description": "Added after every formatted value (e.g. '%', ' days')"
+    },
+    "decimals": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 3,
+     "description": "Decimals of formatted values (default: as written)"
+    },
+    "unit": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Small mono caption naming the unit (e.g. 'Median days')"
+    },
+    "value": {
+     "type": "number",
+     "minimum": 0
+    },
+    "of": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Out of (default 100)"
+    },
+    "display": {
+     "type": "string",
+     "maxLength": 24,
+     "description": "Shown instead of the formatted value; its first number counts up"
+    },
+    "mode": {
+     "enum": [
+      "grid",
+      "people"
+     ],
+     "description": "grid (100 cells, the share lit) or people (one figure per unit, at most 20); default people when of ≤ 20"
+    },
+    "caption": {
+     "type": "string",
+     "maxLength": 90,
+     "description": "What it means, Inter 700 52 px, 3 lines"
+    },
+    "captionCue": {
+     "description": "When the caption rises: Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "context": {
+     "type": "string",
+     "maxLength": 140,
+     "description": "Soft context, 3 lines"
+    },
+    "valueCue": {
+     "description": "When the cells light: Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    }
+   },
+   "description": "'x in N' as a 10×10 grid of pads or a row of people, lighting in sequence"
+  },
+  "before-after": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "before",
+    "after"
+   ],
+   "properties": {
+    "type": {
+     "const": "before-after"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1500,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Scene id (used in warnings and the lab sheet)"
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 32,
+     "description": "Scene label beside the Agency banner, mono caps"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Background; agency-dark swaps board to night and paper to navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Accent colour (highlighted mark, kicker, sparks); default: the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (default sweep)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true adds edge circuit traces (content screens have none by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 8,
+     "items": {
+      "type": "string",
+      "maxLength": 60
+     },
+     "description": "Headline words drawn in the accent; for bars, columns and ranking also item labels/names to highlight"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides the banner, logo, label and progress line"
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Mono caps line above the headline, in the accent"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 110,
+     "description": "Headline, Inter 800 84 px, shrinks to 60 and wraps to 2 lines (ellipsized beyond)"
+    },
+    "headlineCue": {
+     "description": "When the headline words rise (default 0.3 s): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "note": {
+     "type": "string",
+     "maxLength": 140,
+     "description": "One reading note under the chart, Inter 500 32 px, one line"
+    },
+    "noteCue": {
+     "description": "When the note and source appear (default 1.1 s): Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "source": {
+     "type": "string",
+     "maxLength": 140,
+     "description": "Source line, small mono at the bottom, e.g. 'Source: Service Alberta, 2025'"
+    },
+    "prefix": {
+     "type": "string",
+     "maxLength": 6,
+     "description": "Added before every formatted value (e.g. '$')"
+    },
+    "suffix": {
+     "type": "string",
+     "maxLength": 12,
+     "description": "Added after every formatted value (e.g. '%', ' days')"
+    },
+    "decimals": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 3,
+     "description": "Decimals of formatted values (default: as written)"
+    },
+    "unit": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Small mono caption naming the unit (e.g. 'Median days')"
+    },
+    "before": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "title": {
+       "type": "string",
+       "maxLength": 30,
+       "description": "Mono caps title of the card"
+      },
+      "value": {
+       "oneOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "string",
+         "maxLength": 14
+        }
+       ]
+      },
+      "display": {
+       "type": "string",
+       "maxLength": 24,
+       "description": "Shown instead of the formatted value; its first number counts up"
+      },
+      "prefix": {
+       "type": "string",
+       "maxLength": 6
+      },
+      "suffix": {
+       "type": "string",
+       "maxLength": 12
+      },
+      "decimals": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 3
+      },
+      "line": {
+       "type": "string",
+       "maxLength": 100,
+       "description": "A short line, 3 lines"
+      },
+      "icon": {
+       "type": "string",
+       "maxLength": 40,
+       "description": "Lucide icon name (e.g. 'shield-check')"
+      },
+      "cue": {
+       "description": "When this card rises: Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+       "oneOf": [
+        {
+         "type": "string",
+         "maxLength": 120
+        },
+        {
+         "type": "number"
+        }
+       ]
+      }
+     },
+     "required": [
+      "value"
+     ],
+     "description": "The before card (quiet)"
+    },
+    "after": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "title": {
+       "type": "string",
+       "maxLength": 30,
+       "description": "Mono caps title of the card"
+      },
+      "value": {
+       "oneOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "string",
+         "maxLength": 14
+        }
+       ]
+      },
+      "display": {
+       "type": "string",
+       "maxLength": 24,
+       "description": "Shown instead of the formatted value; its first number counts up"
+      },
+      "prefix": {
+       "type": "string",
+       "maxLength": 6
+      },
+      "suffix": {
+       "type": "string",
+       "maxLength": 12
+      },
+      "decimals": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 3
+      },
+      "line": {
+       "type": "string",
+       "maxLength": 100,
+       "description": "A short line, 3 lines"
+      },
+      "icon": {
+       "type": "string",
+       "maxLength": 40,
+       "description": "Lucide icon name (e.g. 'shield-check')"
+      },
+      "cue": {
+       "description": "When this card rises: Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+       "oneOf": [
+        {
+         "type": "string",
+         "maxLength": 120
+        },
+        {
+         "type": "number"
+        }
+       ]
+      }
+     },
+     "required": [
+      "value"
+     ],
+     "description": "The after card (accent)"
+    },
+    "change": {
+     "type": "string",
+     "maxLength": 12,
+     "description": "The change badge, e.g. '−84%' (not computed)"
+    },
+    "changeCue": {
+     "description": "When the badge pops: Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    }
+   },
+   "description": "Two states side by side, a trace arrow between them and the change in a badge"
+  }
+ }
+}

@@ -1,0 +1,2703 @@
+{
+ "$defs": {
+  "architecture": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "architecture"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1200,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Scene id (unique in the spec)"
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 32,
+     "description": "Scene label beside the Agency banner (mono caps)"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Background; agency-dark swaps board to night and paper to navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Scene accent; default is the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "Transition into this scene (default sweep, 0.45 s)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true adds edge circuit art (content screens have none by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Headline words drawn in the accent colour"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome (banner, logo, label, progress)"
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 50,
+     "description": "Small mono caps line above the headline"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 90,
+     "description": "Headline, 800 weight, shrinks then wraps; ellipsized with a warning when too long"
+    },
+    "headlineCue": {
+     "description": "When the headline words start. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "layers": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 6,
+     "items": {
+      "description": "A layer",
+      "oneOf": [
+       {
+        "type": "string",
+        "maxLength": 60
+       },
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "label": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Layer name"
+         },
+         "sub": {
+          "type": "string",
+          "maxLength": 50,
+          "description": "One short line under the name"
+         },
+         "icon": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Lucide icon name (e.g. \"shield-check\")"
+         },
+         "cue": {
+          "description": "When this layer lands. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+          "oneOf": [
+           {
+            "type": "string",
+            "maxLength": 120
+           },
+           {
+            "type": "number"
+           }
+          ]
+         },
+         "components": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 5,
+          "items": {
+           "description": "A component chip: a string or {label, icon}",
+           "oneOf": [
+            {
+             "type": "string",
+             "maxLength": 60
+            },
+            {
+             "type": "object",
+             "additionalProperties": false,
+             "properties": {
+              "label": {
+               "type": "string",
+               "maxLength": 40,
+               "description": "Component name"
+              },
+              "icon": {
+               "type": "string",
+               "maxLength": 60,
+               "description": "Lucide icon name (e.g. \"shield-check\")"
+              }
+             },
+             "description": "",
+             "required": [
+              "label"
+             ]
+            }
+           ]
+          },
+          "description": "Up to 5 component chips"
+         }
+        },
+        "description": "",
+        "required": [
+         "label"
+        ]
+       }
+      ]
+     },
+     "description": "Layers, listed top first (e.g. people, apps, platform, data, infrastructure)"
+    },
+    "direction": {
+     "enum": [
+      "up",
+      "down",
+      "both"
+     ],
+     "description": "Which way the signals travel between layers (default up)"
+    },
+    "focus": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Label of one layer to emphasise; the others dim"
+    },
+    "focusCue": {
+     "description": "When the focus starts. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    }
+   },
+   "description": "A layered stack (3-6 layers, top layer first) that builds from the bottom up; each layer a wide card with 1-5 component chips; vertical traces carry signals between layers",
+   "required": [
+    "type",
+    "layers"
+   ]
+  },
+  "hub": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "hub"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1200,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Scene id (unique in the spec)"
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 32,
+     "description": "Scene label beside the Agency banner (mono caps)"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Background; agency-dark swaps board to night and paper to navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Scene accent; default is the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "Transition into this scene (default sweep, 0.45 s)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true adds edge circuit art (content screens have none by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Headline words drawn in the accent colour"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome (banner, logo, label, progress)"
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 50,
+     "description": "Small mono caps line above the headline"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 90,
+     "description": "Headline, 800 weight, shrinks then wraps; ellipsized with a warning when too long"
+    },
+    "headlineCue": {
+     "description": "When the headline words start. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "center": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "label": {
+       "type": "string",
+       "maxLength": 50,
+       "description": "System name under the chip"
+      },
+      "sub": {
+       "type": "string",
+       "maxLength": 50,
+       "description": "Line under the name"
+      },
+      "icon": {
+       "type": "string",
+       "maxLength": 60,
+       "description": "Lucide icon name (e.g. \"shield-check\")"
+      },
+      "cue": {
+       "description": "When the chip lands. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+       "oneOf": [
+        {
+         "type": "string",
+         "maxLength": 120
+        },
+        {
+         "type": "number"
+        }
+       ]
+      }
+     },
+     "description": "The central system",
+     "required": [
+      "label"
+     ]
+    },
+    "satellites": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 8,
+     "items": {
+      "description": "A satellite",
+      "oneOf": [
+       {
+        "type": "string",
+        "maxLength": 60
+       },
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "label": {
+          "type": "string",
+          "maxLength": 44,
+          "description": "Satellite name"
+         },
+         "note": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "One short line"
+         },
+         "icon": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Lucide icon name (e.g. \"shield-check\")"
+         },
+         "cue": {
+          "description": "When it connects. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+          "oneOf": [
+           {
+            "type": "string",
+            "maxLength": 120
+           },
+           {
+            "type": "number"
+           }
+          ]
+         }
+        },
+        "description": "",
+        "required": [
+         "label"
+        ]
+       }
+      ]
+     },
+     "description": "Satellites; the first half sit on the left"
+    },
+    "direction": {
+     "enum": [
+      "in",
+      "out",
+      "both"
+     ],
+     "description": "Signal direction: in (to the chip, default), out, or both (alternating)"
+    }
+   },
+   "description": "A central chip (the system) with 3-8 satellites (icon + label) in two columns, each wired by a PCB trace; signals flow in or out",
+   "required": [
+    "type",
+    "center",
+    "satellites"
+   ]
+  },
+  "network": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "network"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1200,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Scene id (unique in the spec)"
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 32,
+     "description": "Scene label beside the Agency banner (mono caps)"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Background; agency-dark swaps board to night and paper to navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Scene accent; default is the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "Transition into this scene (default sweep, 0.45 s)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true adds edge circuit art (content screens have none by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Headline words drawn in the accent colour"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome (banner, logo, label, progress)"
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 50,
+     "description": "Small mono caps line above the headline"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 90,
+     "description": "Headline, 800 weight, shrinks then wraps; ellipsized with a warning when too long"
+    },
+    "headlineCue": {
+     "description": "When the headline words start. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "nodes": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 10,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "maxLength": 30,
+        "description": "Node id used by edges"
+       },
+       "label": {
+        "type": "string",
+        "maxLength": 40,
+        "description": "Node name (2 lines max)"
+       },
+       "group": {
+        "type": "string",
+        "maxLength": 24,
+        "description": "Group name; colours nodes and shows a legend"
+       },
+       "icon": {
+        "type": "string",
+        "maxLength": 60,
+        "description": "Lucide icon name (e.g. \"shield-check\")"
+       },
+       "x": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "0..1 across the diagram (all nodes need x and y to use given positions)"
+       },
+       "y": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "0..1 down the diagram"
+       },
+       "cue": {
+        "description": "When the node pops in. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 120
+         },
+         {
+          "type": "number"
+         }
+        ]
+       }
+      },
+      "description": "",
+      "required": [
+       "id"
+      ]
+     },
+     "description": "Nodes"
+    },
+    "edges": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 16,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "from": {
+        "type": "string",
+        "maxLength": 30,
+        "description": "Node id"
+       },
+       "to": {
+        "type": "string",
+        "maxLength": 30,
+        "description": "Node id; pulses travel from -> to"
+       },
+       "label": {
+        "type": "string",
+        "maxLength": 20,
+        "description": "Short mono label at the middle"
+       },
+       "cue": {
+        "description": "When the edge draws (default: just after both nodes). Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 120
+         },
+         {
+          "type": "number"
+         }
+        ]
+       }
+      },
+      "description": "",
+      "required": [
+       "from",
+       "to"
+      ]
+     },
+     "description": "Edges"
+    },
+    "layout": {
+     "enum": [
+      "circle",
+      "given"
+     ],
+     "description": "circle ignores x/y; default uses x/y when every node has them"
+    },
+    "focus": {
+     "type": "string",
+     "maxLength": 30,
+     "description": "Node id to emphasise; its edges stay bright, the rest dim"
+    },
+    "focusCue": {
+     "description": "When the focus starts. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    }
+   },
+   "description": "A relationship graph: up to 10 nodes and 16 edges, laid out on an ellipse or at given x/y; edges are traces with pulses",
+   "required": [
+    "type",
+    "nodes"
+   ]
+  },
+  "tree": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "tree"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1200,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Scene id (unique in the spec)"
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 32,
+     "description": "Scene label beside the Agency banner (mono caps)"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Background; agency-dark swaps board to night and paper to navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Scene accent; default is the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "Transition into this scene (default sweep, 0.45 s)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true adds edge circuit art (content screens have none by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Headline words drawn in the accent colour"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome (banner, logo, label, progress)"
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 50,
+     "description": "Small mono caps line above the headline"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 90,
+     "description": "Headline, 800 weight, shrinks then wraps; ellipsized with a warning when too long"
+    },
+    "headlineCue": {
+     "description": "When the headline words start. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "root": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "label": {
+       "type": "string",
+       "maxLength": 40,
+       "description": "Node name"
+      },
+      "sub": {
+       "type": "string",
+       "maxLength": 40,
+       "description": "One short line"
+      },
+      "icon": {
+       "type": "string",
+       "maxLength": 60,
+       "description": "Lucide icon name (e.g. \"shield-check\")"
+      },
+      "cue": {
+       "description": "When this node grows in. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+       "oneOf": [
+        {
+         "type": "string",
+         "maxLength": 120
+        },
+        {
+         "type": "number"
+        }
+       ]
+      },
+      "children": {
+       "type": "array",
+       "minItems": 0,
+       "maxItems": 8,
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "label": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Node name"
+         },
+         "sub": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "One short line"
+         },
+         "icon": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Lucide icon name (e.g. \"shield-check\")"
+         },
+         "cue": {
+          "description": "When this node grows in. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+          "oneOf": [
+           {
+            "type": "string",
+            "maxLength": 120
+           },
+           {
+            "type": "number"
+           }
+          ]
+         },
+         "children": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 8,
+          "items": {
+           "type": "object",
+           "additionalProperties": false,
+           "properties": {
+            "label": {
+             "type": "string",
+             "maxLength": 40,
+             "description": "Node name"
+            },
+            "sub": {
+             "type": "string",
+             "maxLength": 40,
+             "description": "One short line"
+            },
+            "icon": {
+             "type": "string",
+             "maxLength": 60,
+             "description": "Lucide icon name (e.g. \"shield-check\")"
+            },
+            "cue": {
+             "description": "When this node grows in. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+             "oneOf": [
+              {
+               "type": "string",
+               "maxLength": 120
+              },
+              {
+               "type": "number"
+              }
+             ]
+            },
+            "children": {
+             "type": "array",
+             "minItems": 0,
+             "maxItems": 8,
+             "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+               "label": {
+                "type": "string",
+                "maxLength": 40,
+                "description": "Node name"
+               },
+               "sub": {
+                "type": "string",
+                "maxLength": 40,
+                "description": "One short line"
+               },
+               "icon": {
+                "type": "string",
+                "maxLength": 60,
+                "description": "Lucide icon name (e.g. \"shield-check\")"
+               },
+               "cue": {
+                "description": "When this node grows in. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+                "oneOf": [
+                 {
+                  "type": "string",
+                  "maxLength": 120
+                 },
+                 {
+                  "type": "number"
+                 }
+                ]
+               }
+              },
+              "description": "",
+              "required": [
+               "label"
+              ]
+             },
+             "description": "Child nodes"
+            }
+           },
+           "description": "",
+           "required": [
+            "label"
+           ]
+          },
+          "description": "Child nodes"
+         }
+        },
+        "description": "",
+        "required": [
+         "label"
+        ]
+       },
+       "description": "Child nodes"
+      }
+     },
+     "description": "",
+     "required": [
+      "label"
+     ]
+    }
+   },
+   "description": "A hierarchy / org chart: a root and up to 3 levels (12 nodes max), orthogonal traces, branches grow top-down",
+   "required": [
+    "type",
+    "root"
+   ]
+  },
+  "matrix": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "matrix"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1200,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Scene id (unique in the spec)"
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 32,
+     "description": "Scene label beside the Agency banner (mono caps)"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Background; agency-dark swaps board to night and paper to navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Scene accent; default is the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "Transition into this scene (default sweep, 0.45 s)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true adds edge circuit art (content screens have none by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Headline words drawn in the accent colour"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome (banner, logo, label, progress)"
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 50,
+     "description": "Small mono caps line above the headline"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 90,
+     "description": "Headline, 800 weight, shrinks then wraps; ellipsized with a warning when too long"
+    },
+    "headlineCue": {
+     "description": "When the headline words start. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "support": {
+     "type": "string",
+     "maxLength": 160,
+     "description": "A body line under the headline (left column)"
+    },
+    "xAxis": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "label": {
+       "type": "string",
+       "maxLength": 30,
+       "description": "Axis name"
+      },
+      "low": {
+       "type": "string",
+       "maxLength": 20,
+       "description": "Low end label"
+      },
+      "high": {
+       "type": "string",
+       "maxLength": 20,
+       "description": "High end label"
+      }
+     },
+     "description": "An axis"
+    },
+    "yAxis": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "label": {
+       "type": "string",
+       "maxLength": 30,
+       "description": "Axis name"
+      },
+      "low": {
+       "type": "string",
+       "maxLength": 20,
+       "description": "Low end label"
+      },
+      "high": {
+       "type": "string",
+       "maxLength": 20,
+       "description": "High end label"
+      }
+     },
+     "description": "An axis"
+    },
+    "quadrants": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 4,
+     "items": {
+      "description": "A quadrant title",
+      "oneOf": [
+       {
+        "type": "string",
+        "maxLength": 60
+       },
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "title": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Quadrant title"
+         }
+        },
+        "description": "",
+        "required": [
+         "title"
+        ]
+       }
+      ]
+     },
+     "description": "Titles in order: top-left, top-right, bottom-left, bottom-right"
+    },
+    "items": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 8,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "type": "string",
+        "maxLength": 32,
+        "description": "Item label (one line)"
+       },
+       "x": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "0 = left (low)"
+       },
+       "y": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "0 = bottom (low)"
+       },
+       "icon": {
+        "type": "string",
+        "maxLength": 60,
+        "description": "Lucide icon name (e.g. \"shield-check\")"
+       },
+       "focus": {
+        "type": "boolean",
+        "description": "true highlights this item"
+       },
+       "cue": {
+        "description": "When the item pops in. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 120
+         },
+         {
+          "type": "number"
+         }
+        ]
+       }
+      },
+      "description": "",
+      "required": [
+       "label",
+       "x",
+       "y"
+      ]
+     },
+     "description": "Items"
+    },
+    "focus": {
+     "type": "string",
+     "maxLength": 32,
+     "description": "Label of the item to highlight"
+    },
+    "focusCue": {
+     "description": "When the highlight starts. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    }
+   },
+   "description": "A 2x2 quadrant with axis labels, quadrant titles and up to 8 items placed as chips at x/y; one item can be highlighted",
+   "required": [
+    "type",
+    "items"
+   ]
+  },
+  "venn": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "venn"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1200,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Scene id (unique in the spec)"
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 32,
+     "description": "Scene label beside the Agency banner (mono caps)"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Background; agency-dark swaps board to night and paper to navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Scene accent; default is the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "Transition into this scene (default sweep, 0.45 s)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true adds edge circuit art (content screens have none by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Headline words drawn in the accent colour"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome (banner, logo, label, progress)"
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 50,
+     "description": "Small mono caps line above the headline"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 90,
+     "description": "Headline, 800 weight, shrinks then wraps; ellipsized with a warning when too long"
+    },
+    "headlineCue": {
+     "description": "When the headline words start. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "sets": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 3,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "title": {
+        "type": "string",
+        "maxLength": 30,
+        "description": "Set title, beside its ring"
+       },
+       "items": {
+        "type": "array",
+        "minItems": 0,
+        "maxItems": 4,
+        "items": {
+         "type": "string",
+         "maxLength": 30
+        },
+        "description": "Short items (one line each)"
+       },
+       "cue": {
+        "description": "When the ring draws. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 120
+         },
+         {
+          "type": "number"
+         }
+        ]
+       }
+      },
+      "description": "",
+      "required": [
+       "title"
+      ]
+     },
+     "description": "The sets"
+    },
+    "shared": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 4,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "of": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 3,
+        "items": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 3
+        },
+        "description": "1-based set numbers this region belongs to"
+       },
+       "items": {
+        "type": "array",
+        "minItems": 0,
+        "maxItems": 4,
+        "items": {
+         "type": "string",
+         "maxLength": 30
+        },
+        "description": "Short items (one line each)"
+       },
+       "cue": {
+        "description": "When the items appear. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 120
+         },
+         {
+          "type": "number"
+         }
+        ]
+       }
+      },
+      "description": "",
+      "required": [
+       "of"
+      ]
+     },
+     "description": "Items in overlaps"
+    },
+    "centre": {
+     "type": "string",
+     "maxLength": 30,
+     "description": "Label where all sets meet (a navy pill)"
+    },
+    "centreCue": {
+     "description": "When the centre label pops. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    }
+   },
+   "description": "2 or 3 overlapping rings drawn as spectrum traces, with titles, items in each region and a centre label",
+   "required": [
+    "type",
+    "sets"
+   ]
+  },
+  "flow": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "flow"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1200,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Scene id (unique in the spec)"
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 32,
+     "description": "Scene label beside the Agency banner (mono caps)"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Background; agency-dark swaps board to night and paper to navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Scene accent; default is the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "Transition into this scene (default sweep, 0.45 s)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true adds edge circuit art (content screens have none by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Headline words drawn in the accent colour"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome (banner, logo, label, progress)"
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 50,
+     "description": "Small mono caps line above the headline"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 90,
+     "description": "Headline, 800 weight, shrinks then wraps; ellipsized with a warning when too long"
+    },
+    "headlineCue": {
+     "description": "When the headline words start. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "sources": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 5,
+     "items": {
+      "description": "An item",
+      "oneOf": [
+       {
+        "type": "string",
+        "maxLength": 60
+       },
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "label": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Name"
+         },
+         "note": {
+          "type": "string",
+          "maxLength": 36,
+          "description": "One short line"
+         },
+         "icon": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Lucide icon name (e.g. \"shield-check\")"
+         },
+         "cue": {
+          "description": "When it appears. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+          "oneOf": [
+           {
+            "type": "string",
+            "maxLength": 120
+           },
+           {
+            "type": "number"
+           }
+          ]
+         }
+        },
+        "description": "",
+        "required": [
+         "label"
+        ]
+       }
+      ]
+     },
+     "description": "Inputs on the left"
+    },
+    "outcomes": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 5,
+     "items": {
+      "description": "An item",
+      "oneOf": [
+       {
+        "type": "string",
+        "maxLength": 60
+       },
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "label": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Name"
+         },
+         "note": {
+          "type": "string",
+          "maxLength": 36,
+          "description": "One short line"
+         },
+         "icon": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Lucide icon name (e.g. \"shield-check\")"
+         },
+         "cue": {
+          "description": "When it appears. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+          "oneOf": [
+           {
+            "type": "string",
+            "maxLength": 120
+           },
+           {
+            "type": "number"
+           }
+          ]
+         }
+        },
+        "description": "",
+        "required": [
+         "label"
+        ]
+       }
+      ]
+     },
+     "description": "Results on the right"
+    },
+    "system": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "label": {
+       "type": "string",
+       "maxLength": 50,
+       "description": "System name"
+      },
+      "sub": {
+       "type": "string",
+       "maxLength": 60,
+       "description": "Line under the name"
+      },
+      "icon": {
+       "type": "string",
+       "maxLength": 60,
+       "description": "Lucide icon name (e.g. \"shield-check\")"
+      },
+      "cue": {
+       "description": "When the system lands. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+       "oneOf": [
+        {
+         "type": "string",
+         "maxLength": 120
+        },
+        {
+         "type": "number"
+        }
+       ]
+      }
+     },
+     "description": "The system in the middle",
+     "required": [
+      "label"
+     ]
+    },
+    "stage": {
+     "type": "string",
+     "maxLength": 30,
+     "description": "Optional stage label above the system (silkscreen tag)"
+    },
+    "sourcesTitle": {
+     "type": "string",
+     "maxLength": 24,
+     "description": "Column title over the sources"
+    },
+    "outcomesTitle": {
+     "type": "string",
+     "maxLength": 24,
+     "description": "Column title over the outcomes"
+    }
+   },
+   "description": "A left-to-right data flow: sources -> a system -> outcomes (1-5 each), traces fanning in and out with pulses passing through",
+   "required": [
+    "type",
+    "sources",
+    "system",
+    "outcomes"
+   ]
+  },
+  "map": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "map"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1200,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Scene id (unique in the spec)"
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 32,
+     "description": "Scene label beside the Agency banner (mono caps)"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Background; agency-dark swaps board to night and paper to navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Scene accent; default is the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "Transition into this scene (default sweep, 0.45 s)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true adds edge circuit art (content screens have none by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Headline words drawn in the accent colour"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome (banner, logo, label, progress)"
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 50,
+     "description": "Small mono caps line above the headline"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 90,
+     "description": "Headline, 800 weight, shrinks then wraps; ellipsized with a warning when too long"
+    },
+    "headlineCue": {
+     "description": "When the headline words start. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "places": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 12,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string",
+        "maxLength": 30,
+        "description": "Place name; main cities have built-in coordinates"
+       },
+       "lat": {
+        "type": "number",
+        "minimum": 48.9,
+        "maximum": 60.1,
+        "description": "Latitude (omit for a built-in city)"
+       },
+       "lon": {
+        "type": "number",
+        "minimum": -120.1,
+        "maximum": -109.9,
+        "description": "Longitude, negative (omit for a built-in city)"
+       },
+       "value": {
+        "description": "Value shown in the list (counts up)",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 12
+         },
+         {
+          "type": "number"
+         }
+        ]
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 30,
+        "description": "One short line under the name in the list"
+       },
+       "icon": {
+        "type": "string",
+        "maxLength": 60,
+        "description": "Lucide icon name (e.g. \"shield-check\")"
+       },
+       "cue": {
+        "description": "When the pin drops. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 120
+         },
+         {
+          "type": "number"
+         }
+        ]
+       }
+      },
+      "description": "",
+      "required": [
+       "name"
+      ]
+     },
+     "description": "Places"
+    },
+    "routes": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 8,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "from": {
+        "type": "string",
+        "maxLength": 30,
+        "description": "Place name"
+       },
+       "to": {
+        "type": "string",
+        "maxLength": 30,
+        "description": "Place name"
+       },
+       "label": {
+        "type": "string",
+        "maxLength": 20,
+        "description": "Short label"
+       },
+       "cue": {
+        "description": "When the route draws. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 120
+         },
+         {
+          "type": "number"
+         }
+        ]
+       }
+      },
+      "description": "",
+      "required": [
+       "from",
+       "to"
+      ]
+     },
+     "description": "Routes between places"
+    },
+    "valueLabel": {
+     "type": "string",
+     "maxLength": 30,
+     "description": "Mono caps header over the value column (what the values mean)"
+    }
+   },
+   "description": "A map of Alberta with up to 12 places (pins drop with pads, numbered list with values on the left) and optional routes drawn as traces",
+   "required": [
+    "type",
+    "places"
+   ]
+  },
+  "layers": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "layers"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1200,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Scene id (unique in the spec)"
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 32,
+     "description": "Scene label beside the Agency banner (mono caps)"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Background; agency-dark swaps board to night and paper to navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Scene accent; default is the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "Transition into this scene (default sweep, 0.45 s)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true adds edge circuit art (content screens have none by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Headline words drawn in the accent colour"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome (banner, logo, label, progress)"
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 50,
+     "description": "Small mono caps line above the headline"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 90,
+     "description": "Headline, 800 weight, shrinks then wraps; ellipsized with a warning when too long"
+    },
+    "headlineCue": {
+     "description": "When the headline words start. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "layers": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 5,
+     "items": {
+      "description": "A layer",
+      "oneOf": [
+       {
+        "type": "string",
+        "maxLength": 60
+       },
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "label": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Layer name"
+         },
+         "sub": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "One short line"
+         },
+         "icon": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Lucide icon name (e.g. \"shield-check\")"
+         },
+         "cue": {
+          "description": "When the sheet drops in. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+          "oneOf": [
+           {
+            "type": "string",
+            "maxLength": 120
+           },
+           {
+            "type": "number"
+           }
+          ]
+         }
+        },
+        "description": "",
+        "required": [
+         "label"
+        ]
+       }
+      ]
+     },
+     "description": "Sheets, top first"
+    }
+   },
+   "description": "One system as 3-5 stacked translucent sheets in an isometric view; sheets drop in compact, then spread apart like an exploded view; labels on the right",
+   "required": [
+    "type",
+    "layers"
+   ]
+  },
+  "screen": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "screen"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1200,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Scene id (unique in the spec)"
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 32,
+     "description": "Scene label beside the Agency banner (mono caps)"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Background; agency-dark swaps board to night and paper to navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Scene accent; default is the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "Transition into this scene (default sweep, 0.45 s)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true adds edge circuit art (content screens have none by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Headline words drawn in the accent colour"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome (banner, logo, label, progress)"
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 50,
+     "description": "Small mono caps line above the headline"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 90,
+     "description": "Headline, 800 weight, shrinks then wraps; ellipsized with a warning when too long"
+    },
+    "headlineCue": {
+     "description": "When the headline words start. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "device": {
+     "enum": [
+      "laptop",
+      "phone"
+     ],
+     "description": "Device frame (default laptop)"
+    },
+    "asset": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Asset id from spec.assets (the screenshot)"
+    },
+    "image": {
+     "description": "The scene's own image (an asset id or an image reference); used when asset is not set",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 200
+      },
+      {
+       "type": "object"
+      }
+     ]
+    },
+    "callouts": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 4,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "x": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "Region left, 0..1 of the screenshot width"
+       },
+       "y": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "Region top, 0..1 of the screenshot height"
+       },
+       "w": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "Region width, 0..1"
+       },
+       "h": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "Region height, 0..1"
+       },
+       "label": {
+        "type": "string",
+        "maxLength": 80,
+        "description": "Callout text (3 lines max)"
+       },
+       "side": {
+        "enum": [
+         "left",
+         "right"
+        ],
+        "description": "Force the label side (default: the region's side)"
+       },
+       "cue": {
+        "description": "When the callout draws. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 120
+         },
+         {
+          "type": "number"
+         }
+        ]
+       }
+      },
+      "description": "",
+      "required": [
+       "x",
+       "y",
+       "w",
+       "h",
+       "label"
+      ]
+     },
+     "description": "Callouts"
+    }
+   },
+   "description": "A laptop or phone showing a screenshot, with up to 4 numbered callouts: a box on a region of the screenshot, wired by a trace to a label outside the device",
+   "required": [
+    "type"
+   ]
+  },
+  "roundtable": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "person",
+    "seats"
+   ],
+   "description": "A person in the middle (round portrait, name, tags, goal pill) with 3-8 seats round them in two columns (each a small ministry label over a bold line), every seat wired to the person by a routed trace; shaded seats take a tint of the accent, with an optional legend",
+   "properties": {
+    "type": {
+     "const": "roundtable"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1200,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Scene id (unique in the spec)"
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 32,
+     "description": "Scene label beside the Agency banner (mono caps)"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Background; agency-dark swaps board to night and paper to navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Scene accent; default is the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "Transition into this scene (default sweep, 0.45 s)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true adds edge circuit art (content screens have none by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Headline words drawn in the accent colour"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome (banner, logo, label, progress)"
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 50,
+     "description": "Small mono caps line above the headline"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 90,
+     "description": "Headline, 800 weight, shrinks then wraps; ellipsized with a warning when too long"
+    },
+    "headlineCue": {
+     "description": "When the headline words start. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 120
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "person": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "name"
+     ],
+     "description": "The person at the centre",
+     "properties": {
+      "name": {
+       "type": "string",
+       "maxLength": 32
+      },
+      "portrait": {
+       "type": "string",
+       "maxLength": 60,
+       "description": "Asset id of a square face crop (initials when absent)"
+      },
+      "tags": {
+       "type": "array",
+       "maxItems": 2,
+       "items": {
+        "type": "string",
+        "maxLength": 36
+       },
+       "description": "Up to two short lines under the name"
+      },
+      "goal": {
+       "type": "string",
+       "maxLength": 60,
+       "description": "A pill under the tags (e.g. \"A new start this September\")"
+      },
+      "cue": {
+       "description": "When the person lands. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+       "oneOf": [
+        {
+         "type": "string",
+         "maxLength": 120
+        },
+        {
+         "type": "number"
+        }
+       ]
+      }
+     }
+    },
+    "seats": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 8,
+     "description": "3 to 8 seats; the first half sit on the left",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "label",
+       "text"
+      ],
+      "properties": {
+       "label": {
+        "type": "string",
+        "maxLength": 70,
+        "description": "The ministry (small caps, up to two lines: 62 characters fits)"
+       },
+       "text": {
+        "type": "string",
+        "maxLength": 70,
+        "description": "What it brings, bold, up to two lines (about 60 characters)"
+       },
+       "icon": {
+        "type": "string",
+        "maxLength": 60,
+        "description": "Lucide icon name (e.g. \"graduation-cap\")"
+       },
+       "shaded": {
+        "type": "boolean",
+        "description": "true fills the card with a tint of the accent (e.g. the ministries at this person's roundtable)"
+       },
+       "cue": {
+        "description": "When the seat connects. Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 120
+         },
+         {
+          "type": "number"
+         }
+        ]
+       }
+      }
+     }
+    },
+    "legend": {
+     "type": "string",
+     "maxLength": 80,
+     "description": "A line under the diagram explaining the shading (e.g. \"Shaded: ministries at her roundtable\")"
+    }
+   }
+  }
+ }
+}

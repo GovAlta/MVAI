@@ -1,0 +1,1072 @@
+{
+ "$defs": {
+  "screen": {
+   "type": "object",
+   "required": [
+    "type",
+    "image"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "screen"
+    },
+    "id": {
+     "type": "string"
+    },
+    "narration": {
+     "type": "string"
+    },
+    "duration": {
+     "type": "number"
+    },
+    "hold": {
+     "type": "number"
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade",
+      "slide",
+      "wipe",
+      "zoom"
+     ]
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "label": {
+     "type": "string"
+    },
+    "image": {
+     "type": "string",
+     "description": "Asset id of the screenshot or video segment in the frame."
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ],
+     "default": "navy"
+    },
+    "headline": {
+     "type": "string"
+    },
+    "headlineCue": {
+     "description": "Narration phrase (\"word#2\" = second occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "eyebrow": {
+     "type": "string"
+    },
+    "screenLabel": {
+     "type": "string",
+     "description": "Mono label on the frame, bottom-left."
+    },
+    "frame": {
+     "oneOf": [
+      {
+       "const": "wide"
+      },
+      {
+       "type": "object",
+       "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+       ],
+       "properties": {
+        "x": {
+         "type": "number"
+        },
+        "y": {
+         "type": "number"
+        },
+        "w": {
+         "type": "number"
+        },
+        "h": {
+         "type": "number"
+        }
+       },
+       "additionalProperties": false
+      }
+     ]
+    },
+    "anchor": {
+     "enum": [
+      "top",
+      "center"
+     ],
+     "default": "top"
+    },
+    "push": {
+     "oneOf": [
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "cue": {
+         "description": "Narration phrase (\"word#2\" = second occurrence) or seconds from the scene start.",
+         "type": [
+          "string",
+          "number"
+         ]
+        },
+        "to": {
+         "type": "number",
+         "minimum": 1,
+         "maximum": 3,
+         "description": "Target scale (1 = back out). Default 1.5, or fitted to region."
+        },
+        "x": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100,
+         "description": "transform-origin x in percent of the frame"
+        },
+        "y": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "region": {
+         "type": "array",
+         "items": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+         },
+         "minItems": 4,
+         "maxItems": 4,
+         "description": "[x, y, w, h] as fractions of the image."
+        },
+        "dur": {
+         "type": "number",
+         "description": "Seconds, power2.inOut. Default 2.0 (0.8 when to = 1)."
+        },
+        "region_px": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 4,
+         "maxItems": 4,
+         "description": "[x, y, w, h] in pixels of the capture (e.g. element.getBoundingClientRect()); converted to fractions with the image size at build time. Use instead of region."
+        },
+        "capture_scale": {
+         "type": "number",
+         "exclusiveMinimum": 0,
+         "maximum": 8,
+         "default": 1,
+         "description": "region_px: the capture device scale (deviceScaleFactor). 2 = the image has 2 image px per region_px unit."
+        },
+        "target": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 120,
+         "description": "On-screen text to point at (\"Submit claim\"), found by OCR on the image shown at this point; sets region to its button or text box. Use instead of region."
+        },
+        "target_index": {
+         "type": "integer",
+         "minimum": 1,
+         "description": "target: use the n-th match in reading order (top to bottom, left to right). 1 = first."
+        },
+        "near": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 120,
+         "description": "target: when the text is on screen more than once, use the match closest to this other text."
+        },
+        "pad": {
+         "oneOf": [
+          {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 200
+          },
+          {
+           "type": "array",
+           "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 200
+           },
+           "minItems": 2,
+           "maxItems": 2
+          }
+         ],
+         "description": "target: image px around the matched text ([x, y] for different values). Default: snap to the surrounding button, else 10 px x 6 px."
+        }
+       }
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "cue": {
+          "description": "Narration phrase (\"word#2\" = second occurrence) or seconds from the scene start.",
+          "type": [
+           "string",
+           "number"
+          ]
+         },
+         "to": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 3,
+          "description": "Target scale (1 = back out). Default 1.5, or fitted to region."
+         },
+         "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "transform-origin x in percent of the frame"
+         },
+         "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+         },
+         "region": {
+          "type": "array",
+          "items": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "[x, y, w, h] as fractions of the image."
+         },
+         "dur": {
+          "type": "number",
+          "description": "Seconds, power2.inOut. Default 2.0 (0.8 when to = 1)."
+         },
+         "region_px": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "[x, y, w, h] in pixels of the capture (e.g. element.getBoundingClientRect()); converted to fractions with the image size at build time. Use instead of region."
+         },
+         "capture_scale": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 8,
+          "default": 1,
+          "description": "region_px: the capture device scale (deviceScaleFactor). 2 = the image has 2 image px per region_px unit."
+         },
+         "target": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "On-screen text to point at (\"Submit claim\"), found by OCR on the image shown at this point; sets region to its button or text box. Use instead of region."
+         },
+         "target_index": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "target: use the n-th match in reading order (top to bottom, left to right). 1 = first."
+         },
+         "near": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "target: when the text is on screen more than once, use the match closest to this other text."
+         },
+         "pad": {
+          "oneOf": [
+           {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 200
+           },
+           {
+            "type": "array",
+            "items": {
+             "type": "number",
+             "minimum": 0,
+             "maximum": 200
+            },
+            "minItems": 2,
+            "maxItems": 2
+           }
+          ],
+          "description": "target: image px around the matched text ([x, y] for different values). Default: snap to the surrounding button, else 10 px x 6 px."
+         }
+        }
+       }
+      }
+     ]
+    },
+    "drift": {
+     "type": "boolean",
+     "default": true
+    },
+    "chips": {
+     "type": "array",
+     "description": "Overlay chips on the left of the screenshot: at most 6 show (more push a warning); each is at most half the frame wide and wraps to two lines.",
+     "items": {
+      "oneOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "object",
+        "required": [
+         "text"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "text": {
+          "type": "string"
+         },
+         "tag": {
+          "enum": [
+           "now",
+           "will",
+           "proposed",
+           "decided",
+           "checking",
+           "NOW",
+           "WILL",
+           "PROPOSED",
+           "DECIDED",
+           "CHECKING"
+          ],
+          "description": "Status tag: NOW solid, WILL dashed, PROPOSED dashed, DECIDED outline, CHECKING amber (BEING CHECKED)."
+         },
+         "cue": {
+          "description": "Narration phrase (\"word#2\" = second occurrence) or seconds from the scene start.",
+          "type": [
+           "string",
+           "number"
+          ]
+         }
+        }
+       }
+      ]
+     }
+    },
+    "spotlight": {
+     "oneOf": [
+      {
+       "$ref": "#/$defs/_spot"
+      },
+      {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/_spot"
+       }
+      }
+     ]
+    },
+    "seal": {
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "object",
+       "required": [
+        "text"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "text": {
+         "type": "string"
+        },
+        "cue": {
+         "description": "Narration phrase (\"word#2\" = second occurrence) or seconds from the scene start.",
+         "type": [
+          "string",
+          "number"
+         ]
+        },
+        "x": {
+         "type": "number"
+        },
+        "y": {
+         "type": "number"
+        }
+       }
+      }
+     ]
+    },
+    "phone": {
+     "type": "object",
+     "required": [
+      "image"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "image": {
+       "type": "string"
+      },
+      "cue": {
+       "description": "Narration phrase (\"word#2\" = second occurrence) or seconds from the scene start.",
+       "type": [
+        "string",
+        "number"
+       ]
+      },
+      "scrollCue": {
+       "description": "Narration phrase (\"word#2\" = second occurrence) or seconds from the scene start.",
+       "type": [
+        "string",
+        "number"
+       ]
+      },
+      "scroll": {
+       "type": "boolean",
+       "default": true
+      },
+      "scrollDur": {
+       "type": "number",
+       "default": 6
+      },
+      "x": {
+       "type": "number"
+      },
+      "y": {
+       "type": "number"
+      }
+     }
+    },
+    "notes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "key"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "key": {
+        "type": "string"
+       },
+       "value": {
+        "type": "string"
+       },
+       "tag": {
+        "enum": [
+         "now",
+         "will",
+         "proposed",
+         "decided",
+         "checking",
+         "NOW",
+         "WILL",
+         "PROPOSED",
+         "DECIDED",
+         "CHECKING"
+        ],
+        "description": "Status tag: NOW solid, WILL dashed, PROPOSED dashed, DECIDED outline, CHECKING amber (BEING CHECKED)."
+       },
+       "cue": {
+        "description": "Narration phrase (\"word#2\" = second occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       }
+      }
+     }
+    },
+    "notesGap": {
+     "type": "number",
+     "default": 150
+    },
+    "menu": {
+     "type": "object",
+     "required": [
+      "items"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 1
+      },
+      "active": {
+       "type": [
+        "string",
+        "integer"
+       ]
+      },
+      "steps": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "active"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "active": {
+          "type": [
+           "string",
+           "integer"
+          ]
+         },
+         "cue": {
+          "description": "Narration phrase (\"word#2\" = second occurrence) or seconds from the scene start.",
+          "type": [
+           "string",
+           "number"
+          ]
+         }
+        }
+       }
+      },
+      "y": {
+       "type": "number"
+      }
+     }
+    },
+    "zoom": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "region": {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "minItems": 4,
+       "maxItems": 4,
+       "description": "[x, y, w, h] as fractions of the image."
+      },
+      "cue": {
+       "description": "Narration phrase (\"word#2\" = second occurrence) or seconds from the scene start.",
+       "type": [
+        "string",
+        "number"
+       ]
+      },
+      "until": {
+       "description": "Narration phrase (\"word#2\" = second occurrence) or seconds from the scene start.",
+       "type": [
+        "string",
+        "number"
+       ]
+      },
+      "image": {
+       "type": "string"
+      },
+      "headline": {
+       "type": "string"
+      },
+      "label": {
+       "type": "string"
+      },
+      "wipe": {
+       "enum": [
+        "left",
+        "right",
+        "top",
+        "bottom"
+       ]
+      },
+      "region_px": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 4,
+       "maxItems": 4,
+       "description": "[x, y, w, h] in pixels of the capture (e.g. element.getBoundingClientRect()); converted to fractions with the image size at build time. Use instead of region."
+      },
+      "capture_scale": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "maximum": 8,
+       "default": 1,
+       "description": "region_px: the capture device scale (deviceScaleFactor). 2 = the image has 2 image px per region_px unit."
+      },
+      "target": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 120,
+       "description": "On-screen text to point at (\"Submit claim\"), found by OCR on the image shown at this point; sets region to its button or text box. Use instead of region."
+      },
+      "target_index": {
+       "type": "integer",
+       "minimum": 1,
+       "description": "target: use the n-th match in reading order (top to bottom, left to right). 1 = first."
+      },
+      "near": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 120,
+       "description": "target: when the text is on screen more than once, use the match closest to this other text."
+      },
+      "pad": {
+       "oneOf": [
+        {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 200
+        },
+        {
+         "type": "array",
+         "items": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200
+         },
+         "minItems": 2,
+         "maxItems": 2
+        }
+       ],
+       "description": "target: image px around the matched text ([x, y] for different values). Default: snap to the surrounding button, else 10 px x 6 px."
+      }
+     },
+     "anyOf": [
+      {
+       "required": [
+        "region"
+       ]
+      },
+      {
+       "required": [
+        "region_px"
+       ]
+      },
+      {
+       "required": [
+        "target"
+       ]
+      }
+     ]
+    },
+    "marking_pos": {
+     "enum": [
+      "top-right",
+      "top-left",
+      "bottom-right",
+      "bottom-left"
+     ],
+     "description": "Where the platform classification pill sits on this scene (default top-right); move it off app chrome in full-frame footage."
+    }
+   }
+  },
+  "walk": {
+   "type": "object",
+   "required": [
+    "type",
+    "image"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "walk"
+    },
+    "id": {
+     "type": "string"
+    },
+    "narration": {
+     "type": "string"
+    },
+    "duration": {
+     "type": "number"
+    },
+    "hold": {
+     "type": "number"
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade",
+      "slide",
+      "wipe",
+      "zoom"
+     ]
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "label": {
+     "type": "string"
+    },
+    "image": {
+     "type": "string",
+     "description": "Asset id: full-frame app screenshot or video segment; shown whole (letterboxed) when screen-shaped, a tall capture fills the width and scrolls (see fit)."
+    },
+    "actions": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "do"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "do": {
+        "enum": [
+         "highlight",
+         "box",
+         "clear",
+         "click",
+         "type",
+         "hover",
+         "move",
+         "scroll",
+         "page",
+         "caption",
+         "persona",
+         "pdf"
+        ]
+       },
+       "cue": {
+        "description": "Narration phrase (\"word#2\" = second occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "region": {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "minItems": 4,
+        "maxItems": 4,
+        "description": "[x, y, w, h] as fractions of the image. Or give region_px (pixels) or target (on-screen text) instead."
+       },
+       "text": {
+        "type": "string",
+        "description": "type: the text typed; caption: the pill text (empty hides it)."
+       },
+       "image": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "page: the screenshot shown next; pdf: the PDF page image (null hides the panel)."
+       },
+       "then": {
+        "type": "string",
+        "description": "click: asset id of the page the click opens."
+       },
+       "box": {
+        "type": "boolean",
+        "description": "click/type: also box the target."
+       },
+       "cursor": {
+        "type": "boolean",
+        "description": "highlight: false keeps the cursor still."
+       },
+       "dur": {
+        "type": "number"
+       },
+       "y": {
+        "type": "number",
+        "description": "scroll: top of the view as a fraction of the image height; persona: bar top in px (the bar is sticky; under 40 px the bar colour also fills the strip above it)."
+       },
+       "perKey": {
+        "type": "number",
+        "default": 0.038
+       },
+       "size": {
+        "type": "number",
+        "description": "type: font px"
+       },
+       "name": {
+        "type": "string"
+       },
+       "role": {
+        "type": "string"
+       },
+       "label": {
+        "type": "string",
+        "description": "pdf: mono label above the page; persona: text before the name (default 'Acting as')."
+       },
+       "region_px": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 4,
+        "maxItems": 4,
+        "description": "[x, y, w, h] in pixels of the capture (e.g. element.getBoundingClientRect()); converted to fractions with the image size at build time. Use instead of region."
+       },
+       "capture_scale": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 8,
+        "default": 1,
+        "description": "region_px: the capture device scale (deviceScaleFactor). 2 = the image has 2 image px per region_px unit."
+       },
+       "target": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120,
+        "description": "On-screen text to point at (\"Submit claim\"), found by OCR on the image shown at this point; sets region to its button or text box. Use instead of region."
+       },
+       "target_index": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "target: use the n-th match in reading order (top to bottom, left to right). 1 = first."
+       },
+       "near": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120,
+        "description": "target: when the text is on screen more than once, use the match closest to this other text."
+       },
+       "pad": {
+        "oneOf": [
+         {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200
+         },
+         {
+          "type": "array",
+          "items": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 200
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        ],
+        "description": "target: image px around the matched text ([x, y] for different values). Default: snap to the surrounding button, else 10 px x 6 px."
+       }
+      }
+     }
+    },
+    "cursor": {
+     "type": "boolean",
+     "default": true
+    },
+    "cursorFrom": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 2,
+     "maxItems": 2,
+     "description": "[x, y] fractions of the frame; default: where the previous walk scene left it, else the centre."
+    },
+    "autoScroll": {
+     "type": "boolean",
+     "default": true
+    },
+    "marking_pos": {
+     "enum": [
+      "top-right",
+      "top-left",
+      "bottom-right",
+      "bottom-left"
+     ],
+     "description": "Where the platform classification pill sits on this scene. Walk scenes default to bottom-right (web apps keep the account menu top right) unless the spec sets a top-level marking_pos."
+    },
+    "fit": {
+     "enum": [
+      "auto",
+      "contain",
+      "width"
+     ],
+     "default": "auto",
+     "description": "How the capture fills the frame. contain: the whole capture is visible, centred and letterboxed on #0D2B4F, never scrolls. width: fills the frame width; taller than 16:9 scrolls, wider is cropped at the sides. auto (default): contain for screen-shaped captures (height/width <= 0.8, e.g. 16:9, 16:10 1440x900, 4:3), width for tall full-page captures."
+    }
+   }
+  },
+  "walk_chapter": {
+   "type": "object",
+   "required": [
+    "type",
+    "title"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "walk_chapter"
+    },
+    "id": {
+     "type": "string"
+    },
+    "narration": {
+     "type": "string"
+    },
+    "duration": {
+     "type": "number"
+    },
+    "hold": {
+     "type": "number"
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade",
+      "slide",
+      "wipe",
+      "zoom"
+     ]
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "label": {
+     "type": "string"
+    },
+    "kicker": {
+     "type": "string",
+     "description": "Mono kicker; default the spec title."
+    },
+    "title": {
+     "type": "string"
+    },
+    "subtitle": {
+     "type": "string"
+    },
+    "marking_pos": {
+     "enum": [
+      "top-right",
+      "top-left",
+      "bottom-right",
+      "bottom-left"
+     ],
+     "description": "Where the platform classification pill sits on this scene (default top-right); move it off app chrome in full-frame footage."
+    }
+   }
+  },
+  "_spot": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "region": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "minItems": 4,
+     "maxItems": 4,
+     "description": "[x, y, w, h] as fractions of the image."
+    },
+    "cue": {
+     "description": "Narration phrase (\"word#2\" = second occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "until": {
+     "description": "Narration phrase (\"word#2\" = second occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "region_px": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 4,
+     "maxItems": 4,
+     "description": "[x, y, w, h] in pixels of the capture (e.g. element.getBoundingClientRect()); converted to fractions with the image size at build time. Use instead of region."
+    },
+    "capture_scale": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "maximum": 8,
+     "default": 1,
+     "description": "region_px: the capture device scale (deviceScaleFactor). 2 = the image has 2 image px per region_px unit."
+    },
+    "target": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 120,
+     "description": "On-screen text to point at (\"Submit claim\"), found by OCR on the image shown at this point; sets region to its button or text box. Use instead of region."
+    },
+    "target_index": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "target: use the n-th match in reading order (top to bottom, left to right). 1 = first."
+    },
+    "near": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 120,
+     "description": "target: when the text is on screen more than once, use the match closest to this other text."
+    },
+    "pad": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 200
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 200
+       },
+       "minItems": 2,
+       "maxItems": 2
+      }
+     ],
+     "description": "target: image px around the matched text ([x, y] for different values). Default: snap to the surrounding button, else 10 px x 6 px."
+    }
+   },
+   "anyOf": [
+    {
+     "required": [
+      "region"
+     ]
+    },
+    {
+     "required": [
+      "region_px"
+     ]
+    },
+    {
+     "required": [
+      "target"
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "kit": "goa-kinetic",
+ "theme": "goa-dark",
+ "title": "FILL: title (e.g. 'Submit a travel expense claim')",
+ "voice": {
+  "name": "Matilda"
+ },
+ "captions": false,
+ "style_check": "warn",
+ "classification": "Unclassified",
+ "assets": {
+  "dashboard": {
+   "upload": "ledger-dashboard.png",
+   "kind": "screenshot",
+   "alt": "Ledgerline dashboard with the New claim button (fictional app)"
+  },
+  "claim-form": {
+   "upload": "ledger-claim-form.png",
+   "kind": "screenshot",
+   "alt": "New travel claim form, trip details step"
+  }
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "type": "walk_chapter",
+   "kicker": "FILL: kicker (e.g. 'Ledgerline workflow')",
+   "title": "FILL: title (e.g. 'Submit a travel expense claim')",
+   "subtitle": "FILL: subtitle (e.g. 'For staff who travel for work')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'This video is for staff who travel for work. It shows how to submit a travel expense claim in Ledgerline. Three people take part. You make t'...)"
+  },
+  {
+   "type": "flow",
+   "label": "FILL: label (e.g. 'The workflow')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Here is how a travel claim works. You start a new claim and add the trip details. You attach your receipts and add any driving. Then you sub'...)",
+   "headline": "FILL: headline (e.g. 'How a travel claim')",
+   "headlineAccent": "works",
+   "headlineCue": "FILL: exact phrase from this scene's narration (e.g. 'Here')",
+   "headlineAccentCue": "FILL: exact phrase from this scene's narration (e.g. 'works')",
+   "steps": [
+    {
+     "label": "FILL: label (e.g. 'New claim')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'start')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Trip details')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'trip details')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Receipts')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'receipts')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Mileage')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'driving')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Submit')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'submit')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Track')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'follow')"
+    }
+   ]
+  },
+  {
+   "id": "dashboard",
+   "type": "walk",
+   "image": "dashboard",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Start by opening Ledgerline. The dashboard is the first page you see. Select New claim to start a claim.'...)",
+   "actions": [
+    {
+     "do": "click",
+     "region": [
+      0.8706,
+      0.124,
+      0.1062,
+      0.049
+     ],
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'New claim')",
+     "then": "claim-form"
+    }
+   ],
+   "marking_pos": "bottom-right"
+  }
+ ]
+}

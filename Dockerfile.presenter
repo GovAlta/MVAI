@@ -1,0 +1,30 @@
+# The Academy presenter track's image (Cloud Run Job mv-presenter): the environment the bundle made the owner-approved films in.
+# Ubuntu 24.04 like the bundle's machine, so ffmpeg is the same build (6.1.1-3ubuntu5): the gates re-encode every take with ffmpeg before
+# SyncNet measures it, and on MVAI's Debian image (ffmpeg 5.1.9) the same takes measured up to 0.04 s of drift and 0.5 of confidence away
+# from the stored logs (2026-11-15). Python 3.12.3 with the bundle's exact packages (presenter/requirements.lock), Node 22 for HyperFrames
+# (hyperframes@0.9.49 from package.json) and its pinned chrome-headless-shell, Whisper medium.en. No usage reports to HyperFrames' vendor.
+#   docker build --network host -f Dockerfile.presenter -t <image> .     (deploy/republish.sh does this)
+FROM node:22-bookworm-slim AS node
+FROM ubuntu:24.04
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg python3 python3-venv ca-certificates fonts-dejavu-core libgl1 libglib2.0-0 libegl1 libgles2 \
+ && rm -rf /var/lib/apt/lists/*
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
+RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev && rm -rf /root/.npm
+COPY presenter/requirements.lock ./presenter-requirements.lock
+RUN python3 -m venv /app/.venv-presenter && /app/.venv-presenter/bin/pip install --no-cache-dir --extra-index-url https://download.pytorch.org/whl/cpu -r presenter-requirements.lock
+ENV HF_HOME=/app/.cache/huggingface
+RUN /app/.venv-presenter/bin/python -c "from faster_whisper import WhisperModel; WhisperModel('medium.en', device='cpu', compute_type='int8'); WhisperModel('medium', device='cpu', compute_type='int8')"   # medium: French (and any non-English) narration
+ENV HYPERFRAMES_CACHE_DIR=/opt/hyperframes HYPERFRAMES_NO_TELEMETRY=1 DO_NOT_TRACK=1 HYPERFRAMES_NO_UPDATE_CHECK=1
+# the browser's system libraries (the list Playwright uses for Chromium), then HyperFrames' own pinned chrome-headless-shell
+RUN npx playwright install-deps chromium && rm -rf /var/lib/apt/lists/* /root/.npm \
+ && mkdir -p /opt/hyperframes && node_modules/.bin/hyperframes browser ensure && chmod -R a+rwX /opt/hyperframes
+COPY presenter/vendor/hyperframes-fonts /opt/hyperframes/fonts
+COPY . .
+ENV NODE_EXTRA_CA_CERTS=/app/deploy/goa-ca-bundle.pem MV_CA_BUNDLE=/app/deploy/goa-ca-bundle.pem PRESENTER_PYTHON=/app/.venv-presenter/bin/python PYTHON=/app/.venv-presenter/bin/python \
+    MV_STORAGE=gcs NODE_ENV=production MV_ROLE=presenter JOBS_DIR=/tmp/jobs
+CMD ["node", "app/presenter-worker.mjs"]

@@ -1,0 +1,354 @@
+{
+  "kit": "goa-kinetic",
+  "theme": "goa-dark",
+  "title": "Shoreline restoration grants",
+  "voice": {
+    "name": "Matilda"
+  },
+  "captions": false,
+  "style_check": "warn",
+  "kit_options": {
+    "ministry": "Ministry of Lakes and Shorelines"
+  },
+  "assets": {
+    "home": {
+      "upload": "screen-home.png",
+      "kind": "screenshot",
+      "alt": "Shoreline Grants home page (fictional service)"
+    },
+    "form": {
+      "upload": "screen-form.png",
+      "kind": "screenshot",
+      "alt": "New application form, empty"
+    },
+    "queue": {
+      "upload": "screen-queue.png",
+      "kind": "screenshot",
+      "alt": "Staff review queue, full-page capture"
+    },
+    "phone": {
+      "upload": "screen-phone.png",
+      "kind": "screenshot",
+      "alt": "Application status on a phone"
+    },
+    "letter": {
+      "upload": "screen-letter.png",
+      "kind": "screenshot",
+      "alt": "Generated decision letter, first page"
+    },
+    "check": {
+      "video": {
+        "upload": "screen-check.mp4",
+        "fps": 15
+      },
+      "kind": "screenshot",
+      "alt": "Eligibility check filling in"
+    }
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "walk_chapter",
+      "kicker": "System walkthrough",
+      "title": "Shoreline restoration grants",
+      "subtitle": "Apply, assess and decide, shown with synthetic data",
+      "narration": "The Ministry of Lakes and Shorelines pays grants to people who restore the edge of a lake or a river. This walkthrough shows the grant system with synthetic data."
+    },
+    {
+      "id": "apply-home",
+      "type": "walk",
+      "image": "home",
+      "narration": "Start as an applicant. Rowan Okafor opens the Shoreline Grants home page and reads what the grant pays for. Then Rowan chooses to start an application.",
+      "actions": [
+        {
+          "do": "highlight",
+          "region": [
+            0.1745,
+            0.1574,
+            0.651,
+            0.0475
+          ],
+          "cue": "home page"
+        },
+        {
+          "do": "highlight",
+          "region": [
+            0.1745,
+            0.3495,
+            0.651,
+            0.1662
+          ],
+          "cue": "reads"
+        },
+        {
+          "do": "click",
+          "region": [
+            0.1745,
+            0.272,
+            0.1203,
+            0.0475
+          ],
+          "cue": "chooses",
+          "then": "form"
+        }
+      ],
+      "marking_pos": "bottom-right"
+    },
+    {
+      "id": "apply-form",
+      "type": "walk",
+      "image": "form",
+      "narration": "Rowan types a project title and a short summary of the work. The form saves a draft, so nothing is lost.",
+      "actions": [
+        {
+          "do": "type",
+          "region": [
+            0.1745,
+            0.2986,
+            0.651,
+            0.0509
+          ],
+          "text": "Reed bed at Pike Bay",
+          "cue": "types"
+        },
+        {
+          "do": "type",
+          "region": [
+            0.1745,
+            0.3993,
+            0.651,
+            0.1389
+          ],
+          "text": "Plant a reed bed along 120 metres of shoreline to stop erosion and shelter young fish.",
+          "cue": "summary"
+        },
+        {
+          "do": "caption",
+          "text": "Drafts save every few seconds",
+          "cue": "saves"
+        },
+        {
+          "do": "click",
+          "region": [
+            0.1745,
+            0.772,
+            0.0766,
+            0.0521
+          ],
+          "cue": "draft",
+          "box": true
+        }
+      ],
+      "marking_pos": "bottom-right"
+    },
+    {
+      "id": "chapter-2",
+      "type": "walk_chapter",
+      "duration": 2.8,
+      "kicker": "Shoreline grants walkthrough",
+      "title": "Assessing and deciding"
+    },
+    {
+      "id": "assess",
+      "type": "walk",
+      "image": "queue",
+      "narration": "Now act as Kai Lindqvist, an assessor. The review queue lists every application that waits for a person. Kai opens the application from Rowan and checks the evidence. Then switch to Lena Marchetti, the decision officer. Lena approves the grant, and the system writes the decision letter.",
+      "actions": [
+        {
+          "do": "persona",
+          "name": "Kai Lindqvist",
+          "role": "Assessor",
+          "y": 12,
+          "cue": "Kai"
+        },
+        {
+          "do": "highlight",
+          "region": [
+            0.1745,
+            0.3109,
+            0.651,
+            0.2036
+          ],
+          "cue": "review queue"
+        },
+        {
+          "do": "highlight",
+          "region": [
+            0.1745,
+            0.3355,
+            0.651,
+            0.0301
+          ],
+          "cue": "opens"
+        },
+        {
+          "do": "highlight",
+          "region": [
+            0.1745,
+            0.5288,
+            0.651,
+            0.1403
+          ],
+          "cue": "evidence"
+        },
+        {
+          "do": "persona",
+          "name": "Lena Marchetti",
+          "role": "Decision officer",
+          "y": 12,
+          "cue": "switch"
+        },
+        {
+          "do": "highlight",
+          "region": [
+            0.1745,
+            0.799,
+            0.651,
+            0.1015
+          ],
+          "cue": "approves"
+        },
+        {
+          "do": "pdf",
+          "image": "letter",
+          "region": [
+            0.3704,
+            0.8746,
+            0.1603,
+            0.0123
+          ],
+          "label": "Decision letter, generated PDF (synthetic)",
+          "cue": "writes"
+        }
+      ],
+      "hold": 3.0
+    },
+    {
+      "id": "phone",
+      "type": "screen",
+      "image": "home",
+      "label": "Follow it anywhere",
+      "headline": "Rowan follows the grant on a phone",
+      "narration": "Today, Rowan can apply online and save a draft. Rowan can also track the grant on a phone. Later, the grant will pay in two parts, and a message button is proposed.",
+      "push": {
+        "cue": "track",
+        "region": [
+          0.1745,
+          0.3495,
+          0.651,
+          0.1662
+        ],
+        "dur": 2.0
+      },
+      "chips": [
+        {
+          "text": "Apply online",
+          "tag": "now",
+          "cue": "apply"
+        },
+        {
+          "text": "Save a draft",
+          "tag": "now",
+          "cue": "draft"
+        },
+        {
+          "text": "Track on a phone",
+          "tag": "now",
+          "cue": "phone"
+        },
+        {
+          "text": "Pay in two parts",
+          "tag": "will",
+          "cue": "two"
+        },
+        {
+          "text": "Message the officer",
+          "tag": "proposed",
+          "cue": "message"
+        }
+      ],
+      "phone": {
+        "image": "phone",
+        "cue": "track",
+        "scrollCue": "phone"
+      }
+    },
+    {
+      "id": "decide",
+      "type": "screen",
+      "image": "queue",
+      "label": "Who decides",
+      "headline": "A named officer decides",
+      "narration": "Assessors score every application in the review queue. A named officer then decides, and the system keeps a record of the decision. Grants are paid from the payments area. Automatic checks for a missing document are proposed.",
+      "menu": {
+        "items": [
+          "Home",
+          "Reviews",
+          "Payments",
+          "Reports"
+        ],
+        "active": "Reviews",
+        "steps": [
+          {
+            "active": "Payments",
+            "cue": "payments"
+          }
+        ]
+      },
+      "notes": [
+        {
+          "key": "Assessors score",
+          "value": "every application, against five checks",
+          "tag": "now",
+          "cue": "score"
+        },
+        {
+          "key": "A named officer decides",
+          "value": "never the system",
+          "tag": "now",
+          "cue": "named"
+        },
+        {
+          "key": "Automatic checks",
+          "value": "for a missing document",
+          "tag": "proposed",
+          "cue": "Automatic"
+        }
+      ],
+      "spotlight": {
+        "region": [
+          0.1745,
+          0.3109,
+          0.651,
+          0.2036
+        ],
+        "cue": "review queue",
+        "until": "record"
+      },
+      "seal": {
+        "text": "Record of decision",
+        "cue": "record"
+      }
+    },
+    {
+      "id": "check",
+      "type": "screen",
+      "image": "check",
+      "label": "Eligibility check",
+      "headline": "The eligibility check runs in seconds",
+      "screenLabel": "Test environment",
+      "narration": "When Rowan submits, the eligibility check runs in a few seconds. It looks at five checks and shows one result for each.",
+      "zoom": {
+        "region": [
+          0.16,
+          0.3,
+          0.68,
+          0.33
+        ],
+        "cue": "five",
+        "headline": "Five checks, one result each",
+        "label": "Eligibility check"
+      }
+    }
+  ]
+}

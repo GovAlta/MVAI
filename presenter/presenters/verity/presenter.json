@@ -1,0 +1,57 @@
+{
+ "status": "ready",
+ "display_name": "Verity",
+ "plate": "AI-generated instructor",
+ "about": "AI personality created by the Ministry of Technology and Innovation; singer in the Already Moving videos and instructor for the Alberta AI Academy.",
+ "voice": {
+  "provider": "elevenlabs",
+  "voice_id": "EST9Ui6982FZPSi7gCHi",
+  "name": "Elise",
+  "model": "eleven_v4",
+  "speed": 0.92
+ },
+ "starter": "starters/a_neutral.png",
+ "other_starters": [
+  "starters/b_gesture.png",
+  "starters/c_open.png"
+ ],
+ "refs": [
+  "refs/instructor_1.png",
+  "refs/instructor_2.png",
+  "refs/instructor_3.png",
+  "refs/instructor_4.png"
+ ],
+ "look": "long dark-brown curly hair, light freckles, silver hoop earrings, grey denim jacket over a light blue shirt, seated, plain light-grey wall",
+ "framing": {
+  "face_x": 0.215,
+  "face_y": 0.385,
+  "face_h": 0.275
+ },
+ "wall_bgr": [
+  172.2,
+  168.3,
+  162.8
+ ],
+ "video_model": "minimax/h3/reference-to-video",
+ "prompt": "@Image1 is the first frame and the only reference: animate exactly this image. Same woman, same framing and size, seated, same plain flat light-grey studio wall filling the frame behind her. Medium shot from the waist up for the whole clip: never a close-up, no zoom in, no zoom out. The background never changes: no room, no lamps, no doorway, no furniture. She stays seated in the same place and never leaves the frame. @Audio1 is her voice. Use this exact audio unchanged as the soundtrack; do not re-voice, rewrite or re-time it. She says exactly: \"{text}\" She speaks it to the camera with precise, natural lip-sync on every syllable, warm and engaged. Natural blinking, small head movements, curls moving slightly, small natural hand gestures close to her body. Photorealistic, real skin texture and freckles. Static locked-off camera on a tripod. No cuts, no music, no subtitles, no text.",
+ "face_luma": 124,
+ "pronoun": "her",
+ "looks": {
+  "2": {
+   "starter": "starters/level2.png",
+   "look": "dark-brown curly hair pulled back into a low ponytail, a few curls at the temples, silver hoop earrings, oatmeal-cream knit crew-neck sweater, seated, plain light-grey wall",
+   "face_luma": 126
+  },
+  "3": {
+   "starter": "starters/level3.png",
+   "look": "long dark-brown curls, front curls in a loose half-up style, silver hoop earrings, navy-blue blazer over a white t-shirt, seated, plain light-grey wall",
+   "face_luma": 126
+  },
+  "4": {
+   "starter": "starters/level4.png",
+   "look": "dark-brown curls just past the shoulders framing her face, silver hoop earrings, forest-green fine-knit sweater, seated, plain light-grey wall",
+   "face_luma": 124
+  }
+ },
+ "looks_note": "2026-11-24, the owner: one look per Academy level (spec \"level\"), the same person throughout. Made from the Level 1 starter with Gemini 3 Pro Image (Ent Tools), only hair and clothes changed (Verity) or the shirt colour and a pose facing the camera (Tristan; levels 3 and 4 made from level 2, shirt colour only). face_luma: the lighting gate's measure on each starter, scaled by this presenter's level-1 profile value over its level-1 starter (never below level 1)"
+}

@@ -1,0 +1,37 @@
+{
+ "slug": "showcase-film",
+ "title": "Showcase film",
+ "description": "A cinematic showcase film for a product: full-frame clips of the app in use, part titles, lower thirds, a layer stack, a ledger and cost bars, and an end card.",
+ "use_for": [
+  "launch or demo-day films",
+  "a product showcase made from screen recordings",
+  "portfolio reels"
+ ],
+ "kit": "goa-showcase",
+ "theme": "showcase",
+ "length": "60-240 s",
+ "order": "title → clip → part → layer_stack / lower_third / ledger / cost_bars … → end",
+ "guide": "docs/kits/goa-showcase-showcase.md",
+ "example": "examples/kits/goa-showcase/showcase.json",
+ "template": "app/video-types/templates/showcase-film.json",
+ "instructions": "app/video-types/instructions/showcase-film.md",
+ "scene_types": [
+  "chapter_card",
+  "clip",
+  "cost_bars",
+  "end",
+  "layer_stack",
+  "ledger",
+  "lower_third",
+  "part",
+  "title"
+ ],
+ "example_assets": [
+  "app-cost.png",
+  "app-tour.mp4",
+  "build-film.mp4",
+  "music-bed.m4a"
+ ],
+ "example_assets_dir": "examples/kits/goa-showcase/assets",
+ "example_job": "f704973b2831"
+}

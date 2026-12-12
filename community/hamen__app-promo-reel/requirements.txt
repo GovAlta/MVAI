@@ -1,0 +1,8 @@
+# Analysis, build, finish, tests and the linter. Everything bin/ci needs. No torch.
+numpy==2.2.4
+scipy==1.15.3
+librosa==1.0.0
+soundfile==0.14.0
+pillow==13.0.0
+pytest==9.0.3
+ruff==0.17.0

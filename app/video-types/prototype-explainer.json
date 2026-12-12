@@ -1,0 +1,27 @@
+{
+ "slug": "prototype-explainer",
+ "title": "Prototype explainer",
+ "description": "The Government of Alberta kinetic explainer for a new system or prototype: the problem today, how the system works step by step on animated device screens, how it uses AI, what it connects to, and how to try it.",
+ "use_for": [
+  "a 1-3 minute explainer for a prototype, pilot or new service",
+  "introducing a system to executives or staff"
+ ],
+ "kit": "goa-kinetic",
+ "theme": "goa-dark",
+ "length": "60-180 s (5-8 scenes)",
+ "order": "problem → (who) → how (one or more, 3-5 steps each) → ai → integrations → try",
+ "guide": "docs/kits/goa-kinetic-explainer.md",
+ "example": "examples/kits/goa-kinetic/explainer.json",
+ "template": "app/video-types/templates/prototype-explainer.json",
+ "instructions": "app/video-types/instructions/prototype-explainer.md",
+ "scene_types": [
+  "ai",
+  "how",
+  "integrations",
+  "problem",
+  "try"
+ ],
+ "example_assets": [],
+ "example_assets_dir": "examples/kits/goa-kinetic/assets",
+ "example_job": "c891579f1990"
+}

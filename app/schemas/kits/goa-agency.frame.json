@@ -1,0 +1,914 @@
+{
+ "$defs": {
+  "splash": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "The sizzle opener: traces grow in from every edge, the microchip lands and wires itself to the title, the event name punches in letter by letter, the year rolls in, then the date (maroon), the place, the host line and the Alberta logo. Every field defaults to kit_options. For a cover still (YouTube thumbnail): kit_options bar: false, pulses: false, and chip: false if wanted.",
+   "properties": {
+    "type": {
+     "const": "splash"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1200,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 120,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 28,
+     "description": "Small silkscreen tag top-left, like a PCB reference designator (e.g. \"U3 \u00b7 Data\")"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "board = white circuit board, paper = soft grey, night/navy = dark, spectrum = full-bleed gradient in the accent. agency-dark swaps board\u2192night, paper\u2192navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "The scene accent; default = the scene's place along the spectrum, so a film travels through the rainbow"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (0.45 s): sweep = a band of spectrum traces races across (default), rise = the same upward, iris = a chip-shaped window opens, cut"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "Edge traces: covers (splash, title) and the end card have them, content screens do not; true adds them, false removes them"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Words in the headline drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo on this scene"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress trace"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides the event tag, logo, label and progress trace"
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 24,
+     "description": "Event name (default kit_options.event, e.g. \"Agency\")"
+    },
+    "year": {
+     "type": "string",
+     "maxLength": 8,
+     "description": "Default kit_options.year"
+    },
+    "date": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Date line in maroon (default kit_options.date)"
+    },
+    "place": {
+     "type": "string",
+     "maxLength": 48,
+     "description": "Place line (default kit_options.place)"
+    },
+    "host": {
+     "type": "string",
+     "maxLength": 80,
+     "description": "Host organisation (default kit_options.host)"
+    },
+    "host_label": {
+     "type": "string",
+     "maxLength": 24,
+     "description": "Default \"Hosted by\""
+    },
+    "tagline": {
+     "type": "string",
+     "maxLength": 90,
+     "description": "Shown bottom-left when there is no host"
+    },
+    "banner": {
+     "type": "boolean",
+     "description": "false hides the Agency banner on this scene"
+    },
+    "chip": {
+     "type": "boolean",
+     "description": "false leaves out the microchip and its wire"
+    }
+   }
+  },
+  "title": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "An episode title card: kicker, headline (words rise on their narration time), a trace bus that becomes the underline, a subtitle, and a microchip with an optional icon.",
+   "properties": {
+    "type": {
+     "const": "title"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1200,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 120,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 28,
+     "description": "Small silkscreen tag top-left, like a PCB reference designator (e.g. \"U3 \u00b7 Data\")"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "board = white circuit board, paper = soft grey, night/navy = dark, spectrum = full-bleed gradient in the accent. agency-dark swaps board\u2192night, paper\u2192navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "The scene accent; default = the scene's place along the spectrum, so a film travels through the rainbow"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (0.45 s): sweep = a band of spectrum traces races across (default), rise = the same upward, iris = a chip-shaped window opens, cut"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "Edge traces: covers (splash, title) and the end card have them, content screens do not; true adds them, false removes them"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Words in the headline drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo on this scene"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress trace"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides the event tag, logo, label and progress trace"
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 48,
+     "description": "Mono line above the headline (default kit_options.series)"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 90,
+     "description": "Up to 3 lines"
+    },
+    "headlineCue": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Cue for the headline"
+    },
+    "subtitle": {
+     "type": "string",
+     "maxLength": 160,
+     "description": "Up to 3 lines"
+    },
+    "chip": {
+     "type": "boolean",
+     "description": "false hides the chip"
+    },
+    "icon": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Lucide icon name drawn on the chip"
+    },
+    "banner": {
+     "type": "boolean",
+     "description": "false hides the Agency banner on this scene"
+    }
+   },
+   "required": [
+    "type",
+    "headline"
+   ]
+  },
+  "chapter": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "A section break on night: a huge number fills with the spectrum while a bus of traces runs to the title.",
+   "properties": {
+    "type": {
+     "const": "chapter"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1200,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 120,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 28,
+     "description": "Small silkscreen tag top-left, like a PCB reference designator (e.g. \"U3 \u00b7 Data\")"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "board = white circuit board, paper = soft grey, night/navy = dark, spectrum = full-bleed gradient in the accent. agency-dark swaps board\u2192night, paper\u2192navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "The scene accent; default = the scene's place along the spectrum, so a film travels through the rainbow"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (0.45 s): sweep = a band of spectrum traces races across (default), rise = the same upward, iris = a chip-shaped window opens, cut"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "Edge traces: covers (splash, title) and the end card have them, content screens do not; true adds them, false removes them"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Words in the headline drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo on this scene"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress trace"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides the event tag, logo, label and progress trace"
+    },
+    "number": {
+     "type": "string",
+     "maxLength": 4,
+     "description": "e.g. \"01\" (default: scene position)"
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Chapter title, up to 2 lines"
+    },
+    "subtitle": {
+     "type": "string",
+     "maxLength": 120,
+     "description": "One or two lines"
+    },
+    "banner": {
+     "type": "boolean",
+     "description": "false hides the Agency banner on this scene"
+    }
+   },
+   "required": [
+    "type",
+    "title"
+   ]
+  },
+  "statement": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "One big kinetic idea: the headline's words rise as they are spoken, highlight words take the accent, an accent bar grows beside it, a smaller support line follows. Use ground \"spectrum\" for a punchy full-colour moment.",
+   "properties": {
+    "type": {
+     "const": "statement"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1200,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 120,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 28,
+     "description": "Small silkscreen tag top-left, like a PCB reference designator (e.g. \"U3 \u00b7 Data\")"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "board = white circuit board, paper = soft grey, night/navy = dark, spectrum = full-bleed gradient in the accent. agency-dark swaps board\u2192night, paper\u2192navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "The scene accent; default = the scene's place along the spectrum, so a film travels through the rainbow"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (0.45 s): sweep = a band of spectrum traces races across (default), rise = the same upward, iris = a chip-shaped window opens, cut"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "Edge traces: covers (splash, title) and the end card have them, content screens do not; true adds them, false removes them"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Words in the headline drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo on this scene"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress trace"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides the event tag, logo, label and progress trace"
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 48,
+     "description": "Mono line above"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 120,
+     "description": "Up to 4 lines"
+    },
+    "support": {
+     "type": "string",
+     "maxLength": 180,
+     "description": "Smaller line under the headline"
+    },
+    "banner": {
+     "type": "boolean",
+     "description": "false hides the Agency banner on this scene"
+    }
+   },
+   "required": [
+    "type",
+    "headline"
+   ]
+  },
+  "end": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "The closing card: a centred headline, up to 3 short lines, a call-to-action pill, a URL, the host line and a large Alberta logo; the edge traces retract as it closes.",
+   "properties": {
+    "type": {
+     "const": "end"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1200,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 120,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 28,
+     "description": "Small silkscreen tag top-left, like a PCB reference designator (e.g. \"U3 \u00b7 Data\")"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "board = white circuit board, paper = soft grey, night/navy = dark, spectrum = full-bleed gradient in the accent. agency-dark swaps board\u2192night, paper\u2192navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "The scene accent; default = the scene's place along the spectrum, so a film travels through the rainbow"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (0.45 s): sweep = a band of spectrum traces races across (default), rise = the same upward, iris = a chip-shaped window opens, cut"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "Edge traces: covers (splash, title) and the end card have them, content screens do not; true adds them, false removes them"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Words in the headline drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo on this scene"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress trace"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides the event tag, logo, label and progress trace"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "e.g. \"Thank you\""
+    },
+    "lines": {
+     "type": "array",
+     "maxItems": 3,
+     "items": {
+      "type": "string",
+      "maxLength": 70
+     }
+    },
+    "cta": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Call to action, in a pill"
+    },
+    "url": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Shown in mono"
+    },
+    "host": {
+     "type": "string",
+     "maxLength": 80,
+     "description": "Default kit_options.host"
+    },
+    "host_label": {
+     "type": "string",
+     "maxLength": 24,
+     "description": "Default \"Hosted by\""
+    },
+    "banner": {
+     "type": "boolean",
+     "description": "false hides the Agency banner on this scene"
+    }
+   },
+   "required": [
+    "type",
+    "headline"
+   ]
+  },
+  "punch": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "A beat-cut title card for sizzles: big words slam in from alternating sides, each landing on a music beat (every 0.42 s without music), over colour blocks that wipe in behind them; spectrum bands race across on every bar. Usually silent: give it a duration of 2-3.5 s and \"transition\": \"cut\" so it cuts on the beat. Grounds night (default), navy, spectrum or board. Nothing scales.",
+   "properties": {
+    "type": {
+     "const": "punch"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1200,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 120,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 28,
+     "description": "Small silkscreen tag top-left, like a PCB reference designator (e.g. \"U3 \u00b7 Data\")"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "board = white circuit board, paper = soft grey, night/navy = dark, spectrum = full-bleed gradient in the accent. agency-dark swaps board\u2192night, paper\u2192navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "The scene accent; default = the scene's place along the spectrum, so a film travels through the rainbow"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (0.45 s): sweep = a band of spectrum traces races across (default), rise = the same upward, iris = a chip-shaped window opens, cut"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "Edge traces: covers (splash, title) and the end card have them, content screens do not; true adds them, false removes them"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Words in the headline drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo on this scene"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress trace"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides the event tag, logo, label and progress trace"
+    },
+    "banner": {
+     "type": "boolean",
+     "description": "false hides the Agency banner on this scene"
+    },
+    "lines": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 4,
+     "items": {
+      "type": "string",
+      "maxLength": 24
+     },
+     "description": "1-4 short lines (a word or two each), e.g. [\"Day 3.\", \"Full speed\", \"ahead.\"]; each slams in from the side on the next music beat"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 24,
+     "description": "One line, when lines is not given"
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Mono line above, e.g. \"December 9 \u00b7 Platform Calgary\""
+    },
+    "align": {
+     "enum": [
+      "left",
+      "centre",
+      "center"
+     ],
+     "description": "Default left"
+    }
+   }
+  }
+ },
+ "$common": {
+  "type": null,
+  "narration": {
+   "type": "string",
+   "maxLength": 1200,
+   "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+  },
+  "duration": {
+   "type": "number",
+   "minimum": 1,
+   "maximum": 120,
+   "description": "Seconds, for a silent scene"
+  },
+  "hold": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 10,
+   "description": "Extra seconds after the narration"
+  },
+  "id": {
+   "type": "string",
+   "maxLength": 40
+  },
+  "label": {
+   "type": "string",
+   "maxLength": 28,
+   "description": "Small silkscreen tag top-left, like a PCB reference designator (e.g. \"U3 \u00b7 Data\")"
+  },
+  "ground": {
+   "enum": [
+    "board",
+    "paper",
+    "night",
+    "navy",
+    "spectrum"
+   ],
+   "description": "board = white circuit board, paper = soft grey, night/navy = dark, spectrum = full-bleed gradient in the accent. agency-dark swaps board\u2192night, paper\u2192navy"
+  },
+  "accent": {
+   "enum": [
+    "purple",
+    "blue",
+    "lilac",
+    "pink",
+    "rose",
+    "coral",
+    "orange",
+    "yellow",
+    "green",
+    "cyan",
+    "maroon",
+    "navy"
+   ],
+   "description": "The scene accent; default = the scene's place along the spectrum, so a film travels through the rainbow"
+  },
+  "transition": {
+   "enum": [
+    "sweep",
+    "rise",
+    "iris",
+    "cut"
+   ],
+   "description": "How this scene enters (0.45 s): sweep = a band of spectrum traces races across (default), rise = the same upward, iris = a chip-shaped window opens, cut"
+  },
+  "traces": {
+   "type": "boolean",
+   "description": "Edge traces: covers (splash, title) and the end card have them, content screens do not; true adds them, false removes them"
+  },
+  "chapter": {
+   "type": "string",
+   "maxLength": 60,
+   "description": "Starts a chapter of this name in the chapter list"
+  },
+  "highlight": {
+   "type": "array",
+   "maxItems": 6,
+   "items": {
+    "type": "string",
+    "maxLength": 30
+   },
+   "description": "Words in the headline drawn in the accent"
+  },
+  "logo": {
+   "type": "boolean",
+   "description": "false hides the Alberta logo on this scene"
+  },
+  "rail": {
+   "type": "boolean",
+   "description": "false hides the progress trace"
+  },
+  "chrome": {
+   "type": "boolean",
+   "description": "false hides the event tag, logo, label and progress trace"
+  },
+  "banner": {
+   "type": "boolean",
+   "description": "false hides the Agency banner on this scene"
+  }
+ }
+}

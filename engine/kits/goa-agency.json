@@ -1,0 +1,5 @@
+{ "slug": "goa-agency", "title": "Agency 2026 explainer",
+  "description": "The Agency 2026 showcase family (Government of Alberta, hosted by the Ministry of Technology and Innovation): a white circuit-board ground with rainbow traces that draw themselves on, ring solder pads, a microchip, Inter type, fast bus-sweep transitions, a sizzle splash and a broad bench of story, data, timeline and structure screens.",
+  "defaultTheme": "agency-light",
+  "themes": [ { "name": "agency-light", "title": "Agency board", "pitch": "White circuit board with rainbow traces (the invite's look, the default)." },
+              { "name": "agency-dark", "title": "Agency night", "pitch": "The same script on a night-navy board with glowing traces." } ] }

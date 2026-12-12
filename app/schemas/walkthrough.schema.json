@@ -1,0 +1,775 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://motion-video/schemas/walkthrough.schema.json",
+  "title": "Walkthrough video spec",
+  "description": "One JSON document describes a narrated, animated slide video (2-25 minutes): walkthroughs of a product or process, explainers, briefings and stories. Each scene is narrated separately with ElevenLabs eleven_v4; the scene lasts as long as its narration (plus lead/tail), and every reveal, callout, zoom and stat fires on a `cue` phrase that appears in that scene's narration. Nothing is invented: every number, name and screen must come from the person asking.",
+  "type": "object",
+  "required": [
+    "type",
+    "title",
+    "scenes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "enum": [
+        "walkthrough",
+        "explainer",
+        "briefing",
+        "story"
+      ],
+      "description": "walkthrough: step-by-step use of a product or process, screenshots with callouts. explainer: how or why something works, diagrams and illustrations. briefing: status, decisions and numbers for leaders. story: a narrative with pictures."
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 90
+    },
+    "subtitle": {
+      "type": "string",
+      "maxLength": 140
+    },
+    "audience": {
+      "type": "string",
+      "description": "Who it is for (shapes nothing on screen; kept for review)."
+    },
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": ["elevenlabs", "google-ca", "google"],
+          "description": "Who voices the narration. elevenlabs (default for Unclassified, outside Canada); google-ca (Google Cloud Text-to-Speech in Montréal, in Canada: the default for Protected A and Protected B); google (Google global endpoint, cross-border, allowed up to Protected B)."
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Google TTS model for google-ca / google (default gemini-3.1-flash-tts-preview, falling back to gemini-2.5-flash-tts). Ignored for elevenlabs (always eleven_v4)."
+        },
+        "name": {
+          "type": "string",
+          "description": "Voice name or id (see GET /api/v1/voices). ElevenLabs: name or id, engine always eleven_v4. Google: Charon, Kore, Puck, Aoede, Iapetus, Sulafat, Achird, Zephyr, Orus, Leda, Gacrux or Sadaltager (an ElevenLabs name is mapped: female to Kore, male to Charon).",
+          "default": "Matilda"
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1.15,
+          "default": 1.0
+        },
+        "style": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.8,
+          "default": 0.2
+        }
+      }
+    },
+    "theme": {
+      "enum": [
+        "civic",
+        "slate",
+        "paper",
+        "midnight",
+        "signal"
+      ],
+      "default": "civic",
+      "description": "civic: light, calm, institutional. slate: light grey, product-like. paper: warm editorial. midnight: dark, high contrast. signal: dark with a bright accent."
+    },
+    "accent": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$",
+      "description": "Optional accent colour override."
+    },
+    "captions": {
+      "type": "boolean",
+      "default": true,
+      "description": "Burn word-highlighted captions into the lower band."
+    },
+    "progress": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show chapter name and a thin progress bar at the foot of every scene."
+    },
+    "footer": {
+      "type": "string",
+      "maxLength": 80,
+      "description": "Small persistent footer, e.g. 'Draft for review' or 'Example data'."
+    },
+    "classification": {
+      "type": "string",
+      "default": "Unclassified",
+      "description": "Security classification, drawn on every frame and recorded with the job. Unclassified unless the requester specifies otherwise (e.g. \"Protected A\"). Protected B or higher stops the build unless external_processing_ok is true (narration is voiced outside Canada)."
+    },
+    "marking": {
+      "type": "boolean",
+      "default": true,
+      "description": "Draw the classification marking on screen."
+    },
+    "external_processing_ok": {
+      "type": "boolean",
+      "description": "The content owner approved external processing (ElevenLabs narration) for a Protected B or higher spec."
+    },
+    "style_check": {
+      "enum": [
+        "warn",
+        "strict",
+        "off"
+      ],
+      "default": "warn",
+      "description": "Writing checks on narration and on-screen text: ASD-STE100 Simplified Technical English (sentences of 25 words or fewer, instructions of 20 or fewer, active voice, approved simple words, no dashes or semicolon splices) and plain spoken-narration rules (no fragments, softeners, hype or rhetorical questions; numbers as words; acronyms spelled out once). warn (default) reports; strict refuses to build while an error remains; off skips. POST /api/v1/walkthrough/check runs them without building."
+    },
+    "music": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "asset": {
+          "type": "string"
+        },
+        "volume_db": {
+          "type": "number",
+          "default": -24
+        }
+      },
+      "description": "Optional music bed, looped and ducked under the voice."
+    },
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fps": {
+          "enum": [
+            24,
+            30,
+            60
+          ],
+          "default": 30
+        }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "description": "Images used by scenes, keyed by an id you choose. Exactly one source per asset.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "https image (png, jpg, webp, svg)."
+          },
+          "data": {
+            "type": "string",
+            "description": "data:image/...;base64,... inline image."
+          },
+          "upload": {
+            "type": "string",
+            "description": "Name of a file sent with the job: in images[] ({name, base64} or {name, url}) on the JSON API and MCP, or as the multipart field `asset:<name>`."
+          },
+          "generate": {
+            "type": "string",
+            "description": "Prompt for an AI illustration (gpt-image via Ent Tools, processed in the US). Shown with an 'AI-generated illustration' label. Never use for screenshots, people who exist, logos or data."
+          },
+          "video": {
+            "description": "A screen recording or clip shown inside the image frame (camera moves and callouts work on it). A file name attached with the job, or an object.",
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "upload": {
+                    "type": "string",
+                    "description": "file attached with the job (mp4, webm, mov)"
+                  },
+                  "url": {
+                    "type": "string",
+                    "format": "uri",
+                    "description": "https URL of the clip"
+                  },
+                  "from": {
+                    "type": "number",
+                    "description": "start second in the clip"
+                  },
+                  "to": {
+                    "type": "number",
+                    "description": "end second in the clip"
+                  },
+                  "fps": {
+                    "type": "integer",
+                    "minimum": 5,
+                    "maximum": 30,
+                    "default": 15
+                  },
+                  "playback": {
+                    "enum": [
+                      "once",
+                      "loop",
+                      "fit"
+                    ],
+                    "default": "once",
+                    "description": "once: play then hold the last frame; loop; fit: stretch the clip to the scene's length"
+                  },
+                  "speed": {
+                    "type": "number",
+                    "default": 1
+                  },
+                  "start": {
+                    "type": "number",
+                    "default": 0,
+                    "description": "seconds into the scene before the clip starts"
+                  }
+                }
+              }
+            ]
+          },
+          "screenshot": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "width": {
+                "type": "integer",
+                "default": 1600
+              },
+              "height": {
+                "type": "integer",
+                "default": 1000
+              },
+              "selectors": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "name → CSS selector; their boxes become named regions usable in `focus[].target`."
+              }
+            }
+          },
+          "kind": {
+            "enum": [
+              "screenshot",
+              "photo",
+              "illustration",
+              "diagram",
+              "logo",
+              "chart",
+              "vector"
+            ],
+            "default": "screenshot"
+          },
+          "alt": {
+            "type": "string",
+            "description": "What the image shows (accessibility and review)."
+          },
+          "credit": {
+            "type": "string",
+            "description": "Source or credit line shown small on screen."
+          },
+          "vector": {
+            "type": "string",
+            "description": "Built-in vector graphic: 'spot:<name>' (composed spot illustration) or 'icon:<name>' (any Lucide icon). Tinted to the theme. Browse with GET /api/v1/vectors?q=..."
+          }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 400,
+      "items": {
+        "$ref": "#/$defs/scene"
+      }
+    }
+  },
+  "$defs": {
+    "cue": {
+      "type": "string",
+      "description": "A phrase (2-6 words) copied exactly from this scene's narration; the element appears when it is spoken. Omit to stagger evenly."
+    },
+    "region": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "[x, y, width, height] as fractions of the image (0-1)."
+    },
+    "scene": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "title",
+            "chapter",
+            "bullets",
+            "image",
+            "split",
+            "stats",
+            "chart",
+            "quote",
+            "steps",
+            "compare",
+            "diagram",
+            "code",
+            "cta"
+          ]
+        },
+        "narration": {
+          "type": "string",
+          "maxLength": 1800,
+          "description": "What the voice says during this scene. Plain spoken language, numbers in words. The scene's duration follows it."
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 60,
+          "description": "Seconds, only for scenes without narration."
+        },
+        "hold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Extra seconds after the narration ends."
+        },
+        "transition": {
+          "enum": [
+            "cut",
+            "fade",
+            "slide",
+            "wipe",
+            "zoom"
+          ],
+          "default": "fade",
+          "description": "How this scene enters."
+        },
+        "chapter": {
+          "type": "string",
+          "description": "Chapter this scene belongs to (chapter scenes set it automatically)."
+        },
+        "kicker": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 110
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "bullets": {
+          "type": "array",
+          "maxItems": 7,
+          "items": {
+            "type": "object",
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "cue": {
+                "$ref": "#/$defs/cue"
+              },
+              "sub": {
+                "type": "string",
+                "maxLength": 140
+              },
+              "mark": {
+                "enum": [
+                  "",
+                  "check",
+                  "warn",
+                  "open"
+                ]
+              },
+              "icon": {
+                "type": "string",
+                "description": "Built-in icon name (Lucide), e.g. 'shield-check'. Browse with GET /api/v1/vectors?q=..."
+              }
+            }
+          }
+        },
+        "image": {
+          "type": "string",
+          "description": "Asset id."
+        },
+        "image_side": {
+          "enum": [
+            "left",
+            "right"
+          ],
+          "default": "right",
+          "description": "split scenes: where the image goes."
+        },
+        "motion": {
+          "enum": [
+            "none",
+            "kenburns",
+            "focus"
+          ],
+          "default": "focus",
+          "description": "image scenes: focus = zoom to each focus region on its cue; kenburns = slow drift; none = still."
+        },
+        "focus": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "cue": {
+                "$ref": "#/$defs/cue"
+              },
+              "region": {
+                "$ref": "#/$defs/region"
+              },
+              "target": {
+                "type": "string",
+                "description": "Named region from the asset's screenshot selectors (instead of region)."
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 70
+              },
+              "style": {
+                "enum": [
+                  "box",
+                  "spotlight",
+                  "badge",
+                  "arrow",
+                  "blur"
+                ],
+                "default": "box"
+              },
+              "zoom": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 3,
+                "default": 1.6
+              },
+              "target_index": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "the n-th match of target (1 = first)"
+              },
+              "near": {
+                "type": "string",
+                "description": "prefer the target match closest to this other on-screen text"
+              },
+              "pad": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 80,
+                "description": "padding in source pixels around a target match"
+              },
+              "region_px": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 4,
+                "maxItems": 4,
+                "description": "[x, y, w, h] in source-image pixels (e.g. from a capture runner's getBoundingClientRect)"
+              },
+              "capture_scale": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "deviceScaleFactor the screenshot was taken at, when region_px is in CSS pixels"
+              }
+            }
+          }
+        },
+        "stats": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "value",
+              "label"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "value": {
+                "type": "string",
+                "maxLength": 14
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "cue": {
+                "$ref": "#/$defs/cue"
+              },
+              "delta": {
+                "type": "string",
+                "maxLength": 20
+              },
+              "icon": {
+                "type": "string",
+                "description": "Built-in icon name (Lucide), e.g. 'shield-check'. Browse with GET /api/v1/vectors?q=..."
+              }
+            }
+          }
+        },
+        "chart": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "rows"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "bar",
+                "line",
+                "hbar"
+              ]
+            },
+            "unit": {
+              "type": "string"
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "maxItems": 16
+            },
+            "highlight": {
+              "type": "string",
+              "description": "Row label to emphasise."
+            },
+            "cue": {
+              "$ref": "#/$defs/cue"
+            },
+            "source": {
+              "type": "string"
+            }
+          }
+        },
+        "quote": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "type": "string",
+              "maxLength": 280
+            },
+            "by": {
+              "type": "string",
+              "maxLength": 80
+            }
+          }
+        },
+        "steps": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "required": [
+              "title"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "title": {
+                "type": "string",
+                "maxLength": 50
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "cue": {
+                "$ref": "#/$defs/cue"
+              },
+              "icon": {
+                "type": "string",
+                "description": "Built-in icon name (Lucide), e.g. 'shield-check'. Browse with GET /api/v1/vectors?q=..."
+              }
+            }
+          }
+        },
+        "compare": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "left": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "right": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "cue": {
+              "$ref": "#/$defs/cue"
+            }
+          }
+        },
+        "diagram": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "layout": {
+              "enum": [
+                "flow",
+                "cycle",
+                "hub"
+              ],
+              "default": "flow"
+            },
+            "nodes": {
+              "type": "array",
+              "maxItems": 8,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "label"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string",
+                    "maxLength": 36
+                  },
+                  "sub": {
+                    "type": "string",
+                    "maxLength": 50
+                  },
+                  "cue": {
+                    "$ref": "#/$defs/cue"
+                  },
+                  "icon": {
+                    "type": "string",
+                    "description": "Built-in icon name (Lucide), e.g. 'shield-check'. Browse with GET /api/v1/vectors?q=..."
+                  }
+                }
+              }
+            },
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 2,
+                "maxItems": 3
+              }
+            }
+          }
+        },
+        "code": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "lang": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 1600
+            },
+            "highlight": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "cta": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "detail": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "link": {
+              "type": "string",
+              "maxLength": 120
+            }
+          }
+        },
+        "icon": {
+          "type": "string",
+          "description": "Built-in icon name (Lucide), e.g. 'shield-check'. Browse with GET /api/v1/vectors?q=..."
+        }
+      }
+    }
+  }
+}

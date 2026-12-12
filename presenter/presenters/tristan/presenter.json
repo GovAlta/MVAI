@@ -1,0 +1,75 @@
+{
+ "status": "ready",
+ "display_name": "Tristan",
+ "plate": "AI-generated instructor",
+ "side": "right",
+ "voice": {
+  "provider": "elevenlabs",
+  "voice_id": "zs057lc0shdaAFXkm2Fm",
+  "model": "eleven_v4",
+  "speed": 0.92
+ },
+ "starter": "starters/a_lit.png",
+ "other_starters": [
+  "starters/b_neutral.png",
+  "starters/a_neutral.png"
+ ],
+ "refs": [
+  "refs/tristan_1.jpg",
+  "refs/tristan_2.jpg",
+  "refs/tristan_3.jpg",
+  "refs/tristan_4.jpg",
+  "refs/tristan_5.jpg",
+  "refs/tristan_6.jpg"
+ ],
+ "look": "short dark hair greying at the temples, grey button-up shirt, seated on the right, plain light-grey wall",
+ "framing": {
+  "face_x": 0.735,
+  "face_y": 0.37,
+  "face_h": 0.245
+ },
+ "wall_bgr": [
+  172.2,
+  168.3,
+  162.8
+ ],
+ "wall_sample_x": [
+  920,
+  1060
+ ],
+ "video_model": "minimax/h3/reference-to-video",
+ "prompt": "@Image1 is the first frame and the only reference: animate exactly this image. Same man, same framing and size, seated, same plain flat light-grey studio wall filling the frame behind him. Medium shot from the waist up for the whole clip: never a close-up, no zoom in, no zoom out. The background never changes: no room, no lamps, no doorway, no furniture. He stays seated in the same place and never leaves the frame. @Audio1 is his voice. Use this exact audio unchanged as the soundtrack; do not re-voice, rewrite or re-time it. He says exactly: \"{text}\" He speaks it to the camera with precise, natural lip-sync on every syllable, warm and engaged. Natural blinking, small head movements, small natural hand gestures close to his body. Bright, soft, even studio lighting: a large soft key light from the front and a strong soft fill light, the whole face evenly lit with no shadowed side, bright catchlights in the eyes, the same exposure for the whole clip. Photorealistic, real skin texture. Static locked-off camera on a tripod. No cuts, no music, no subtitles, no text.",
+ "face_luma": 125,
+ "wall_note": "2026-11-16, the owner: match Tristan's light to Verity's so they can share the screen. Was [190, 188, 187]; on the duo test's clips his face measured 143-144 against Verity's 123 (36 approved clips); with Verity's wall tone it measures 127-129 and both walls are the same colour.",
+ "pronoun": "his",
+ "looks": {
+  "2": {
+   "starter": "starters/level2.png",
+   "look": "short dark hair greying at the temples, light-blue oxford shirt, seated facing the camera turned a little to the left of the picture, right forearm on his thigh, left hand on his knee, looking into the lens, plain light-grey wall",
+   "face_luma": 128,
+   "gesture_starters": [
+    "starters/level2_gesture_a.png",
+    "starters/level2_gesture_b.png"
+   ]
+  },
+  "3": {
+   "starter": "starters/level3.png",
+   "look": "short dark hair greying at the temples, black button-up shirt, seated square to the camera, forearms on his thighs, hands together, looking into the lens, plain light-grey wall",
+   "face_luma": 125,
+   "gesture_starters": [
+    "starters/level3_gesture_a.png",
+    "starters/level3_gesture_b.png"
+   ]
+  },
+  "4": {
+   "starter": "starters/level4.png",
+   "look": "short dark hair greying at the temples, sage-green shirt, seated facing the camera turned a little to the right of the picture, left forearm across his thigh, right hand on his knee, looking into the lens, plain light-grey wall",
+   "face_luma": 125,
+   "gesture_starters": [
+    "starters/level4_gesture_a.png",
+    "starters/level4_gesture_b.png"
+   ]
+  }
+ },
+ "looks_note": "2026-11-24, the owner: one look per Academy level (spec \"level\"), the same person throughout. Made from the Level 1 starter with Gemini 3 Pro Image (Ent Tools), only hair and clothes changed (Verity) or the shirt colour and a pose facing the camera (Tristan; levels 3 and 4 made from level 2, shirt colour only). face_luma: the lighting gate's measure on each starter, scaled by this presenter's level-1 profile value over its level-1 starter (never below level 1). Tristan's level 2-4 starters were lifted 9.5% on the person only (MediaPipe segmenter mask) to his level-1 face-to-wall brightness (131 on the gate's measure), so his reference stays 125. gesture_starters: the same look with his hands mid-gesture (both hands open at chest height; one open hand raised close to his chest), hands kept right of 50% of the frame so the panel mask never cuts them; not used by the pipeline yet (every piece starts from the look's starter)"
+}

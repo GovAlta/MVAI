@@ -1,0 +1,345 @@
+{
+  "type": "explainer",
+  "title": "How an AI agent completes a task",
+  "subtitle": "Plan, use tools, check, hand back",
+  "audience": "Anyone new to AI agents; no technical background needed",
+  "voice": {
+    "name": "Matilda",
+    "speed": 1.0,
+    "style": 0.25
+  },
+  "theme": "midnight",
+  "captions": true,
+  "progress": true,
+  "footer": "Example data — fictional organisation",
+  "assets": {
+    "hero": {
+      "generate": "Editorial illustration, flat vector with soft grain texture, deep navy background with electric blue and violet accents. A friendly abstract helper shape made of simple geometric forms sits at a large desk, working through a neat row of floating cards: a checklist, a magnifying glass, a small bar chart and a folded letter. Thin glowing lines connect the cards in sequence from left to right. Calm, optimistic, uncluttered, generous negative space on the left for a title. No text, no letters, no logos, no real people, no faces, no screens with readable content.",
+      "kind": "illustration",
+      "alt": "Abstract helper working through a row of task cards connected by glowing lines"
+    },
+    "agent-tools": {
+      "upload": "agent-tools.png",
+      "kind": "diagram",
+      "alt": "Diagram: an agent in the centre connected to four tools (search, spreadsheet, files, draft message) inside a dashed boundary labelled 'Only the tools you allow'"
+    },
+    "checkpoints": {
+      "upload": "checkpoints.png",
+      "kind": "diagram",
+      "alt": "Diagram: a task timeline with three human checkpoints: approve the plan, confirm big actions, review the result"
+    },
+    "handoff": {
+      "generate": "Editorial illustration, flat vector with soft grain texture, deep navy background with warm amber and soft violet accents. A person seen from behind, drawn as a simple stylised silhouette with no facial features, sits at a desk and reads a short tidy report on paper. Beside the report lie three small sticky notes and a tiny checklist with every box ticked. A subtle glowing trail leads from the edge of the frame to the report, suggesting it was just delivered. Quiet, focused, trustworthy mood. No text, no letters, no logos, no brand marks, no screens.",
+      "kind": "illustration",
+      "alt": "A person at a desk reviewing a short report with a fully ticked checklist beside it"
+    }
+  },
+  "scenes": [
+    {
+      "id": "title",
+      "type": "title",
+      "title": "How an AI agent completes a task",
+      "subtitle": "Plan, use tools, check, hand back",
+      "narration": "You give an AI agent a goal, and it works out the steps. This short explainer shows what happens between your request and the finished result."
+    },
+    {
+      "id": "hero",
+      "type": "image",
+      "image": "hero",
+      "motion": "kenburns",
+      "title": "One task, many small steps",
+      "narration": "Imagine you run support at Brightwater Outfitters, a small outdoor shop. You ask an agent to summarise last month's customer tickets. It has to find them, read them, count them and write a short report."
+    },
+    {
+      "id": "compare",
+      "type": "compare",
+      "title": "Chatbot or agent?",
+      "narration": "A chatbot answers one message at a time. An agent takes a goal and keeps going until the goal is met. Along the way it uses tools and checks its own work.",
+      "compare": {
+        "left": {
+          "title": "Chatbot",
+          "items": [
+            "Answers one message",
+            "Uses what it already knows",
+            "You do the next step"
+          ]
+        },
+        "right": {
+          "title": "Agent",
+          "items": [
+            "Works toward a goal",
+            "Uses tools to find and change things",
+            "Checks its work before it stops"
+          ]
+        },
+        "cue": "An agent takes a goal"
+      }
+    },
+    {
+      "id": "ch-moves",
+      "type": "chapter",
+      "title": "The four moves",
+      "kicker": "How it works",
+      "narration": "Most agents repeat the same four moves. Each move is simple on its own."
+    },
+    {
+      "id": "flow",
+      "type": "diagram",
+      "title": "From goal to result",
+      "narration": "First, the agent makes a plan. Next, it uses tools to do each step. Then it checks the result against the goal. Finally, it hands the work back to you.",
+      "diagram": {
+        "layout": "flow",
+        "nodes": [
+          {
+            "id": "plan",
+            "label": "Plan",
+            "sub": "Break the goal into steps",
+            "cue": "makes a plan"
+          },
+          {
+            "id": "tools",
+            "label": "Use tools",
+            "sub": "Search, count, read, draft",
+            "cue": "uses tools"
+          },
+          {
+            "id": "check",
+            "label": "Check",
+            "sub": "Compare with the goal",
+            "cue": "checks the result"
+          },
+          {
+            "id": "hand",
+            "label": "Hand back",
+            "sub": "Result plus evidence",
+            "cue": "hands the work back"
+          }
+        ],
+        "edges": [
+          [
+            "plan",
+            "tools"
+          ],
+          [
+            "tools",
+            "check"
+          ],
+          [
+            "check",
+            "hand"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "plan",
+      "type": "bullets",
+      "title": "Move one: plan",
+      "kicker": "Example: the ticket summary",
+      "narration": "For the ticket summary, the plan has three steps. Collect last month's tickets. Group them by topic. Write a one-page summary with the top issues.",
+      "bullets": [
+        {
+          "text": "Collect last month's tickets",
+          "cue": "Collect last month's tickets"
+        },
+        {
+          "text": "Group them by topic",
+          "sub": "Shipping, returns, sizing, other",
+          "cue": "Group them by topic"
+        },
+        {
+          "text": "Write a one-page summary",
+          "sub": "Top issues first, with counts",
+          "cue": "Write a one-page summary"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "type": "image",
+      "image": "agent-tools",
+      "motion": "focus",
+      "title": "Move two: use tools",
+      "narration": "Tools let the agent reach beyond its own knowledge. It searches for the tickets and uses a spreadsheet to count them. It can only use the tools you allow.",
+      "focus": [
+        {
+          "cue": "searches for the tickets",
+          "region": [
+            0.2075,
+            0.162,
+            0.2162,
+            0.2303
+          ],
+          "style": "box",
+          "zoom": 1.7
+        },
+        {
+          "cue": "uses a spreadsheet",
+          "region": [
+            0.5763,
+            0.162,
+            0.2162,
+            0.2303
+          ],
+          "style": "box",
+          "zoom": 1.7
+        },
+        {
+          "cue": "the tools you allow",
+          "region": [
+            0.6325,
+            0.887,
+            0.1969,
+            0.058
+          ],
+          "style": "spotlight",
+          "label": "Permissions set the limits",
+          "zoom": 1.8
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "type": "diagram",
+      "title": "Move three: check",
+      "narration": "After each step, the agent looks at what happened. If a count looks wrong, it tries again. This loop of act, observe and adjust is what makes an agent useful.",
+      "diagram": {
+        "layout": "cycle",
+        "nodes": [
+          {
+            "id": "act",
+            "label": "Act",
+            "sub": "Run one step",
+            "cue": "After each step"
+          },
+          {
+            "id": "observe",
+            "label": "Observe",
+            "sub": "Read what happened",
+            "cue": "looks at what happened"
+          },
+          {
+            "id": "adjust",
+            "label": "Adjust",
+            "sub": "Fix or try again",
+            "cue": "it tries again"
+          }
+        ],
+        "edges": [
+          [
+            "act",
+            "observe"
+          ],
+          [
+            "observe",
+            "adjust"
+          ],
+          [
+            "adjust",
+            "act"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "control",
+      "type": "image",
+      "image": "checkpoints",
+      "motion": "focus",
+      "title": "People stay in control",
+      "narration": "A well-designed agent stops at a few key moments. You approve the plan before work starts. It waits for a yes before it sends anything. And you review the result at the end.",
+      "focus": [
+        {
+          "cue": "You approve the plan",
+          "region": [
+            0.1512,
+            0.414,
+            0.1725,
+            0.2553
+          ],
+          "style": "spotlight",
+          "zoom": 1.7
+        },
+        {
+          "cue": "waits for a yes",
+          "region": [
+            0.4763,
+            0.414,
+            0.1725,
+            0.2553
+          ],
+          "style": "spotlight",
+          "zoom": 1.7
+        },
+        {
+          "cue": "you review the result",
+          "region": [
+            0.8013,
+            0.414,
+            0.1725,
+            0.2296
+          ],
+          "style": "badge",
+          "label": "A person decides it is done",
+          "zoom": 1.7
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "type": "image",
+      "image": "handoff",
+      "motion": "kenburns",
+      "title": "Move four: hand back",
+      "narration": "The agent hands back the summary with its evidence. It shows which tickets it read and how it counted them. That way, you can trust the result or spot a mistake quickly."
+    },
+    {
+      "id": "quote",
+      "type": "quote",
+      "narration": "A simple rule sums it up. Give the agent a clear goal, the right tools, and a way to check its work.",
+      "quote": {
+        "text": "Give an agent a clear goal, the right tools, and a way to check its work.",
+        "by": "A common rule of thumb in agent design"
+      }
+    },
+    {
+      "id": "brief",
+      "type": "steps",
+      "title": "How to brief an agent",
+      "narration": "When you hand a task to an agent, cover four things. State the goal in one sentence. Describe what done looks like, and name any limits, like a budget or a deadline. Ask it to show its evidence.",
+      "steps": [
+        {
+          "title": "State the goal",
+          "text": "One sentence: what you want and why.",
+          "cue": "State the goal"
+        },
+        {
+          "title": "Describe done",
+          "text": "Length, format and who will read it.",
+          "cue": "Describe what done looks like"
+        },
+        {
+          "title": "Name the limits",
+          "text": "Budget, deadline, tools it may use.",
+          "cue": "name any limits"
+        },
+        {
+          "title": "Ask for evidence",
+          "text": "Sources, counts and steps taken.",
+          "cue": "show its evidence"
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "title": "Plan, use tools, check, hand back",
+      "narration": "That is how an agent completes a task. Try it with a small, low-risk job first, and review every result.",
+      "cta": {
+        "text": "Start small and review every result",
+        "detail": "Pick a low-risk task, brief it in four parts, and check the evidence."
+      },
+      "hold": 2
+    }
+  ]
+}

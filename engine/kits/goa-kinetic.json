@@ -1,0 +1,5 @@
+{ "slug": "goa-kinetic", "title": "GoA kinetic explainer",
+  "description": "Government of Alberta kinetic explainer family (product explainers, policy explainers, story briefings): navy/sky grounds that wipe in, Archivo type, drawn-on diagrams, the Alberta signature and a progress rail.",
+  "defaultTheme": "goa-dark",
+  "themes": [ { "name": "goa-dark", "title": "GoA dark", "pitch": "Navy-led grounds (the default)." },
+              { "name": "goa-light", "title": "GoA light", "pitch": "The same script inverted onto light grounds." } ] }

@@ -1,0 +1,26 @@
+// e2e.mjs <song> <shots-dir> [base=http://127.0.0.1:8090] [style=riot] — drives the UI end to end and screenshots each phase.
+import { chromium } from 'playwright';
+const [song, dir, base = 'http://127.0.0.1:8090', style = 'riot'] = process.argv.slice(2);
+const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1440, height: 1000 } });
+const errs = []; p.on('pageerror', (e) => errs.push(String(e))); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+await p.goto(base); await p.waitForTimeout(800); await p.screenshot({ path: `${dir}/1-start.png` });
+await p.setInputFiles('#file', song); await p.click('#loadExample'); await p.waitForTimeout(1500);
+await p.screenshot({ path: `${dir}/2-ready-to-go.png` });
+await p.click('#startBtn');
+await p.waitForSelector('#work:not([hidden])', { timeout: 120000 });
+await p.waitForFunction(() => document.querySelector('[data-s="running"]')?.textContent.includes('Transcribe'), null, { timeout: 180000 }).catch(() => {});
+await p.waitForTimeout(4000); await p.screenshot({ path: `${dir}/3-transcribing.png`, fullPage: true });
+const t0 = Date.now();
+await p.waitForFunction(() => /Analysis complete/.test(document.querySelector('#nowLine').textContent), null, { timeout: 1500000 });
+console.log('analysis done in', ((Date.now() - t0) / 1000).toFixed(0), 's after transcribe started');
+await p.waitForTimeout(1500); await p.screenshot({ path: `${dir}/4-ready.png`, fullPage: true });
+await p.click(`.style[data-n="${style}"]`); await p.click('input[name=q][value=preview]', { force: true });
+await p.screenshot({ path: `${dir}/5-picked.png` });
+await p.click('#renderBtn');
+await p.waitForFunction(() => document.querySelector('.rcard .live'), null, { timeout: 120000 });
+await p.waitForTimeout(12000); await p.locator('#rendersPanel').screenshot({ path: `${dir}/6-rendering.png` });
+await p.waitForSelector('.rcard video', { timeout: 1800000 });
+await p.waitForTimeout(1500); await p.locator('#rendersPanel').screenshot({ path: `${dir}/7-done.png` });
+await p.screenshot({ path: `${dir}/8-full.png`, fullPage: true });
+console.log('job', await p.evaluate(() => location.hash), 'errors:', errs.length ? errs : 'none');
+await b.close();

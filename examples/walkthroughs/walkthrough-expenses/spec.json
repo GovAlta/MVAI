@@ -1,0 +1,453 @@
+{
+  "type": "walkthrough",
+  "title": "Submitting a travel expense claim in Ledgerline",
+  "subtitle": "From the first receipt to the final payment",
+  "audience": "Staff who travel for work and claim expenses in Ledgerline (fictional finance app)",
+  "voice": {
+    "name": "Matilda",
+    "speed": 1.0,
+    "style": 0.2
+  },
+  "theme": "slate",
+  "captions": true,
+  "progress": true,
+  "footer": "Example data — fictional organisation",
+  "assets": {
+    "dashboard": {
+      "upload": "dashboard.png",
+      "kind": "screenshot",
+      "alt": "Ledgerline Home page with summary cards, recent claims, a reimbursement account card and a New claim button"
+    },
+    "claim-form": {
+      "upload": "claim-form.png",
+      "kind": "screenshot",
+      "alt": "New travel claim form with trip name, purpose, dates, cost centre and a travel policy panel"
+    },
+    "receipt": {
+      "upload": "receipt.png",
+      "kind": "screenshot",
+      "alt": "Receipt tab with an uploaded hotel receipt and fields filled from it; the tax field is flagged for checking"
+    },
+    "mileage": {
+      "upload": "mileage.png",
+      "kind": "screenshot",
+      "alt": "Mileage tab with a route map, from and to fields, a round trip toggle and the mileage total"
+    },
+    "review": {
+      "upload": "review.png",
+      "kind": "screenshot",
+      "alt": "Review and submit page listing four expenses, a policy note, the declaration and the Submit claim button"
+    },
+    "status": {
+      "upload": "status.png",
+      "kind": "screenshot",
+      "alt": "Claim status page with a four-stage tracker, activity log and notification settings"
+    }
+  },
+  "scenes": [
+    {
+      "id": "title",
+      "type": "title",
+      "title": "Submitting a travel expense claim in Ledgerline",
+      "subtitle": "From the first receipt to the final payment",
+      "narration": "This walkthrough shows how to submit a travel expense claim in Ledgerline. We follow one sample trip, from the first receipt to the final payment. Once your receipts are ready, it takes about five minutes."
+    },
+    {
+      "id": "ch-start",
+      "type": "chapter",
+      "title": "Start a claim",
+      "kicker": "Part one",
+      "narration": "First, start a new claim and describe the trip. You only need your travel dates and a cost centre."
+    },
+    {
+      "id": "home",
+      "type": "image",
+      "image": "dashboard",
+      "motion": "focus",
+      "title": "Your Home page",
+      "narration": "Every claim begins on your Home page. The summary cards show what is in progress and what you are owed. Your bank details appear here too, so keep this screen private. When you are ready, select New claim.",
+      "focus": [
+        {
+          "cue": "what is in progress",
+          "region": [
+            0.1725,
+            0.19,
+            0.2683,
+            0.144
+          ],
+          "style": "box",
+          "label": "Claims in progress",
+          "zoom": 1.5
+        },
+        {
+          "cue": "keep this screen private",
+          "region": [
+            0.7481,
+            0.624,
+            0.2087,
+            0.04
+          ],
+          "style": "blur",
+          "label": "Account number hidden",
+          "zoom": 1.6
+        },
+        {
+          "cue": "select New claim",
+          "region": [
+            0.8654,
+            0.116,
+            0.1171,
+            0.066
+          ],
+          "style": "spotlight",
+          "label": "Start here",
+          "zoom": 1.8
+        }
+      ]
+    },
+    {
+      "id": "trip",
+      "type": "image",
+      "image": "claim-form",
+      "motion": "focus",
+      "title": "Describe the trip",
+      "narration": "Give the trip a clear name, so your approver knows what it was for. Then pick the cost centre that pays for the travel. The policy panel lists the limits that apply. When the details are right, select Continue to expenses.",
+      "focus": [
+        {
+          "cue": "Give the trip a clear name",
+          "region": [
+            0.1919,
+            0.197,
+            0.5212,
+            0.085
+          ],
+          "style": "box",
+          "zoom": 1.5
+        },
+        {
+          "cue": "pick the cost centre",
+          "region": [
+            0.1919,
+            0.47,
+            0.2581,
+            0.085
+          ],
+          "style": "box",
+          "label": "Who pays for the trip",
+          "zoom": 1.7
+        },
+        {
+          "cue": "The policy panel",
+          "region": [
+            0.735,
+            0.168,
+            0.2475,
+            0.223
+          ],
+          "style": "badge",
+          "label": "Limits for this trip",
+          "zoom": 1.6
+        },
+        {
+          "cue": "select Continue to expenses",
+          "region": [
+            0.5649,
+            0.696,
+            0.1483,
+            0.058
+          ],
+          "style": "arrow",
+          "zoom": 1.8
+        }
+      ]
+    },
+    {
+      "id": "ch-costs",
+      "type": "chapter",
+      "title": "Add your costs",
+      "kicker": "Part two",
+      "narration": "Next, add each cost from the trip. Receipts and mileage each have their own tab."
+    },
+    {
+      "id": "receipt",
+      "type": "image",
+      "image": "receipt",
+      "motion": "focus",
+      "title": "Upload a receipt",
+      "narration": "Upload a photo of each receipt. Ledgerline reads the merchant, date, amount and category for you. Fields it is unsure about are marked in yellow. Here the tax needs a second look, so compare it with the receipt before you save.",
+      "focus": [
+        {
+          "cue": "Upload a photo",
+          "region": [
+            0.2518,
+            0.2731,
+            0.2014,
+            0.2688
+          ],
+          "style": "box",
+          "zoom": 1.6
+        },
+        {
+          "cue": "reads the merchant, date",
+          "region": [
+            0.5531,
+            0.257,
+            0.4113,
+            0.056
+          ],
+          "style": "badge",
+          "label": "Five fields read for you",
+          "zoom": 1.5
+        },
+        {
+          "cue": "the tax needs a second look",
+          "region": [
+            0.7606,
+            0.406,
+            0.2037,
+            0.107
+          ],
+          "style": "spotlight",
+          "label": "Low confidence",
+          "zoom": 1.9
+        },
+        {
+          "cue": "before you save",
+          "region": [
+            0.8577,
+            0.614,
+            0.1067,
+            0.058
+          ],
+          "style": "arrow",
+          "zoom": 1.7
+        }
+      ]
+    },
+    {
+      "id": "mileage",
+      "type": "image",
+      "image": "mileage",
+      "motion": "focus",
+      "title": "Claim mileage",
+      "narration": "Car travel goes on the Mileage tab. Enter where you started and where you went. Ledgerline measures the route at one hundred and forty-two kilometres each way. Choose Round trip, and the total updates at the company rate.",
+      "focus": [
+        {
+          "cue": "where you started",
+          "region": [
+            0.6656,
+            0.257,
+            0.2988,
+            0.085
+          ],
+          "style": "box",
+          "zoom": 1.6
+        },
+        {
+          "cue": "one hundred and forty-two kilometres",
+          "region": [
+            0.6656,
+            0.431,
+            0.1487,
+            0.085
+          ],
+          "style": "badge",
+          "label": "142 km one way",
+          "zoom": 1.8
+        },
+        {
+          "cue": "Choose Round trip",
+          "region": [
+            0.8156,
+            0.431,
+            0.1487,
+            0.085
+          ],
+          "style": "box",
+          "zoom": 1.9
+        },
+        {
+          "cue": "the total updates",
+          "region": [
+            0.6775,
+            0.589,
+            0.275,
+            0.049
+          ],
+          "style": "spotlight",
+          "label": "284 km × $0.68",
+          "zoom": 1.8
+        }
+      ]
+    },
+    {
+      "id": "receipt-tips",
+      "type": "split",
+      "image": "receipt",
+      "image_side": "left",
+      "title": "Good receipt habits",
+      "narration": "A few habits make receipts easy. Take the photo on the day you get the receipt. Keep the whole slip in the frame, with the total showing. Items over twenty-five dollars always need a receipt.",
+      "bullets": [
+        {
+          "text": "Photograph receipts the same day",
+          "cue": "Take the photo"
+        },
+        {
+          "text": "Keep the whole slip in frame",
+          "sub": "The total and date must be readable",
+          "cue": "Keep the whole slip"
+        },
+        {
+          "text": "Receipts required over $25",
+          "cue": "over twenty-five dollars"
+        }
+      ]
+    },
+    {
+      "id": "ch-submit",
+      "type": "chapter",
+      "title": "Submit and track",
+      "kicker": "Part three",
+      "narration": "Finally, review the claim and send it for approval."
+    },
+    {
+      "id": "review",
+      "type": "image",
+      "image": "review",
+      "motion": "focus",
+      "title": "Review and submit",
+      "narration": "The review page lists every expense and the total to reimburse. Each item is checked against the travel policy. The parking cost has no receipt, so Ledgerline asks for a short note. Then confirm the declaration and select Submit claim.",
+      "focus": [
+        {
+          "cue": "the total to reimburse",
+          "region": [
+            0.6114,
+            0.4715,
+            0.0955,
+            0.0675
+          ],
+          "style": "box",
+          "label": "$446.47",
+          "zoom": 1.8
+        },
+        {
+          "cue": "The parking cost has no receipt",
+          "region": [
+            0.1731,
+            0.4175,
+            0.5337,
+            0.07
+          ],
+          "style": "spotlight",
+          "zoom": 1.6
+        },
+        {
+          "cue": "asks for a short note",
+          "region": [
+            0.1725,
+            0.544,
+            0.535,
+            0.174
+          ],
+          "style": "box",
+          "zoom": 1.5
+        },
+        {
+          "cue": "select Submit claim",
+          "region": [
+            0.71,
+            0.433,
+            0.2725,
+            0.066
+          ],
+          "style": "arrow",
+          "zoom": 1.7
+        }
+      ]
+    },
+    {
+      "id": "stages",
+      "type": "steps",
+      "title": "What happens after you submit",
+      "narration": "After you submit, the claim moves through four stages. Your manager approves it first. Finance then checks the receipts and codes. When that is done, the payment goes to your account.",
+      "steps": [
+        {
+          "title": "Submitted",
+          "text": "The claim is locked and sent to your approver.",
+          "cue": "After you submit"
+        },
+        {
+          "title": "Manager approval",
+          "text": "Your manager approves it or sends it back with a comment.",
+          "cue": "Your manager approves"
+        },
+        {
+          "title": "Finance review",
+          "text": "Finance checks receipts, codes and policy flags.",
+          "cue": "Finance then checks"
+        },
+        {
+          "title": "Paid",
+          "text": "Payment goes to your reimbursement account.",
+          "cue": "the payment goes"
+        }
+      ]
+    },
+    {
+      "id": "status",
+      "type": "image",
+      "image": "status",
+      "motion": "focus",
+      "title": "Track your claim",
+      "narration": "You can follow progress on the claim page at any time. The tracker shows which stage the claim has reached. This one is now with Finance for review. Turn on email updates to hear about each change.",
+      "focus": [
+        {
+          "cue": "The tracker shows",
+          "region": [
+            0.1725,
+            0.19,
+            0.81,
+            0.182
+          ],
+          "style": "box",
+          "zoom": 1.3
+        },
+        {
+          "cue": "with Finance for review",
+          "region": [
+            0.5725,
+            0.227,
+            0.2003,
+            0.112
+          ],
+          "style": "spotlight",
+          "label": "Current stage",
+          "zoom": 1.8
+        },
+        {
+          "cue": "Turn on email updates",
+          "region": [
+            0.5944,
+            0.436,
+            0.3725,
+            0.042
+          ],
+          "style": "box",
+          "zoom": 1.8
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "title": "You are ready to claim",
+      "narration": "That is the whole process. Start your next claim from the Home page. Keep your paper receipts until the claim is paid. If anything is unclear, ask your manager before you submit.",
+      "cta": {
+        "text": "Start a claim from Home",
+        "detail": "Keep paper receipts until the claim is paid.",
+        "link": "ledgerline.example/claims/new"
+      },
+      "hold": 2
+    }
+  ]
+}

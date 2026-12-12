@@ -1,0 +1,691 @@
+{
+ "$defs": {
+  "how": {
+   "type": "object",
+   "required": [
+    "type",
+    "steps"
+   ],
+   "properties": {
+    "narration": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string",
+     "description": "Bottom-right scene label (mono 28, caps)."
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ]
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "grid": {
+     "type": "boolean",
+     "description": "true draws the drifting dot grid (off in the explainer)."
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0
+    },
+    "band": {
+     "type": "boolean",
+     "description": "false hides the NARRATION band on this scene."
+    },
+    "type": {
+     "const": "how"
+    },
+    "system": {
+     "type": "string",
+     "description": "Fallback window title."
+    },
+    "steps": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 8,
+     "items": {
+      "type": "object",
+      "required": [
+       "heading",
+       "device"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "type": "string",
+        "maxLength": 14,
+        "description": "Step-rail label (\u226410 characters reads best)."
+       },
+       "heading": {
+        "type": "string",
+        "description": "84 px heading, up to 2 lines."
+       },
+       "caption": {
+        "type": "string"
+       },
+       "cue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "ground": {
+        "enum": [
+         "navy",
+         "sky",
+         "light",
+         "white",
+         "black"
+        ]
+       },
+       "wipe": {
+        "enum": [
+         "left",
+         "right",
+         "top",
+         "bottom"
+        ]
+       },
+       "device": {
+        "enum": [
+         "form",
+         "queue",
+         "document",
+         "list",
+         "meter",
+         "chart",
+         "voice",
+         "search",
+         "timeline",
+         "card"
+        ]
+       },
+       "screen": {
+        "type": "string",
+        "description": "Text in the navy window title bar."
+       },
+       "title": {
+        "type": "string",
+        "description": "Device header (mono 24, soft)."
+       },
+       "items": {
+        "type": "array",
+        "items": {
+         "oneOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "object",
+           "required": [
+            "text"
+           ],
+           "properties": {
+            "text": {
+             "type": "string"
+            },
+            "cue": {
+             "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+             "oneOf": [
+              {
+               "type": "string",
+               "minLength": 1
+              },
+              {
+               "type": "number",
+               "minimum": 0
+              }
+             ]
+            }
+           },
+           "additionalProperties": false
+          }
+         ]
+        },
+        "description": "Device rows. form: \"Label|Value\"; queue/search: \"A|B|C\" columns; others plain text."
+       },
+       "values": {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "description": "meter and chart: one 0..1 value per item."
+       },
+       "button": {
+        "type": "string"
+       },
+       "columns": {
+        "type": "string",
+        "description": "queue header, \"A|B|C\"."
+       },
+       "query": {
+        "type": "string"
+       },
+       "footer": {
+        "type": "string"
+       },
+       "heldBelow": {
+        "type": "number"
+       },
+       "heldLabel": {
+        "oneOf": [
+         {
+          "type": "string"
+         },
+         {
+          "const": false
+         }
+        ]
+       },
+       "valueFormat": {
+        "enum": [
+         "auto",
+         "ratio",
+         "percent",
+         "none"
+        ],
+        "default": "auto",
+        "description": "meter: the value text beside each track. auto (default) hides it when the item labels already carry numbers (\"1,602 of 1,868\") and shows the two-decimal ratio otherwise; ratio 0.86; percent 86%; none (track only)."
+       }
+      }
+     }
+    }
+   }
+  },
+  "ai": {
+   "type": "object",
+   "required": [
+    "type",
+    "headline"
+   ],
+   "properties": {
+    "narration": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string",
+     "description": "Bottom-right scene label (mono 28, caps)."
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ]
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "grid": {
+     "type": "boolean",
+     "description": "true draws the drifting dot grid (off in the explainer)."
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0
+    },
+    "band": {
+     "type": "boolean",
+     "description": "false hides the NARRATION band on this scene."
+    },
+    "type": {
+     "const": "ai"
+    },
+    "headline": {
+     "type": "string"
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "oneOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "points": {
+     "type": "array",
+     "items": {
+      "oneOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "object",
+        "required": [
+         "text"
+        ],
+        "properties": {
+         "text": {
+          "type": "string"
+         },
+         "cue": {
+          "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+          "oneOf": [
+           {
+            "type": "string",
+            "minLength": 1
+           },
+           {
+            "type": "number",
+            "minimum": 0
+           }
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      ]
+     }
+    },
+    "assuranceTitle": {
+     "type": "string"
+    },
+    "assuranceCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "oneOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "assurance": {
+     "oneOf": [
+      {
+       "const": false
+      },
+      {
+       "type": "array",
+       "items": {
+        "oneOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "object",
+          "required": [
+           "label"
+          ],
+          "properties": {
+           "label": {
+            "type": "string"
+           },
+           "cue": {
+            "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+            "oneOf": [
+             {
+              "type": "string",
+              "minLength": 1
+             },
+             {
+              "type": "number",
+              "minimum": 0
+             }
+            ]
+           }
+          },
+          "additionalProperties": false
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "held": {
+     "type": "string"
+    },
+    "heldCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "oneOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    }
+   }
+  },
+  "integrations": {
+   "type": "object",
+   "required": [
+    "type",
+    "systems"
+   ],
+   "properties": {
+    "narration": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string",
+     "description": "Bottom-right scene label (mono 28, caps)."
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ]
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "grid": {
+     "type": "boolean",
+     "description": "true draws the drifting dot grid (off in the explainer)."
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0
+    },
+    "band": {
+     "type": "boolean",
+     "description": "false hides the NARRATION band on this scene."
+    },
+    "type": {
+     "const": "integrations"
+    },
+    "headline": {
+     "type": "string"
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "oneOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "caption": {
+     "type": "string"
+    },
+    "captionCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "oneOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "source": {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "systems": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 6,
+     "items": {
+      "type": "object",
+      "required": [
+       "name"
+      ],
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "mode": {
+        "enum": [
+         "live",
+         "simulated",
+         "stubbed",
+         "planned",
+         "later",
+         "not-needed-for-demo"
+        ]
+       },
+       "cue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       }
+      },
+      "additionalProperties": false
+     }
+    }
+   }
+  },
+  "try": {
+   "type": "object",
+   "required": [
+    "type",
+    "headline"
+   ],
+   "properties": {
+    "narration": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string",
+     "description": "Bottom-right scene label (mono 28, caps)."
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ]
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "grid": {
+     "type": "boolean",
+     "description": "true draws the drifting dot grid (off in the explainer)."
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0
+    },
+    "band": {
+     "type": "boolean",
+     "description": "false hides the NARRATION band on this scene."
+    },
+    "type": {
+     "const": "try"
+    },
+    "headline": {
+     "type": "string"
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "oneOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "oneOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "object",
+        "required": [
+         "text"
+        ],
+        "properties": {
+         "text": {
+          "type": "string"
+         },
+         "cue": {
+          "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+          "oneOf": [
+           {
+            "type": "string",
+            "minLength": 1
+           },
+           {
+            "type": "number",
+            "minimum": 0
+           }
+          ]
+         }
+        },
+        "additionalProperties": false
+       }
+      ]
+     }
+    },
+    "url": {
+     "type": "string"
+    },
+    "urlCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "oneOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "team": {
+     "type": "string"
+    },
+    "teamCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "oneOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "atlas": {
+     "type": "string",
+     "description": "Alias of team."
+    },
+    "atlasCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "oneOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "signature2": {
+     "type": "boolean"
+    }
+   }
+  },
+  "kit_options": {
+   "type": "object",
+   "description": "Options read by this part.",
+   "properties": {
+    "caption_style": {
+     "enum": [
+      "pill",
+      "band"
+     ],
+     "description": "band: Budget 2027 NARRATION band replaces burned captions."
+    },
+    "name": {
+     "type": "string"
+    },
+    "shortName": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}

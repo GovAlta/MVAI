@@ -1,0 +1,212 @@
+{
+ "kit": "goa-kinetic",
+ "theme": "goa-dark",
+ "title": "FILL: title (e.g. 'Wetland Restoration Grants')",
+ "voice": {
+  "name": "Matilda"
+ },
+ "captions": false,
+ "classification": "Unclassified",
+ "scenes": [
+  {
+   "type": "problem",
+   "label": "FILL: label (e.g. 'The problem today')",
+   "eyebrow": "FILL: eyebrow (e.g. 'Ministry of Lakes and Watersheds')",
+   "headline": "FILL: headline (e.g. 'Wetland Restoration Grants')",
+   "headlineCue": "FILL: exact phrase from this scene's narration (e.g. 'Wetland')",
+   "statement": "FILL: statement (e.g. 'Today, applications arrive by email and are tracked in spreadsheets.')",
+   "statementCue": "FILL: exact phrase from this scene's narration (e.g. 'Today')",
+   "pains": [
+    {
+     "text": "FILL: text (e.g. 'Paper forms and scanned maps')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'paper')"
+    },
+    {
+     "text": "FILL: text (e.g. 'No single view of every file')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'view')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Letters typed by hand')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'letters')"
+    }
+   ],
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'The Ministry of Lakes and Watersheds runs the Wetland Restoration Grants program, which pays landowners to restore drained wetlands. Today, '...)"
+  },
+  {
+   "type": "how",
+   "label": "FILL: label (e.g. 'How the system works')",
+   "steps": [
+    {
+     "label": "FILL: label (e.g. 'Apply')",
+     "heading": "FILL: heading (e.g. 'An application in ten minutes')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'apply')",
+     "device": "form",
+     "screen": "FILL: screen (e.g. 'Applicant portal · synthetic data')",
+     "title": "FILL: title (e.g. 'Restoration grant application')",
+     "items": [
+      "FILL: items (e.g. 'Landowner|Prairie Hollow Farms Ltd.')",
+      "FILL: items (e.g. 'Site|NE-14-32-21-W4 · 6.2 ha')",
+      "FILL: items (e.g. 'Project|Re-wet two drained sloughs')"
+     ],
+     "button": "FILL: button (e.g. 'Submit application')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Intake')",
+     "heading": "FILL: heading (e.g. 'Every file in one intake queue')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'intake')",
+     "device": "queue",
+     "screen": "FILL: screen (e.g. 'Intake · synthetic data')",
+     "title": "FILL: title (e.g. 'Open applications')",
+     "columns": "FILL: columns (e.g. 'File|Applicant|Status')",
+     "items": [
+      "FILL: items (e.g. 'WRG-2026-0142|Prairie Hollow Farms Ltd.|New')",
+      "FILL: items (e.g. 'WRG-2026-0139|Okafor Family Ranch|Site visit')",
+      "FILL: items (e.g. 'WRG-2026-0131|Bluebill Creek Co-op|Scored')"
+     ]
+    },
+    {
+     "label": "FILL: label (e.g. 'Score')",
+     "heading": "FILL: heading (e.g. 'Scored against the program rules')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'scores')",
+     "device": "meter",
+     "screen": "FILL: screen (e.g. 'Scoring · AI suggestions (example values)')",
+     "title": "FILL: title (e.g. 'Suggested · a person decides')",
+     "items": [
+      "FILL: items (e.g. 'Habitat value · high')",
+      "FILL: items (e.g. 'Water storage · 4.1 ML')",
+      "FILL: items (e.g. 'Landowner match · 30%')",
+      "FILL: items (e.g. 'Site access · unclear')"
+     ],
+     "values": [
+      0.91,
+      0.84,
+      0.77,
+      0.48
+     ]
+    },
+    {
+     "label": "FILL: label (e.g. 'Decide')",
+     "heading": "FILL: heading (e.g. 'A letter from an approved template')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'letter')",
+     "device": "document",
+     "screen": "FILL: screen (e.g. 'Decision letter · approved template')",
+     "title": "FILL: title (e.g. 'Template wording only')",
+     "items": [
+      "FILL: items (e.g. 'Thank you for applying to the Wetland Restoration Grants program.')",
+      "FILL: items (e.g. 'Your project has been approved for up to $18,400.')",
+      "FILL: items (e.g. 'A field officer will contact you to book a site visit.')"
+     ],
+     "footer": "FILL: footer (e.g. 'Draft · a reviewer checks and sends')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Track')",
+     "heading": "FILL: heading (e.g. 'Every milestone on one timeline')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'milestone')",
+     "device": "timeline",
+     "screen": "FILL: screen (e.g. 'Project file · synthetic data')",
+     "title": "FILL: title (e.g. 'Dates set from the program rules')",
+     "items": [
+      "FILL: items (e.g. 'Approved')",
+      "FILL: items (e.g. 'Site visit')",
+      "FILL: items (e.g. 'Works complete')",
+      "FILL: items (e.g. 'Final payment')"
+     ]
+    }
+   ],
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: \"Here's how the system works. A landowner can apply online in about ten minutes, describing the site and the project in plain terms. Each app\"...)"
+  },
+  {
+   "type": "ai",
+   "label": "FILL: label (e.g. 'How it uses artificial intelligence')",
+   "headline": "FILL: headline (e.g. 'Artificial intelligence is optional')",
+   "points": [
+    {
+     "text": "FILL: text (e.g. 'Suggests a score and names the rule it used')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'suggests')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Drafts letters, but never sends them')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'drafts')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Staff accept or dismiss every suggestion')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'accepted')"
+    }
+   ],
+   "assuranceTitle": "FILL: assuranceTitle (e.g. 'What must happen first')",
+   "assuranceCue": "FILL: exact phrase from this scene's narration (e.g. 'Before')",
+   "assurance": [
+    {
+     "label": "FILL: label (e.g. 'Algorithmic impact assessment')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'algorithmic')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Privacy impact assessment')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'privacy')"
+    }
+   ],
+   "held": "FILL: held (e.g. 'a named reviewer makes every decision')",
+   "heldCue": "FILL: exact phrase from this scene's narration (e.g. 'named')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Artificial intelligence plays a small, supervised part. It suggests a score for each application and names the rule it used. It drafts lette'...)"
+  },
+  {
+   "type": "integrations",
+   "label": "FILL: label (e.g. 'Integrations this system needs')",
+   "headline": "FILL: headline (e.g. 'Integrations this system needs')",
+   "caption": "FILL: caption (e.g. 'Sign-in is live in the test environment; the other integrations are simulated.')",
+   "source": {
+    "kind": "System",
+    "name": "FILL: name (e.g. 'Marsh Grants')"
+   },
+   "systems": [
+    {
+     "name": "FILL: name (e.g. 'Provincial sign-in')",
+     "mode": "live",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'sign')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Land titles registry')",
+     "mode": "simulated",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'land')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Grants payment system')",
+     "mode": "planned",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'payment')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Wetland inventory map')",
+     "mode": "simulated",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'inventory')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Email')",
+     "mode": "later",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'email')"
+    }
+   ],
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'In production, several integrations are needed. They include sign-in through the provincial account service, the land titles registry, the g'...)"
+  },
+  {
+   "type": "try",
+   "label": "FILL: label (e.g. 'Try it now')",
+   "hold": 2,
+   "headline": "FILL: headline (e.g. 'You can try this system now in the test environment')",
+   "items": [
+    {
+     "text": "FILL: text (e.g. 'Submit an application as a landowner')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'landowner')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Switch to the reviewer role and decide it')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'switch')"
+    }
+   ],
+   "url": "FILL: url (e.g. 'Test environment · synthetic data')",
+   "urlCue": "FILL: exact phrase from this scene's narration (e.g. 'environment#2')",
+   "team": "FILL: team (e.g. 'Tell the build team. A ticket is logged, and the fix is ready for testing the ne')",
+   "teamCue": "FILL: exact phrase from this scene's narration (e.g. 'tell')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'You can try this system now in the test environment. Sign in as a landowner and submit an application, then switch to the reviewer role and '...)"
+  }
+ ]
+}

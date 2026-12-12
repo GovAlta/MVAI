@@ -1,0 +1,179 @@
+{
+  "kit": "goa-kinetic",
+  "theme": "goa-dark",
+  "title": "Week 3: wetland permit renewals",
+  "voice": { "name": "Matilda" },
+  "captions": false,
+  "style_check": "off",
+  "kit_options": { "ministry": "Ministry of Water Stewardship", "chrome": "story" },
+  "assets": {
+    "mira": { "upload": "story-mira.jpg", "kind": "photo" },
+    "dan": { "upload": "story-dan.jpg", "kind": "photo" },
+    "priya": { "upload": "story-priya.jpg", "kind": "photo" },
+    "tomas": { "upload": "story-tomas.jpg", "kind": "photo" },
+    "elena": { "upload": "story-elena.jpg", "kind": "photo" },
+    "sam": { "upload": "story-sam.jpg", "kind": "photo" },
+    "noor": { "upload": "story-noor.jpg", "kind": "photo" },
+    "owen": { "upload": "story-owen.jpg", "kind": "photo" },
+    "grace": { "upload": "story-grace.jpg", "kind": "photo" },
+    "felix": { "upload": "story-felix.jpg", "kind": "photo" },
+    "ines": { "upload": "story-ines.jpg", "kind": "photo" },
+    "kofi": { "upload": "story-kofi.jpg", "kind": "photo" }
+  },
+  "scenes": [
+    {
+      "type": "story-title", "label": "Week 3 · Permit renewals",
+      "narration": "Week three is about the wetland permit renewal pilot. It covers the new online form, the review desk, and what comes next. Most of it is proposed.",
+      "date": "Week 3 · March 9, 2027", "title": "Wetland permit renewals",
+      "sub": "The new online form, the review desk, and what comes next", "subCue": "online form",
+      "tag": "Proposed · form design decided", "tagCue": "proposed"
+    },
+    {
+      "type": "story-chapter", "n": 1, "of": 4, "title": "Who does the work", "chapter": "Who does the work",
+      "narration": "Chapter one is about who does the work."
+    },
+    {
+      "type": "story-roster", "label": "The renewal desk",
+      "narration": "The pilot has a team of twelve people. Each person owns one part of the work, and the parts move in parallel.",
+      "headline": "Twelve people, in parallel", "laneCue": "parallel", "zoomCue": "twelve",
+      "people": [
+        { "name": "Mira", "portrait": "mira" }, { "name": "Dan", "portrait": "dan" }, { "name": "Priya", "portrait": "priya" },
+        { "name": "Tomas", "portrait": "tomas" }, { "name": "Elena", "portrait": "elena" }, { "name": "Sam", "portrait": "sam" },
+        { "name": "Noor", "portrait": "noor" }, { "name": "Owen", "portrait": "owen" }, { "name": "Grace", "portrait": "grace" },
+        { "name": "Felix", "portrait": "felix" }, { "name": "Ines", "portrait": "ines" }, { "name": "Kofi", "portrait": "kofi" }
+      ]
+    },
+    {
+      "type": "story-punch", "label": "The renewal desk", "wipe": "right",
+      "narration": "We call this team the renewal desk. It works from one shared queue.",
+      "word": "Renewal desk", "under": "One team, one shared queue", "underCue": "shared"
+    },
+    {
+      "type": "story-groups", "label": "The renewal desk", "ground": "light",
+      "narration": "The desk is organized in three groups. The first group reviews each permit. The second group is the field office, which visits the sites. Finally, the advisers give outside advice.",
+      "headline": "Three groups",
+      "groups": [
+        { "title": "The reviewers", "sub": "Nine staff, one region each", "cue": "first", "weight": 1.27,
+          "portraits": ["mira", "dan", "priya", "tomas", "elena", "sam", "noor", "owen", "ines"] },
+        { "title": "Field office", "sub": "Visits the sites", "cue": "second",
+          "people": [{ "portrait": "kofi" }] },
+        { "title": "The advisers", "sub": "Outside advice", "cue": "Finally", "weight": 1.4,
+          "people": [{ "name": "Grace", "portrait": "grace" }, { "name": "Felix", "portrait": "felix" }],
+          "chips": [{ "text": "Advises the desk", "cue": "advice" }] }
+      ]
+    },
+    {
+      "type": "story-profiles", "label": "The advisers",
+      "narration": "Grace Liu advises on wetland science, from the University of the Foothills. Felix Moreau advises on water law, from the Prairie Law Clinic.",
+      "headline": "Two advisers, two specialties",
+      "cards": [
+        { "name": "Grace Liu", "portrait": "grace", "cue": "Grace", "title": "Wetland science", "titleCue": "wetland science", "by": "University of the Foothills", "text": "Checks each new rule against the field data." },
+        { "name": "Felix Moreau", "portrait": "felix", "cue": "Felix", "title": "Water law", "titleCue": "water law", "by": "Prairie Law Clinic", "text": "Reads each decision letter before it goes out." }
+      ]
+    },
+    {
+      "type": "story-portraits", "label": "Then the review starts",
+      "narration": "Then the review starts. Owen checks the form. Ines reads the site report. Kofi checks the map. Noor signs the decision.",
+      "headline": "Then the review starts",
+      "people": [
+        { "name": "Owen", "portrait": "owen", "job": "checks the form", "cue": "Owen" },
+        { "name": "Ines", "portrait": "ines", "job": "reads the site report", "cue": "Ines" },
+        { "name": "Kofi", "portrait": "kofi", "job": "checks the map", "cue": "Kofi" },
+        { "name": "Noor", "portrait": "noor", "job": "signs the decision", "cue": "Noor" }
+      ]
+    },
+    {
+      "type": "story-counter", "label": "Files without a visit",
+      "narration": "This quarter, seventeen hundred and sixty of two thousand and eighty renewal files had no site visit on record. Whether they need a visit is still being checked by a sample.",
+      "headline": "Renewal files this quarter",
+      "status": { "text": "Being checked", "cue": "checked" },
+      "items": [ { "value": 1760, "suffix": " of 2,080", "warn": true, "label": "renewal files had no site visit on record", "cue": "seventeen" } ],
+      "note": { "text": "Whether they need a visit: still being checked by a sample", "cue": "Whether" }
+    },
+    {
+      "type": "story-cells", "label": "Testing the form",
+      "narration": "The form test ran four batches of twenty checks. Checked by hand, the form passed sixty nine of eighty checks.",
+      "headline": "Twenty checks, every batch", "cue": "four", "endCue": "passed",
+      "rows": [ { "label": "Batch 1", "total": 20, "filled": 20 }, { "label": "Batch 2", "total": 20, "filled": 20 },
+                { "label": "Batch 3", "total": 20, "filled": 17 }, { "label": "Batch 4", "total": 20, "filled": 12 } ],
+      "totalFormat": "{n} of {m} checks", "source": "Form test on made-up data, checked by hand", "sourceCue": "hand"
+    },
+    {
+      "type": "story-clock", "label": "The queue",
+      "narration": "Elena Park checks the queue about every fifteen minutes. She sorts new files and flags the urgent ones.",
+      "headline": "A regular check", "value": "15", "unit": "minutes", "valueCue": "fifteen",
+      "text": "Elena, who sorts new files and flags the urgent ones", "textCue": "sorts", "portrait": "elena", "portraitCue": "Elena"
+    },
+    {
+      "type": "story-stairs", "label": "Checked step by step",
+      "narration": "Each file is checked step by step, cheapest check first. First the form, then the map, then the site report. The check stops when it has the answer.",
+      "headline": "A file, checked step by step",
+      "items": [
+        { "text": "The form fields and the fee", "cue": "form" },
+        { "text": "The map and the parcel", "cue": "map" },
+        { "text": "The site report and photos", "cue": "site" },
+        { "text": "A field visit" },
+        { "text": "An adviser's review" }
+      ],
+      "stop": { "at": 3, "text": "Has the answer · stops", "cue": "stops" }, "dimCue": "answer"
+    },
+    {
+      "type": "story-checklist", "label": "Four safeguards",
+      "narration": "People decide every permit. The form never stores bank details. Testing uses made up data only. Every decision letter is checked by a second person. For now, appeals stay with the regional office.",
+      "headline": "Four safeguards",
+      "items": [
+        { "text": "People decide every permit. The form only collects.", "cue": "decide" },
+        { "text": "The form never stores bank details.", "cue": "bank" },
+        { "text": "Testing uses made-up data only.", "cue": "Testing" },
+        { "text": "Every decision letter is checked by a second person.", "cue": "second" }
+      ],
+      "extra": { "text": "For now, appeals stay with the regional office.", "cue": "appeals" }
+    },
+    {
+      "type": "story-status", "label": "Where we are",
+      "narration": "Today, the form runs on the test site, for staff only. Next, it opens to ten pilot applicants. The public launch is Monday, June seventh.",
+      "headline": "Where we are",
+      "rows": [
+        { "label": "Today", "text": "The form runs on the test site, for staff only", "style": "solid", "cue": "Today" },
+        { "label": "Next", "text": "Ten pilot applicants, once sign-in is set up", "style": "dashed", "cue": "Next" }
+      ],
+      "goLive": { "label": "Launch", "value": "Monday, June 7", "cue": "launch" }
+    },
+    {
+      "type": "story-decisions", "label": "Who decides",
+      "narration": "Noor Haddad approves each change. One thing is decided. The form design is final. Two things are still open: the fee for late renewals, and when paper forms stop. The rest is proposed.",
+      "headline": "Who decides", "portrait": "noor", "name": "Noor", "portraitCue": "Noor",
+      "role": "Approves each change to the form", "roleCue": "approves",
+      "heading": "One decided, two open", "headingCue": "decided",
+      "items": [
+        { "text": "The form design: final (D-14)", "state": "decided", "cue": "design" },
+        { "text": "Open: the fee for late renewals", "state": "open", "cue": "fee" },
+        { "text": "Open: when paper forms stop", "state": "open", "cue": "paper" }
+      ],
+      "footnote": { "text": "The rest is proposed, for decision", "cue": "rest" }
+    },
+    {
+      "type": "story-rhythm", "label": "The daily rhythm", "ground": "sky",
+      "narration": "In the daytime, the desk reviews files and answers calls. In the evening, the system runs its checks. Each morning, the team gets a short brief.",
+      "headline": "The daily rhythm",
+      "panels": [
+        { "kind": "day", "title": "Day", "text": "The desk reviews files and answers calls", "cue": "daytime" },
+        { "kind": "evening", "title": "Evening", "text": "The system runs its checks", "cue": "evening" },
+        { "kind": "morning", "title": "Morning", "text": "A short brief for the team", "cue": "morning" }
+      ]
+    },
+    {
+      "type": "story-number", "label": "Forty this week", "ground": "light",
+      "narration": "This week, the desk received forty applications. Twelve were renewed online, from start to finish. Paper forms still count.",
+      "value": 40, "cue": "forty", "caption": "Applications this week", "captionCue": "applications",
+      "note": "Paper forms still count", "noteCue": "Paper",
+      "dots": { "count": 40, "filled": 12, "cue": "forty", "fillCue": "Twelve", "label": "12 renewed online" }
+    },
+    {
+      "type": "story-end", "duration": 7,
+      "title": "Wetland permit renewals",
+      "date": "Week 3 · Ministry of Water Stewardship · March 2027",
+      "credits": [ "Script · the renewal desk, checked by Mira Okafor", "Narration · Matilda, ElevenLabs", "Data · made up for this example", "Animation · AIDE motion-video" ]
+    }
+  ]
+}

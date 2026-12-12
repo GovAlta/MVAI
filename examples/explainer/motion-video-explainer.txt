@@ -1,0 +1,13 @@
+This is motion-video: a service that turns a song, a voice-over, or a plain script into a finished motion-graphics film, timed to every word.
+
+Start by dropping in a song. The pipeline measures the tempo, the beats, the sections and the lyrics, then cuts a lyric film where every word lands on its sung moment, and facts fill the instrumental gaps.
+
+Or start with a script. Pick an ElevenLabs voice, always on the version four engine, and motion-video narrates it with exact word timings. Claude then storyboards the narration into section titles and fact cards, and every number is checked against your own words, so nothing is invented.
+
+Choose from twenty-eight styles, from Swiss typography and riso collage to northern lights, art deco and silent film. Preview any style live in your browser before you render, then watch the real frames stream in as the film is drawn, at up to sixty frames per second.
+
+Every job belongs to you. It is filed under your sign-in, logged in a database, and stored in your own private bucket in Canada, with no public links. If the server restarts, your jobs resume on their own.
+
+And it is built for AI. A REST API and an MCP server with nine tools let any assistant create, check and render a video with a single call. In fact, this film was made that way.
+
+motion-video. Sound in. Styled film out.

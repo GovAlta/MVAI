@@ -1,0 +1,446 @@
+{
+ "kit": "goa-showcase",
+ "theme": "showcase",
+ "title": "Culvert Studio",
+ "voice": {
+  "name": "George",
+  "style": 0.25
+ },
+ "captions": false,
+ "style_check": "warn",
+ "music": {
+  "asset": "music-bed.m4a",
+  "volume_db": -10.5
+ },
+ "assets": {
+  "app": {
+   "video": {
+    "upload": "app-tour.mp4",
+    "fps": 15
+   },
+   "kind": "screenshot",
+   "alt": "The fictional Culvert Studio app: a new road is drawn across a coulee stream"
+  },
+  "film": {
+   "video": {
+    "upload": "build-film.mp4",
+    "fps": 15
+   },
+   "kind": "illustration",
+   "alt": "A fictional construction film: a twin box culvert is placed under a new road"
+  },
+  "cost": {
+   "upload": "app-cost.png",
+   "kind": "screenshot",
+   "alt": "The estimate panel of the fictional Culvert Studio app"
+  }
+ },
+ "scenes": [
+  {
+   "type": "title",
+   "title": "Culvert Studio",
+   "sub": "Draw a road over a stream. See the crossing designed, priced and built.",
+   "narration": "This is Culvert Studio. It designs a road crossing over a small stream from open data."
+  },
+  {
+   "type": "clip",
+   "marking_pos": "bottom-right",
+   "image": "film",
+   "from": 2,
+   "to": 9,
+   "narration": "You draw the new road. The tool sizes the culvert, prices the work and shows the build in sequence.",
+   "cuts": [
+    {
+     "image": "app",
+     "from": 3,
+     "to": 9,
+     "cue": "prices the work"
+    },
+    {
+     "image": "film",
+     "from": 8,
+     "to": 14,
+     "kb": 1.08,
+     "cue": "shows the build"
+    }
+   ]
+  },
+  {
+   "type": "part",
+   "kicker": "Part one",
+   "title": "Reading the site",
+   "sub": "Ground model, water courses, air photos and existing culverts",
+   "duration": 3.2
+  },
+  {
+   "type": "layer_stack",
+   "kicker": "What it reads",
+   "narration": "The tool stacks eight layers of open data. The bare ground comes first. Then the water courses, the air photos and the roads. Then the existing culverts, the wetland edges and the fish habitat. Design rules and unit prices sit on top.",
+   "layers": [
+    {
+     "name": "Bare ground",
+     "line": "Terrain model at one metre",
+     "color": "#a08a66",
+     "cue": "bare ground"
+    },
+    {
+     "name": "Water courses",
+     "line": "Streams, coulees and drainage paths",
+     "color": "#3b6b8f",
+     "pattern": "stripes",
+     "colors": [
+      "#3b6b8f",
+      "#2d566f"
+     ],
+     "cue": "water courses"
+    },
+    {
+     "name": "Air photos",
+     "line": "Twenty-five centimetre colour, draped on the ground",
+     "color": "#7d8f55",
+     "colors": [
+      "#4f6b3a",
+      "#7d8f55",
+      "#a3a07a",
+      "#5f7a45"
+     ],
+     "cue": "air photos"
+    },
+    {
+     "name": "Roads and lanes",
+     "line": "Open map roads, lanes and fences",
+     "dot": "#e8e8e8",
+     "pattern": "grid",
+     "colors": [
+      "#2b2f36",
+      "#e8e8e8"
+     ],
+     "cue": "the roads"
+    },
+    {
+     "name": "Existing culverts",
+     "line": "Pipe sizes, inverts and condition",
+     "dot": "#ffb81c",
+     "pattern": "dots",
+     "colors": [
+      "#283a52",
+      "#ffb81c"
+     ],
+     "cue": "existing culverts"
+    },
+    {
+     "name": "Wetland edges",
+     "line": "Mapped wetland boundaries and buffers",
+     "dot": "#ff00ff",
+     "pattern": "bands",
+     "colors": [
+      "#0080ff",
+      "#ff00ff",
+      "#ff8000",
+      "#ffff00",
+      "#00c853",
+      "#00ffff"
+     ],
+     "cue": "wetland edges"
+    },
+    {
+     "name": "Fish habitat",
+     "line": "Streams where fish must pass",
+     "color": "#cfc6b8",
+     "colors": [
+      "#cfc6b8",
+      "#e8e4dc",
+      "#b9a08a"
+     ],
+     "dot": "#e8e4dc",
+     "cue": "fish habitat"
+    },
+    {
+     "name": "Rules and prices",
+     "line": "Design guides and unit prices from past tenders",
+     "dot": "#1f5c43",
+     "pattern": "stripes",
+     "angle": 90,
+     "width": 30,
+     "colors": [
+      "#123b2a",
+      "#1f5c43"
+     ],
+     "cue": "Design rules"
+    }
+   ],
+   "conclusion": "= a site model you can change"
+  },
+  {
+   "type": "part",
+   "kicker": "Part two",
+   "title": "Designing",
+   "sub": "Draw it, size it, check it",
+   "duration": 3.2
+  },
+  {
+   "type": "lower_third",
+   "marking_pos": "bottom-right",
+   "image": "app",
+   "from": 0,
+   "to": 12,
+   "style": "tour",
+   "narration": "I select the road tool. Then I place the points of the new road. The line crosses the coulee at a right angle.",
+   "items": [
+    {
+     "title": "Draw the new road",
+     "sub": "The road tool: click the points of the new road on the map, then press Enter",
+     "cue": "I select"
+    }
+   ]
+  },
+  {
+   "type": "lower_third",
+   "image": "app",
+   "from": 9,
+   "to": 14,
+   "crop": [
+    1240,
+    698,
+    300,
+    56
+   ],
+   "narration": "The tool tries six culvert sizes. It keeps the smallest box that passes the one in one hundred year flow.",
+   "items": [
+    {
+     "kicker": "Solving",
+     "title": "Culvert size: Range Road 31 over Fenwick Coulee",
+     "sub": "6 sizes tried; chosen twin box 2.4 m x 1.8 m (indicative, not load-designed)",
+     "meta": "The design rules at work: flow, cover, slope, fish passage",
+     "cue": "tries six"
+    },
+    {
+     "kicker": "Checks",
+     "title": "Every check passes",
+     "sub": "Cover 1.2 m · headwater 1.6 m · fish passage slope 0.4 %",
+     "cue": "smallest box"
+    }
+   ]
+  },
+  {
+   "type": "lower_third",
+   "marking_pos": "bottom-right",
+   "image": "cost",
+   "kb": 1.1,
+   "kbAnchor": "right",
+   "style": "app",
+   "narration": "The estimate panel shows the cost by work item.",
+   "items": [
+    {
+     "kicker": "Cost",
+     "title": "Estimate and bill of materials",
+     "sub": "Class four estimate with its range, by work item"
+    }
+   ]
+  },
+  {
+   "type": "part",
+   "kicker": "Part three",
+   "title": "Building it",
+   "sub": "The work in sequence, with its cost as it is spent",
+   "duration": 3.2
+  },
+  {
+   "type": "chapter_card",
+   "image": "film",
+   "from": 0,
+   "to": 6,
+   "narration": "The film starts with the site. Then the earthworks raise the road bed.",
+   "items": [
+    {
+     "kicker": "The site",
+     "title": "Fenwick Coulee crossing",
+     "sub": "Range Road 31 realignment over a coulee stream",
+     "cue": "starts with"
+    },
+    {
+     "kicker": "Time-lapse",
+     "title": "Earthworks",
+     "sub": "Road bed raised to grade on both banks",
+     "meta": "Time-lapse: 1 s = 2 working days",
+     "cue": "the earthworks"
+    }
+   ]
+  },
+  {
+   "type": "ledger",
+   "image": "film",
+   "from": 4,
+   "to": 12,
+   "narration": "The crew places the culvert units one by one. The ledger shows the cost to date as the work continues.",
+   "chapterCard": {
+    "kicker": "Time-lapse",
+    "title": "Box culvert units",
+    "sub": "Twin box culvert · 8 units per barrel · time-lapse: 1 s = 3 h"
+   },
+   "ledger": {
+    "kicker": "In progress · Structure",
+    "activity": "Box culvert units: 16 picks by mobile crane",
+    "progress": {
+     "from": 12,
+     "to": 88
+    },
+    "progressNote": "unit pick 3 of 16",
+    "crew": "1 foreman, 3 labourers, 1 operator +1",
+    "equipment": "Mobile crane 60 t, Excavator 30 t",
+    "cost": {
+     "from": 860000,
+     "to": 1640000
+    },
+    "costTotal": 2410000,
+    "costBand": "P10–P90 $1.93–3.13 M",
+    "day": {
+     "from": 21,
+     "to": 34
+    },
+    "clock": "09:30",
+    "heads": [
+     {
+      "name": "Earthworks",
+      "estimate": 860000,
+      "value": 860000
+     },
+     {
+      "name": "Culvert units",
+      "estimate": 740000,
+      "value": {
+       "from": 0,
+       "to": 690000
+      }
+     },
+     {
+      "name": "Paving",
+      "estimate": 480000,
+      "value": 0
+     },
+     {
+      "name": "Erosion control",
+      "estimate": 210000,
+      "value": {
+       "from": 0,
+       "to": 90000
+      }
+     }
+    ],
+    "burn": {
+     "from": 52000,
+     "to": 61000
+    },
+    "burnNotes": [
+     "4 machines on site, $9.6 k/day"
+    ],
+    "chips": [
+     {
+      "label": "Units",
+      "value": {
+       "from": 2,
+       "to": 14
+      },
+      "of": 16
+     },
+     {
+      "label": "Riprap",
+      "value": {
+       "from": 0,
+       "to": 120
+      },
+      "of": "260 t"
+     }
+    ]
+   }
+  },
+  {
+   "type": "part",
+   "kicker": "Part four",
+   "title": "What it costs",
+   "sub": "Quantities from the model, prices from past tenders",
+   "duration": 3.2
+  },
+  {
+   "type": "cost_bars",
+   "kicker": "What one design costs to run",
+   "title": "One crossing, 400 m of road",
+   "sub": "A fresh read of the site and one design, from the call log",
+   "narration": "The model that reads the water courses costs the most, at about one dollar and ten cents. A second check of the wetland edges adds forty cents, and the old culvert records cost under one cent to read. The step that repaints the ground under the works adds about thirty cents. A change that it describes in words costs a few cents. The ground model, the rules and the costing run locally, at no cost. The first look costs about one dollar and ninety cents.",
+   "rows": [
+    {
+     "name": "Machine vision: water courses",
+     "desc": "an image model traces each stream on each tile: 16 calls at about 7 cents",
+     "value": 1.1,
+     "label": "$1.10",
+     "cue": "reads the water courses"
+    },
+    {
+     "name": "A second check on wetland edges",
+     "desc": "a second image model on each tile: 4 calls at 10 cents",
+     "value": 0.4,
+     "label": "$0.40",
+     "cue": "A second check"
+    },
+    {
+     "name": "Old culvert records",
+     "desc": "a vision model reads scanned record cards: about 3 sheets",
+     "value": 0.004,
+     "label": "< $0.01",
+     "cue": "old culvert records"
+    },
+    {
+     "name": "Repainting the ground under the works",
+     "desc": "per design, on the tiles the works touch: about 3 calls",
+     "value": 0.3,
+     "label": "≈ $0.30",
+     "kind": "sub",
+     "cue": "repaints the ground"
+    },
+    {
+     "name": "Describing a change in words",
+     "desc": "per prompt, one call to a language model",
+     "value": 0.05,
+     "label": "$0.02 – 0.05",
+     "kind": "sub",
+     "cue": "describes in words"
+    },
+    {
+     "name": "Ground model, rules, costing",
+     "desc": "the engine runs locally: no AI calls",
+     "value": 0,
+     "label": "$0.00",
+     "cue": "run locally"
+    }
+   ],
+   "total": {
+    "name": "The first look, all in",
+    "label": "≈ $1.90",
+    "desc": "every later look at the same site: cached, free",
+    "cue": "The first look"
+   },
+   "footnote": "Fictional example figures for a fictional program · list prices through a model gateway · 4 imagery tiles of 1024 px"
+  },
+  {
+   "type": "clip",
+   "image": "app",
+   "from": 6,
+   "to": 13,
+   "crop": {
+    "x": 300,
+    "y": 56,
+    "w": 1240,
+    "h": 698
+   },
+   "kb": 1.12,
+   "fadeOut": 1.0,
+   "narration": "Every design keeps its drawings, its estimate and its build sequence."
+  },
+  {
+   "type": "end",
+   "title": "Culvert Studio",
+   "sub": "A fictional road crossing prototype",
+   "duration": 5
+  }
+ ]
+}

@@ -1,0 +1,214 @@
+{
+ "kit": "goa-briefing",
+ "theme": "briefing-light",
+ "title": "FILL: title (e.g. 'Prairie Well Grants: day 12 briefing')",
+ "voice": {
+  "name": "Matilda"
+ },
+ "captions": true,
+ "style_check": "warn",
+ "classification": "Unclassified",
+ "assets": {
+  "mara": {
+   "upload": "portrait-mara.jpg",
+   "kind": "photo",
+   "alt": "Generated avatar for the fictional speaker Mara Ellison"
+  },
+  "devon": {
+   "upload": "portrait-devon.jpg",
+   "kind": "photo",
+   "alt": "Generated avatar for the fictional speaker Devon Okafor"
+  },
+  "home": {
+   "upload": "screen-home.png",
+   "kind": "screenshot",
+   "alt": "Prairie Well Grants public front page (fictional app)"
+  },
+  "list": {
+   "upload": "screen-list.png",
+   "kind": "screenshot",
+   "alt": "Grant requests list with six synthetic requests"
+  },
+  "review": {
+   "upload": "screen-review.png",
+   "kind": "screenshot",
+   "alt": "Review form for one grant request"
+  },
+  "empty": {
+   "upload": "screen-empty.png",
+   "kind": "screenshot",
+   "alt": "Payment batches page with no batches"
+  },
+  "error": {
+   "upload": "screen-error.png",
+   "kind": "screenshot",
+   "alt": "Error 500 page"
+  },
+  "notfound": {
+   "upload": "screen-notfound.png",
+   "kind": "screenshot",
+   "alt": "Error 404 page"
+  }
+ },
+ "scenes": [
+  {
+   "type": "title",
+   "transition": "cut",
+   "duration": 6,
+   "chapter": "FILL: chapter (e.g. 'Title')",
+   "kicker": "FILL: kicker (e.g. 'Prairie Well Grants day-12 briefing')",
+   "title": "FILL: title (e.g. 'Day 12: the review screens, the payment gap and the next test')",
+   "subtitle": "FILL: subtitle (e.g. 'What moved, what we tested, what waits on a person, and the next 24 hours. Satur')"
+  },
+  {
+   "type": "bullets",
+   "transition": "cut",
+   "chapter": "FILL: chapter (e.g. 'What moved')",
+   "speaker": "mara",
+   "kicker": "FILL: kicker (e.g. 'Scope')",
+   "section": "FILL: section (e.g. 'What moved today')",
+   "title": "FILL: title (e.g. 'Three changes reached the test site')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Three changes reached the test site today. The review form now saves a decision. The requests list shows the status of each request. Payment'...)",
+   "bullets": [
+    {
+     "text": "FILL: text (e.g. 'Review form saves a decision (change 41)')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'review form')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Requests list shows the status of each request')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'requests list')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Risk: payment batches stay empty until an approval runs')",
+     "mark": "warn",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'payment batches')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Open: grant limit for shared wells, a ministry decision')",
+     "mark": "open",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'one question')"
+    }
+   ],
+   "source": "FILL: source (e.g. 'Source: release notes R-12, change log entries 38 to 41, test run 1207')"
+  },
+  {
+   "type": "picture",
+   "transition": "cut",
+   "chapter": "FILL: chapter (e.g. 'Screens')",
+   "speaker": "mara",
+   "kicker": "FILL: kicker (e.g. 'Screens')",
+   "section": "FILL: section (e.g. 'What the screens show now')",
+   "image": "list",
+   "title": "FILL: title (e.g. 'Applicants: grant requests')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'This is the requests list for an applicant. Each request shows its status, approved, in review or draft. An applicant can start a new applic'...)",
+   "bullets": [
+    {
+     "text": "FILL: text (e.g. 'The applicant test account sees its own requests')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'requests list')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Status on each: approved, in review, draft')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'its status')"
+    },
+    {
+     "text": "FILL: text (e.g. 'New application or paper form upload')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'new application')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Search filters by request number')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'search box')"
+    }
+   ],
+   "source": "FILL: source (e.g. 'Source: test run 1207, screen A04 (applicant test account, /requests)')"
+  },
+  {
+   "type": "grid",
+   "transition": "cut",
+   "speaker": "devon",
+   "kicker": "FILL: kicker (e.g. 'Screens')",
+   "section": "FILL: section (e.g. 'What still fails')",
+   "title": "FILL: title (e.g. 'What still fails')",
+   "tiles": [
+    {
+     "image": "error",
+     "label": "FILL: label (e.g. 'R02 monthly report: error 500')"
+    },
+    {
+     "image": "error",
+     "label": "FILL: label (e.g. 'R05 county summary: error 500')"
+    },
+    {
+     "image": "notfound",
+     "label": "FILL: label (e.g. 'R09 export page: not found')"
+    },
+    {
+     "image": "empty",
+     "label": "FILL: label (e.g. 'P01 payment batches: empty')"
+    },
+    {
+     "image": "review",
+     "label": "FILL: label (e.g. 'D03 review form: works')"
+    },
+    {
+     "image": "home",
+     "label": "FILL: label (e.g. 'A01 front page: works')"
+    }
+   ],
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Six screens show where we stand. The monthly report and the county summary return error five hundred. The export page is not found. The paym'...)",
+   "bullets": [
+    {
+     "text": "FILL: text (e.g. 'Real gaps in the current build, on synthetic data')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'six screens')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Risk: error 500 on R02 and R05')",
+     "mark": "warn",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'monthly report')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Risk: not found on R09')",
+     "mark": "warn",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'export page')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Open: empty batches until an approval runs')",
+     "mark": "open",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'payment batches page')"
+    }
+   ],
+   "source": "FILL: source (e.g. 'Source: test run 1207 stills R02, R05, R09, P01, D03, A01 (read by eye)')"
+  },
+  {
+   "type": "tour",
+   "transition": "cut",
+   "kicker": "FILL: kicker (e.g. '1. The public site')",
+   "title": "FILL: title (e.g. 'The front page')",
+   "status": "works",
+   "who": "FILL: who (e.g. 'Signed out')",
+   "screen": "FILL: screen (e.g. 'Public site  /')",
+   "image": "home",
+   "foot": [
+    "FILL: foot (e.g. 'Shot A01')",
+    "FILL: foot (e.g. 'Test capture 1207, 17 Oct 2026')"
+   ],
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'The front page works. A visitor can read about the grant and start an application without signing in.'...)"
+  },
+  {
+   "type": "flow",
+   "transition": "cut",
+   "kicker": "FILL: kicker (e.g. '4. The staff work')",
+   "title": "FILL: title (e.g. 'Reviewing a request: the flow, as a diagram')",
+   "diagram_tag": true,
+   "boxes": [
+    "FILL: boxes (e.g. 'Submitted request in the queue')",
+    "FILL: boxes (e.g. 'Reviewer checks the well test')",
+    "FILL: boxes (e.g. 'Approve, ask for more, or decline')",
+    "FILL: boxes (e.g. 'Payment officer builds a batch')",
+    "FILL: boxes (e.g. 'Finance system pays the grant')",
+    "FILL: boxes (e.g. 'Applicant gets a notice')"
+   ],
+   "foot": "FILL: foot (e.g. 'From the program design, section 2. Not filmed: no approved request exists on th')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Here is the review flow, as a diagram. A submitted request waits in the queue. A reviewer checks the well test and makes a decision. After a'...)"
+  }
+ ]
+}

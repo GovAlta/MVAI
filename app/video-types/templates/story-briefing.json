@@ -1,0 +1,511 @@
+{
+ "kit": "goa-kinetic",
+ "theme": "goa-dark",
+ "title": "FILL: title (e.g. 'Week 3: wetland permit renewals')",
+ "voice": {
+  "name": "Matilda"
+ },
+ "captions": false,
+ "style_check": "off",
+ "classification": "Unclassified",
+ "assets": {
+  "mira": {
+   "upload": "story-mira.jpg",
+   "kind": "photo"
+  },
+  "dan": {
+   "upload": "story-dan.jpg",
+   "kind": "photo"
+  },
+  "priya": {
+   "upload": "story-priya.jpg",
+   "kind": "photo"
+  },
+  "tomas": {
+   "upload": "story-tomas.jpg",
+   "kind": "photo"
+  },
+  "elena": {
+   "upload": "story-elena.jpg",
+   "kind": "photo"
+  },
+  "sam": {
+   "upload": "story-sam.jpg",
+   "kind": "photo"
+  },
+  "noor": {
+   "upload": "story-noor.jpg",
+   "kind": "photo"
+  },
+  "owen": {
+   "upload": "story-owen.jpg",
+   "kind": "photo"
+  },
+  "grace": {
+   "upload": "story-grace.jpg",
+   "kind": "photo"
+  },
+  "felix": {
+   "upload": "story-felix.jpg",
+   "kind": "photo"
+  },
+  "ines": {
+   "upload": "story-ines.jpg",
+   "kind": "photo"
+  },
+  "kofi": {
+   "upload": "story-kofi.jpg",
+   "kind": "photo"
+  }
+ },
+ "scenes": [
+  {
+   "type": "story-title",
+   "label": "FILL: label (e.g. 'Week 3 · Permit renewals')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Week three is about the wetland permit renewal pilot. It covers the new online form, the review desk, and what comes next. Most of it is pro'...)",
+   "date": "FILL: date (e.g. 'Week 3 · March 9, 2027')",
+   "title": "FILL: title (e.g. 'Wetland permit renewals')",
+   "sub": "FILL: sub (e.g. 'The new online form, the review desk, and what comes next')",
+   "subCue": "FILL: exact phrase from this scene's narration (e.g. 'online form')",
+   "tag": "FILL: tag (e.g. 'Proposed · form design decided')",
+   "tagCue": "FILL: exact phrase from this scene's narration (e.g. 'proposed')"
+  },
+  {
+   "type": "story-chapter",
+   "n": 1,
+   "of": 4,
+   "title": "FILL: title (e.g. 'Who does the work')",
+   "chapter": "FILL: chapter (e.g. 'Who does the work')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Chapter one is about who does the work.'...)"
+  },
+  {
+   "type": "story-roster",
+   "label": "FILL: label (e.g. 'The renewal desk')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'The pilot has a team of twelve people. Each person owns one part of the work, and the parts move in parallel.'...)",
+   "headline": "FILL: headline (e.g. 'Twelve people, in parallel')",
+   "laneCue": "FILL: exact phrase from this scene's narration (e.g. 'parallel')",
+   "zoomCue": "FILL: exact phrase from this scene's narration (e.g. 'twelve')",
+   "people": [
+    {
+     "name": "FILL: name (e.g. 'Mira')",
+     "portrait": "mira"
+    },
+    {
+     "name": "FILL: name (e.g. 'Dan')",
+     "portrait": "dan"
+    },
+    {
+     "name": "FILL: name (e.g. 'Priya')",
+     "portrait": "priya"
+    },
+    {
+     "name": "FILL: name (e.g. 'Tomas')",
+     "portrait": "tomas"
+    },
+    {
+     "name": "FILL: name (e.g. 'Elena')",
+     "portrait": "elena"
+    },
+    {
+     "name": "FILL: name (e.g. 'Sam')",
+     "portrait": "sam"
+    },
+    {
+     "name": "FILL: name (e.g. 'Noor')",
+     "portrait": "noor"
+    },
+    {
+     "name": "FILL: name (e.g. 'Owen')",
+     "portrait": "owen"
+    },
+    {
+     "name": "FILL: name (e.g. 'Grace')",
+     "portrait": "grace"
+    },
+    {
+     "name": "FILL: name (e.g. 'Felix')",
+     "portrait": "felix"
+    },
+    {
+     "name": "FILL: name (e.g. 'Ines')",
+     "portrait": "ines"
+    },
+    {
+     "name": "FILL: name (e.g. 'Kofi')",
+     "portrait": "kofi"
+    }
+   ]
+  },
+  {
+   "type": "story-punch",
+   "label": "FILL: label (e.g. 'The renewal desk')",
+   "wipe": "right",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'We call this team the renewal desk. It works from one shared queue.'...)",
+   "word": "FILL: word (e.g. 'Renewal desk')",
+   "under": "FILL: under (e.g. 'One team, one shared queue')",
+   "underCue": "FILL: exact phrase from this scene's narration (e.g. 'shared')"
+  },
+  {
+   "type": "story-groups",
+   "label": "FILL: label (e.g. 'The renewal desk')",
+   "ground": "light",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'The desk is organized in three groups. The first group reviews each permit. The second group is the field office, which visits the sites. Fi'...)",
+   "headline": "FILL: headline (e.g. 'Three groups')",
+   "groups": [
+    {
+     "title": "FILL: title (e.g. 'The reviewers')",
+     "sub": "FILL: sub (e.g. 'Nine staff, one region each')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'first')",
+     "weight": 1.27,
+     "portraits": [
+      "mira",
+      "dan",
+      "priya",
+      "tomas",
+      "elena",
+      "sam",
+      "noor",
+      "owen",
+      "ines"
+     ]
+    },
+    {
+     "title": "FILL: title (e.g. 'Field office')",
+     "sub": "FILL: sub (e.g. 'Visits the sites')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'second')",
+     "people": [
+      {
+       "portrait": "kofi"
+      }
+     ]
+    },
+    {
+     "title": "FILL: title (e.g. 'The advisers')",
+     "sub": "FILL: sub (e.g. 'Outside advice')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Finally')",
+     "weight": 1.4,
+     "people": [
+      {
+       "name": "FILL: name (e.g. 'Grace')",
+       "portrait": "grace"
+      },
+      {
+       "name": "FILL: name (e.g. 'Felix')",
+       "portrait": "felix"
+      }
+     ],
+     "chips": [
+      {
+       "text": "FILL: text (e.g. 'Advises the desk')",
+       "cue": "FILL: exact phrase from this scene's narration (e.g. 'advice')"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "story-profiles",
+   "label": "FILL: label (e.g. 'The advisers')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Grace Liu advises on wetland science, from the University of the Foothills. Felix Moreau advises on water law, from the Prairie Law Clinic.'...)",
+   "headline": "FILL: headline (e.g. 'Two advisers, two specialties')",
+   "cards": [
+    {
+     "name": "FILL: name (e.g. 'Grace Liu')",
+     "portrait": "grace",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Grace')",
+     "title": "FILL: title (e.g. 'Wetland science')",
+     "titleCue": "FILL: exact phrase from this scene's narration (e.g. 'wetland science')",
+     "by": "FILL: by (e.g. 'University of the Foothills')",
+     "text": "FILL: text (e.g. 'Checks each new rule against the field data.')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Felix Moreau')",
+     "portrait": "felix",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Felix')",
+     "title": "FILL: title (e.g. 'Water law')",
+     "titleCue": "FILL: exact phrase from this scene's narration (e.g. 'water law')",
+     "by": "FILL: by (e.g. 'Prairie Law Clinic')",
+     "text": "FILL: text (e.g. 'Reads each decision letter before it goes out.')"
+    }
+   ]
+  },
+  {
+   "type": "story-portraits",
+   "label": "FILL: label (e.g. 'Then the review starts')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Then the review starts. Owen checks the form. Ines reads the site report. Kofi checks the map. Noor signs the decision.'...)",
+   "headline": "FILL: headline (e.g. 'Then the review starts')",
+   "people": [
+    {
+     "name": "FILL: name (e.g. 'Owen')",
+     "portrait": "owen",
+     "job": "FILL: job (e.g. 'checks the form')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Owen')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Ines')",
+     "portrait": "ines",
+     "job": "FILL: job (e.g. 'reads the site report')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Ines')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Kofi')",
+     "portrait": "kofi",
+     "job": "FILL: job (e.g. 'checks the map')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Kofi')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Noor')",
+     "portrait": "noor",
+     "job": "FILL: job (e.g. 'signs the decision')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Noor')"
+    }
+   ]
+  },
+  {
+   "type": "story-counter",
+   "label": "FILL: label (e.g. 'Files without a visit')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'This quarter, seventeen hundred and sixty of two thousand and eighty renewal files had no site visit on record. Whether they need a visit is'...)",
+   "headline": "FILL: headline (e.g. 'Renewal files this quarter')",
+   "status": {
+    "text": "FILL: text (e.g. 'Being checked')",
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'checked')"
+   },
+   "items": [
+    {
+     "value": 1760,
+     "suffix": "FILL: suffix (e.g. ' of 2,080')",
+     "warn": true,
+     "label": "FILL: label (e.g. 'renewal files had no site visit on record')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'seventeen')"
+    }
+   ],
+   "note": {
+    "text": "FILL: text (e.g. 'Whether they need a visit: still being checked by a sample')",
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'Whether')"
+   }
+  },
+  {
+   "type": "story-cells",
+   "label": "FILL: label (e.g. 'Testing the form')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'The form test ran four batches of twenty checks. Checked by hand, the form passed sixty nine of eighty checks.'...)",
+   "headline": "FILL: headline (e.g. 'Twenty checks, every batch')",
+   "cue": "FILL: exact phrase from this scene's narration (e.g. 'four')",
+   "endCue": "FILL: exact phrase from this scene's narration (e.g. 'passed')",
+   "rows": [
+    {
+     "label": "FILL: label (e.g. 'Batch 1')",
+     "total": 20,
+     "filled": 20
+    },
+    {
+     "label": "FILL: label (e.g. 'Batch 2')",
+     "total": 20,
+     "filled": 20
+    },
+    {
+     "label": "FILL: label (e.g. 'Batch 3')",
+     "total": 20,
+     "filled": 17
+    },
+    {
+     "label": "FILL: label (e.g. 'Batch 4')",
+     "total": 20,
+     "filled": 12
+    }
+   ],
+   "totalFormat": "FILL: totalFormat (e.g. '{n} of {m} checks')",
+   "source": "FILL: source (e.g. 'Form test on made-up data, checked by hand')",
+   "sourceCue": "FILL: exact phrase from this scene's narration (e.g. 'hand')"
+  },
+  {
+   "type": "story-clock",
+   "label": "FILL: label (e.g. 'The queue')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Elena Park checks the queue about every fifteen minutes. She sorts new files and flags the urgent ones.'...)",
+   "headline": "FILL: headline (e.g. 'A regular check')",
+   "value": "FILL: value (e.g. '15')",
+   "unit": "minutes",
+   "valueCue": "FILL: exact phrase from this scene's narration (e.g. 'fifteen')",
+   "text": "FILL: text (e.g. 'Elena, who sorts new files and flags the urgent ones')",
+   "textCue": "FILL: exact phrase from this scene's narration (e.g. 'sorts')",
+   "portrait": "elena",
+   "portraitCue": "FILL: exact phrase from this scene's narration (e.g. 'Elena')"
+  },
+  {
+   "type": "story-stairs",
+   "label": "FILL: label (e.g. 'Checked step by step')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Each file is checked step by step, cheapest check first. First the form, then the map, then the site report. The check stops when it has the'...)",
+   "headline": "FILL: headline (e.g. 'A file, checked step by step')",
+   "items": [
+    {
+     "text": "FILL: text (e.g. 'The form fields and the fee')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'form')"
+    },
+    {
+     "text": "FILL: text (e.g. 'The map and the parcel')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'map')"
+    },
+    {
+     "text": "FILL: text (e.g. 'The site report and photos')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'site')"
+    },
+    {
+     "text": "FILL: text (e.g. 'A field visit')"
+    },
+    {
+     "text": "FILL: text (e.g. \"An adviser's review\")"
+    }
+   ],
+   "stop": {
+    "at": 3,
+    "text": "FILL: text (e.g. 'Has the answer · stops')",
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'stops')"
+   },
+   "dimCue": "FILL: exact phrase from this scene's narration (e.g. 'answer')"
+  },
+  {
+   "type": "story-checklist",
+   "label": "FILL: label (e.g. 'Four safeguards')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'People decide every permit. The form never stores bank details. Testing uses made up data only. Every decision letter is checked by a second'...)",
+   "headline": "FILL: headline (e.g. 'Four safeguards')",
+   "items": [
+    {
+     "text": "FILL: text (e.g. 'People decide every permit. The form only collects.')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'decide')"
+    },
+    {
+     "text": "FILL: text (e.g. 'The form never stores bank details.')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'bank')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Testing uses made-up data only.')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Testing')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Every decision letter is checked by a second person.')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'second')"
+    }
+   ],
+   "extra": {
+    "text": "FILL: text (e.g. 'For now, appeals stay with the regional office.')",
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'appeals')"
+   }
+  },
+  {
+   "type": "story-status",
+   "label": "FILL: label (e.g. 'Where we are')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Today, the form runs on the test site, for staff only. Next, it opens to ten pilot applicants. The public launch is Monday, June seventh.'...)",
+   "headline": "FILL: headline (e.g. 'Where we are')",
+   "rows": [
+    {
+     "label": "FILL: label (e.g. 'Today')",
+     "text": "FILL: text (e.g. 'The form runs on the test site, for staff only')",
+     "style": "solid",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Today')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Next')",
+     "text": "FILL: text (e.g. 'Ten pilot applicants, once sign-in is set up')",
+     "style": "dashed",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Next')"
+    }
+   ],
+   "goLive": {
+    "label": "FILL: label (e.g. 'Launch')",
+    "value": "FILL: value (e.g. 'Monday, June 7')",
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'launch')"
+   }
+  },
+  {
+   "type": "story-decisions",
+   "label": "FILL: label (e.g. 'Who decides')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Noor Haddad approves each change. One thing is decided. The form design is final. Two things are still open: the fee for late renewals, and '...)",
+   "headline": "FILL: headline (e.g. 'Who decides')",
+   "portrait": "noor",
+   "name": "FILL: name (e.g. 'Noor')",
+   "portraitCue": "FILL: exact phrase from this scene's narration (e.g. 'Noor')",
+   "role": "FILL: role (e.g. 'Approves each change to the form')",
+   "roleCue": "FILL: exact phrase from this scene's narration (e.g. 'approves')",
+   "heading": "FILL: heading (e.g. 'One decided, two open')",
+   "headingCue": "FILL: exact phrase from this scene's narration (e.g. 'decided')",
+   "items": [
+    {
+     "text": "FILL: text (e.g. 'The form design: final (D-14)')",
+     "state": "decided",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'design')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Open: the fee for late renewals')",
+     "state": "open",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'fee')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Open: when paper forms stop')",
+     "state": "open",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'paper')"
+    }
+   ],
+   "footnote": {
+    "text": "FILL: text (e.g. 'The rest is proposed, for decision')",
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'rest')"
+   }
+  },
+  {
+   "type": "story-rhythm",
+   "label": "FILL: label (e.g. 'The daily rhythm')",
+   "ground": "sky",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'In the daytime, the desk reviews files and answers calls. In the evening, the system runs its checks. Each morning, the team gets a short br'...)",
+   "headline": "FILL: headline (e.g. 'The daily rhythm')",
+   "panels": [
+    {
+     "kind": "day",
+     "title": "FILL: title (e.g. 'Day')",
+     "text": "FILL: text (e.g. 'The desk reviews files and answers calls')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'daytime')"
+    },
+    {
+     "kind": "evening",
+     "title": "FILL: title (e.g. 'Evening')",
+     "text": "FILL: text (e.g. 'The system runs its checks')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'evening')"
+    },
+    {
+     "kind": "morning",
+     "title": "FILL: title (e.g. 'Morning')",
+     "text": "FILL: text (e.g. 'A short brief for the team')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'morning')"
+    }
+   ]
+  },
+  {
+   "type": "story-number",
+   "label": "FILL: label (e.g. 'Forty this week')",
+   "ground": "light",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'This week, the desk received forty applications. Twelve were renewed online, from start to finish. Paper forms still count.'...)",
+   "value": 40,
+   "cue": "FILL: exact phrase from this scene's narration (e.g. 'forty')",
+   "caption": "FILL: caption (e.g. 'Applications this week')",
+   "captionCue": "FILL: exact phrase from this scene's narration (e.g. 'applications')",
+   "note": "FILL: note (e.g. 'Paper forms still count')",
+   "noteCue": "FILL: exact phrase from this scene's narration (e.g. 'Paper')",
+   "dots": {
+    "count": 40,
+    "filled": 12,
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'forty')",
+    "fillCue": "FILL: exact phrase from this scene's narration (e.g. 'Twelve')",
+    "label": "FILL: label (e.g. '12 renewed online')"
+   }
+  },
+  {
+   "type": "story-end",
+   "duration": 7,
+   "title": "FILL: title (e.g. 'Wetland permit renewals')",
+   "date": "FILL: date (e.g. 'Week 3 · Ministry of Water Stewardship · March 2027')",
+   "credits": [
+    "FILL: credits (e.g. 'Script · the renewal desk, checked by Mira Okafor')",
+    "FILL: credits (e.g. 'Narration · Matilda, ElevenLabs')",
+    "FILL: credits (e.g. 'Data · made up for this example')",
+    "FILL: credits (e.g. 'Animation · AIDE motion-video')"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,340 @@
+{
+ "kit": "academy-presenter",
+ "title": "FILL: title (e.g. 'How we made Already Moving · Alberta AI Academy')",
+ "presenter": "verity",
+ "gap": 1.0,
+ "paragraphs": [
+  "FILL: paragraphs (e.g. \"Hi, my name is Verity. I'm an AI personality, created by the Ministry of Technol\")",
+  "FILL: paragraphs (e.g. \"Today, I'm going to walk you through how the video you just saw was made. No cam\")",
+  "FILL: paragraphs (e.g. \"Let's start with the big picture. The work has five stages. A song. A character.\")",
+  "FILL: paragraphs (e.g. 'Stage one is the song. We used Suno, an online music creator. The lyrics were wr')",
+  "FILL: paragraphs (e.g. \"Stage two is the character. That's me. We used Midjourney, an image generator. T\")",
+  "FILL: paragraphs (e.g. 'Stage three is the plan. It starts with research. We used Grok to search X for t')",
+  "FILL: paragraphs (e.g. 'From there, Claude Fable five point two directed the work. It began by listening')",
+  "FILL: paragraphs (e.g. 'Next came the storyboard. Fable cut the song into small pieces, each one startin')",
+  "FILL: paragraphs (e.g. 'Stage four is the video. We used Higgsfield, an online service that offers many ')",
+  "FILL: paragraphs (e.g. 'But which video model? We tested two, Seedance and Minimax, on the same line of ')",
+  "FILL: paragraphs (e.g. 'Here is the tip that makes the biggest difference. Keep each shot short. In a lo')",
+  "FILL: paragraphs (e.g. 'Stage five is review, and this is where people matter most. An AI can check a st')",
+  "FILL: paragraphs (e.g. 'That loop is the heart of the method. Make it. Watch it. Flag it. Fix it. With e')",
+  "FILL: paragraphs (e.g. 'With the video working, we added one more layer. Animated text, placed over the ')",
+  "FILL: paragraphs (e.g. 'Then we explored other styles. Back to Suno, for an acoustic version of the song')",
+  "FILL: paragraphs (e.g. 'So, what did it take? Three videos. One hundred and seventy four shots. More tha')",
+  "FILL: paragraphs (e.g. 'The last step was this lesson. My character was placed in front of a plain backg')",
+  "FILL: paragraphs (e.g. \"And here's the second video, the acoustic version. There's also an alternate ver\")"
+ ],
+ "presenter_on": [
+  [
+   0.0,
+   "FILL: presenter_on (e.g. 'P2')"
+  ],
+  [
+   "FILL: presenter_on (e.g. 'P4')",
+   "FILL: presenter_on (e.g. 'P5')"
+  ],
+  [
+   "FILL: presenter_on (e.g. 'P5')",
+   "FILL: presenter_on (e.g. '5:handful-0.35')"
+  ],
+  [
+   "FILL: presenter_on (e.g. '6:Then-0.15')",
+   "FILL: presenter_on (e.g. 'P7')"
+  ],
+  [
+   "FILL: presenter_on (e.g. 'P9')",
+   "FILL: presenter_on (e.g. 'P10')"
+  ],
+  [
+   "FILL: presenter_on (e.g. '10:third-0.3')",
+   "FILL: presenter_on (e.g. 'P11')"
+  ],
+  [
+   "FILL: presenter_on (e.g. 'P11')",
+   "FILL: presenter_on (e.g. 'P12')"
+  ],
+  [
+   "FILL: presenter_on (e.g. 'P12')",
+   "FILL: presenter_on (e.g. '12:one-0.35')"
+  ],
+  [
+   "FILL: presenter_on (e.g. '12:Each-0.15')",
+   "FILL: presenter_on (e.g. 'P13')"
+  ],
+  [
+   "FILL: presenter_on (e.g. 'P16')",
+   "FILL: presenter_on (e.g. 'END')"
+  ]
+ ],
+ "classification": "Unclassified",
+ "scenes": [
+  {
+   "type": "panel",
+   "id": "FILL: id (e.g. 's1a')",
+   "from": 0.2,
+   "to": "FILL: to (e.g. '1:join-0.35')",
+   "chip": "FILL: chip (e.g. 'Your instructor')",
+   "title": "FILL: title (e.g. \"Hi, I'm *Verity*\")",
+   "at": "FILL: at (e.g. '1:Verity-0.3')",
+   "blocks": [
+    {
+     "type": "text-card",
+     "key": "FILL: key (e.g. 'c1')",
+     "top": 230,
+     "height": 150,
+     "big": "FILL: big (e.g. 'AI personality')",
+     "small": "FILL: small (e.g. 'created by the Ministry of Technology and Innovation')",
+     "cue": "FILL: a time: paragraph:word -0.2 (e.g. '1:AI')"
+    },
+    {
+     "type": "tiles",
+     "layout": "duo",
+     "top": 410,
+     "items": [
+      {
+       "key": "FILL: key (e.g. 't1')",
+       "k": "FILL: k (e.g. 'Supports')",
+       "v": "FILL: v (e.g. 'Agency 2026')",
+       "cue": "FILL: a time: paragraph:word -0.2 (e.g. '1:Agency')"
+      },
+      {
+       "key": "FILL: key (e.g. 't2')",
+       "k": "FILL: k (e.g. 'Teaches at')",
+       "v": "FILL: v (e.g. 'Alberta AI Academy')",
+       "cue": "FILL: a time: paragraph:word -0.2 (e.g. '1:Alberta')"
+      }
+     ]
+    },
+    {
+     "type": "tray",
+     "images": [
+      "FILL: images (e.g. 'b_sh01.jpg')",
+      "FILL: images (e.g. 'b_sh04.jpg')",
+      "FILL: images (e.g. 'b_sh09.jpg')",
+      "FILL: images (e.g. 'b_sh13.jpg')",
+      "FILL: images (e.g. 'b_sh14.jpg')",
+      "FILL: images (e.g. 'b_sh16.jpg')",
+      "FILL: images (e.g. 'b_sh18.jpg')",
+      "FILL: images (e.g. 'b_sh29.jpg')"
+     ],
+     "top": 620,
+     "cue": "FILL: a time: paragraph:word -0.2 (e.g. '1:Agency+1.2')",
+     "duration": 7.5
+    }
+   ]
+  },
+  {
+   "type": "clip",
+   "id": "FILL: id (e.g. 's2')",
+   "from": "FILL: from (e.g. 'P2')",
+   "to": "FILL: to (e.g. 'P3')",
+   "video": "FILL: video (e.g. 'm_pop.mp4')",
+   "caption": "FILL: caption (e.g. 'The video you just saw')",
+   "overlays": [
+    {
+     "type": "row",
+     "left": 80,
+     "bottom": 110,
+     "items": [
+      {
+       "k": "FILL: k (e.g. 'No')",
+       "v": "FILL: v (e.g. 'camera crew')",
+       "cue": "FILL: a time: paragraph:word -0.2 (e.g. '2:camera-0.1')"
+      },
+      {
+       "k": "FILL: k (e.g. 'No')",
+       "v": "studio",
+       "cue": "FILL: a time: paragraph:word -0.2 (e.g. '2:studio-0.1')"
+      },
+      {
+       "k": "FILL: k (e.g. 'One')",
+       "v": "person",
+       "cue": "FILL: a time: paragraph:word -0.2 (e.g. '2:person-0.1')"
+      },
+      {
+       "k": "FILL: k (e.g. 'Under')",
+       "v": "FILL: v (e.g. '2 hours')",
+       "cue": "FILL: a time: paragraph:word -0.2 (e.g. '2:under-0.1')"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "stages",
+   "id": "FILL: id (e.g. 's3')",
+   "from": "FILL: from (e.g. 'P3')",
+   "to": "FILL: to (e.g. 'P4')",
+   "chip": "FILL: chip (e.g. 'The big picture')",
+   "title": "FILL: title (e.g. 'Five stages, *one at a time*')",
+   "at": "FILL: at (e.g. 'P3+0.3')",
+   "line_cue": "FILL: a time: paragraph:word -0.2 (e.g. '3:five')",
+   "stages": [
+    {
+     "title": "FILL: title (e.g. 'The song')",
+     "label": "FILL: label (e.g. 'Suno')",
+     "cue": "FILL: a time: paragraph:word -0.2 (e.g. '3:song')"
+    },
+    {
+     "title": "FILL: title (e.g. 'The character')",
+     "label": "FILL: label (e.g. 'Midjourney')",
+     "cue": "FILL: a time: paragraph:word -0.2 (e.g. '3:character')"
+    },
+    {
+     "title": "FILL: title (e.g. 'The plan')",
+     "label": "FILL: label (e.g. 'Nexus and Claude')",
+     "cue": "FILL: a time: paragraph:word -0.2 (e.g. '3:plan')"
+    },
+    {
+     "title": "FILL: title (e.g. 'The video')",
+     "label": "FILL: label (e.g. 'Higgsfield')",
+     "cue": "FILL: a time: paragraph:word -0.2 (e.g. '3:video')"
+    },
+    {
+     "title": "FILL: title (e.g. 'Review')",
+     "label": "FILL: label (e.g. 'People')",
+     "cue": "FILL: a time: paragraph:word -0.2 (e.g. '3:review')"
+    }
+   ]
+  },
+  {
+   "type": "fanout",
+   "id": "FILL: id (e.g. 's5b')",
+   "from": "FILL: from (e.g. '5:handful-0.35')",
+   "to": "FILL: to (e.g. 'P6')",
+   "chip": "FILL: chip (e.g. 'Stage 2 · The character')",
+   "title": "FILL: title (e.g. 'The same photos, *in every shot*')",
+   "refs": [
+    "FILL: refs (e.g. 'mj_5.jpg')",
+    "FILL: refs (e.g. 'mj_3.jpg')",
+    "FILL: refs (e.g. 'mj_1.jpg')"
+   ],
+   "frames": [
+    "FILL: frames (e.g. 'b_sh04.jpg')",
+    "FILL: frames (e.g. 'b_sh13.jpg')",
+    "FILL: frames (e.g. 'b_sh16.jpg')",
+    "FILL: frames (e.g. 'b_sh47.jpg')",
+    "FILL: frames (e.g. 'b_sh58.jpg')",
+    "FILL: frames (e.g. 'b_sh62.jpg')",
+    "FILL: frames (e.g. 'folk_03.jpg')",
+    "FILL: frames (e.g. 'folk_13.jpg')"
+   ],
+   "pill": "FILL: pill (e.g. 'Same person in every shot')",
+   "label": "FILL: label (e.g. 'Reference photos')",
+   "refs_cue": "FILL: a time: paragraph:word -0.2 (e.g. '5:handful')",
+   "rings_cue": "FILL: a time: paragraph:word -0.2 (e.g. '5:reference')",
+   "frames_cue": "FILL: a time: paragraph:word -0.2 (e.g. '5:every')",
+   "pill_cue": "FILL: a time: paragraph:word -0.2 (e.g. '5:same#2')"
+  },
+  {
+   "type": "lanes",
+   "id": "FILL: id (e.g. 's7')",
+   "from": "FILL: from (e.g. 'P7')",
+   "to": "FILL: to (e.g. 'P8')",
+   "chip": "FILL: chip (e.g. 'The director')",
+   "title": "FILL: title (e.g. '*Claude Fable 5.2* listens first')",
+   "at": "FILL: at (e.g. '7:Fabel-0.4')",
+   "lanes": [
+    "FILL: lanes (e.g. 'The song')",
+    "FILL: lanes (e.g. 'My voice')",
+    "FILL: lanes (e.g. 'Instruments')"
+   ],
+   "words": [
+    "FILL: words (e.g. 'Don’t')",
+    "tell",
+    "me",
+    "slow",
+    "down",
+    "FILL: words (e.g. 'we’re')",
+    "already",
+    "moving"
+   ],
+   "tempo_label": "FILL: tempo_label (e.g. 'Tempo')",
+   "tempo_unit": "FILL: tempo_unit (e.g. 'beats a minute')",
+   "tempo": 126,
+   "frames": [
+    "FILL: frames (e.g. 'b_sh13.jpg')",
+    "FILL: frames (e.g. 'b_sh14.jpg')",
+    "FILL: frames (e.g. 'b_sh16.jpg')",
+    "FILL: frames (e.g. 'b_sh18.jpg')"
+   ],
+   "pill": "FILL: pill (e.g. 'Every cut lands on the beat')",
+   "mix_cue": "FILL: a time: paragraph:word -0.2 (e.g. '7:listening-0.3')",
+   "split_cue": "FILL: a time: paragraph:word -0.2 (e.g. '7:separated')",
+   "words_cue": "FILL: a time: paragraph:word -0.2 (e.g. '7:timed')",
+   "beats_cue": "FILL: a time: paragraph:word -0.2 (e.g. '7:tempo')",
+   "tempo_cue": "FILL: a time: paragraph:word -0.2 (e.g. '7:126-0.2')",
+   "cut_cue": "FILL: a time: paragraph:word -0.2 (e.g. '7:cut')",
+   "pill_cue": "FILL: a time: paragraph:word -0.2 (e.g. '7:every#2')"
+  },
+  {
+   "type": "storyboard",
+   "id": "FILL: id (e.g. 's8a')",
+   "from": "FILL: from (e.g. 'P8')",
+   "to": "FILL: to (e.g. '8:built-0.5')",
+   "chip": "FILL: chip (e.g. 'The storyboard')",
+   "title": "FILL: title (e.g. 'One song, cut into *shots*')",
+   "at": "FILL: at (e.g. 'P8+0.3')",
+   "image": "sheet_pop.jpg",
+   "sheet_cue": "FILL: a time: paragraph:word -0.2 (e.g. '8:cut-0.4')",
+   "wipe_cue": "FILL: a time: paragraph:word -0.2 (e.g. '8:cut')",
+   "pills": [
+    {
+     "text": "FILL: text (e.g. 'Each piece starts on the beat')",
+     "cue": "FILL: a time: paragraph:word -0.2 (e.g. '8:starting-0.2')"
+    },
+    {
+     "text": "FILL: text (e.g. 'One piece = one shot: a picture and a written request')",
+     "cue": "FILL: a time: paragraph:word -0.2 (e.g. '8:Each+0.4')"
+    },
+    {
+     "text": "FILL: text (e.g. 'GPT Image drew the missing pictures')",
+     "dark": true,
+     "cue": "FILL: a time: paragraph:word -0.2 (e.g. '8:GPT')"
+    }
+   ]
+  },
+  {
+   "type": "shot",
+   "id": "FILL: id (e.g. 's8b')",
+   "from": "FILL: from (e.g. '8:built-0.5')",
+   "to": "FILL: to (e.g. 'P9')",
+   "image": "tool.jpg",
+   "caption": "FILL: caption (e.g. 'The storyboard tool · review and approve every shot')",
+   "banner": {
+    "text": "FILL: text (e.g. 'Pictures are cheap.')",
+    "accent": "Video is not.",
+    "cue": "FILL: a time: paragraph:word -0.2 (e.g. '8:Pictures-0.15')"
+   }
+  },
+  {
+   "type": "loop",
+   "id": "FILL: id (e.g. 's13')",
+   "from": "FILL: from (e.g. 'P13')",
+   "to": "FILL: to (e.g. 'P14')",
+   "chip": "FILL: chip (e.g. 'The method')",
+   "title": "FILL: title (e.g. 'The loop that makes it *better*')",
+   "at": "FILL: at (e.g. 'P13+0.2')",
+   "steps": [
+    {
+     "text": "FILL: text (e.g. 'Make it')",
+     "cue": "FILL: a time: paragraph:word -0.2 (e.g. '13:Make')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Watch it')",
+     "cue": "FILL: a time: paragraph:word -0.2 (e.g. '13:watch')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Flag it')",
+     "cue": "FILL: a time: paragraph:word -0.2 (e.g. '13:flag')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Fix it')",
+     "cue": "FILL: a time: paragraph:word -0.2 (e.g. '13:fix')"
+    }
+   ],
+   "core_label": "FILL: core_label (e.g. 'Every pass')",
+   "core": "FILL: core (e.g. 'Better')",
+   "orbit_cue": "FILL: a time: paragraph:word -0.2 (e.g. '13:every')"
+  }
+ ]
+}

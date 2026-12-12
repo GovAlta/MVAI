@@ -1,0 +1,43 @@
+{
+  "type": "walkthrough",
+  "title": "<Title of the video, under 90 characters>",
+  "subtitle": "<One line under the title>",
+  "audience": "<Who this is for>",
+  "voice": { "name": "Matilda", "speed": 1.0, "style": 0.2 },
+  "theme": "civic",
+  "captions": true,
+  "progress": true,
+  "footer": "<Optional: e.g. Draft for review / Example data>",
+  "style_check": "warn",
+  "classification": "Unclassified",
+  "assets": {
+    "screen1": { "upload": "<file name attached with the job, e.g. screen1.png>", "kind": "screenshot", "alt": "<what the screenshot shows>" },
+    "photo1": { "url": "<https://... image URL>", "kind": "photo", "alt": "<description>", "credit": "<source>" },
+    "art1": { "generate": "<prompt for an AI illustration: subject, mood, style; no text, logos or real people>", "kind": "illustration", "alt": "<description>" },
+    "spot1": { "vector": "spot:security", "alt": "<description>" }
+  },
+  "scenes": [
+    { "type": "title", "narration": "<Opening line, spoken while the title shows>", "title": "<Big title>", "subtitle": "<Optional>", "icon": "sparkles" },
+    { "type": "chapter", "title": "<Chapter name>", "kicker": "Part 1", "duration": 2.5, "transition": "zoom" },
+    { "type": "image", "image": "screen1", "motion": "focus", "narration": "<What the viewer sees. Name each element you highlight, e.g. Select New claim in the top right.>",
+      "focus": [
+        { "cue": "<exact phrase from the narration, e.g. New claim>", "region": [0.80, 0.04, 0.16, 0.07], "label": "<short callout>", "style": "box" },
+        { "cue": "<another exact phrase>", "region": [0.05, 0.30, 0.40, 0.20], "style": "spotlight" }
+      ] },
+    { "type": "bullets", "title": "<Slide title>", "narration": "<Narration that names each point>",
+      "bullets": [ { "text": "<Point one>", "cue": "<phrase>", "icon": "circle-check", "mark": "check" }, { "text": "<Point two>", "cue": "<phrase>" } ] },
+    { "type": "split", "image": "photo1", "image_side": "right", "title": "<Title>", "narration": "<Narration>", "bullets": [ { "text": "<Point>", "cue": "<phrase>" } ] },
+    { "type": "steps", "title": "<Process title>", "narration": "<Narration naming each step>", "transition": "slide",
+      "steps": [ { "title": "<Step 1>", "text": "<Detail>", "cue": "<phrase>", "icon": "file-text" }, { "title": "<Step 2>", "cue": "<phrase>" } ] },
+    { "type": "stats", "title": "<Title>", "narration": "<Narration that says each number>",
+      "stats": [ { "value": "<e.g. 42%>", "label": "<what it measures>", "delta": "<optional, e.g. +6 pts>", "cue": "<phrase>" } ] },
+    { "type": "chart", "title": "<Title>", "narration": "<Narration>", "chart": { "kind": "bar", "unit": "<e.g. days>", "rows": [["<Label A>", 12], ["<Label B>", 8]], "highlight": "<Label B>", "source": "<Data source>" } },
+    { "type": "compare", "title": "<Title>", "narration": "<Narration>", "compare": { "left": { "title": "<Before>", "items": ["<item>"] }, "right": { "title": "<After>", "items": ["<item>"] } } },
+    { "type": "diagram", "title": "<Title>", "narration": "<Narration naming each node>", "diagram": { "layout": "flow",
+      "nodes": [ { "id": "a", "label": "<Node A>", "cue": "<phrase>", "icon": "inbox" }, { "id": "b", "label": "<Node B>", "cue": "<phrase>" } ], "edges": [["a", "b", "<optional label>"]] } },
+    { "type": "image", "image": "art1", "motion": "kenburns", "narration": "<Narration over the illustration>" },
+    { "type": "quote", "narration": "<Narration>", "quote": { "text": "<Quote text>", "by": "<Who said it, with permission>" } },
+    { "type": "code", "title": "<Title>", "narration": "<Narration>", "code": { "lang": "json", "text": "<code>", "highlight": [2] } },
+    { "type": "cta", "narration": "<Closing line: what to do next>", "cta": { "text": "<Call to action>", "detail": "<Detail>", "link": "<URL or place>" }, "icon": "arrow-right" }
+  ]
+}

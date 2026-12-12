@@ -1,0 +1,75 @@
+{
+ "kit": "goa-academy",
+ "theme": "academy-light",
+ "title": "Alberta AI Academy: quiz demo",
+ "voice": {
+  "provider": "elevenlabs",
+  "name": "FyYFoP6qNryBV7G8rnI9"
+ },
+ "captions": true,
+ "classification": "Unclassified",
+ "kit_options": {
+  "course": "Working with AI",
+  "lesson": 3,
+  "lessons": 8,
+  "lesson_title": "Writing good prompts"
+ },
+ "scenes": [
+  {
+   "type": "course-open",
+   "duration": 4.5,
+   "id": "q1"
+  },
+  {
+   "type": "quiz",
+   "counter": "Question 1 of 3",
+   "question": "Which part of a prompt tells the model what you want done?",
+   "options": [
+    "The role",
+    "The task",
+    "The context",
+    "The format"
+   ],
+   "answer": "B",
+   "seconds": 10,
+   "narration": "Quick quiz. Which part of a prompt tells the model what you want done? Is it the role, the task, the context or the format?",
+   "id": "q2"
+  },
+  {
+   "type": "quiz-answer",
+   "explanation": "The task is the instruction itself: summarize, draft, compare or check. Without it the model has to guess what you want.",
+   "notes": {
+    "A": "Who the model acts as",
+    "C": "What it needs to know",
+    "D": "How the answer should look"
+   },
+   "narration": "The answer is the task. It is the instruction itself: summarize, draft, compare or check. Without it, the model has to guess.",
+   "id": "q3"
+  },
+  {
+   "type": "quiz",
+   "counter": "Question 2 of 3",
+   "question": "You need a summary of a report that names clients. What should you do first?",
+   "options": [
+    "Paste the full report into a public AI tool",
+    "Remove the names, then use your ministry's approved tool",
+    "Ask a colleague to summarize it instead"
+   ],
+   "answer": 2,
+   "seconds": 8,
+   "narration": "Question two. You need a summary of a report that names clients. What should you do first?",
+   "id": "q4"
+  },
+  {
+   "type": "quiz-answer",
+   "explanation": "Personal information stays out of public tools. Remove it first, and use only the tools your ministry has approved.",
+   "notes": [
+    "Never: client names would leave government systems",
+    "Safe and quick",
+    "Works, but you lose the time savings"
+   ],
+   "narration": "Remove the names, then use your ministry's approved tool. Personal information never goes into a public tool.",
+   "id": "q5"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+{ "slug": "goa-academy", "title": "Alberta AI Academy lesson",
+  "description": "The Alberta AI Academy course format for long-form lessons (5 to 30 minutes): Plus Jakarta Sans on an engineering graph-paper board (or a slate board), a tight Alberta palette, highlighter marks, a learning-path motif, a tab-wipe transition and a progress line across the whole lesson with chapter ticks. Lesson screens (opener, objectives, agenda, knowledge checks, reflection, exercises, prompts, code, recap, what's next) plus every goa-agency screen and the goa-kinetic app walkthrough.",
+  "defaultTheme": "academy-light",
+  "themes": [ { "name": "academy-light", "title": "Academy paper", "pitch": "White graph paper, navy type (the default)." },
+              { "name": "academy-dark", "title": "Academy slate", "pitch": "The same lesson on a slate board." } ] }

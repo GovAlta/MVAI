@@ -1,0 +1,33 @@
+{
+ "slug": "app-walkthrough",
+ "title": "App walkthrough",
+ "description": "A trainer walkthrough of an application: navy chapter cards, then screenshots or screen recordings with a teal highlight, cursor moves, click ripples and callouts, one step at a time.",
+ "use_for": [
+  "training videos for staff",
+  "how-to guides for an app",
+  "release walkthroughs"
+ ],
+ "kit": "goa-kinetic",
+ "theme": "goa-dark",
+ "length": "60-600 s",
+ "order": "walk_chapter → walk (one per screen, with actions) … → screen (optional framed screenshots)",
+ "guide": "docs/kits/goa-kinetic-screen.md",
+ "example": "examples/kits/goa-kinetic/screen.json",
+ "template": "app/video-types/templates/app-walkthrough.json",
+ "instructions": "app/video-types/instructions/app-walkthrough.md",
+ "scene_types": [
+  "screen",
+  "walk",
+  "walk_chapter"
+ ],
+ "example_assets": [
+  "screen-check.mp4",
+  "screen-form.png",
+  "screen-home.png",
+  "screen-letter.png",
+  "screen-phone.png",
+  "screen-queue.png"
+ ],
+ "example_assets_dir": "examples/kits/goa-kinetic/assets",
+ "example_job": "2b84cfee9219"
+}

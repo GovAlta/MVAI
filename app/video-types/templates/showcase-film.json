@@ -1,0 +1,367 @@
+{
+ "kit": "goa-showcase",
+ "theme": "showcase",
+ "title": "FILL: title (e.g. 'Culvert Studio')",
+ "voice": {
+  "name": "George",
+  "style": 0.25
+ },
+ "captions": false,
+ "style_check": "warn",
+ "music": {
+  "asset": "music-bed.m4a",
+  "volume_db": -10.5
+ },
+ "classification": "Unclassified",
+ "assets": {
+  "app": {
+   "video": {
+    "upload": "app-tour.mp4",
+    "fps": 15
+   },
+   "kind": "screenshot",
+   "alt": "The fictional Culvert Studio app: a new road is drawn across a coulee stream"
+  },
+  "film": {
+   "video": {
+    "upload": "build-film.mp4",
+    "fps": 15
+   },
+   "kind": "illustration",
+   "alt": "A fictional construction film: a twin box culvert is placed under a new road"
+  },
+  "cost": {
+   "upload": "app-cost.png",
+   "kind": "screenshot",
+   "alt": "The estimate panel of the fictional Culvert Studio app"
+  }
+ },
+ "scenes": [
+  {
+   "type": "title",
+   "title": "FILL: title (e.g. 'Culvert Studio')",
+   "sub": "FILL: sub (e.g. 'Draw a road over a stream. See the crossing designed, priced and built.')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'This is Culvert Studio. It designs a road crossing over a small stream from open data.'...)"
+  },
+  {
+   "type": "clip",
+   "marking_pos": "bottom-right",
+   "image": "film",
+   "from": 2,
+   "to": 9,
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'You draw the new road. The tool sizes the culvert, prices the work and shows the build in sequence.'...)",
+   "cuts": [
+    {
+     "image": "app",
+     "from": 3,
+     "to": 9,
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'prices the work')"
+    },
+    {
+     "image": "film",
+     "from": 8,
+     "to": 14,
+     "kb": 1.08,
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'shows the build')"
+    }
+   ]
+  },
+  {
+   "type": "part",
+   "kicker": "FILL: kicker (e.g. 'Part one')",
+   "title": "FILL: title (e.g. 'Reading the site')",
+   "sub": "FILL: sub (e.g. 'Ground model, water courses, air photos and existing culverts')",
+   "duration": 3.2
+  },
+  {
+   "type": "layer_stack",
+   "kicker": "FILL: kicker (e.g. 'What it reads')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'The tool stacks eight layers of open data. The bare ground comes first. Then the water courses, the air photos and the roads. Then the exist'...)",
+   "layers": [
+    {
+     "name": "FILL: name (e.g. 'Bare ground')",
+     "line": "FILL: line (e.g. 'Terrain model at one metre')",
+     "color": "#a08a66",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'bare ground')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Water courses')",
+     "line": "FILL: line (e.g. 'Streams, coulees and drainage paths')",
+     "color": "#3b6b8f",
+     "pattern": "stripes",
+     "colors": [
+      "FILL: colors (e.g. '#3b6b8f')",
+      "FILL: colors (e.g. '#2d566f')"
+     ],
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'water courses')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Air photos')",
+     "line": "FILL: line (e.g. 'Twenty-five centimetre colour, draped on the ground')",
+     "color": "#7d8f55",
+     "colors": [
+      "FILL: colors (e.g. '#4f6b3a')",
+      "FILL: colors (e.g. '#7d8f55')",
+      "FILL: colors (e.g. '#a3a07a')",
+      "FILL: colors (e.g. '#5f7a45')"
+     ],
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'air photos')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Roads and lanes')",
+     "line": "FILL: line (e.g. 'Open map roads, lanes and fences')",
+     "dot": "FILL: dot (e.g. '#e8e8e8')",
+     "pattern": "grid",
+     "colors": [
+      "FILL: colors (e.g. '#2b2f36')",
+      "FILL: colors (e.g. '#e8e8e8')"
+     ],
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'the roads')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Existing culverts')",
+     "line": "FILL: line (e.g. 'Pipe sizes, inverts and condition')",
+     "dot": "FILL: dot (e.g. '#ffb81c')",
+     "pattern": "dots",
+     "colors": [
+      "FILL: colors (e.g. '#283a52')",
+      "FILL: colors (e.g. '#ffb81c')"
+     ],
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'existing culverts')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Wetland edges')",
+     "line": "FILL: line (e.g. 'Mapped wetland boundaries and buffers')",
+     "dot": "FILL: dot (e.g. '#ff00ff')",
+     "pattern": "bands",
+     "colors": [
+      "FILL: colors (e.g. '#0080ff')",
+      "FILL: colors (e.g. '#ff00ff')",
+      "FILL: colors (e.g. '#ff8000')",
+      "FILL: colors (e.g. '#ffff00')",
+      "FILL: colors (e.g. '#00c853')",
+      "FILL: colors (e.g. '#00ffff')"
+     ],
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'wetland edges')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Fish habitat')",
+     "line": "FILL: line (e.g. 'Streams where fish must pass')",
+     "color": "#cfc6b8",
+     "colors": [
+      "FILL: colors (e.g. '#cfc6b8')",
+      "FILL: colors (e.g. '#e8e4dc')",
+      "FILL: colors (e.g. '#b9a08a')"
+     ],
+     "dot": "FILL: dot (e.g. '#e8e4dc')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'fish habitat')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Rules and prices')",
+     "line": "FILL: line (e.g. 'Design guides and unit prices from past tenders')",
+     "dot": "FILL: dot (e.g. '#1f5c43')",
+     "pattern": "stripes",
+     "angle": 90,
+     "width": 30,
+     "colors": [
+      "FILL: colors (e.g. '#123b2a')",
+      "FILL: colors (e.g. '#1f5c43')"
+     ],
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Design rules')"
+    }
+   ],
+   "conclusion": "FILL: conclusion (e.g. '= a site model you can change')"
+  },
+  {
+   "type": "lower_third",
+   "marking_pos": "bottom-right",
+   "image": "app",
+   "from": 0,
+   "to": 12,
+   "style": "tour",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'I select the road tool. Then I place the points of the new road. The line crosses the coulee at a right angle.'...)",
+   "items": [
+    {
+     "title": "FILL: title (e.g. 'Draw the new road')",
+     "sub": "FILL: sub (e.g. 'The road tool: click the points of the new road on the map, then press Enter')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'I select')"
+    }
+   ]
+  },
+  {
+   "type": "chapter_card",
+   "image": "film",
+   "from": 0,
+   "to": 6,
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'The film starts with the site. Then the earthworks raise the road bed.'...)",
+   "items": [
+    {
+     "kicker": "FILL: kicker (e.g. 'The site')",
+     "title": "FILL: title (e.g. 'Fenwick Coulee crossing')",
+     "sub": "FILL: sub (e.g. 'Range Road 31 realignment over a coulee stream')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'starts with')"
+    },
+    {
+     "kicker": "FILL: kicker (e.g. 'Time-lapse')",
+     "title": "FILL: title (e.g. 'Earthworks')",
+     "sub": "FILL: sub (e.g. 'Road bed raised to grade on both banks')",
+     "meta": "FILL: meta (e.g. 'Time-lapse: 1 s = 2 working days')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'the earthworks')"
+    }
+   ]
+  },
+  {
+   "type": "ledger",
+   "image": "film",
+   "from": 4,
+   "to": 12,
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'The crew places the culvert units one by one. The ledger shows the cost to date as the work continues.'...)",
+   "chapterCard": {
+    "kicker": "FILL: kicker (e.g. 'Time-lapse')",
+    "title": "FILL: title (e.g. 'Box culvert units')",
+    "sub": "FILL: sub (e.g. 'Twin box culvert · 8 units per barrel · time-lapse: 1 s = 3 h')"
+   },
+   "ledger": {
+    "kicker": "FILL: kicker (e.g. 'In progress · Structure')",
+    "activity": "FILL: activity (e.g. 'Box culvert units: 16 picks by mobile crane')",
+    "progress": {
+     "from": 12,
+     "to": 88
+    },
+    "progressNote": "FILL: progressNote (e.g. 'unit pick 3 of 16')",
+    "crew": "FILL: crew (e.g. '1 foreman, 3 labourers, 1 operator +1')",
+    "equipment": "FILL: equipment (e.g. 'Mobile crane 60 t, Excavator 30 t')",
+    "cost": {
+     "from": 860000,
+     "to": 1640000
+    },
+    "costTotal": 2410000,
+    "costBand": "FILL: costBand (e.g. 'P10–P90 $1.93–3.13 M')",
+    "day": {
+     "from": 21,
+     "to": 34
+    },
+    "clock": "FILL: clock (e.g. '09:30')",
+    "heads": [
+     {
+      "name": "FILL: name (e.g. 'Earthworks')",
+      "estimate": 860000,
+      "value": 860000
+     },
+     {
+      "name": "FILL: name (e.g. 'Culvert units')",
+      "estimate": 740000,
+      "value": {
+       "from": 0,
+       "to": 690000
+      }
+     },
+     {
+      "name": "FILL: name (e.g. 'Paving')",
+      "estimate": 480000,
+      "value": 0
+     },
+     {
+      "name": "FILL: name (e.g. 'Erosion control')",
+      "estimate": 210000,
+      "value": {
+       "from": 0,
+       "to": 90000
+      }
+     }
+    ],
+    "burn": {
+     "from": 52000,
+     "to": 61000
+    },
+    "burnNotes": [
+     "FILL: burnNotes (e.g. '4 machines on site, $9.6 k/day')"
+    ],
+    "chips": [
+     {
+      "label": "FILL: label (e.g. 'Units')",
+      "value": {
+       "from": 2,
+       "to": 14
+      },
+      "of": 16
+     },
+     {
+      "label": "FILL: label (e.g. 'Riprap')",
+      "value": {
+       "from": 0,
+       "to": 120
+      },
+      "of": "FILL: of (e.g. '260 t')"
+     }
+    ]
+   }
+  },
+  {
+   "type": "cost_bars",
+   "kicker": "FILL: kicker (e.g. 'What one design costs to run')",
+   "title": "FILL: title (e.g. 'One crossing, 400 m of road')",
+   "sub": "FILL: sub (e.g. 'A fresh read of the site and one design, from the call log')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'The model that reads the water courses costs the most, at about one dollar and ten cents. A second check of the wetland edges adds forty cen'...)",
+   "rows": [
+    {
+     "name": "FILL: name (e.g. 'Machine vision: water courses')",
+     "desc": "FILL: desc (e.g. 'an image model traces each stream on each tile: 16 calls at about 7 cents')",
+     "value": 1.1,
+     "label": "FILL: label (e.g. '$1.10')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'reads the water courses')"
+    },
+    {
+     "name": "FILL: name (e.g. 'A second check on wetland edges')",
+     "desc": "FILL: desc (e.g. 'a second image model on each tile: 4 calls at 10 cents')",
+     "value": 0.4,
+     "label": "FILL: label (e.g. '$0.40')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'A second check')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Old culvert records')",
+     "desc": "FILL: desc (e.g. 'a vision model reads scanned record cards: about 3 sheets')",
+     "value": 0.004,
+     "label": "FILL: label (e.g. '< $0.01')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'old culvert records')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Repainting the ground under the works')",
+     "desc": "FILL: desc (e.g. 'per design, on the tiles the works touch: about 3 calls')",
+     "value": 0.3,
+     "label": "FILL: label (e.g. '≈ $0.30')",
+     "kind": "sub",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'repaints the ground')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Describing a change in words')",
+     "desc": "FILL: desc (e.g. 'per prompt, one call to a language model')",
+     "value": 0.05,
+     "label": "FILL: label (e.g. '$0.02 – 0.05')",
+     "kind": "sub",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'describes in words')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Ground model, rules, costing')",
+     "desc": "FILL: desc (e.g. 'the engine runs locally: no AI calls')",
+     "value": 0,
+     "label": "FILL: label (e.g. '$0.00')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'run locally')"
+    }
+   ],
+   "total": {
+    "name": "FILL: name (e.g. 'The first look, all in')",
+    "label": "FILL: label (e.g. '≈ $1.90')",
+    "desc": "FILL: desc (e.g. 'every later look at the same site: cached, free')",
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'The first look')"
+   },
+   "footnote": "FILL: footnote (e.g. 'Fictional example figures for a fictional program · list prices through a model ')"
+  },
+  {
+   "type": "end",
+   "title": "FILL: title (e.g. 'Culvert Studio')",
+   "sub": "FILL: sub (e.g. 'A fictional road crossing prototype')",
+   "duration": 5
+  }
+ ]
+}

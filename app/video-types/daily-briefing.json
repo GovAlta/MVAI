@@ -1,0 +1,39 @@
+{
+ "slug": "daily-briefing",
+ "title": "Daily briefing",
+ "description": "A short narrated briefing: title cards, bullet pages, pictures, a people or item grid, a guided tour of screens and a closing flow. Clean and quick to produce every day.",
+ "use_for": [
+  "daily or weekly briefings",
+  "team updates",
+  "short news recaps"
+ ],
+ "kit": "goa-briefing",
+ "theme": "briefing-light",
+ "length": "45-180 s",
+ "order": "title → bullets / picture / grid … → tour (screens) → flow",
+ "guide": "docs/kits/goa-briefing-briefing.md",
+ "example": "examples/kits/goa-briefing/briefing.json",
+ "template": "app/video-types/templates/daily-briefing.json",
+ "instructions": "app/video-types/instructions/daily-briefing.md",
+ "scene_types": [
+  "bullets",
+  "flow",
+  "grid",
+  "picture",
+  "title",
+  "tour"
+ ],
+ "example_assets": [
+  "portrait-devon.jpg",
+  "portrait-mara.jpg",
+  "portrait-priya.jpg",
+  "screen-empty.png",
+  "screen-error.png",
+  "screen-home.png",
+  "screen-list.png",
+  "screen-notfound.png",
+  "screen-review.png"
+ ],
+ "example_assets_dir": "examples/kits/goa-briefing/assets",
+ "example_job": "e4a2d23234e4"
+}

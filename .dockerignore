@@ -1,0 +1,25 @@
+# runtime needs: app/, engine/, pipeline/, examples/, community/lemo-opuscar/styles (posters + specs), package*.json, requirements.txt
+.git
+# your deployment's settings and any stray keys: never baked into an image
+deploy/local.env
+**/.env
+**/.env.*
+**/*.key
+**/*-key.json
+node_modules
+.venv
+jobs/*
+!jobs/.gitkeep
+_incoming
+research
+skills
+community/*
+!community/lemo-opuscar
+community/lemo-opuscar/*.md
+**/*.mp4
+**/*.parts
+**/__pycache__
+app/e2e*.mjs
+gallery/contact-sheet.png
+!gallery/web/*.mp4
+!gallery/walkthroughs/*.mp4

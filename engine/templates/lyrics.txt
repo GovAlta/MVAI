@@ -1,0 +1,5 @@
+[Verse 1]
+One sung (or spoken) line per row, exactly as it should appear on screen
+Timing comes from the transcription; fix wording here, never in the JSON
+[Chorus]
+Tag sections in brackets; they are ignored by the aligner

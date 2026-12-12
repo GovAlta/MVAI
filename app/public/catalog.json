@@ -1,0 +1,1955 @@
+{
+ "native": [
+  {
+   "lib": "native",
+   "slug": "artdeco",
+   "title": "Gold Line on Lacquer",
+   "pitch": "a 1930s gala poster that moves. Engraved gold keylines sit on warm lacquer black, around one centre axis. Everything unfolds from the centre. Bulb marquees switch on letter by letter, counted on the b",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style artdeco  ·  app: pick \"artdeco\"",
+   "family": "Graphic & Type"
+  },
+  {
+   "lib": "native",
+   "slug": "asciicrt",
+   "title": "Amber Phosphor Terminal",
+   "pitch": "a single monochrome amber CRT where every image is real glyphs on a character grid: lyrics are typed terminal output on the sung timestamps, facts print as ASCII banners made from their own letters, a",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style asciicrt  ·  app: pick \"asciicrt\"",
+   "family": "Graphic & Type"
+  },
+  {
+   "lib": "native",
+   "slug": "aurora",
+   "title": "Northern Signal",
+   "pitch": "a cinematic Alberta night. Rocky ridgelines, a prairie horizon, a distant city and restrained northern lights. Words resolve out of the dark like stars coming into focus. Dawn arrives with the bridge ",
+   "film": true,
+   "ported": false,
+   "trigger": "/motion-studio … style aurora  ·  app: pick \"aurora\"",
+   "family": "Film"
+  },
+  {
+   "lib": "native",
+   "slug": "backrooms",
+   "title": "Liminal Found Footage",
+   "pitch": "a 1990s camcorder tape recovered from empty, endless, fluorescent-lit offices. Mustard wallpaper, damp carpet and a drop ceiling of humming panels repeat forever. The tape itself tells the story: it t",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style backrooms  ·  app: pick \"backrooms\"",
+   "family": "Cinema & Eras"
+  },
+  {
+   "lib": "native",
+   "slug": "bauhaus",
+   "title": "Bauhaus Construction",
+   "pitch": "A 1923 Bauhaus poster that builds itself: circle, square and triangle assemble on a strict grid, one module per beat, in red, yellow and blue on old paper.",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style bauhaus  ·  app: pick \"bauhaus\"",
+   "family": "Art history"
+  },
+  {
+   "lib": "native",
+   "slug": "blueprint",
+   "title": "engineering drawing, kinetic",
+   "pitch": "the invitation drafted as a technical drawing: hairline construction, dimension arrows, and words \"machined\" solid as they are sung.",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style blueprint  ·  app: pick \"blueprint\"",
+   "family": "Library"
+  },
+  {
+   "lib": "native",
+   "slug": "blueprintfilm",
+   "title": "Cyanotype Patent Sheet",
+   "pitch": "the whole film is one sheet of cyanotype paper. Pale blue-white technical line work drafts itself on uneven Prussian blue in drafting order, one layer per beat, and the lyrics are hand-lettered drawin",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style blueprintfilm  ·  app: pick \"blueprintfilm\"",
+   "family": "Graphic & Type"
+  },
+  {
+   "lib": "native",
+   "slug": "briefingboard",
+   "title": "Engineering Briefing Board",
+   "pitch": "one real whiteboard wall, filmed in window light. Marker ink with fixed colour meanings writes each sung word. Printed tags and cards land and are pinned by magnets. One continuous camera rides leader",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style briefingboard  ·  app: pick \"briefingboard\"",
+   "family": "Evidence Films"
+  },
+  {
+   "lib": "native",
+   "slug": "brutalist",
+   "title": "neo-brutalist poster",
+   "pitch": "flat saturated slabs, 4 px black borders and hard 8 px shadows; every card thunks onto the poster on the beat.",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style brutalist  ·  app: pick \"brutalist\"",
+   "family": "Library"
+  },
+  {
+   "lib": "native",
+   "slug": "celanime80s",
+   "title": "City Lights on Tape",
+   "pitch": "a late-80s Japanese OVA opening played off a videotape on a CRT. Flat cels with hard-edged shadows sit over airbrushed neon-city plates, chrome titles glow through the frame, and a courier in a blue s",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style celanime80s  ·  app: pick \"celanime80s\"",
+   "family": "Cartoon & Anime"
+  },
+  {
+   "lib": "native",
+   "slug": "constructivism",
+   "title": "Constructivist Agitprop",
+   "pitch": "1920s Rodchenko / Lissitzky poster grammar: red, black and cream, everything on the diagonal, slab type on bars, wedges that drive across the frame on the downbeat.",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style constructivism  ·  app: pick \"constructivism\"",
+   "family": "Art history"
+  },
+  {
+   "lib": "native",
+   "slug": "crayonbook",
+   "title": "Crayon Picture Book",
+   "pitch": "a children's picture-book page drawn live in wax crayon on toothy warm paper, where the words are printed on the page letter by letter, colouring is the action, and an ultramarine wash makes night fal",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style crayonbook  ·  app: pick \"crayonbook\"",
+   "family": "Hand-drawn & Painting"
+  },
+  {
+   "lib": "native",
+   "slug": "cutpaper",
+   "title": "torn-paper collage, on twos",
+   "pitch": "every word is a torn paper card slapped onto a full-bleed paper world; warm, handmade, busy with small life.",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style cutpaper  ·  app: pick \"cutpaper\"",
+   "family": "Library"
+  },
+  {
+   "lib": "native",
+   "slug": "dataphysical",
+   "title": "Plates on a Walnut Dial",
+   "pitch": "an evidence film built from real objects. Every sung word places one physical plate (sand-tinted metal or dusty-teal acrylic, every tenth one brass) onto a stack on a walnut dial. The set is shot like",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style dataphysical  ·  app: pick \"dataphysical\"",
+   "family": "Evidence Films"
+  },
+  {
+   "lib": "native",
+   "slug": "deconstructed",
+   "title": "deconstructed",
+   "pitch": "David Carson / Neville Brody, industrial and raw. Angled slabs of type that scramble through mono glyphs and snap onto the beat.",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style deconstructed  ·  app: pick \"deconstructed\"",
+   "family": "Library"
+  },
+  {
+   "lib": "native",
+   "slug": "editorial",
+   "title": "warm-dark editorial (\"Claude-like\")",
+   "pitch": "a quiet, expensive magazine spread that sings. Big Instrument Serif on warm near-black, italics carry the emphasis, one coral word to remember.",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style editorial  ·  app: pick \"editorial\"",
+   "family": "Library"
+  },
+  {
+   "lib": "native",
+   "slug": "engraving",
+   "title": "The Plate Engraves Itself",
+   "pitch": "a natural-history copperplate that cuts itself while you watch. Swelling burin lines build each figure: outline first, then hatching, crossing and darks. Lettering is cut glyph by glyph on its sung wo",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style engraving  ·  app: pick \"engraving\"",
+   "family": "Print & Printmaking"
+  },
+  {
+   "lib": "native",
+   "slug": "era8bit",
+   "title": "World One, Level One",
+   "pitch": "a 1985 8-bit side-scroller as a film language. The world is painted pixel by pixel on a 240×135 framebuffer and blown up ×8. Bricks, ? blocks, pipes and hills scroll sideways under fixed pixel letteri",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style era8bit  ·  app: pick \"era8bit\"",
+   "family": "Art history"
+  },
+  {
+   "lib": "native",
+   "slug": "eracartoonscifi",
+   "title": "Dusty Desert Sci-Fi Cartoon",
+   "pitch": "an adult sci-fi TV cartoon set in a dusty, warm world: a mottled khaki lab wall, peach and coral desert skies and brick mesas. A thin, steady near-black line goes round every flat shape, alien eyeball",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style eracartoonscifi  ·  app: pick \"eracartoonscifi\"",
+   "family": "Art history"
+  },
+  {
+   "lib": "native",
+   "slug": "erachagall",
+   "title": "Memory Space",
+   "pitch": "a poetic oil painting of remembered space. Deep emotional colour fields hold the words afloat. A village street bends and hangs upside down around them. A segmented colour wheel turns on every downbea",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style erachagall  ·  app: pick \"erachagall\"",
+   "family": "Art history"
+  },
+  {
+   "lib": "native",
+   "slug": "eracutout",
+   "title": "Construction Paper Cut-Out",
+   "pitch": "a flat TV-cartoon stage made entirely of scissor-cut construction paper, where every sung word is its own paper strip slapped onto the set on its beat, and the world moves the way cut-out animation do",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style eracutout  ·  app: pick \"eracutout\"",
+   "family": "Art history"
+  },
+  {
+   "lib": "native",
+   "slug": "eraegypt",
+   "title": "Tomb Wall Registers",
+   "pitch": "a New Kingdom tomb wall (c. 1350 BC) that is still being painted. Flat mineral pigments sit on buff plaster inside stacked registers, under a khekher frieze. The scribe drafts every word in red ochre,",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style eraegypt  ·  app: pick \"eraegypt\"",
+   "family": "Art history"
+  },
+  {
+   "lib": "native",
+   "slug": "eragauguin",
+   "title": "Cloisonné Field",
+   "pitch": "a Gauguin canvas from Pont-Aven and Tahiti that moves. The ground tilts up into stacked bands of symbolic colour: vermilion, chrome, salmon and teal. Each band is filled with parallel near-tone brush ",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style eragauguin  ·  app: pick \"eragauguin\"",
+   "family": "Art history"
+  },
+  {
+   "lib": "native",
+   "slug": "eragothic",
+   "title": "Gold Leaf and Rubric",
+   "pitch": "a c. 1290 Gothic illuminated manuscript page that is being written as you watch: burnished, tooled gold leaf under gabled arcades, a gold-and-blue initial for every line, and a scribe's pen setting ea",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style eragothic  ·  app: pick \"eragothic\"",
+   "family": "Art history"
+  },
+  {
+   "lib": "native",
+   "slug": "eraharing",
+   "title": "Marker Wall Dance",
+   "pitch": "a 1982 New York marker-and-chalk wall that dances. Every shape is one even, round-tipped black line around a flat primary fill. Faceless figures hard-cut between poses on the beat, and short radiating",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style eraharing  ·  app: pick \"eraharing\"",
+   "family": "Art history"
+  },
+  {
+   "lib": "native",
+   "slug": "eraimpressionism",
+   "title": "Broken Colour, Open Air",
+   "pitch": "an 1874 Impressionist landscape that moves. Every view is repainted in short broken strokes of unmixed colour. Lights lean warm and shadows lean violet, a big sky carries the words, and one small oran",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style eraimpressionism  ·  app: pick \"eraimpressionism\"",
+   "family": "Library"
+  },
+  {
+   "lib": "native",
+   "slug": "eraklimt",
+   "title": "Gold Leaf Mantle",
+   "pitch": "Vienna 1907, the golden period. A tall mantle full of flat ornament stands against a quiet field of hammered gold leaf, a flower carpet runs along the foot, and each sung word is gilded into the leaf ",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style eraklimt  ·  app: pick \"eraklimt\"",
+   "family": "Art history"
+  },
+  {
+   "lib": "native",
+   "slug": "erakusama",
+   "title": "Infinity Dots",
+   "pitch": "an obsessive polka-dot environment that breathes. Hand-painted dots cover every edge of red rooms, yellow pumpkin skins, infinity nets and mirror rooms of lights. Each line of text is knocked out of t",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style erakusama  ·  app: pick \"erakusama\"",
+   "family": "Art history"
+  },
+  {
+   "lib": "native",
+   "slug": "eramatisse",
+   "title": "Cut-Paper Jazz",
+   "pitch": "the 1947 *Jazz* cut-outs come to life. Gouache-painted paper is cut with scissors and pinned to the studio wall. Every word is a cut-paper piece slapped onto its own timestamp, and the algae sway arou",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style eramatisse  ·  app: pick \"eramatisse\"",
+   "family": "Art history"
+  },
+  {
+   "lib": "native",
+   "slug": "eramonet",
+   "title": "The Pond Without a Horizon",
+   "pitch": "late Monet's water-lily pond seen from above. There is no horizon and no sky. The water runs from edge to edge, the light is only a reflection, and each sung word surfaces like a reflection that knits",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style eramonet  ·  app: pick \"eramonet\"",
+   "family": "Art history"
+  },
+  {
+   "lib": "native",
+   "slug": "erapiero",
+   "title": "Measured Light",
+   "pitch": "an Early Renaissance fresco after Piero della Francesca that moves. Pale, even daylight falls on measured architecture in exact one-point perspective, and every line of words is cut into the plaster a",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style erapiero  ·  app: pick \"erapiero\"",
+   "family": "Art history"
+  },
+  {
+   "lib": "native",
+   "slug": "eraraytrace",
+   "title": "The 1993 Render",
+   "pitch": "an early-90s ray-traced demo frame that moves. Plastic letters with hard white speculars stand on a mirror checkerboard that runs to one vanishing point. Chrome spheres bounce on the beats, and every ",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style eraraytrace  ·  app: pick \"eraraytrace\"",
+   "family": "Art history"
+  },
+  {
+   "lib": "native",
+   "slug": "eraroman",
+   "title": "Pompeii Floor Mosaic",
+   "pitch": "every frame is a Roman floor laid in stone, AD 79: square tesserae cut by grout. Running-wave borders and geometric carpets surround one tabula ansata on the centre axis, and the words are set in it s",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style eraroman  ·  app: pick \"eraroman\"",
+   "family": "Art history"
+  },
+  {
+   "lib": "native",
+   "slug": "erarubberhose",
+   "title": "Rubber Hose Picture Show",
+   "pitch": "a 1930 rubber-hose cartoon on a worn monochrome print: ink-and-paint cels on watercoloured paper backgrounds, every prop bouncing on the beat with squash and stretch, drawn on twos, with iris wipes, g",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style erarubberhose  ·  app: pick \"erarubberhose\"",
+   "family": "Art history"
+  },
+  {
+   "lib": "native",
+   "slug": "eravaporwave",
+   "title": "Sunset on a Dead Desktop",
+   "pitch": "a 2011 vaporwave tape. A striped sunset sinks into a magenta grid, marble busts stand on pastel checker floors, and every word is set inside Win95 windows that open with the stepped zoom-outline anima",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style eravaporwave  ·  app: pick \"eravaporwave\"",
+   "family": "Art history"
+  },
+  {
+   "lib": "native",
+   "slug": "folk",
+   "title": "Folk Frequency (after Terrazas)",
+   "pitch": "a fiesta poster that keeps re-printing itself: folk-art pattern tiles, papel-picado garlands and blooming rosettes, with every line on a stitched white card.",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style folk  ·  app: pick \"folk\"",
+   "family": "Library"
+  },
+  {
+   "lib": "native",
+   "slug": "gameshow",
+   "title": "Rhythm Round",
+   "pitch": "a rhythm-game variety show in flat vector: toy bean contestants with thick ink outlines hop on the beat in front of candy-coloured stripes and sunbursts, every lyric line is a new round on a new set, ",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style gameshow  ·  app: pick \"gameshow\"",
+   "family": "Games"
+  },
+  {
+   "lib": "native",
+   "slug": "glass",
+   "title": "Apple-keynote launch look",
+   "pitch": "a bright keynote stage. Soft system-colour fields drift across a #F5F5F7 ground, and frosted",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style glass  ·  app: pick \"glass\"",
+   "family": "Library"
+  },
+  {
+   "lib": "native",
+   "slug": "glassproduct",
+   "title": "Light Inside Glass",
+   "pitch": "a launch film for an object that does not exist. A thick clear glass dome over a cone of satin metal rings floats in a black studio. Strip lights draw its rim as a thin white line with rainbow edges, ",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style glassproduct  ·  app: pick \"glassproduct\"",
+   "family": "Materials & 3D"
+  },
+  {
+   "lib": "native",
+   "slug": "halftonedossier",
+   "title": "Halftone Dossier",
+   "pitch": "a retro print case file that is read out one exhibit at a time. Cream archive paper, overprinted halftone dot screens in a few flat inks, heavy serif headlines with misregistered shadows, and rubber s",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style halftonedossier  ·  app: pick \"halftonedossier\"",
+   "family": "Print & Printmaking"
+  },
+  {
+   "lib": "native",
+   "slug": "hd2d",
+   "title": "Lantern-Lit Diorama",
+   "pitch": "a toy-world RPG trailer. Flat pixel sprites stand in a lit, fogged 3D miniature set seen from high above through a tilt-shift lens; every lamp throws a real shadow, and the words arrive in framed gold",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style hd2d  ·  app: pick \"hd2d\"",
+   "family": "Games"
+  },
+  {
+   "lib": "native",
+   "slug": "hologramhud",
+   "title": "Spec Scan Hologram",
+   "pitch": "a sci-fi spec walkthrough. One object of light stands as a cyan line wireframe above a turning projector pad on a near-black stage. A scan plane grows it, target boxes lock onto its parts on the beat,",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style hologramhud  ·  app: pick \"hologramhud\"",
+   "family": "Information & Keynote"
+  },
+  {
+   "lib": "native",
+   "slug": "isometric",
+   "title": "isometric",
+   "pitch": "a calm 2:1 dimetric world of white extruded blocks. Every line of type is printed on the face of a platform. The platform's columns rise in a diagonal wave and carry their slice of the type up with th",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style isometric  ·  app: pick \"isometric\"",
+   "family": "Library"
+  },
+  {
+   "lib": "native",
+   "slug": "keynote",
+   "title": "Keynote (Launch Stage)",
+   "pitch": "A dark tech keynote: product-launch stage, huge confident type lit by light sweeps, numbers that land like announcements out of glyph noise.",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style keynote  ·  app: pick \"keynote\"",
+   "family": "Information & Keynote"
+  },
+  {
+   "lib": "native",
+   "slug": "livingscreencast",
+   "title": "Pixel Mascot in the Window",
+   "pitch": "a screen recording that is not a recording. A redrawn, hi-res app window floats on a soft peach wallpaper, a recording-software camera pushes in and whips between windows, and a low-res square-pixel m",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style livingscreencast  ·  app: pick \"livingscreencast\"",
+   "family": "Information & Keynote"
+  },
+  {
+   "lib": "native",
+   "slug": "lowpolyisland",
+   "title": "The Island That Grows",
+   "pitch": "a tiny faceted hex island under an orthographic isometric lens grows tile by tile on the beat, from a dawn sea to a lamp-lit starry night, and each sung word rises out of a water line.",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style lowpolyisland  ·  app: pick \"lowpolyisland\"",
+   "family": "Materials & 3D"
+  },
+  {
+   "lib": "native",
+   "slug": "manim",
+   "title": "3Blue1Brown / manim math explainer",
+   "pitch": "the invitation explained like a theorem: Written serif lines, shapes that ShowCreation and Transform, a still camera and honest numbers.",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style manim  ·  app: pick \"manim\"",
+   "family": "Library"
+  },
+  {
+   "lib": "native",
+   "slug": "microgame",
+   "title": "Microgame Frenzy",
+   "pitch": "a party-game show that never stops: a toon stage with a gold TV, and every sung line is a few-second microgame inside that TV, drawn in a different medium each time (crayon, ink wash, amber terminal, ",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style microgame  ·  app: pick \"microgame\"",
+   "family": "Games"
+  },
+  {
+   "lib": "native",
+   "slug": "midcenturytoon",
+   "title": "Off-Register Classroom Film",
+   "pitch": "a 1950s classroom set-up film that moves. Flat colour cels sit a few pixels off their broken ink lines and shimmer on twos. Rooms are colour planes with a floor band. The manual's call-outs, medallion",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style midcenturytoon  ·  app: pick \"midcenturytoon\"",
+   "family": "Cartoon & Anime"
+  },
+  {
+   "lib": "native",
+   "slug": "morph",
+   "title": "One shape, never cut",
+   "pitch": "a Dribbble-style UI product film. One container stays on screen for the whole film, and a drawn cursor clicks it from one state to the next, in time with the music.",
+   "film": true,
+   "ported": false,
+   "trigger": "/motion-studio … style morph  ·  app: pick \"morph\"",
+   "family": "Film"
+  },
+  {
+   "lib": "native",
+   "slug": "noir",
+   "title": "Shadow Cut\" (after Hans Hillmann)",
+   "pitch": "film-noir title sequence. A near-black wall is cut by venetian-blind light. Angular condensed capitals hold in the dark, then slam on the beat. One blood-red slab marks the hit.",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style noir  ·  app: pick \"noir\"",
+   "family": "Library"
+  },
+  {
+   "lib": "native",
+   "slug": "papercutred",
+   "title": "Red Window Flowers",
+   "pitch": "Chinese red window-flower paper-cuts that move. Every word, banner and emblem is opaque red paper cut with scissors and pasted on a paper ground: indigo night, rice-paper day or jade paper. Pieces ste",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style papercutred  ·  app: pick \"papercutred\"",
+   "family": "East Asian Traditions"
+  },
+  {
+   "lib": "native",
+   "slug": "paperlantern",
+   "title": "Paper-cut Lightbox",
+   "pitch": "the film plays inside a paper-cut shadow-box lamp: five stacked sheets of cut card glow warm from behind, moons and windows burn through, and every sung word is cut through a dark paper strip and ligh",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style paperlantern  ·  app: pick \"paperlantern\"",
+   "family": "East Asian Traditions"
+  },
+  {
+   "lib": "native",
+   "slug": "pixel",
+   "title": "prairie-sunset pixel art",
+   "pitch": "a true 320×180 pixel-art lyric game. The world is drawn at low res and blitted ×6 nearest-neighbour.",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style pixel  ·  app: pick \"pixel\"",
+   "family": "Library"
+  },
+  {
+   "lib": "native",
+   "slug": "pixelrpg",
+   "title": "The Save Point",
+   "pitch": "a mid-90s console RPG used as a film language. The film plays in one 320×180 indexed framebuffer scaled ×6. Lyrics type into a dialog box with a portrait slot. Captions are system messages. Facts are ",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style pixelrpg  ·  app: pick \"pixelrpg\"",
+   "family": "Games"
+  },
+  {
+   "lib": "native",
+   "slug": "popart",
+   "title": "Pop Art Comic",
+   "pitch": "A 1962 Pop Art comic page: Ben-Day dots, 8 px black outlines, primary flats, speech balloons for every sung line and action bursts for the facts.",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style popart  ·  app: pick \"popart\"",
+   "family": "Art history"
+  },
+  {
+   "lib": "native",
+   "slug": "riot",
+   "title": "maximalist riso collage",
+   "pitch": "Paula Scher slabs filling 50–80% of the frame, printed as a three-ink risograph that misregisters on the beat.",
+   "film": true,
+   "ported": false,
+   "trigger": "/motion-studio … style riot  ·  app: pick \"riot\"",
+   "family": "Film"
+  },
+  {
+   "lib": "native",
+   "slug": "risograph",
+   "title": "Two Inks and a Third",
+   "pitch": "every frame is printed on a stencil duplicator: three translucent spot inks (blue, yellow, fluorescent pink) overprint on warm paper, with halftone dots, ink grain, and plates that never quite line up",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style risograph  ·  app: pick \"risograph\"",
+   "family": "Print & Printmaking"
+  },
+  {
+   "lib": "native",
+   "slug": "rubberhose",
+   "title": "Ink & Jazz Singalong",
+   "pitch": "a 1930s rubber-hose cartoon on a worn 35 mm print. A drum, a cathedral radio and a filing cabinet with pie eyes and white gloves breathe and dance on every beat, and a bouncing ball hops along the lyr",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style rubberhose  ·  app: pick \"rubberhose\"",
+   "family": "Cartoon & Anime"
+  },
+  {
+   "lib": "native",
+   "slug": "scifitoon",
+   "title": "Boiling Line, Wrong Universe",
+   "pitch": "an adult sci-fi sitcom cartoon that moves. Thick ink outlines boil at 12 fps, colours are flat and shadows have hard edges, and every section jumps through a lumpy glowing portal into a new world with",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style scifitoon  ·  app: pick \"scifitoon\"",
+   "family": "Cartoon & Anime"
+  },
+  {
+   "lib": "native",
+   "slug": "shadowpuppet",
+   "title": "Lamplight Through Hide",
+   "pitch": "a Chinese shadow theatre on a lit cotton screen. Dyed-hide puppets carved like lace are pressed against the cloth, lamps glow through them from behind, and every lyric is a dark hide plaque on rods. E",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style shadowpuppet  ·  app: pick \"shadowpuppet\"",
+   "family": "East Asian Traditions"
+  },
+  {
+   "lib": "native",
+   "slug": "signal",
+   "title": "Agent Ops / mission control",
+   "pitch": "agentic AI at work for government, shown as a calm, precise ops console where a live agent graph does the work and every sung word is typed as a command.",
+   "film": true,
+   "ported": false,
+   "trigger": "/motion-studio … style signal  ·  app: pick \"signal\"",
+   "family": "Film"
+  },
+  {
+   "lib": "native",
+   "slug": "silentfilm",
+   "title": "Picture House\" (1920s one-reel print)",
+   "pitch": "a 4:3 silver print that flickers and weaves between velvet curtains. Every lyric line and every fact is an intertitle card, and the words expose on the beat of the song.",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style silentfilm  ·  app: pick \"silentfilm\"",
+   "family": "Cinema & Eras"
+  },
+  {
+   "lib": "native",
+   "slug": "silkscreen",
+   "title": "Silkscreen Poster",
+   "pitch": "A screen-printed travel poster of Alberta, printed on camera: flat opaque inks, stepped-band skies, Rockies, foothills and prairie planes, and every word pulled through the screen by a squeegee on its",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style silkscreen  ·  app: pick \"silkscreen\"",
+   "family": "Print & Printmaking"
+  },
+  {
+   "lib": "native",
+   "slug": "sketchbook",
+   "title": "sketchbook",
+   "pitch": "graphite on a dot-grid notebook page, with one terracotta accent. Every element is drawn in a fixed order: pencil, then ink, then a colour wash.",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style sketchbook  ·  app: pick \"sketchbook\"",
+   "family": "Library"
+  },
+  {
+   "lib": "native",
+   "slug": "spytitles",
+   "title": "Cut-Paper Credits\" (60s spy title sequence)",
+   "pitch": "a Saul Bass / Maurice Binder opening title: flat opaque inks, scissor-cut bars, circles and arrows, jaunty hand-cut capitals, and a hard cut to a new ground on every line.",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style spytitles  ·  app: pick \"spytitles\"",
+   "family": "Graphic & Type"
+  },
+  {
+   "lib": "native",
+   "slug": "stainedglass",
+   "title": "Stained Glass — \"Light Through the Lancets",
+   "pitch": "A dark stone hall with a five-lancet jewel-glass window that is only alive where the sun passes; lyrics are painted in grisaille on a pale white-glass banner.",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style stainedglass  ·  app: pick \"stainedglass\"",
+   "family": "Graphic & Type"
+  },
+  {
+   "lib": "native",
+   "slug": "swiss",
+   "title": "Swiss Kinetic",
+   "pitch": "International Typographic Style set in motion: a visible 12-column grid, enormous left-aligned grotesque type and one signal red.",
+   "film": true,
+   "ported": false,
+   "trigger": "/motion-studio … style swiss  ·  app: pick \"swiss\"",
+   "family": "Film"
+  },
+  {
+   "lib": "native",
+   "slug": "swissmotion",
+   "title": "Grid, Ink and One Orange Circle",
+   "pitch": "International Typographic Style in motion. The frame is a spread on a 12-column grid: the programme (lowercase statements, giant numerals, small notes) sits on the left page, and a white poster builds",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style swissmotion  ·  app: pick \"swissmotion\"",
+   "family": "Graphic & Type"
+  },
+  {
+   "lib": "native",
+   "slug": "teardown",
+   "title": "Exploded Teardown",
+   "pitch": "a small product module is lit like a studio packshot on a graphite seamless and taken apart on one axis in front of an orbiting camera. Every word hangs on a leader from a named point on the part, and",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style teardown  ·  app: pick \"teardown\"",
+   "family": "Evidence Films"
+  },
+  {
+   "lib": "native",
+   "slug": "velvet",
+   "title": "Velvet Standard\" (after Massimo Vignelli)",
+   "pitch": "luxury takes its time. The style uses black space, symmetry, thin uppercase serif at 0.15em and hairlines that draw. Gold appears only where something matters.",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style velvet  ·  app: pick \"velvet\"",
+   "family": "Library"
+  },
+  {
+   "lib": "native",
+   "slug": "vox",
+   "title": "documentary explainer collage",
+   "pitch": "a Vox-style paper collage. Each sung line is torn from paper, and a highlighter follows the voice.",
+   "film": false,
+   "ported": false,
+   "trigger": "/motion-studio … style vox  ·  app: pick \"vox\"",
+   "family": "Library"
+  },
+  {
+   "lib": "native",
+   "slug": "watercolor",
+   "title": "Field Journal in Watercolour",
+   "pitch": "a hand-painted field-journal page that paints itself. A watercolour handscroll world on warm cotton paper drifts past, every tree, shrub and bloom brushes itself in stroke by stroke on the beat, and t",
+   "film": false,
+   "ported": true,
+   "trigger": "/motion-studio … style watercolor  ·  app: pick \"watercolor\"",
+   "family": "Hand-drawn & Painting"
+  }
+ ],
+ "lemo": [
+  {
+   "lib": "lemo-opuscar",
+   "slug": "archive-lighttable",
+   "title": "Archive Light Table",
+   "category": "Evidence Films",
+   "pitch": "The telegram said the longest flight lasted 57 seconds and the newspaper printed it; under a loupe, the Wright brothers' glass negatives and the Library of Congress record say 59.",
+   "uses": [
+    "Brand history & anniversaries",
+    "Documentary & archive explainers",
+    "Museum & collection stories"
+   ],
+   "poster": "/community/lemo-opuscar/styles/archive-lighttable/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/archive-lighttable/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Archive Light Table style …"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "art-deco",
+   "title": "Art Deco",
+   "category": "Graphic & Type",
+   "pitch": "A grand hotel, 1930: a bellboy races lifts and revolving doors to deliver one letter before midnight.",
+   "uses": [
+    "Luxury & hospitality",
+    "Galas",
+    "Invitations"
+   ],
+   "poster": "/community/lemo-opuscar/styles/art-deco/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/art-deco/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Art Deco style …",
+   "ported_as": "artdeco"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "ascii-crt",
+   "title": "ASCII / CRT Terminal",
+   "category": "Graphic & Type",
+   "pitch": "A moon-base AI wakes after forty years to a signal from Earth, and replies by drawing “home” in characters.",
+   "uses": [
+    "Developer tools",
+    "Sci-fi",
+    "Tech brands"
+   ],
+   "poster": "/community/lemo-opuscar/styles/ascii-crt/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/ascii-crt/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's ASCII / CRT Terminal style …",
+   "ported_as": "asciicrt"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "backrooms",
+   "title": "Liminal Found Footage",
+   "category": "Cinema & Eras",
+   "pitch": "A new night-shift hire films their first night in an endless yellow office, following the rules on the wall.",
+   "uses": [
+    "Horror",
+    "Mystery & ARG",
+    "Game teasers"
+   ],
+   "poster": "/community/lemo-opuscar/styles/backrooms/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/backrooms/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Liminal Found Footage style …",
+   "ported_as": "backrooms"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "blueprint",
+   "title": "Blueprint",
+   "category": "Graphic & Type",
+   "pitch": "An inventor's blueprint draws, explodes and assembles a cloud-catching machine, and its revision cloud starts to rain.",
+   "uses": [
+    "Engineering",
+    "Hardware launches",
+    "Tech explainers"
+   ],
+   "poster": "/community/lemo-opuscar/styles/blueprint/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/blueprint/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Blueprint style …",
+   "ported_as": "blueprintfilm"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "brick-toy",
+   "title": "Brick Toy",
+   "category": "Materials & 3D",
+   "pitch": "A brick astronaut builds a rocket from spare parts and flies to a brick moon.",
+   "uses": [
+    "Toys & kids",
+    "Product builds",
+    "Space"
+   ],
+   "poster": "/community/lemo-opuscar/styles/brick-toy/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/brick-toy/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Brick Toy style …"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "briefing-board",
+   "title": "Engineering Briefing Board",
+   "category": "Evidence Films",
+   "pitch": "A river needs a bridge; four bridge types are tested on one briefing wall, and the ship that must pass underneath picks the winner.",
+   "uses": [
+    "Engineering decisions",
+    "Option comparisons",
+    "Briefings & explainers"
+   ],
+   "poster": "/community/lemo-opuscar/styles/briefing-board/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/briefing-board/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Engineering Briefing Board style …",
+   "ported_as": "briefingboard"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "cel-anime-80s",
+   "title": "80s Cel Anime",
+   "category": "Cartoon & Anime",
+   "pitch": "A courier girl rides through a rain-soaked neon city to deliver a tape before the dawn launch.",
+   "uses": [
+    "Music videos",
+    "Game trailers",
+    "Nostalgia"
+   ],
+   "poster": "/community/lemo-opuscar/styles/cel-anime-80s/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/cel-anime-80s/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's 80s Cel Anime style …",
+   "ported_as": "celanime80s"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "crayon-book",
+   "title": "Crayon Picture Book",
+   "category": "Hand-drawn & Painting",
+   "pitch": "The moon can't sleep, so a little girl climbs onto the roof to sing it a lullaby.",
+   "uses": [
+    "Picture books",
+    "Bedtime stories",
+    "Kids' learning"
+   ],
+   "poster": "/community/lemo-opuscar/styles/crayon-book/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/crayon-book/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Crayon Picture Book style …",
+   "ported_as": "crayonbook"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "dark-keynote",
+   "title": "Dark Tech Keynote",
+   "category": "Information & Keynote",
+   "pitch": "Launch film for Tidy, a fictional app: one buried cursor snaps hundreds of windows back into place.",
+   "uses": [
+    "Product launches",
+    "SaaS",
+    "Keynotes"
+   ],
+   "poster": "/community/lemo-opuscar/styles/dark-keynote/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/dark-keynote/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Dark Tech Keynote style …",
+   "ported_as": "keynote"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "data-physical",
+   "title": "Data Physicalization",
+   "category": "Evidence Films",
+   "pitch": "Twelve years of wind and solar capacity stacked as real plates on a walnut dial: wind led in 2014, solar passed it in 2021, and by 2025 the ratio has turned the other way round.",
+   "uses": [
+    "Annual reports & ESG",
+    "Investor communications",
+    "Energy & climate statistics"
+   ],
+   "poster": "/community/lemo-opuscar/styles/data-physical/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/data-physical/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Data Physicalization style …",
+   "ported_as": "dataphysical"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "dataviz",
+   "title": "Data Storytelling",
+   "category": "Information & Keynote",
+   "pitch": "A hundred years of summer temperatures, where the chart itself tells the story.",
+   "uses": [
+    "Data journalism",
+    "Reports",
+    "Climate & science"
+   ],
+   "poster": "/community/lemo-opuscar/styles/dataviz/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/dataviz/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Data Storytelling style …"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "engraving",
+   "title": "Copperplate Engraving",
+   "category": "Print & Printmaking",
+   "pitch": "A natural-history plate engraves itself: the burin cuts the copper, the bee builds up line by line, and a watercolour wash brings it to life.",
+   "uses": [
+    "Museum labels",
+    "Science explainers",
+    "Brand heritage"
+   ],
+   "poster": "/community/lemo-opuscar/styles/engraving/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/engraving/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Copperplate Engraving style …",
+   "ported_as": "engraving"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "game-show",
+   "title": "Game Show Flat",
+   "category": "Games",
+   "pitch": "The history of AI as a rhythm game: models take the stage on the beat, and a report card closes the show.",
+   "uses": [
+    "Tech timelines",
+    "Year in review",
+    "Variety shows"
+   ],
+   "poster": "/community/lemo-opuscar/styles/game-show/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/game-show/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Game Show Flat style …",
+   "ported_as": "gameshow"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "glass-product",
+   "title": "Glass Product Render",
+   "category": "Materials & 3D",
+   "pitch": "Unboxing and close-ups of Aura, fictional glass earbuds, in strip-light sweeps and caustics.",
+   "uses": [
+    "Product launches",
+    "Consumer tech",
+    "Beauty"
+   ],
+   "poster": "/community/lemo-opuscar/styles/glass-product/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/glass-product/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Glass Product Render style …",
+   "ported_as": "glassproduct"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "halftone-dossier",
+   "title": "Halftone Dossier",
+   "category": "Print & Printmaking",
+   "pitch": "A chubby orange cat stands trial for testing gravity and 4 a.m. parkour, and walks free.",
+   "uses": [
+    "Humour",
+    "Pet content",
+    "Social shorts"
+   ],
+   "poster": "/community/lemo-opuscar/styles/halftone-dossier/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/halftone-dossier/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Halftone Dossier style …",
+   "ported_as": "halftonedossier"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "hd-2d",
+   "title": "HD-2D",
+   "category": "Games",
+   "pitch": "The lighthouse goes dark; a girl carries the last flame through a night forest and up the storm cliffs.",
+   "uses": [
+    "Game trailers",
+    "Fantasy",
+    "Story films"
+   ],
+   "poster": "/community/lemo-opuscar/styles/hd-2d/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/hd-2d/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's HD-2D style …",
+   "ported_as": "hd2d"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "hologram-hud",
+   "title": "Sci-fi Hologram HUD",
+   "category": "Information & Keynote",
+   "pitch": "An e-bike is scanned into a hologram; target boxes lock onto the battery, motor and brakes, and each spec rolls into place.",
+   "uses": [
+    "Product spec walkthroughs",
+    "Launch & crowdfunding videos",
+    "Trade-show screens"
+   ],
+   "poster": "/community/lemo-opuscar/styles/hologram-hud/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/hologram-hud/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Sci-fi Hologram HUD style …",
+   "ported_as": "hologramhud"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "impasto",
+   "title": "Impasto Oil Painting",
+   "category": "Hand-drawn & Painting",
+   "pitch": "In a grey, rainy square one red umbrella opens, and a waltz paints the whole plaza in colour.",
+   "uses": [
+    "Music videos",
+    "Art & culture",
+    "Emotional ads"
+   ],
+   "poster": "/community/lemo-opuscar/styles/impasto/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/impasto/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Impasto Oil Painting style …"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "ink-wash",
+   "title": "Chinese Ink Wash",
+   "category": "Hand-drawn & Painting",
+   "pitch": "A swordsman crosses the river on the water and splits the current with a single stroke.",
+   "uses": [
+    "Wuxia",
+    "Cultural brands",
+    "Poetry"
+   ],
+   "poster": "/community/lemo-opuscar/styles/ink-wash/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/ink-wash/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Chinese Ink Wash style …"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "iso-infographic",
+   "title": "Isometric Infographic",
+   "category": "Information & Keynote",
+   "pitch": "A coffee's journey from the plantation to your hands, across one isometric world.",
+   "uses": [
+    "Process explainers",
+    "Supply chains",
+    "Annual reports"
+   ],
+   "poster": "/community/lemo-opuscar/styles/iso-infographic/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/iso-infographic/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Isometric Infographic style …"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "lidar-survey",
+   "title": "LiDAR Survey",
+   "category": "Evidence Films",
+   "pitch": "A laser survey strips the canopy off a Connecticut forest, layer by layer, and finds the stone walls of the farms that were there: 3.4 km of them, measured.",
+   "uses": [
+    "Archaeology & heritage",
+    "Forestry & environment",
+    "Infrastructure & site surveys"
+   ],
+   "poster": "/community/lemo-opuscar/styles/lidar-survey/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/lidar-survey/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's LiDAR Survey style …"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "living-screencast",
+   "title": "Living Screencast",
+   "category": "Information & Keynote",
+   "pitch": "Clawd, the Claude Code pixel mascot, hops out of the terminal into the Claude app and acts out plan mode, diff comments and self-checks in a one-take screencast.",
+   "uses": [
+    "Product tutorials",
+    "Feature launches",
+    "Onboarding"
+   ],
+   "poster": "/community/lemo-opuscar/styles/living-screencast/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/living-screencast/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Living Screencast style …",
+   "ported_as": "livingscreencast"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "lowpoly-island",
+   "title": "Low-poly Isometric Island",
+   "category": "Materials & 3D",
+   "pitch": "An island and its village grow tile by tile from an empty sea, each tile a note, into a starry night.",
+   "uses": [
+    "Game trailers",
+    "World building",
+    "Calm content"
+   ],
+   "poster": "/community/lemo-opuscar/styles/lowpoly-island/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/lowpoly-island/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Low-poly Isometric Island style …",
+   "ported_as": "lowpolyisland"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "microgame",
+   "title": "Microgame Frenzy",
+   "category": "Games",
+   "pitch": "A clumsy cadet survives a five-second boot camp, faster and faster, until the boss: landing home.",
+   "uses": [
+    "Game trailers",
+    "Onboarding",
+    "Social shorts"
+   ],
+   "poster": "/community/lemo-opuscar/styles/microgame/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/microgame/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Microgame Frenzy style …",
+   "ported_as": "microgame"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "microscope",
+   "title": "Microscope Story",
+   "category": "Evidence Films",
+   "pitch": "One continuous camera takes a liver slide from the eye down to a single nucleus; two circles 1.4 mm apart are counted pixel by pixel, and one holds 2.4 times the blue.",
+   "uses": [
+    "Biomedicine & pathology",
+    "Materials & surface science",
+    "Skincare & cosmetic science"
+   ],
+   "poster": "/community/lemo-opuscar/styles/microscope/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/microscope/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Microscope Story style …"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "midcentury-toon",
+   "title": "Mid-century Cartoon",
+   "category": "Cartoon & Anime",
+   "pitch": "A robot vacuum set up in three steps, told like a 1950s classroom film: place the dock, connect the app, press start.",
+   "uses": [
+    "Product set-up guides",
+    "Help-centre explainers",
+    "How-to steps"
+   ],
+   "poster": "/community/lemo-opuscar/styles/midcentury-toon/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/midcentury-toon/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Mid-century Cartoon style …",
+   "ported_as": "midcenturytoon"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "one-line",
+   "title": "One-line Drawing",
+   "category": "Hand-drawn & Painting",
+   "pitch": "One unbroken line draws a whole life, then the pen passes to a child.",
+   "uses": [
+    "Brand stories",
+    "Life milestones",
+    "Minimal ads"
+   ],
+   "poster": "/community/lemo-opuscar/styles/one-line/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/one-line/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's One-line Drawing style …"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "paper-lantern",
+   "title": "Paper-cut Lightbox",
+   "category": "East Asian Traditions",
+   "pitch": "A single mooncake tells the Mid-Autumn story of reunion and longing inside a glowing paper-cut lightbox.",
+   "uses": [
+    "Festivals",
+    "Gift brands",
+    "Cultural stories"
+   ],
+   "poster": "/community/lemo-opuscar/styles/paper-lantern/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/paper-lantern/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Paper-cut Lightbox style …",
+   "ported_as": "paperlantern"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "paper-popup",
+   "title": "Paper Pop-up Book",
+   "category": "Materials & 3D",
+   "pitch": "A pop-up book opens on a desk; a sprite named Pip adventures through paper worlds and jumps out into ours.",
+   "uses": [
+    "Children's books",
+    "Game trailers",
+    "Story films"
+   ],
+   "poster": "/community/lemo-opuscar/styles/paper-popup/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/paper-popup/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Paper Pop-up Book style …"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "papercut-red",
+   "title": "Red Paper-cut",
+   "category": "East Asian Traditions",
+   "pitch": "On New Year's Eve the beast Nian comes to town, and one girl's giant paper-cut lights up the village to scare it off.",
+   "uses": [
+    "Lunar New Year",
+    "Festive greetings",
+    "Folk tales"
+   ],
+   "poster": "/community/lemo-opuscar/styles/papercut-red/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/papercut-red/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Red Paper-cut style …",
+   "ported_as": "papercutred"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "pictogram-motion",
+   "title": "Pictogram Motion",
+   "category": "Graphic & Type",
+   "pitch": "All 43 sports of the 2026 Asian Games as beat-locked geometric pictograms.",
+   "uses": [
+    "Sports events",
+    "Visual identity",
+    "Event openers"
+   ],
+   "poster": "/community/lemo-opuscar/styles/pictogram-motion/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/pictogram-motion/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Pictogram Motion style …"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "pixel-rpg",
+   "title": "16-bit Pixel RPG",
+   "category": "Games",
+   "pitch": "At the final boss door a hero saves the game, and the save screen replays the whole journey.",
+   "uses": [
+    "Game trailers",
+    "Recaps",
+    "Nostalgia"
+   ],
+   "poster": "/community/lemo-opuscar/styles/pixel-rpg/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/pixel-rpg/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's 16-bit Pixel RPG style …",
+   "ported_as": "pixelrpg"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "risograph",
+   "title": "Risograph Print",
+   "category": "Print & Printmaking",
+   "pitch": "A Sunday-morning bike ride through the city — bakery, park, riverside — in two misregistered inks.",
+   "uses": [
+    "Indie brands",
+    "Zines",
+    "Lifestyle"
+   ],
+   "poster": "/community/lemo-opuscar/styles/risograph/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/risograph/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Risograph Print style …",
+   "ported_as": "risograph"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "rubber-hose",
+   "title": "1930s Rubber Hose Cartoon",
+   "category": "Cartoon & Anime",
+   "pitch": "A coffee cup chases a runaway sugar cube around the kitchen, 1930s-cartoon style.",
+   "uses": [
+    "Food & drink",
+    "Retro ads",
+    "Kids"
+   ],
+   "poster": "/community/lemo-opuscar/styles/rubber-hose/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/rubber-hose/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's 1930s Rubber Hose Cartoon style …",
+   "ported_as": "rubberhose"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "satellite-briefing",
+   "title": "Satellite Briefing",
+   "category": "Evidence Films",
+   "pitch": "A satellite follows the map to the Aral Sea and finds a desert; the only part that came back is the part someone dammed.",
+   "uses": [
+    "Climate & environment",
+    "Investigations & news explainers",
+    "Geography & history"
+   ],
+   "poster": "/community/lemo-opuscar/styles/satellite-briefing/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/satellite-briefing/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Satellite Briefing style …"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "scifi-toon",
+   "title": "Sci-Fi Sitcom Toon",
+   "category": "Cartoon & Anime",
+   "pitch": "A jaded genius opens a portal just to buy coffee and tumbles through ever-stranger universes.",
+   "uses": [
+    "Comedy",
+    "Tech brands",
+    "Social shorts"
+   ],
+   "poster": "/community/lemo-opuscar/styles/scifi-toon/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/scifi-toon/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Sci-Fi Sitcom Toon style …",
+   "ported_as": "scifitoon"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "shadow-puppet",
+   "title": "Shadow Puppetry",
+   "category": "East Asian Traditions",
+   "pitch": "Ten suns scorch the earth until the archer Hou Yi draws his bow, told with leather puppets on a lit screen.",
+   "uses": [
+    "Myths & folklore",
+    "Heritage",
+    "Festivals"
+   ],
+   "poster": "/community/lemo-opuscar/styles/shadow-puppet/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/shadow-puppet/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Shadow Puppetry style …",
+   "ported_as": "shadowpuppet"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "silent-film",
+   "title": "1920s Silent Film",
+   "category": "Cinema & Eras",
+   "pitch": "A baker's boy chases a runaway loaf downhill, then breaks it in half for a hungry girl.",
+   "uses": [
+    "Comedy",
+    "Retro brands",
+    "Silent storytelling"
+   ],
+   "poster": "/community/lemo-opuscar/styles/silent-film/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/silent-film/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's 1920s Silent Film style …",
+   "ported_as": "silentfilm"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "silkscreen-poster",
+   "title": "Silkscreen Travel Poster",
+   "category": "Print & Printmaking",
+   "pitch": "Three trail posters are screen-printed one ink at a time, then climbed in one long take from noon to dusk.",
+   "uses": [
+    "Trail & destination guides",
+    "Tourism promos",
+    "Event posters"
+   ],
+   "poster": "/community/lemo-opuscar/styles/silkscreen-poster/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/silkscreen-poster/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Silkscreen Travel Poster style …",
+   "ported_as": "silkscreen"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "spy-titles",
+   "title": "60s Spy Title Sequence",
+   "category": "Graphic & Type",
+   "pitch": "Opening titles for an imaginary 1964 spy film: a chase for a stolen key until the shapes lock into the title.",
+   "uses": [
+    "Title sequences",
+    "Event openers",
+    "Trailers"
+   ],
+   "poster": "/community/lemo-opuscar/styles/spy-titles/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/spy-titles/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's 60s Spy Title Sequence style …",
+   "ported_as": "spytitles"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "stained-glass",
+   "title": "Stained Glass",
+   "category": "Graphic & Type",
+   "pitch": "Sunlight crosses a cathedral window from dawn to dusk, waking each pane of a knight-and-dragon tale.",
+   "uses": [
+    "Legends",
+    "Heritage",
+    "Holiday stories"
+   ],
+   "poster": "/community/lemo-opuscar/styles/stained-glass/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/stained-glass/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Stained Glass style …",
+   "ported_as": "stainedglass"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "swiss-motion",
+   "title": "Swiss Motion Graphics",
+   "category": "Graphic & Type",
+   "pitch": "A concert poster lays itself out by five Swiss design rules; the fifth is to break just one.",
+   "uses": [
+    "Brand identity",
+    "Events",
+    "Design education"
+   ],
+   "poster": "/community/lemo-opuscar/styles/swiss-motion/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/swiss-motion/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Swiss Motion Graphics style …",
+   "ported_as": "swissmotion"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "teardown",
+   "title": "Exploded Teardown",
+   "category": "Evidence Films",
+   "pitch": "One half of an open-source keyboard comes apart in a single orbit, dives under its circuit board to the chip, the lights and the sockets, then closes with its real dimensions drawn on it.",
+   "uses": [
+    "Hardware launches",
+    "E-commerce product pages",
+    "Technical marketing & spec explainers"
+   ],
+   "poster": "/community/lemo-opuscar/styles/teardown/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/teardown/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Exploded Teardown style …",
+   "ported_as": "teardown"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "tilt-shift",
+   "title": "Tilt-Shift Miniature",
+   "category": "Materials & 3D",
+   "pitch": "Morning rush hour in a town that looks like a model: traffic, trains and tiny people.",
+   "uses": [
+    "City promos",
+    "Real estate",
+    "Transport"
+   ],
+   "poster": "/community/lemo-opuscar/styles/tilt-shift/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/tilt-shift/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Tilt-Shift Miniature style …"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "ukiyoe",
+   "title": "Ukiyo-e",
+   "category": "East Asian Traditions",
+   "pitch": "A traveller walks toward a distant mountain; every shot is a woodblock print, ending in a great wave.",
+   "uses": [
+    "Travel",
+    "Japanese culture",
+    "Poetry"
+   ],
+   "poster": "/community/lemo-opuscar/styles/ukiyoe/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/ukiyoe/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Ukiyo-e style …"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "urban-sketch",
+   "title": "Urban Sketch · Pen & Wash",
+   "category": "Hand-drawn & Painting",
+   "pitch": "A park that is only a pen sketch; wherever the wind carries her straw hat, colour follows.",
+   "uses": [
+    "City & travel",
+    "Architecture",
+    "Lifestyle brands"
+   ],
+   "poster": "/community/lemo-opuscar/styles/urban-sketch/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/urban-sketch/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Urban Sketch · Pen & Wash style …"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "watercolor",
+   "title": "Watercolor Brush",
+   "category": "Hand-drawn & Painting",
+   "pitch": "Follow the rain from Australia's red desert heart to its green coast in one unbroken painted walk.",
+   "uses": [
+    "Nature documentary",
+    "Travel",
+    "Science explainers"
+   ],
+   "poster": "/community/lemo-opuscar/styles/watercolor/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/watercolor/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Watercolor Brush style …",
+   "ported_as": "watercolor"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "white-model",
+   "title": "Projection on White Model",
+   "category": "Evidence Films",
+   "pitch": "A projector lights Rotterdam's white model layer by layer: what stood before 1940, the decades that filled the hole, the towers, and the winter shadow the tallest one casts on the pre-war roofs.",
+   "uses": [
+    "Urban planning & real estate",
+    "Exhibitions & showrooms",
+    "City data & history"
+   ],
+   "poster": "/community/lemo-opuscar/styles/white-model/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/white-model/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Projection on White Model style …"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "whiteboard",
+   "title": "Whiteboard Explainer",
+   "category": "Hand-drawn & Painting",
+   "pitch": "How your phone knows where you are: GPS, atomic clocks, and the 38 microseconds relativity adds every day.",
+   "uses": [
+    "Explainers",
+    "Online courses",
+    "Science"
+   ],
+   "poster": "/community/lemo-opuscar/styles/whiteboard/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/whiteboard/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Whiteboard Explainer style …"
+  },
+  {
+   "lib": "lemo-opuscar",
+   "slug": "woodcut",
+   "title": "Woodcut Print",
+   "category": "Print & Printmaking",
+   "pitch": "A village spends a whole winter casting one bell; the first time it rings, the snow stops.",
+   "uses": [
+    "Folk tales",
+    "Craft brands",
+    "Book trailers"
+   ],
+   "poster": "/community/lemo-opuscar/styles/woodcut/poster.jpg",
+   "spec": "community/lemo-opuscar/styles/woodcut/STYLE.md",
+   "trigger": "/mg-lemo-opuscar Use lemo-opuscar's Woodcut Print style …"
+  }
+ ],
+ "huashu": [
+  {
+   "lib": "huashu-art-motion",
+   "slug": "01_cave",
+   "title": "01_cave · 40,000 BC 洞穴岩画（纯代码）",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/01_cave.md",
+   "trigger": "/mg-huashu-art-motion use the cave recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "02_egypt",
+   "title": "02_egypt · 公元前1350年埃及墓室壁画（纯代码）",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/02_egypt.md",
+   "trigger": "/mg-huashu-art-motion use the egypt recipe …",
+   "ported_as": "eraegypt"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "03_greek",
+   "title": "03_greek · 公元前530 阿提卡黑绘陶器 —— 代码画法笔记",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/03_greek.md",
+   "trigger": "/mg-huashu-art-motion use the greek recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "04_roman",
+   "title": "04_roman · 公元79年 庞贝马赛克 —— 手法笔记",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/04_roman.md",
+   "trigger": "/mg-huashu-art-motion use the roman recipe …",
+   "ported_as": "eraroman"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "05_gothic",
+   "title": "05_gothic · 1290 哥特泥金手抄本",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/05_gothic.md",
+   "trigger": "/mg-huashu-art-motion use the gothic recipe …",
+   "ported_as": "eragothic"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "06_renaissance",
+   "title": "06_renaissance · 1503 文艺复兴盛期（达芬奇式）",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/06_renaissance.md",
+   "trigger": "/mg-huashu-art-motion use the renaissance recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "08_impressionism",
+   "title": "08_impressionism · 1874 印象派（莫奈）",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/08_impressionism.md",
+   "trigger": "/mg-huashu-art-motion use the impressionism recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "09_postimp",
+   "title": "09_postimp · 1889 梵高（标杆实现）",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/09_postimp.md",
+   "trigger": "/mg-huashu-art-motion use the postimp recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "10_nouveau",
+   "title": "10_nouveau · 1896 新艺术运动（慕夏海报）",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/10_nouveau.md",
+   "trigger": "/mg-huashu-art-motion use the nouveau recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "11_cubism",
+   "title": "11_cubism · 1912 分析立体主义（毕加索／布拉克）",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/11_cubism.md",
+   "trigger": "/mg-huashu-art-motion use the cubism recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "12_bauhaus",
+   "title": "12_bauhaus · 1923 包豪斯海报",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/12_bauhaus.md",
+   "trigger": "/mg-huashu-art-motion use the bauhaus recipe …",
+   "ported_as": "bauhaus"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "13_pop",
+   "title": "13_pop · 1962 波普（利希滕斯坦漫画格＋沃霍尔四宫格）",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/13_pop.md",
+   "trigger": "/mg-huashu-art-motion use the pop recipe …",
+   "ported_as": "popart"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "14_8bit",
+   "title": "14_8bit · 1985 8-bit 像素游戏",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/14_8bit.md",
+   "trigger": "/mg-huashu-art-motion use the 8bit recipe …",
+   "ported_as": "era8bit"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "15_raytrace",
+   "title": "15_raytrace · 1993 早期光线追踪 CGI",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/15_raytrace.md",
+   "trigger": "/mg-huashu-art-motion use the raytrace recipe …",
+   "ported_as": "eraraytrace"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "16_2026",
+   "title": "16_2026 · 2026 扁平矢量插画 ＋ 全片笑点收尾",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/16_2026.md",
+   "trigger": "/mg-huashu-art-motion use the 2026 recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "17_ink",
+   "title": "17_ink · 中国水墨写意（八大山人／齐白石）",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/17_ink.md",
+   "trigger": "/mg-huashu-art-motion use the ink recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "18_klimt",
+   "title": "18_klimt · 克里姆特金色时期（1907）",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/18_klimt.md",
+   "trigger": "/mg-huashu-art-motion use the klimt recipe …",
+   "ported_as": "eraklimt"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "19_munch",
+   "title": "19_munch · 蒙克《呐喊》式表现主义（1893）",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/19_munch.md",
+   "trigger": "/mg-huashu-art-motion use the munch recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "20_dunhuang",
+   "title": "20_dunhuang · 敦煌壁画（莫高窟·盛唐）",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/20_dunhuang.md",
+   "trigger": "/mg-huashu-art-motion use the dunhuang recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "21_kusama",
+   "title": "21_kusama · 草间弥生无限波点",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/21_kusama.md",
+   "trigger": "/mg-huashu-art-motion use the kusama recipe …",
+   "ported_as": "erakusama"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "22_constructivism",
+   "title": "22_constructivism · 1924 俄罗斯构成主义海报（罗德琴科 / 李西茨基）",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/22_constructivism.md",
+   "trigger": "/mg-huashu-art-motion use the constructivism recipe …",
+   "ported_as": "constructivism"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "23_dali",
+   "title": "23_dali · 1931 达利超现实主义（《记忆的永恒》）",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/23_dali.md",
+   "trigger": "/mg-huashu-art-motion use the dali recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "24_hopper",
+   "title": "24_hopper · 1942 霍珀美国现实主义（硬光块面）",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/24_hopper.md",
+   "trigger": "/mg-huashu-art-motion use the hopper recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "25_ghibli",
+   "title": "25_ghibli · 吉卜力视觉家族：整体语言＋既有背景实做",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/25_ghibli.md",
+   "trigger": "/mg-huashu-art-motion use the ghibli recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "26_vaporwave",
+   "title": "26_vaporwave · 2011 蒸汽波 / 赛博霓虹",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/26_vaporwave.md",
+   "trigger": "/mg-huashu-art-motion use the vaporwave recipe …",
+   "ported_as": "eravaporwave"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "27_kirby",
+   "title": "27_kirby · 1966 漫威银河时代（Jack Kirby ＋ 四色胶印）",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/27_kirby.md",
+   "trigger": "/mg-huashu-art-motion use the kirby recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "28_monet",
+   "title": "28_monet · 1899 莫奈《睡莲》＋《日本桥》",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/28_monet.md",
+   "trigger": "/mg-huashu-art-motion use the monet recipe …",
+   "ported_as": "eramonet"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "29_seurat",
+   "title": "29_seurat · 1884 修拉《大碗岛的星期天下午》（点彩：视觉混色渲染器）",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/29_seurat.md",
+   "trigger": "/mg-huashu-art-motion use the seurat recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "30_matisse",
+   "title": "30_matisse · 1947 马蒂斯《爵士》剪纸",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/30_matisse.md",
+   "trigger": "/mg-huashu-art-motion use the matisse recipe …",
+   "ported_as": "eramatisse"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "31_haring",
+   "title": "31_haring · 1982 凯斯·哈林",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/31_haring.md",
+   "trigger": "/mg-huashu-art-motion use the haring recipe …",
+   "ported_as": "eraharing"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "32_rembrandt",
+   "title": "32_rembrandt · 1642 伦勃朗明暗法",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/32_rembrandt.md",
+   "trigger": "/mg-huashu-art-motion use the rembrandt recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "33_rubberhose",
+   "title": "33_rubberhose · 1930 橡皮管卡通",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/33_rubberhose.md",
+   "trigger": "/mg-huashu-art-motion use the rubberhose recipe …",
+   "ported_as": "erarubberhose"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "34_shadowpuppet",
+   "title": "34_shadowpuppet · 中国皮影戏",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/34_shadowpuppet.md",
+   "trigger": "/mg-huashu-art-motion use the shadowpuppet recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "35_shinkai",
+   "title": "35_shinkai · 2016 新海诚光影",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/35_shinkai.md",
+   "trigger": "/mg-huashu-art-motion use the shinkai recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "36_picasso_blue",
+   "title": "36_picasso_blue · 1903 毕加索蓝色时期",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/36_picasso_blue.md",
+   "trigger": "/mg-huashu-art-motion use the picasso_blue recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "37_rick_morty",
+   "title": "37_rick_morty · Rick & Morty扁平描边卡通",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/37_rick_morty.md",
+   "trigger": "/mg-huashu-art-motion use the rick_morty recipe …",
+   "ported_as": "eracartoonscifi"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "38_giotto",
+   "title": "38_giotto · 乔托：体块与叙事关系",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/38_giotto.md",
+   "trigger": "/mg-huashu-art-motion use the giotto recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "39_piero",
+   "title": "39_piero · 皮耶罗：几何秩序与清明体积",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/39_piero.md",
+   "trigger": "/mg-huashu-art-motion use the piero recipe …",
+   "ported_as": "erapiero"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "40_raphael",
+   "title": "40_raphael · 拉斐尔：和谐组织与自然联系",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/40_raphael.md",
+   "trigger": "/mg-huashu-art-motion use the raphael recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "41_michelangelo",
+   "title": "41_michelangelo · 米开朗基罗：雕塑性与姿态张力",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/41_michelangelo.md",
+   "trigger": "/mg-huashu-art-motion use the michelangelo recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "42_guardi",
+   "title": "42_guardi · 瓜尔迪：空气、碎光与松动边缘",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/42_guardi.md",
+   "trigger": "/mg-huashu-art-motion use the guardi recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "43_lorenzetti",
+   "title": "43_lorenzetti · 安布罗焦·洛伦采蒂：可阅读的社会空间",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/43_lorenzetti.md",
+   "trigger": "/mg-huashu-art-motion use the lorenzetti recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "44_cortona",
+   "title": "44_cortona · 彼得罗·达·科尔托纳：巴洛克体量与流动群组",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/44_cortona.md",
+   "trigger": "/mg-huashu-art-motion use the cortona recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "45_renoir",
+   "title": "45_renoir · 雷诺阿：暖冷交织与有温度的人物",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/45_renoir.md",
+   "trigger": "/mg-huashu-art-motion use the renoir recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "46_pissarro",
+   "title": "46_pissarro · 毕沙罗：生活流动与环境中的人物",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/46_pissarro.md",
+   "trigger": "/mg-huashu-art-motion use the pissarro recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "47_sisley",
+   "title": "47_sisley · 西斯莱：空气、天气与连贯风景",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/47_sisley.md",
+   "trigger": "/mg-huashu-art-motion use the sisley recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "48_gauguin",
+   "title": "48_gauguin · 高更：平面、轮廓与象征色",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/48_gauguin.md",
+   "trigger": "/mg-huashu-art-motion use the gauguin recipe …",
+   "ported_as": "eragauguin"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "49_chagall",
+   "title": "49_chagall · 夏加尔：记忆空间与情感色彩",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/49_chagall.md",
+   "trigger": "/mg-huashu-art-motion use the chagall recipe …",
+   "ported_as": "erachagall"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "50_ma_yuan",
+   "title": "50_ma_yuan · 马远：偏置重心、留白与精练笔墨",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/50_ma_yuan.md",
+   "trigger": "/mg-huashu-art-motion use the ma_yuan recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "51_persian_miniature",
+   "title": "51_persian_miniature · 波斯细密画：层叠空间与精密叙事",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/51_persian_miniature.md",
+   "trigger": "/mg-huashu-art-motion use the persian_miniature recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "52_south_park",
+   "title": "52_south_park · 南方公园：数字剪纸与有限表演",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/52_south_park.md",
+   "trigger": "/mg-huashu-art-motion use the south_park recipe …",
+   "ported_as": "eracutout"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "53_pixar",
+   "title": "53_pixar · 皮克斯：形体、材质与表演的风格家族",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/53_pixar.md",
+   "trigger": "/mg-huashu-art-motion use the pixar recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "55_dunhuang",
+   "title": "55_dunhuang · 敦煌壁画（北朝）：干泥壁上的矿物色与横飞的线",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/55_dunhuang.md",
+   "trigger": "/mg-huashu-art-motion use the dunhuang recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "INDEX",
+   "title": "风格总索引（36种既有实做＋16种研究配方，2026-10-15更新）",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/INDEX.md",
+   "trigger": "/mg-huashu-art-motion use the EX recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "_转场_迁移测试",
+   "title": "迁移测试新增转场（A–D）",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/_转场_迁移测试.md",
+   "trigger": "/mg-huashu-art-motion use the _迁移测试 recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "_重做进度",
+   "title": "新增风格演示重做进度（2026-10-16 起，协议见 16 号）",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/_重做进度.md",
+   "trigger": "/mg-huashu-art-motion use the 进度 recipe …"
+  },
+  {
+   "lib": "huashu-art-motion",
+   "slug": "_音轨_艺术史速通",
+   "title": "音轨方法 · 速通片的代码合成配乐（拆解方法＋原创示例）",
+   "spec": "skills/mg-huashu-art-motion/references/风格配方/_音轨_艺术史速通.md",
+   "trigger": "/mg-huashu-art-motion use the _艺术史速通 recipe …"
+  }
+ ]
+}

@@ -1,0 +1,434 @@
+{
+ "kit": "goa-agency",
+ "theme": "agency-light",
+ "title": "Agency 2026: three days (sizzle, beat cut)",
+ "voice": {
+  "provider": "elevenlabs",
+  "name": "FyYFoP6qNryBV7G8rnI9"
+ },
+ "captions": true,
+ "classification": "Unclassified",
+ "music": {
+  "asset": "track.mp3",
+  "volume_db": -13
+ },
+ "kit_options": {
+  "event": "Agency",
+  "year": "2026",
+  "date": "Dec. 7–9, 2026",
+  "place": "Edmonton · Calgary",
+  "host": "Ministry of Technology and Innovation",
+  "host_label": "Hosted by",
+  "series": "Three days"
+ },
+ "scenes": [
+  {
+   "type": "splash",
+   "duration": 5,
+   "id": "e1"
+  },
+  {
+   "type": "punch",
+   "lines": [
+    "Three days.",
+    "Two cities."
+   ],
+   "ground": "spectrum",
+   "accent": "pink",
+   "duration": 2.6,
+   "transition": "cut",
+   "id": "e2"
+  },
+  {
+   "type": "title",
+   "kicker": "Agency 2026 · Three days",
+   "headline": "Three days on AI in Alberta's public service",
+   "subtitle": "A showcase, a Policy Roundtable and an open industry day, in Edmonton and Calgary.",
+   "icon": "calendar-days",
+   "narration": "Agency twenty twenty-six is three days on A I in Alberta's public service.",
+   "id": "e3"
+  },
+  {
+   "type": "timeline",
+   "kicker": "December 7 to 9",
+   "headline": "Three days, two cities",
+   "narration": "Day one is a showcase in Edmonton. Day two is an invitational Policy Roundtable of government, academia and industry. Day three brings it home at Platform Calgary.",
+   "items": [
+    {
+     "date": "Dec. 7 · Edmonton",
+     "title": "The Art of the Possible",
+     "text": "A showcase for government",
+     "cue": "Day one"
+    },
+    {
+     "date": "Dec. 8 · Edmonton",
+     "title": "Policy Roundtable",
+     "text": "Government, academia and industry",
+     "cue": "Day two"
+    },
+    {
+     "date": "Dec. 9 · Calgary",
+     "title": "Alberta Velocity",
+     "text": "Full Speed Ahead, at Platform Calgary",
+     "cue": "day three"
+    }
+   ],
+   "id": "e4"
+  },
+  {
+   "type": "people",
+   "headline": "Who you will hear from",
+   "narration": "Hear from the Honourable Nate Glubish, Minister of Technology and Innovation. He is leading the vision to make Alberta the most A I enabled government in North America. Hear from Deputy Minister Janak Alford, the driving force behind our A I adoption. Hear from Martin Dinel, our award-winning chief information security officer, and our assistant deputy ministers.",
+   "people": [
+    {
+     "name": "The Honourable Nate Glubish",
+     "role": "Minister",
+     "text": "Leading the vision to make Alberta the most AI-enabled government in North America",
+     "icon": "landmark",
+     "cue": "Honourable"
+    },
+    {
+     "name": "Janak Alford",
+     "role": "Deputy Minister",
+     "text": "The driving force behind the department's AI adoption",
+     "icon": "compass",
+     "cue": "Deputy Minister"
+    },
+    {
+     "name": "Martin Dinel",
+     "role": "ADM and CISO",
+     "text": "Internationally award-winning chief information security officer",
+     "icon": "shield-check",
+     "cue": "Martin"
+    },
+    {
+     "name": "Assistant deputy ministers",
+     "role": "Technology and Innovation",
+     "text": "On the files they lead",
+     "icon": "users",
+     "cue": "assistant"
+    }
+   ],
+   "id": "e5"
+  },
+  {
+   "type": "icons",
+   "headline": "Alongside the people driving the change",
+   "narration": "They are joined by industry leaders, researchers, public bodies and private sector innovators.",
+   "items": [
+    {
+     "icon": "building-2",
+     "title": "Industry leaders",
+     "text": "Companies building with AI",
+     "cue": "industry"
+    },
+    {
+     "icon": "flask-conical",
+     "title": "Researchers",
+     "text": "Evidence and new ideas",
+     "cue": "researchers"
+    },
+    {
+     "icon": "landmark",
+     "title": "Public bodies",
+     "text": "Partners across the public sector",
+     "cue": "public bodies"
+    },
+    {
+     "icon": "lightbulb",
+     "title": "Private sector innovators",
+     "text": "Supporting the change",
+     "cue": "innovators"
+    }
+   ],
+   "id": "e6"
+  },
+  {
+   "type": "punch",
+   "lines": [
+    "Day 1.",
+    "The Art of",
+    "the Possible."
+   ],
+   "kicker": "December 7 · Edmonton",
+   "ground": "night",
+   "duration": 3.0,
+   "transition": "cut",
+   "id": "e7"
+  },
+  {
+   "type": "big-number",
+   "kicker": "On the showcase floor",
+   "value": 40,
+   "display": "About 40",
+   "caption": "working prototypes, built by public servants",
+   "context": "Each one shows what it cost and how long it took to build.",
+   "valueCue": "forty",
+   "narration": "Day one is a showcase of about forty working prototypes, built by public servants.",
+   "icon": "monitor-play",
+   "source": "Source: Agency 2026 event page",
+   "id": "e8"
+  },
+  {
+   "type": "icons",
+   "headline": "On through the day",
+   "narration": "Scan any demo to save it to your toolbox. Visit the main stage, watch live builds, meet partners, and learn hands-on with the A I Academy.",
+   "items": [
+    {
+     "icon": "qr-code",
+     "title": "Toolbox",
+     "text": "Scan to save any demo",
+     "cue": "Scan"
+    },
+    {
+     "icon": "mic",
+     "title": "Main stage",
+     "text": "The Minister, executives and partners",
+     "cue": "main stage"
+    },
+    {
+     "icon": "hammer",
+     "title": "Live builds",
+     "text": "The AI Maximalist team, building live",
+     "cue": "live builds"
+    },
+    {
+     "icon": "handshake",
+     "title": "Partner booths",
+     "text": "How partners would scale each idea",
+     "cue": "partners"
+    },
+    {
+     "icon": "graduation-cap",
+     "title": "AI Academy",
+     "text": "Hands-on breakout sessions",
+     "cue": "hands-on"
+    },
+    {
+     "icon": "clock",
+     "title": "Drop in",
+     "text": "Any time from 9 a.m. to 4 p.m.",
+     "cue": "A I Academy"
+    }
+   ],
+   "id": "e9"
+  },
+  {
+   "type": "punch",
+   "lines": [
+    "Day 2.",
+    "Policy, in depth."
+   ],
+   "kicker": "December 8 · Edmonton",
+   "ground": "navy",
+   "duration": 2.6,
+   "transition": "cut",
+   "id": "e10"
+  },
+  {
+   "type": "process",
+   "ground": "night",
+   "kicker": "Day two · Government and AI",
+   "headline": "From themes to recommendations",
+   "narration": "Day two is a deep dive into government policy and A I. Participants get the themes in advance. Small groups work through each theme, and the room builds its recommendations together.",
+   "steps": [
+    {
+     "title": "The themes",
+     "text": "Shared with participants in advance",
+     "icon": "file-text",
+     "cue": "Participants"
+    },
+    {
+     "title": "Small groups",
+     "text": "Each group works through a theme",
+     "icon": "users-round",
+     "cue": "Small groups"
+    },
+    {
+     "title": "Recommendations",
+     "text": "Built together, in the room",
+     "icon": "clipboard-check",
+     "cue": "recommendations"
+    }
+   ],
+   "id": "e11"
+  },
+  {
+   "type": "punch",
+   "lines": [
+    "Day 3.",
+    "Full speed",
+    "ahead."
+   ],
+   "kicker": "December 9 · Platform Calgary",
+   "ground": "spectrum",
+   "accent": "orange",
+   "duration": 3.0,
+   "transition": "cut",
+   "id": "e12"
+  },
+  {
+   "type": "statement",
+   "ground": "night",
+   "accent": "orange",
+   "kicker": "Day three · An open industry day",
+   "headline": "Government sets the challenges. Industry shows how it would help.",
+   "highlight": [
+    "challenges.",
+    "help."
+   ],
+   "support": "The next step after Alberta's Velocity White Papers, a playbook for an AI-enabled public service.",
+   "narration": "Day three is an open industry day. Government sets the challenges, and industry shows how it would help.",
+   "id": "e13"
+  },
+  {
+   "type": "compare",
+   "headline": "The next procurement challenges",
+   "vs": "+",
+   "narration": "The next procurement challenges start here. Agent orchestration, for thousands of agents working on complex tasks. And human-centred change management for the A I era.",
+   "left": {
+    "title": "Agent orchestration",
+    "icon": "network",
+    "rows": [
+     {
+      "text": "Thousands of agents at once",
+      "icon": "layers",
+      "cue": "thousands"
+     },
+     {
+      "text": "Complex tasks, coordinated",
+      "icon": "workflow",
+      "cue": "complex"
+     },
+     {
+      "text": "Company demos, then dialogue",
+      "icon": "presentation",
+      "cue": "orchestration"
+     }
+    ]
+   },
+   "right": {
+    "title": "Human-centred change",
+    "icon": "heart-handshake",
+    "rows": [
+     {
+      "text": "AI that helps people through change",
+      "icon": "users",
+      "cue": "human-centred"
+     },
+     {
+      "text": "Toward an agentic government",
+      "icon": "landmark",
+      "cue": "change management"
+     },
+     {
+      "text": "Company demos, then dialogue",
+      "icon": "presentation",
+      "cue": "era"
+     }
+    ]
+   },
+   "id": "e14"
+  },
+  {
+   "type": "punch",
+   "lines": [
+    "Vibe Games."
+   ],
+   "kicker": "Day 3 · the hackathon",
+   "ground": "board",
+   "duration": 2.4,
+   "transition": "cut",
+   "id": "e15"
+  },
+  {
+   "type": "icons",
+   "headline": "Take part on day three",
+   "narration": "Compete in the Vibe Games hackathon. Explore the roadmap of transformation. And join the conversation about the future of technology in Alberta, in person or online.",
+   "items": [
+    {
+     "icon": "code-xml",
+     "title": "Vibe Games",
+     "text": "The Agency hackathon",
+     "cue": "Vibe Games"
+    },
+    {
+     "icon": "route",
+     "title": "Transformation roadmap",
+     "text": "Where government goes next",
+     "cue": "roadmap"
+    },
+    {
+     "icon": "messages-square",
+     "title": "Conversations",
+     "text": "The future of technology in Alberta",
+     "cue": "conversation"
+    },
+    {
+     "icon": "globe",
+     "title": "In person or online",
+     "text": "Join the discussion your way",
+     "cue": "online"
+    }
+   ],
+   "id": "e16"
+  },
+  {
+   "type": "phases",
+   "kicker": "How to join",
+   "headline": "Two days by invitation, one open to all",
+   "current": 3,
+   "narration": "Days one and two are by invitation. Day three is open to the public, in person or online.",
+   "phases": [
+    {
+     "name": "Dec. 7",
+     "headline": "Showcase",
+     "text": "By invitation, through Luma",
+     "icon": "mail",
+     "cue": "Days one"
+    },
+    {
+     "name": "Dec. 8",
+     "headline": "Roundtable",
+     "text": "By invitation, through Luma",
+     "icon": "mail",
+     "cue": "two"
+    },
+    {
+     "name": "Dec. 9",
+     "headline": "Industry day",
+     "text": "Open to the public, in person and online",
+     "icon": "door-open",
+     "cue": "Day three"
+    }
+   ],
+   "id": "e17",
+   "currentLabel": "Open to all"
+  },
+  {
+   "type": "punch",
+   "lines": [
+    "Edmonton.",
+    "Calgary.",
+    "Dec. 7–9."
+   ],
+   "ground": "spectrum",
+   "accent": "green",
+   "duration": 3.0,
+   "transition": "cut",
+   "id": "e18"
+  },
+  {
+   "type": "end",
+   "headline": "Agency 2026",
+   "lines": [
+    "Dec. 7–8 · Edmonton · by invitation",
+    "Dec. 9 · Platform Calgary · open to all"
+   ],
+   "cta": "Find all three days on Luma",
+   "narration": "Agency twenty twenty-six runs December seventh to ninth, in Edmonton and Calgary. Find all three days on Luma.",
+   "hold": 1.0,
+   "id": "e19"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "slug": "academy-presenter",
+ "title": "Alberta AI Academy lesson with a presenter",
+ "description": "Instructor-led Alberta AI Academy lessons taught by the AI presenters Verity (left) and Tristan (right): a lip-synced presenter beside glass-panel motion graphics cued to the spoken words, full-frame clips and diagrams with the voice over, 1080p at 60 fps. Its own renderer and design system (the glass panels), not the deck engine. Lip-sync is paid (about $0.13 a generated second): the job stops after the narration for the owner to approve it and a budget (approve_presenter).",
+ "use_for": [
+  "an Academy lesson or module taught on camera by Verity, Tristan or both",
+  "a welcome or introduction from the Academy instructors",
+  "a short explainer with a human face"
+ ],
+ "kit": "academy-presenter",
+ "theme": "glass",
+ "length": "20-600 s (2-10 minutes is usual)",
+ "order": "panel (who and what) → panels, clips and diagrams cued to the narration → panel with end-card",
+ "guide": [
+  "docs/kits/academy-presenter.md"
+ ],
+ "example": "examples/kits/academy-presenter/duo.json",
+ "template": "app/video-types/templates/academy-presenter.json",
+ "instructions": "app/video-types/instructions/academy-presenter.md",
+ "scene_types": [
+  "clip",
+  "fanout",
+  "lanes",
+  "loop",
+  "panel",
+  "shot",
+  "stages",
+  "storyboard",
+  "count-card",
+  "drift",
+  "end-card",
+  "flow",
+  "key-row",
+  "photo-grid",
+  "pills",
+  "quote-card",
+  "request-card",
+  "reveal-card",
+  "sheet",
+  "stats",
+  "steps",
+  "terminal",
+  "text-card",
+  "tiles",
+  "track-tiles",
+  "tray",
+  "window"
+ ],
+ "example_assets": [],
+ "example_assets_dir": "examples/kits/academy-presenter/assets"
+}

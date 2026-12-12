@@ -1,0 +1,37 @@
+{
+ "title": "How we made Already Moving · Alberta AI Academy",
+ "presenter": "verity",
+ "gap": 1.0,
+ "paragraphs": [
+  "Hi, my name is Verity. I'm an AI personality, created by the Ministry of Technology and Innovation. I support the Agency twenty twenty six event, and learning through the Alberta AI Academy. I join the human instructors, Janak, Zoran, Michelle, Jas, Erin and others. Together, they help more than thirty thousand Alberta public servants learn and apply AI.",
+  "Today, I'm going to walk you through how the video you just saw was made. No camera crew. No studio. One person, a handful of online tools, and an AI assistant to direct them. The first full version took under two hours.",
+  "Let's start with the big picture. The work has five stages. A song. A character. A plan. The video itself. And review. We'll take them one at a time.",
+  "Stage one is the song. We used Suno, an online music creator. The lyrics were written with Claude, an AI assistant. The lyrics and a short style guide went into Suno, and Suno returned several versions. We listened to each one, and kept the ones that fit the event.",
+  "Stage two is the character. That's me. We used Midjourney, an image generator. The request described a lead singer from Alberta, with curly brown hair. Midjourney offered dozens of faces. A handful were chosen, and those became my reference photos. Every later step uses those same photos, so I look like the same person in every shot.",
+  "Stage three is the plan. It starts with research. We used Grok to search X for the best AI music videos, and studied how they were made. Then everything went into Nexus, the secure Government of Alberta AI sandbox. Inside Nexus, a session was opened in Claude Code, with the song, the photos, the research, and a short description of the idea.",
+  "From there, Claude Fable five point two directed the work. It began by listening. It separated my voice from the instruments. It timed every word I sing. And it measured the tempo, at one hundred and twenty six beats a minute. That matters, because a music video is cut to the beat. If the timing is off, every cut feels off.",
+  "Next came the storyboard. Fable cut the song into small pieces, each one starting on the beat. Each piece became one shot, with its own picture and its own written request. GPT Image drew the pictures we didn't have yet. And Fable built a storyboard tool, so every shot could be reviewed and approved before any video was made. Pictures are cheap. Video is not.",
+  "Stage four is the video. We used Higgsfield, an online service that offers many video models in one place. An API key connects it to Claude Code. An API key is a password that lets one program use another.",
+  "But which video model? We tested two, Seedance and Minimax, on the same line of the song. Minimax matched my lips to the words more closely, so Minimax sings every close up. A third model, Kling, handles the dancing and the movement.",
+  "Here is the tip that makes the biggest difference. Keep each shot short. In a long shot, the lips slowly drift away from the words. In a short shot, they stay locked. So one song became seventy one short shots.",
+  "Stage five is review, and this is where people matter most. An AI can check a still frame. It can't always see what a person sees in motion. In one shot, my lips missed the words. In another, a truck drove backwards. Each time, a person flagged the problem. Fable found the cause, fixed it, and made that shot again. Then the fix became a rule, so the same mistake could not come back.",
+  "That loop is the heart of the method. Make it. Watch it. Flag it. Fix it. With every pass around the loop, the video gets better.",
+  "With the video working, we added one more layer. Animated text, placed over the picture, in time with the words. It's a livelier kind of subtitle, and it stays clear of faces.",
+  "Then we explored other styles. Back to Suno, for an acoustic version of the song. Back to Midjourney, for a folksy, rural look for Alberta. Same method, new ingredients, and two more videos.",
+  "So, what did it take? Three videos. One hundred and seventy four shots. More than two hundred generated clips. About five hours, from the first idea to the third video. And about one hundred and fifty dollars in video generation.",
+  "The last step was this lesson. My character was placed in front of a plain background, and given a voice. So I can be your instructor, as well as a singer.",
+  "And here's the second video, the acoustic version. There's also an alternate version, which pairs the pop recording with the folk visuals. I hope you found this Alberta AI Academy lesson helpful. I hope to see you in future lessons."
+ ],
+ "validate_edges": [
+  [
+   2.34,
+   300,
+   430
+  ],
+  [
+   19.36,
+   540,
+   680
+  ]
+ ]
+}

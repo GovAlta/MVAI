@@ -1,0 +1,2260 @@
+{
+ "kit": "goa-academy",
+ "theme": "academy-light",
+ "title": "FILL: title (e.g. 'Alberta AI Academy: the screen bench')",
+ "voice": {
+  "provider": "elevenlabs",
+  "name": "FyYFoP6qNryBV7G8rnI9"
+ },
+ "captions": false,
+ "classification": "Unclassified",
+ "terms": [
+  "FILL: terms (e.g. 'Clerk Assist')"
+ ],
+ "assets": {
+  "prompt-shot": {
+   "upload": "learn-prompt.png",
+   "kind": "screenshot"
+  },
+  "demo": {
+   "upload": "demo.png"
+  },
+  "before": {
+   "upload": "before.png"
+  },
+  "after": {
+   "upload": "after.png"
+  },
+  "permit": {
+   "upload": "form.png"
+  },
+  "wallet": {
+   "upload": "phone.png"
+  },
+  "home": {
+   "upload": "screen-home.png",
+   "kind": "screenshot",
+   "alt": "Shoreline Grants home page (fictional service)"
+  },
+  "form": {
+   "upload": "screen-form.png",
+   "kind": "screenshot",
+   "alt": "New application form, empty"
+  }
+ },
+ "scenes": [
+  {
+   "type": "course-open",
+   "duration": 6,
+   "title": "FILL: title (e.g. 'Writing good prompts')",
+   "id": "FILL: id (e.g. 'b01')"
+  },
+  {
+   "type": "lesson-title",
+   "duration": 5,
+   "number": 3,
+   "title": "FILL: title (e.g. 'Writing good prompts')",
+   "subtitle": "FILL: subtitle (e.g. 'How to ask an AI model for what you actually need.')",
+   "duration_label": "FILL: duration_label (e.g. '18 min')",
+   "level": "FILL: level (e.g. 'Foundations')",
+   "id": "FILL: id (e.g. 'b02')"
+  },
+  {
+   "type": "objectives",
+   "duration": 7,
+   "items": [
+    "FILL: items (e.g. 'Describe the four parts of a strong prompt')",
+    "FILL: items (e.g. 'Rewrite a vague request into a specific one')",
+    "FILL: items (e.g. \"Check a model's answer before you use it\")",
+    "FILL: items (e.g. 'Know what information never goes into a prompt')"
+   ],
+   "id": "FILL: id (e.g. 'b03')"
+  },
+  {
+   "type": "agenda",
+   "duration": 6,
+   "current": 2,
+   "items": [
+    {
+     "title": "FILL: title (e.g. 'Why prompts matter')",
+     "time": "FILL: time (e.g. '0:00')"
+    },
+    {
+     "title": "FILL: title (e.g. 'The four parts of a prompt')",
+     "time": "FILL: time (e.g. '3:10')"
+    },
+    {
+     "title": "FILL: title (e.g. 'Weak and strong prompts')",
+     "time": "FILL: time (e.g. '7:45')"
+    },
+    {
+     "title": "FILL: title (e.g. 'Checking the answer')",
+     "time": "FILL: time (e.g. '12:20')"
+    },
+    {
+     "title": "FILL: title (e.g. 'What never goes in a prompt')",
+     "time": "FILL: time (e.g. '15:05')"
+    }
+   ],
+   "id": "FILL: id (e.g. 'b04')"
+  },
+  {
+   "type": "knowledge-check",
+   "duration": 14,
+   "seconds": 5,
+   "revealCue": 9.5,
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Quick check. Which part of a prompt tells the model who it should act as? Is it the task, the role, the context or the format? Take five sec'...)",
+   "question": "FILL: question (e.g. 'Which part of a prompt tells the model who it should act as?')",
+   "options": [
+    "FILL: options (e.g. 'The task')",
+    {
+     "text": "FILL: text (e.g. 'The role')",
+     "correct": true
+    },
+    "FILL: options (e.g. 'The context')",
+    "FILL: options (e.g. 'The format')"
+   ],
+   "explanation": "FILL: explanation (e.g. 'The role sets the voice and point of view, for example \"You are a policy writer ')",
+   "id": "FILL: id (e.g. 'b05')"
+  },
+  {
+   "type": "quiz",
+   "counter": "FILL: counter (e.g. 'Question 1 of 3')",
+   "question": "FILL: question (e.g. 'Which part of a prompt tells the model what you want done?')",
+   "options": [
+    "FILL: options (e.g. 'The role')",
+    "FILL: options (e.g. 'The task')",
+    "FILL: options (e.g. 'The context')",
+    "FILL: options (e.g. 'The format')"
+   ],
+   "answer": "FILL: answer (e.g. 'B')",
+   "seconds": 10,
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Which part of a prompt tells the model what you want done? Is it the role, the task, the context or the format?'...)",
+   "id": "FILL: id (e.g. 'b06')"
+  },
+  {
+   "type": "quiz-answer",
+   "explanation": "FILL: explanation (e.g. 'The task is the instruction itself: summarize, draft, compare or check. Without ')",
+   "notes": {
+    "A": "FILL: A (e.g. 'Who the model acts as')",
+    "C": "FILL: C (e.g. 'What it needs to know')",
+    "D": "FILL: D (e.g. 'How the answer should look')"
+   },
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'The answer is the task. It is the instruction itself, so without it the model has to guess what you want.'...)",
+   "id": "FILL: id (e.g. 'b07')"
+  },
+  {
+   "type": "reflect",
+   "duration": 14,
+   "seconds": 6,
+   "timerCue": 7,
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Pause for a moment. Think about the last request you sent to a colleague. What did they need to know that you left out? Who was it for, and '...)",
+   "question": "FILL: question (e.g. 'Think of the last request you sent a colleague. What did they need to know that ')",
+   "prompts": [
+    {
+     "text": "FILL: text (e.g. 'Who was the work for?')",
+     "cue": 4
+    },
+    {
+     "text": "FILL: text (e.g. 'What did they need to decide?')",
+     "cue": 5
+    },
+    {
+     "text": "FILL: text (e.g. 'What would a good answer have looked like?')",
+     "cue": 6
+    }
+   ],
+   "id": "FILL: id (e.g. 'b08')"
+  },
+  {
+   "type": "try-it",
+   "duration": 12,
+   "minutes": 10,
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Now try it yourself. Pick a short document you use often. Write a prompt with all four parts. Run it and read the answer. Then fix one part '...)",
+   "title": "FILL: title (e.g. 'Rewrite a vague request into a strong prompt')",
+   "steps": [
+    {
+     "text": "FILL: text (e.g. 'Pick a short document you use often, such as a briefing note')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Pick')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Write a prompt with a role, a task, context and a format')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Write')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Run it and read the whole answer before you judge it')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Run')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Change one part of the prompt and compare the two answers')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'fix')"
+    }
+   ],
+   "good": "FILL: good (e.g. 'The second answer needs fewer edits, and you can say which change made the diffe')",
+   "id": "FILL: id (e.g. 'b09')"
+  },
+  {
+   "type": "tip",
+   "duration": 8,
+   "kind": "tip",
+   "asset": "prompt-shot",
+   "caption": "FILL: caption (e.g. 'Example workspace (fictional)')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Here is a tip. Put each part of the prompt on its own line. It is easier for you to check, and easier for the model to follow.'...)",
+   "title": "FILL: title (e.g. 'Give each part its own line')",
+   "lines": [
+    "FILL: lines (e.g. 'Start each line with its label: Role, Task, Context, Format.')",
+    "FILL: lines (e.g. 'You can see at a glance if a part is missing.')"
+   ],
+   "id": "FILL: id (e.g. 'b10')"
+  },
+  {
+   "type": "do-dont",
+   "duration": 10,
+   "headline": "FILL: headline (e.g. 'Prompts that work')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: \"Do say who the answer is for. Don't ask for everything at once. Do give an example of the format you want. Don't assume the model knows your\"...)",
+   "do": [
+    {
+     "text": "FILL: text (e.g. 'Say who the answer is for')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Do say')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Give an example of the format you want')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Do give')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Ask it to list what it is not sure about')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Do ask')"
+    }
+   ],
+   "dont": [
+    {
+     "text": "FILL: text (e.g. 'Ask for everything in one long request')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. \"Don't ask\")"
+    },
+    {
+     "text": "FILL: text (e.g. \"Assume it knows your ministry's terms and short forms\")",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. \"Don't assume\")"
+    },
+    {
+     "text": "FILL: text (e.g. 'Paste a whole file when one page will do')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. \"Don't paste\")"
+    }
+   ],
+   "id": "FILL: id (e.g. 'b12')"
+  },
+  {
+   "type": "case-study",
+   "duration": 12,
+   "headline": "FILL: headline (e.g. 'Faster replies to licence questions')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Here is a fictional case. A licensing team got two hundred emails a week. Replies took four days, and answers were not consistent. The team '...)",
+   "context": {
+    "lines": [
+     "FILL: lines (e.g. 'A licensing team answers about 200 public emails a week.')",
+     "FILL: lines (e.g. 'Most ask the same ten questions.')"
+    ],
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'licensing')"
+   },
+   "challenge": {
+    "lines": [
+     "FILL: lines (e.g. 'Replies took four days.')",
+     "FILL: lines (e.g. 'Two staff could give two different answers.')"
+    ],
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'Replies')"
+   },
+   "approach": {
+    "lines": [
+     "FILL: lines (e.g. 'The team wrote one shared prompt with their approved wording.')",
+     "FILL: lines (e.g. 'Staff review every draft before it is sent.')"
+    ],
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'team wrote')"
+   },
+   "result": {
+    "lines": [
+     "FILL: lines (e.g. 'Replies now go out the next working day.')"
+    ],
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'now take')"
+   },
+   "metric": {
+    "value": "FILL: value (e.g. '75%')",
+    "label": "FILL: label (e.g. 'less time to reply (example data)')"
+   },
+   "id": "FILL: id (e.g. 'b13')"
+  },
+  {
+   "type": "scenario",
+   "duration": 13,
+   "revealCue": 9,
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'A decision point. Your manager asks for a summary of a report by noon, and the report has client names in it. You could paste it into a publ'...)",
+   "situation": "FILL: situation (e.g. 'Your manager needs a summary of a 40-page report by noon. The report includes cl')",
+   "choices": [
+    {
+     "text": "FILL: text (e.g. 'Paste the full report into a public AI tool')",
+     "consequence": "FILL: consequence (e.g. \"Personal information leaves the government's control. This is a privacy breach.\")"
+    },
+    {
+     "text": "FILL: text (e.g. \"Remove the names, then use your ministry's approved AI tool\")",
+     "consequence": "FILL: consequence (e.g. 'You get a draft in minutes, and the client information stays protected.')",
+     "recommended": true
+    },
+    {
+     "text": "FILL: text (e.g. 'Write the whole summary by hand')",
+     "consequence": "FILL: consequence (e.g. 'Safe, but it takes most of the morning and the deadline is at risk.')"
+    }
+   ],
+   "id": "FILL: id (e.g. 'b14')"
+  },
+  {
+   "type": "glossary",
+   "duration": 10,
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Four terms we will use in this lesson. A prompt is what you ask the model. Context is the background it needs. A hallucination is a confiden'...)",
+   "terms": [
+    {
+     "term": "FILL: term (e.g. 'Prompt')",
+     "definition": "FILL: definition (e.g. 'The instructions and question you give an AI model.')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'A prompt')"
+    },
+    {
+     "term": "FILL: term (e.g. 'Context')",
+     "definition": "FILL: definition (e.g. 'The background the model needs to give a useful answer.')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Context is')"
+    },
+    {
+     "term": "FILL: term (e.g. 'Hallucination')",
+     "definition": "FILL: definition (e.g. 'An answer that sounds confident but is not true.')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'hallucination')"
+    },
+    {
+     "term": "FILL: term (e.g. 'Grounding')",
+     "definition": "FILL: definition (e.g. 'Giving the model your own sources so it answers from them.')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'grounding')"
+    }
+   ],
+   "id": "FILL: id (e.g. 'b15')"
+  },
+  {
+   "type": "resources",
+   "duration": 9,
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'If you want to go further, here are some places to look. All of them are on the internal learning site.'...)",
+   "items": [
+    {
+     "type": "Guide",
+     "title": "FILL: title (e.g. 'Prompt writing quick guide')",
+     "where": "FILL: where (e.g. 'AI Academy site, Resources page')"
+    },
+    {
+     "type": "Policy",
+     "title": "FILL: title (e.g. 'Using generative AI in your work')",
+     "where": "FILL: where (e.g. 'Policy library, Information management')"
+    },
+    {
+     "type": "Course",
+     "title": "FILL: title (e.g. 'Lesson 4: Working with documents')",
+     "where": "FILL: where (e.g. 'AI Academy, next in this course')"
+    },
+    {
+     "type": "Tool",
+     "title": "FILL: title (e.g. 'Prompt checklist (printable)')",
+     "where": "FILL: where (e.g. 'AI Academy site, Downloads')"
+    },
+    {
+     "type": "Guide",
+     "title": "FILL: title (e.g. 'Checking AI answers for accuracy')",
+     "where": "FILL: where (e.g. 'AI Academy site, Resources page')"
+    },
+    {
+     "type": "Course",
+     "title": "FILL: title (e.g. 'Privacy basics for public servants')",
+     "where": "FILL: where (e.g. 'Learning catalogue, search \"privacy basics\"')"
+    }
+   ],
+   "id": "FILL: id (e.g. 'b16')"
+  },
+  {
+   "type": "module-map",
+   "duration": 9,
+   "current_module": 2,
+   "current_lesson": 3,
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Here is where you are in the course. You have finished the first module, and you are in lesson three of module two.'...)",
+   "modules": [
+    {
+     "title": "FILL: title (e.g. 'What AI can and cannot do')",
+     "lessons": 3
+    },
+    {
+     "title": "FILL: title (e.g. 'Writing good prompts')",
+     "lessons": 4
+    },
+    {
+     "title": "FILL: title (e.g. 'Working with documents')",
+     "lessons": 4
+    },
+    {
+     "title": "FILL: title (e.g. 'Checking the answer')",
+     "lessons": 3
+    },
+    {
+     "title": "FILL: title (e.g. 'Privacy and security')",
+     "lessons": 3
+    },
+    {
+     "title": "FILL: title (e.g. 'Putting it to work')",
+     "lessons": 2
+    }
+   ],
+   "id": "FILL: id (e.g. 'b17')"
+  },
+  {
+   "type": "instructor",
+   "duration": 6,
+   "kicker": "FILL: kicker (e.g. 'Your instructor')",
+   "name": "FILL: name (e.g. 'Priya Lindqvist')",
+   "role": "FILL: role (e.g. 'Senior policy analyst')",
+   "organisation": "FILL: organisation (e.g. 'AI Academy, Ministry of Example Services')",
+   "bio": "FILL: bio (e.g. 'Priya has helped more than 40 teams write clear prompts and check AI answers bef')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Hello, my name is Priya. In this lesson we will write prompts that get useful answers the first time.'...)",
+   "id": "FILL: id (e.g. 'b18')"
+  },
+  {
+   "type": "prompt",
+   "duration": 12,
+   "headline": "FILL: headline (e.g. 'A prompt with all four parts')",
+   "tool": "FILL: tool (e.g. 'Clerk Assist')",
+   "model": "FILL: model (e.g. 'Clerk Assist answer')",
+   "prompt": "FILL: prompt (e.g. 'You are a policy analyst in a provincial ministry. Summarize the attached grant ')",
+   "parts": [
+    {
+     "label": "FILL: label (e.g. 'Role')",
+     "text": "FILL: text (e.g. 'You are a policy analyst in a provincial ministry.')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Task')",
+     "text": "FILL: text (e.g. 'Summarize the attached grant report')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Context')",
+     "text": "FILL: text (e.g. 'for a deputy minister who has two minutes.')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Format')",
+     "text": "FILL: text (e.g. 'Use five bullet points in plain language, under 150 words.')"
+    }
+   ],
+   "answer": "FILL: answer (e.g. '- Applications rose 18%, mostly from towns under 5,000 people.\\n- Most funds went')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Here is a prompt with a role, a task, some context and a format. Watch how the answer follows each part.'...)",
+   "id": "FILL: id (e.g. 'b20')"
+  },
+  {
+   "type": "prompt-compare",
+   "duration": 12,
+   "headline": "FILL: headline (e.g. 'Same task, two prompts')",
+   "weak": {
+    "prompt": "FILL: prompt (e.g. 'write something about the grant report')",
+    "result": "FILL: result (e.g. 'A long, general answer about what grant reports usually contain. No facts from t')"
+   },
+   "strong": {
+    "prompt": "FILL: prompt (e.g. 'You are a policy analyst. Summarize the attached grant report for a deputy minis')",
+    "result": "FILL: result (e.g. 'Five short bullets with the numbers from the report, ready to check and send.')"
+   },
+   "notes": [
+    {
+     "text": "FILL: text (e.g. 'Gives the model a role to act in')",
+     "anchor": "You are a policy analyst."
+    },
+    {
+     "text": "FILL: text (e.g. 'Says exactly what to do, and with which file')",
+     "anchor": "Summarize the attached grant report"
+    },
+    {
+     "text": "FILL: text (e.g. 'Names the reader and their time')",
+     "anchor": "for a deputy minister who has two minutes."
+    },
+    {
+     "text": "FILL: text (e.g. 'Sets the shape and length of the answer')",
+     "anchor": "Use five bullet points, plain language, under 150 words."
+    }
+   ],
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'The weak prompt gets a general answer. The strong prompt adds a role, a clear task, the reader, and a format.'...)",
+   "id": "FILL: id (e.g. 'b21')"
+  },
+  {
+   "type": "code",
+   "duration": 10,
+   "headline": "FILL: headline (e.g. 'Asking for structured output')",
+   "language": "json",
+   "filename": "FILL: filename (e.g. 'grant-summary.json')",
+   "code": "FILL: code (e.g. '{\\n  \"report\": \"Rural Community Grants 2026\",\\n  \"audience\": \"Deputy minister\",\\n  ')",
+   "highlight": [
+    {
+     "lines": "FILL: lines (e.g. '4-8')",
+     "note": "FILL: note (e.g. 'Each finding is one short line you can check against the report')"
+    },
+    {
+     "lines": "FILL: lines (e.g. '9-10')",
+     "note": "FILL: note (e.g. 'The model says what still needs a person to check, and where it found each fact')"
+    }
+   ],
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'You can ask for the answer as JSON. Each finding is one line, and the model lists the pages it used.'...)",
+   "id": "FILL: id (e.g. 'b22')"
+  },
+  {
+   "type": "demo-steps",
+   "duration": 14,
+   "headline": "FILL: headline (e.g. 'Summarize a file in Clerk Assist')",
+   "asset": "demo",
+   "frame": "browser",
+   "url": "FILL: url (e.g. 'clerk-assist.example.alberta.ca')",
+   "steps": [
+    {
+     "text": "FILL: text (e.g. 'Start a new chat')",
+     "box": [
+      0.014,
+      0.087,
+      0.16,
+      0.058
+     ]
+    },
+    {
+     "text": "FILL: text (e.g. 'Attach the report with the paper clip')",
+     "box": [
+      0.239,
+      0.879,
+      0.033,
+      0.052
+     ]
+    },
+    {
+     "text": "FILL: text (e.g. 'Type your prompt with all four parts')",
+     "box": [
+      0.225,
+      0.86,
+      0.737,
+      0.091
+     ]
+    },
+    {
+     "text": "FILL: text (e.g. 'Read the answer and check each fact')",
+     "box": [
+      0.225,
+      0.275,
+      0.563,
+      0.278
+     ]
+    },
+    {
+     "text": "FILL: text (e.g. 'Open the sources to confirm the pages')",
+     "box": [
+      0.242,
+      0.492,
+      0.29,
+      0.04
+     ]
+    }
+   ],
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Start a new chat. Then add the report with the paper clip. Type your prompt. Read the answer, then open the sources to confirm each page.'...)",
+   "id": "FILL: id (e.g. 'b23')"
+  },
+  {
+   "type": "ui-compare",
+   "duration": 10,
+   "headline": "FILL: headline (e.g. 'A blank box or a template')",
+   "frame": "app",
+   "left": {
+    "tag": "FILL: tag (e.g. 'Before')",
+    "title": "FILL: title (e.g. 'Blank chat box')",
+    "app": "FILL: app (e.g. 'Clerk Assist')",
+    "asset": "before",
+    "callouts": [
+     {
+      "text": "FILL: text (e.g. 'A vague request with no reader or format')",
+      "x": 0.04,
+      "y": 0.06,
+      "w": 0.92,
+      "h": 0.15
+     },
+     {
+      "text": "FILL: text (e.g. 'A long, general answer')",
+      "x": 0.04,
+      "y": 0.27,
+      "w": 0.92,
+      "h": 0.4
+     }
+    ]
+   },
+   "right": {
+    "tag": "FILL: tag (e.g. 'After')",
+    "title": "FILL: title (e.g. 'Prompt template')",
+    "app": "FILL: app (e.g. 'Clerk Assist')",
+    "asset": "after",
+    "callouts": [
+     {
+      "text": "FILL: text (e.g. 'Four fields: role, task, context, format')",
+      "x": 0.04,
+      "y": 0.06,
+      "w": 0.92,
+      "h": 0.4
+     },
+     {
+      "text": "FILL: text (e.g. 'Short bullets with facts from the report')",
+      "x": 0.04,
+      "y": 0.5,
+      "w": 0.92,
+      "h": 0.4
+     }
+    ]
+   },
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Before, a blank box invites a vague request. After, the template asks for all four parts, and the answer is short and specific.'...)",
+   "id": "FILL: id (e.g. 'b24')"
+  },
+  {
+   "type": "model-flow",
+   "duration": 12,
+   "headline": "FILL: headline (e.g. 'What happens when you press send')",
+   "input": {
+    "title": "FILL: title (e.g. 'Your request')",
+    "prompt": "FILL: prompt (e.g. 'Summarize this report for a deputy minister in five bullets.')",
+    "files": [
+     "FILL: files (e.g. 'rural-grants-report.pdf')"
+    ]
+   },
+   "model": {
+    "label": "FILL: label (e.g. 'Large language model')",
+    "name": "FILL: name (e.g. 'Clerk Assist')"
+   },
+   "guards": [
+    {
+     "kind": "check",
+     "label": "FILL: label (e.g. 'Privacy check')",
+     "position": "before"
+    },
+    {
+     "kind": "human",
+     "label": "FILL: label (e.g. 'You review it')"
+    }
+   ],
+   "output": {
+    "title": "FILL: title (e.g. 'Draft summary')",
+    "text": "FILL: text (e.g. 'Five bullets with page numbers, marked as a draft until you check it.')"
+   },
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Your prompt and file pass a privacy check, then go to the model. The model writes a draft, and you review it before it goes anywhere.'...)",
+   "id": "FILL: id (e.g. 'b25')"
+  },
+  {
+   "type": "analogy",
+   "duration": 10,
+   "headline": "FILL: headline (e.g. 'A way to picture it')",
+   "concept": {
+    "term": "FILL: term (e.g. 'A large language model')",
+    "text": "FILL: text (e.g. 'Predicts the next words, based on patterns in the text it learned from.')",
+    "icon": "brain"
+   },
+   "analogy": {
+    "title": "FILL: title (e.g. 'A very well-read new hire')",
+    "text": "FILL: text (e.g. 'Has read a lot and writes quickly, but does not know your files or your rules un')",
+    "icon": "user"
+   },
+   "breaks": "FILL: breaks (e.g. 'A new hire knows when they are unsure. A model can sound confident even when it ')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'A large language model is a bit like a well-read new hire. But a new hire knows when they are unsure. A model may not.'...)",
+   "id": "FILL: id (e.g. 'b26')"
+  },
+  {
+   "type": "walk",
+   "image": "home",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Start as an applicant. Rowan Okafor opens the Shoreline Grants home page and reads what the grant pays for. Then Rowan chooses to start an a'...)",
+   "actions": [
+    {
+     "do": "highlight",
+     "region": [
+      0.1745,
+      0.1574,
+      0.651,
+      0.0475
+     ],
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'home page')"
+    },
+    {
+     "do": "highlight",
+     "region": [
+      0.1745,
+      0.3495,
+      0.651,
+      0.1662
+     ],
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'reads')"
+    },
+    {
+     "do": "click",
+     "region": [
+      0.1745,
+      0.272,
+      0.1203,
+      0.0475
+     ],
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'chooses')",
+     "then": "form"
+    }
+   ],
+   "id": "FILL: id (e.g. 'b27')"
+  },
+  {
+   "type": "statement",
+   "duration": 5,
+   "headline": "FILL: headline (e.g. 'A model can only answer the question you actually asked')",
+   "highlight": [
+    "actually"
+   ],
+   "label": "FILL: label (e.g. 'Key idea')",
+   "id": "FILL: id (e.g. 'b28')"
+  },
+  {
+   "type": "bullets",
+   "duration": 6,
+   "headline": "FILL: headline (e.g. 'The four parts of a prompt')",
+   "points": [
+    {
+     "text": "FILL: text (e.g. 'The role: who the model should act as')",
+     "icon": "user"
+    },
+    {
+     "text": "FILL: text (e.g. 'The task: what you want done')",
+     "icon": "list-checks"
+    },
+    {
+     "text": "FILL: text (e.g. 'The context: what it needs to know')",
+     "icon": "file-text"
+    },
+    {
+     "text": "FILL: text (e.g. 'The format: how the answer should look')",
+     "icon": "layout-template"
+    }
+   ],
+   "id": "FILL: id (e.g. 'b29')"
+  },
+  {
+   "type": "chapter",
+   "duration": 4,
+   "number": "FILL: number (e.g. '02')",
+   "title": "FILL: title (e.g. 'Weak and strong prompts')",
+   "subtitle": "FILL: subtitle (e.g. 'Seeing the difference on a real task.')",
+   "id": "FILL: id (e.g. 'b30')"
+  },
+  {
+   "type": "bars",
+   "duration": 6,
+   "headline": "FILL: headline (e.g. 'Rework needed, by prompt quality')",
+   "unit": "FILL: unit (e.g. 'Example data')",
+   "items": [
+    {
+     "label": "FILL: label (e.g. 'Vague prompt')",
+     "value": 64
+    },
+    {
+     "label": "FILL: label (e.g. 'Task only')",
+     "value": 41
+    },
+    {
+     "label": "FILL: label (e.g. 'Task and context')",
+     "value": 22,
+     "highlight": true
+    },
+    {
+     "label": "FILL: label (e.g. 'All four parts')",
+     "value": 9
+    }
+   ],
+   "suffix": "FILL: suffix (e.g. '%')",
+   "source": "FILL: source (e.g. 'Example data (fictional)')",
+   "id": "FILL: id (e.g. 'b31')"
+  },
+  {
+   "type": "process",
+   "duration": 6,
+   "headline": "FILL: headline (e.g. 'Check before you use it')",
+   "steps": [
+    {
+     "title": "FILL: title (e.g. 'Read it')",
+     "text": "FILL: text (e.g. 'Does it answer your question?')",
+     "icon": "eye"
+    },
+    {
+     "title": "FILL: title (e.g. 'Verify facts')",
+     "text": "FILL: text (e.g. 'Check names, numbers and sources')",
+     "icon": "search-check"
+    },
+    {
+     "title": "FILL: title (e.g. 'Decide')",
+     "text": "FILL: text (e.g. 'Use it, fix it, or ask again')",
+     "icon": "check-circle"
+    }
+   ],
+   "id": "FILL: id (e.g. 'b32')"
+  },
+  {
+   "type": "recap",
+   "duration": 7,
+   "items": [
+    {
+     "text": "FILL: text (e.g. 'A strong prompt has a role, a task, context and a format')",
+     "highlight": "FILL: highlight (e.g. 'role, a task, context and a format')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Specific requests get usable answers the first time')",
+     "highlight": "FILL: highlight (e.g. 'Specific')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Always check facts before an answer leaves your desk')",
+     "highlight": "FILL: highlight (e.g. 'check facts')"
+    }
+   ],
+   "id": "FILL: id (e.g. 'b34')"
+  },
+  {
+   "type": "title",
+   "kicker": "FILL: kicker (e.g. 'AI Academy · Module 2')",
+   "headline": "FILL: headline (e.g. 'How an AI agent completes a task')",
+   "subtitle": "FILL: subtitle (e.g. 'From one request to a checked result, with a person in the loop.')",
+   "icon": "route",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'How an AI agent completes a task, from one request to a checked result, with a person in the loop.'...)",
+   "id": "FILL: id (e.g. 'b35')"
+  },
+  {
+   "type": "icons",
+   "label": "FILL: label (e.g. 'U6 · Features')",
+   "headline": "FILL: headline (e.g. 'One digital ID, many services')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Alberta.ca Account works for health, licences, benefits and school records.'...)",
+   "items": [
+    {
+     "icon": "heart-pulse",
+     "title": "FILL: title (e.g. 'Health records')",
+     "text": "FILL: text (e.g. 'See your immunizations and lab results')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'health')"
+    },
+    {
+     "icon": "car",
+     "title": "FILL: title (e.g. 'Licences')",
+     "text": "FILL: text (e.g. \"Renew a driver's licence or registration\")",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'licences')"
+    },
+    {
+     "icon": "hand-coins",
+     "title": "FILL: title (e.g. 'Benefits')",
+     "text": "FILL: text (e.g. 'Apply once, track every payment')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'benefits')"
+    },
+    {
+     "icon": "graduation-cap",
+     "title": "FILL: title (e.g. 'School records')",
+     "text": "FILL: text (e.g. 'Request transcripts for post-secondary')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'school')"
+    }
+   ],
+   "id": "FILL: id (e.g. 'b36')"
+  },
+  {
+   "type": "quote",
+   "label": "FILL: label (e.g. 'U8 · Voices')",
+   "quote": "FILL: quote (e.g. \"The agent didn't replace our inspectors. It gave them back the two hours a day t\")",
+   "highlight": [
+    "two",
+    "hours"
+   ],
+   "name": "FILL: name (e.g. 'Dana Whitford')",
+   "role": "FILL: role (e.g. 'Permit services lead, fictional municipality')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: \"The agent didn't replace our inspectors. It gave them back the two hours a day they used to spend on paperwork.\"...)",
+   "id": "FILL: id (e.g. 'b37')"
+  },
+  {
+   "type": "question",
+   "label": "FILL: label (e.g. 'U9')",
+   "question": "FILL: question (e.g. 'Can an AI agent approve my permit?')",
+   "answer": "FILL: answer (e.g. 'No. A person makes every decision.')",
+   "highlight": [
+    "person"
+   ],
+   "detail": "FILL: detail (e.g. 'The agent prepares the file and explains its reasoning; an inspector signs off.')",
+   "answerCue": "FILL: exact phrase from this scene's narration (e.g. 'No')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Can an AI agent approve my permit? No. A person makes every decision. The agent prepares the file and an inspector signs off.'...)",
+   "id": "FILL: id (e.g. 'b38')"
+  },
+  {
+   "type": "definition",
+   "label": "FILL: label (e.g. 'U10 · Glossary')",
+   "term": "FILL: term (e.g. 'Agent')",
+   "pronunciation": "FILL: pronunciation (e.g. '/ˈeɪ·dʒənt/')",
+   "part": "noun",
+   "definition": "FILL: definition (e.g. 'Software that plans a series of steps toward a goal, uses tools to carry them ou')",
+   "example": "FILL: example (e.g. 'The intake agent gathered the forms, filled the gaps and booked the inspection.')",
+   "definitionCue": "FILL: exact phrase from this scene's narration (e.g. 'software')",
+   "exampleCue": "FILL: exact phrase from this scene's narration (e.g. 'for')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'An agent is software that plans steps toward a goal, uses tools, and checks its own work. For example, an intake agent can book your inspect'...)",
+   "id": "FILL: id (e.g. 'b39')"
+  },
+  {
+   "type": "myth-fact",
+   "label": "FILL: label (e.g. 'U11')",
+   "myth": "FILL: myth (e.g. 'AI agents send your health records to servers outside Canada.')",
+   "fact": "FILL: fact (e.g. 'Protected health data stays in Canadian data centres, and every access is logged')",
+   "highlight": [
+    "FILL: highlight (e.g. 'Canadian')"
+   ],
+   "strikeCue": "FILL: exact phrase from this scene's narration (e.g. 'myth')",
+   "factCue": "FILL: exact phrase from this scene's narration (e.g. 'in')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'You may have heard that agents send your health records abroad. That is a myth. In fact, protected data stays in Canada.'...)",
+   "id": "FILL: id (e.g. 'b40')"
+  },
+  {
+   "type": "compare",
+   "label": "FILL: label (e.g. 'U12 · Before and after')",
+   "headline": "FILL: headline (e.g. 'Booking a road test')",
+   "vs": "vs",
+   "left": {
+    "title": "FILL: title (e.g. 'Before')",
+    "icon": "clock",
+    "rows": [
+     {
+      "text": "FILL: text (e.g. 'Phone line, 40-minute wait')",
+      "icon": "phone"
+     },
+     {
+      "text": "FILL: text (e.g. 'Paper form at the registry')",
+      "icon": "file"
+     },
+     {
+      "text": "FILL: text (e.g. 'Results by mail in two weeks')",
+      "icon": "mail"
+     }
+    ]
+   },
+   "right": {
+    "title": "FILL: title (e.g. 'With the agent')",
+    "icon": "sparkles",
+    "rows": [
+     {
+      "text": "FILL: text (e.g. 'Book in a chat, any time')",
+      "icon": "message-circle"
+     },
+     {
+      "text": "FILL: text (e.g. 'Form filled from your account')",
+      "icon": "user-check"
+     },
+     {
+      "text": "FILL: text (e.g. 'Results on your phone the same day')",
+      "icon": "smartphone"
+     }
+    ]
+   },
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Before, booking a road test meant a phone line, a paper form and results by mail. With the agent you book in a chat, the form fills itself a'...)",
+   "id": "FILL: id (e.g. 'b41')"
+  },
+  {
+   "type": "checklist",
+   "label": "FILL: label (e.g. 'U13 · Readiness')",
+   "headline": "FILL: headline (e.g. 'Before an agent goes live')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Before an agent goes live we check privacy, security, accessibility, bias testing, a human fallback, plain language, and the public notice.'...)",
+   "items": [
+    {
+     "text": "FILL: text (e.g. 'Privacy impact assessment')",
+     "status": "Approved",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'privacy')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Security review')",
+     "status": "Passed",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'security')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Accessibility (WCAG 2.2 AA)')",
+     "status": "Passed",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'accessibility')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Bias and fairness testing')",
+     "status": "Flagged",
+     "state": "warn",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'bias')"
+    },
+    {
+     "text": "FILL: text (e.g. 'A person can always take over')",
+     "status": "Done",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'human')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Plain-language answers')",
+     "status": "Done",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'plain')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Public notice published')",
+     "status": "Pending",
+     "state": "todo",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'public')"
+    }
+   ],
+   "id": "FILL: id (e.g. 'b42')"
+  },
+  {
+   "type": "people",
+   "label": "FILL: label (e.g. 'U14 · Team')",
+   "headline": "FILL: headline (e.g. 'Who keeps the agent honest')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Three people keep the agent honest: the service owner, the privacy officer and the front-line inspector.'...)",
+   "people": [
+    {
+     "name": "FILL: name (e.g. 'Service owner')",
+     "role": "FILL: role (e.g. 'Accountable')",
+     "text": "FILL: text (e.g. 'Decides what the agent may do and signs off each change.')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'service')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Privacy officer')",
+     "role": "FILL: role (e.g. 'Oversight')",
+     "text": "FILL: text (e.g. 'Reviews the data it touches and audits the logs monthly.')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'privacy')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Inspector')",
+     "role": "FILL: role (e.g. 'Front line')",
+     "text": "FILL: text (e.g. 'Makes every final decision and flags mistakes.')",
+     "icon": "hard-hat",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'inspector')"
+    }
+   ],
+   "id": "FILL: id (e.g. 'b43')"
+  },
+  {
+   "type": "chat",
+   "label": "FILL: label (e.g. 'U15 · Demo')",
+   "agent": "FILL: agent (e.g. 'Road test agent')",
+   "person": "FILL: person (e.g. 'Resident')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'A resident asks to book a road test. The agent finds a slot in Red Deer, confirms the licence class, and books it.'...)",
+   "messages": [
+    {
+     "from": "person",
+     "text": "FILL: text (e.g. 'Can I book my class 5 road test for next week?')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'resident')"
+    },
+    {
+     "from": "agent",
+     "text": "FILL: text (e.g. 'Yes. The first opening near you is Tuesday at 10:30 in Red Deer. Shall I book it')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'finds')"
+    },
+    {
+     "from": "person",
+     "text": "FILL: text (e.g. 'Yes please.')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'confirms')"
+    },
+    {
+     "from": "agent",
+     "text": "FILL: text (e.g. 'Booked. Your confirmation is RT-4821, and a reminder will reach your phone the d')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'books')"
+    }
+   ],
+   "id": "FILL: id (e.g. 'b44')"
+  },
+  {
+   "type": "big-number",
+   "label": "FILL: label (e.g. 'Road tests')",
+   "kicker": "FILL: kicker (e.g. 'Booking a road test')",
+   "from": "FILL: from (e.g. '3 days')",
+   "fromLabel": "FILL: fromLabel (e.g. 'Before')",
+   "value": "FILL: value (e.g. '9 min')",
+   "caption": "FILL: caption (e.g. 'to book a road test, start to finish')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'It used to take three days to book a road test. With the agent, it takes nine minutes from request to confirmation.'...)",
+   "valueCue": "FILL: exact phrase from this scene's narration (e.g. 'nine minutes')",
+   "context": "FILL: context (e.g. 'Median time from request to confirmed booking, pilot registries, spring 2026.')",
+   "source": "FILL: source (e.g. 'Source: registry pilot (fictional data)')",
+   "icon": "calendar-check",
+   "id": "FILL: id (e.g. 'b45')"
+  },
+  {
+   "type": "stats",
+   "label": "FILL: label (e.g. 'Digital ID')",
+   "headline": "FILL: headline (e.g. 'Alberta.ca Account, one year in')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'In one year, nine hundred thousand Albertans signed up. Eighty-seven percent verified online, and the average sign-in takes twelve seconds.'...)",
+   "items": [
+    {
+     "value": 900000,
+     "label": "FILL: label (e.g. 'Albertans signed up')",
+     "sub": "FILL: sub (e.g. 'Up from 610,000 the year before')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'nine hundred thousand')",
+     "icon": "users"
+    },
+    {
+     "value": 87,
+     "suffix": "FILL: suffix (e.g. '%')",
+     "label": "FILL: label (e.g. 'verified online')",
+     "sub": "FILL: sub (e.g. 'No trip to a registry office')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Eighty-seven percent')",
+     "icon": "shield-check"
+    },
+    {
+     "value": 12,
+     "suffix": "FILL: suffix (e.g. ' s')",
+     "label": "FILL: label (e.g. 'average sign-in')",
+     "sub": "FILL: sub (e.g. 'With a passkey on a phone')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'twelve seconds')",
+     "icon": "timer"
+    }
+   ],
+   "source": "FILL: source (e.g. 'Source: Technology and Innovation, account analytics 2025–26')",
+   "id": "FILL: id (e.g. 'b46')"
+  },
+  {
+   "type": "columns",
+   "label": "FILL: label (e.g. 'Wildfire')",
+   "headline": "FILL: headline (e.g. 'Wildfires spotted within an hour of ignition')",
+   "suffix": "FILL: suffix (e.g. '%')",
+   "target": 80,
+   "targetLabel": "FILL: targetLabel (e.g. 'Target 80%')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'AI-assisted detection lifted early spotting every year, and in 2026 it passed the eighty percent target.'...)",
+   "items": [
+    {
+     "label": "FILL: label (e.g. '2019')",
+     "value": 41
+    },
+    {
+     "label": "FILL: label (e.g. '2020')",
+     "value": 44
+    },
+    {
+     "label": "FILL: label (e.g. '2021')",
+     "value": 49
+    },
+    {
+     "label": "FILL: label (e.g. '2022')",
+     "value": 55
+    },
+    {
+     "label": "FILL: label (e.g. '2023')",
+     "value": 61
+    },
+    {
+     "label": "FILL: label (e.g. '2024')",
+     "value": 68
+    },
+    {
+     "label": "FILL: label (e.g. '2025')",
+     "value": 76
+    },
+    {
+     "label": "FILL: label (e.g. '2026')",
+     "value": 84,
+     "highlight": true
+    }
+   ],
+   "source": "FILL: source (e.g. 'Source: Forestry and Parks, detection log (fictional)')",
+   "id": "FILL: id (e.g. 'b47')"
+  },
+  {
+   "type": "line",
+   "label": "FILL: label (e.g. 'Health')",
+   "headline": "FILL: headline (e.g. 'Health Link wait times fell after the AI triage pilot')",
+   "suffix": "FILL: suffix (e.g. ' min')",
+   "unit": "FILL: unit (e.g. 'Average wait, minutes')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Average wait times on Health Link fell from thirty-eight minutes to nine after the triage pilot started in April.'...)",
+   "labels": [
+    "FILL: labels (e.g. 'Jan')",
+    "FILL: labels (e.g. 'Feb')",
+    "FILL: labels (e.g. 'Mar')",
+    "FILL: labels (e.g. 'Apr')",
+    "FILL: labels (e.g. 'May')",
+    "FILL: labels (e.g. 'Jun')",
+    "FILL: labels (e.g. 'Jul')",
+    "FILL: labels (e.g. 'Aug')",
+    "FILL: labels (e.g. 'Sep')",
+    "FILL: labels (e.g. 'Oct')",
+    "FILL: labels (e.g. 'Nov')",
+    "FILL: labels (e.g. 'Dec')"
+   ],
+   "series": [
+    {
+     "name": "FILL: name (e.g. 'Average wait')",
+     "values": [
+      36,
+      38,
+      37,
+      31,
+      24,
+      19,
+      16,
+      14,
+      12,
+      11,
+      10,
+      9
+     ]
+    }
+   ],
+   "annotation": {
+    "index": 3,
+    "text": "FILL: text (e.g. 'Triage pilot starts in April')",
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'triage pilot')"
+   },
+   "source": "FILL: source (e.g. 'Source: Alberta Health Services, Health Link (fictional)')",
+   "id": "FILL: id (e.g. 'b48')"
+  },
+  {
+   "type": "donut",
+   "label": "FILL: label (e.g. 'Requests')",
+   "headline": "FILL: headline (e.g. 'Who handles a service request')",
+   "total": 4200000,
+   "totalDisplay": "FILL: totalDisplay (e.g. '4.2M')",
+   "totalLabel": "FILL: totalLabel (e.g. 'requests in 2026')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'There were four point two million requests. An agent finished more than half of them, and people approved every decision that matters.'...)",
+   "segments": [
+    {
+     "label": "FILL: label (e.g. 'Finished by an agent')",
+     "value": 2310000
+    },
+    {
+     "label": "FILL: label (e.g. 'Agent, then a person approves')",
+     "value": 1050000
+    },
+    {
+     "label": "FILL: label (e.g. 'Handled by a person')",
+     "value": 630000
+    },
+    {
+     "label": "FILL: label (e.g. 'Referred elsewhere')",
+     "value": 210000
+    }
+   ],
+   "source": "FILL: source (e.g. 'Source: Service Alberta service desk (fictional)')",
+   "id": "FILL: id (e.g. 'b49')"
+  },
+  {
+   "type": "gauge",
+   "label": "FILL: label (e.g. 'Broadband')",
+   "kicker": "FILL: kicker (e.g. 'Rural broadband')",
+   "headline": "FILL: headline (e.g. 'Homes connected toward the 2027 goal')",
+   "value": 68400,
+   "goal": 90000,
+   "caption": "FILL: caption (e.g. 'homes connected')",
+   "context": "FILL: context (e.g. 'Every connected home gets 50 Mbps or better.')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Sixty-eight thousand four hundred rural homes are connected, three quarters of the way to the goal.'...)",
+   "valueCue": "FILL: exact phrase from this scene's narration (e.g. 'Sixty-eight thousand')",
+   "source": "FILL: source (e.g. 'Source: Technology and Innovation, broadband program (fictional)')",
+   "id": "FILL: id (e.g. 'b50')"
+  },
+  {
+   "type": "ranking",
+   "label": "FILL: label (e.g. 'Services')",
+   "headline": "FILL: headline (e.g. 'Most-used online services in 2026')",
+   "suffix": "FILL: suffix (e.g. 'K')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Vehicle registration renewals topped the list, ahead of birth certificates and fishing licences.'...)",
+   "items": [
+    {
+     "name": "FILL: name (e.g. 'Vehicle registration renewal')",
+     "value": 1840
+    },
+    {
+     "name": "FILL: name (e.g. 'Birth certificate')",
+     "value": 920
+    },
+    {
+     "name": "FILL: name (e.g. 'Fishing licence')",
+     "value": 760
+    },
+    {
+     "name": "FILL: name (e.g. 'Campground booking')",
+     "value": 640
+    },
+    {
+     "name": "FILL: name (e.g. 'Student aid application')",
+     "value": 410
+    },
+    {
+     "name": "FILL: name (e.g. 'Business name search')",
+     "value": 300
+    }
+   ],
+   "note": "FILL: note (e.g. 'Thousands of transactions, January to October.')",
+   "source": "FILL: source (e.g. 'Source: Alberta.ca analytics (fictional)')",
+   "id": "FILL: id (e.g. 'b51')"
+  },
+  {
+   "type": "waffle",
+   "label": "FILL: label (e.g. 'Education')",
+   "kicker": "FILL: kicker (e.g. 'Learning online')",
+   "value": 1,
+   "of": 4,
+   "display": "FILL: display (e.g. '1 in 4')",
+   "caption": "FILL: caption (e.g. 'high-school students took a course online this year')",
+   "context": "FILL: context (e.g. 'Most of them live outside Edmonton and Calgary.')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'One in four high-school students took at least one course online this year.'...)",
+   "source": "FILL: source (e.g. 'Source: Education, enrolment data (fictional)')",
+   "id": "FILL: id (e.g. 'b52')"
+  },
+  {
+   "type": "before-after",
+   "label": "FILL: label (e.g. 'Grants')",
+   "headline": "FILL: headline (e.g. 'Processing a community grant')",
+   "change": "FILL: change (e.g. '−84%')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Before, a grant took fifty days and four hand-offs. Now an agent drafts the review and a person approves it in eight days.'...)",
+   "before": {
+    "title": "FILL: title (e.g. '2024 · paper')",
+    "value": 50,
+    "suffix": "FILL: suffix (e.g. ' days')",
+    "line": "FILL: line (e.g. 'Four hand-offs, three re-keyed forms')",
+    "icon": "file-text",
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'fifty days')"
+   },
+   "after": {
+    "title": "FILL: title (e.g. '2026 · agent + person')",
+    "value": 8,
+    "suffix": "FILL: suffix (e.g. ' days')",
+    "line": "FILL: line (e.g. 'The agent drafts the review; a person approves')",
+    "icon": "file-check",
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'eight days')"
+   },
+   "changeCue": "FILL: exact phrase from this scene's narration (e.g. 'approves')",
+   "source": "FILL: source (e.g. 'Source: Arts, Culture and Status of Women grant desk (fictional)')",
+   "id": "FILL: id (e.g. 'b53')"
+  },
+  {
+   "type": "timeline",
+   "label": "FILL: label (e.g. 'T1 · Digital ID')",
+   "kicker": "FILL: kicker (e.g. 'Alberta.ca Account')",
+   "headline": "FILL: headline (e.g. 'Six years of digital ID')",
+   "highlight": [
+    "digital"
+   ],
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'It started in 2019 with a simple login. In 2021 we added identity checks. By 2023 a million Albertans had signed up. In 2025 came the mobile'...)",
+   "now": 5,
+   "items": [
+    {
+     "date": "FILL: date (e.g. '2019')",
+     "title": "FILL: title (e.g. 'Single login')",
+     "text": "FILL: text (e.g. 'One account for twelve services')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. '2019')"
+    },
+    {
+     "date": "FILL: date (e.g. '2021')",
+     "title": "FILL: title (e.g. 'Verified identity')",
+     "text": "FILL: text (e.g. \"Driver's licence checks online\")",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. '2021')"
+    },
+    {
+     "date": "FILL: date (e.g. '2023')",
+     "title": "FILL: title (e.g. 'One million users')",
+     "text": "FILL: text (e.g. 'A quarter of adult Albertans')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. '2023')"
+    },
+    {
+     "date": "FILL: date (e.g. '2025')",
+     "title": "FILL: title (e.g. 'Mobile wallet')",
+     "text": "FILL: text (e.g. 'Credentials on your phone')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. '2025')"
+    },
+    {
+     "date": "FILL: date (e.g. '2026')",
+     "title": "FILL: title (e.g. 'Agents act for you')",
+     "text": "FILL: text (e.g. 'With your consent, logged')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Today')"
+    },
+    {
+     "date": "FILL: date (e.g. '2027')",
+     "title": "FILL: title (e.g. 'Every ministry')",
+     "text": "FILL: text (e.g. 'All 300 services on one ID')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'next year')"
+    }
+   ],
+   "id": "FILL: id (e.g. 'b54')"
+  },
+  {
+   "type": "roadmap",
+   "label": "FILL: label (e.g. 'T2 · Roadmap')",
+   "kicker": "FILL: kicker (e.g. 'Wildfire services')",
+   "headline": "FILL: headline (e.g. 'What ships when')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Three teams share one roadmap. Field teams get offline maps this spring and drone feeds by summer. Analytics adds spread models and a risk i'...)",
+   "columns": [
+    "FILL: columns (e.g. 'Spring 2027')",
+    "FILL: columns (e.g. 'Summer 2027')",
+    "FILL: columns (e.g. 'Fall 2027')",
+    "FILL: columns (e.g. 'Winter 2027')"
+   ],
+   "now": 1.5,
+   "lanes": [
+    {
+     "label": "FILL: label (e.g. 'Field teams')",
+     "items": [
+      {
+       "text": "FILL: text (e.g. 'Offline maps')",
+       "col": 1,
+       "cue": "FILL: exact phrase from this scene's narration (e.g. 'offline maps')"
+      },
+      {
+       "text": "FILL: text (e.g. 'Drone feeds')",
+       "col": 2,
+       "span": 2,
+       "icon": "radio",
+       "cue": "FILL: exact phrase from this scene's narration (e.g. 'drone feeds')"
+      }
+     ]
+    },
+    {
+     "label": "FILL: label (e.g. 'Analytics')",
+     "items": [
+      {
+       "text": "FILL: text (e.g. 'Spread models')",
+       "col": 1,
+       "span": 2,
+       "cue": "FILL: exact phrase from this scene's narration (e.g. 'spread models')"
+      },
+      {
+       "text": "FILL: text (e.g. 'Risk index')",
+       "col": 3,
+       "cue": "FILL: exact phrase from this scene's narration (e.g. 'risk index')"
+      }
+     ]
+    },
+    {
+     "label": "FILL: label (e.g. 'Public app')",
+     "items": [
+      {
+       "text": "FILL: text (e.g. 'Fire alerts')",
+       "col": 1,
+       "icon": "bell",
+       "cue": "FILL: exact phrase from this scene's narration (e.g. 'alerts')"
+      },
+      {
+       "text": "FILL: text (e.g. 'Evacuation routes')",
+       "col": 3,
+       "span": 2,
+       "cue": "FILL: exact phrase from this scene's narration (e.g. 'evacuation routes')"
+      }
+     ]
+    }
+   ],
+   "id": "FILL: id (e.g. 'b55')"
+  },
+  {
+   "type": "cycle",
+   "label": "FILL: label (e.g. 'T4 · Improve')",
+   "kicker": "FILL: kicker (e.g. 'Continuous improvement')",
+   "headline": "FILL: headline (e.g. 'How a service gets better every month')",
+   "centre": "FILL: centre (e.g. 'Monthly')",
+   "centreSub": "FILL: centreSub (e.g. 'Service review loop')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Each month we plan a change, try it with real users, check the numbers, and learn what to keep.'...)",
+   "stages": [
+    {
+     "title": "FILL: title (e.g. 'Plan')",
+     "text": "FILL: text (e.g. 'Pick one pain point')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'plan')"
+    },
+    {
+     "title": "FILL: title (e.g. 'Act')",
+     "text": "FILL: text (e.g. 'Ship a small change')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'try')"
+    },
+    {
+     "title": "FILL: title (e.g. 'Check')",
+     "text": "FILL: text (e.g. 'Measure wait time and drop-off')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'check')"
+    },
+    {
+     "title": "FILL: title (e.g. 'Learn')",
+     "text": "FILL: text (e.g. 'Keep it, change it or drop it')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'learn')"
+    }
+   ],
+   "id": "FILL: id (e.g. 'b56')"
+  },
+  {
+   "type": "funnel",
+   "label": "FILL: label (e.g. 'T5 · Grants')",
+   "kicker": "FILL: kicker (e.g. 'Community grants 2026')",
+   "headline": "FILL: headline (e.g. 'From application to approval')",
+   "rates": true,
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'We received twelve thousand applications. Nine thousand were complete, five thousand were reviewed, and two thousand one hundred were approv'...)",
+   "stages": [
+    {
+     "label": "FILL: label (e.g. 'Applications')",
+     "value": 12480,
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'received')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Complete')",
+     "value": 9120,
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'complete')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Reviewed')",
+     "value": 5040,
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'reviewed')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Approved')",
+     "value": 2130,
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'approved')"
+    }
+   ],
+   "id": "FILL: id (e.g. 'b57')"
+  },
+  {
+   "type": "journey",
+   "label": "FILL: label (e.g. 'T6 · Journey')",
+   "kicker": "FILL: kicker (e.g. 'Renewing a health card')",
+   "headline": "FILL: headline (e.g. 'One renewal, five moments')",
+   "scaleTop": "FILL: scaleTop (e.g. 'Delighted')",
+   "scaleBottom": "FILL: scaleBottom (e.g. 'Frustrated')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'The reminder email is welcome. People sign in with no trouble. The photo upload is where people get stuck. Payment is quick, and the card ar'...)",
+   "touchpoints": [
+    {
+     "label": "FILL: label (e.g. 'Reminder')",
+     "text": "FILL: text (e.g. 'Email 60 days out')",
+     "score": 1,
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'reminder')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Sign in')",
+     "text": "FILL: text (e.g. 'Alberta.ca Account')",
+     "score": 2,
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'sign in')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Photo upload')",
+     "text": "FILL: text (e.g. 'Rejected twice')",
+     "score": -2,
+     "pain": true,
+     "note": "FILL: note (e.g. '40% retry the photo')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'photo upload')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Payment')",
+     "text": "FILL: text (e.g. 'Card or bank')",
+     "score": 0,
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'payment')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Card arrives')",
+     "text": "FILL: text (e.g. 'In 7 days')",
+     "score": 2,
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'arrives')"
+    }
+   ],
+   "id": "FILL: id (e.g. 'b58')"
+  },
+  {
+   "type": "agent-loop",
+   "label": "FILL: label (e.g. 'T7 · Agent')",
+   "kicker": "FILL: kicker (e.g. 'AI agent, road test booking')",
+   "headline": "FILL: headline (e.g. 'How the agent books your road test')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'The goal is a road test next week. The agent plans, then acts with its tools. It checks the result. The slot was taken, so it plans again. A'...)",
+   "goal": "FILL: goal (e.g. 'Road test in Red Deer next week')",
+   "goalCue": "FILL: exact phrase from this scene's narration (e.g. 'goal')",
+   "plan": "FILL: plan (e.g. 'Find open slots near the applicant')",
+   "planCue": "FILL: exact phrase from this scene's narration (e.g. 'plans')",
+   "act": "FILL: act (e.g. 'Query the scheduler, hold a slot')",
+   "actCue": "FILL: exact phrase from this scene's narration (e.g. 'acts')",
+   "tools": [
+    "FILL: tools (e.g. 'scheduler.search')",
+    "FILL: tools (e.g. 'calendar.hold')",
+    "FILL: tools (e.g. 'notify.sms')"
+   ],
+   "check": "FILL: check (e.g. 'Slot still free? Licence class right?')",
+   "checkCue": "FILL: exact phrase from this scene's narration (e.g. 'checks')",
+   "retry": "FILL: retry (e.g. 'Slot taken: plan again')",
+   "retryCue": "FILL: exact phrase from this scene's narration (e.g. 'taken')",
+   "gate": "FILL: gate (e.g. 'Clerk confirms the booking')",
+   "gateCue": "FILL: exact phrase from this scene's narration (e.g. 'clerk')",
+   "done": "FILL: done (e.g. 'Booked: Tue 9:40, SMS sent')",
+   "doneCue": "FILL: exact phrase from this scene's narration (e.g. 'booked')",
+   "id": "FILL: id (e.g. 'b59')"
+  },
+  {
+   "type": "countdown",
+   "label": "FILL: label (e.g. 'T8 · Countdown')",
+   "date": "FILL: date (e.g. 'Example date')",
+   "value": "FILL: value (e.g. '32')",
+   "unit": "FILL: unit (e.g. 'days to go')",
+   "note": "FILL: note (e.g. 'Until the next live Q&A session (example)')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Thirty two days until the next live session.'...)",
+   "id": "FILL: id (e.g. 'b60')"
+  },
+  {
+   "type": "phases",
+   "label": "FILL: label (e.g. 'T9 · Change')",
+   "kicker": "FILL: kicker (e.g. 'Moving to digital intake')",
+   "headline": "FILL: headline (e.g. 'Before, during and after')",
+   "current": 2,
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Before, every claim was paper. During the switch, both run side by side. After, claims are digital end to end.'...)",
+   "phases": [
+    {
+     "name": "FILL: name (e.g. 'Before')",
+     "headline": "FILL: headline (e.g. 'Paper forms')",
+     "text": "FILL: text (e.g. 'Mailed, keyed in by hand, 14 days')",
+     "icon": "file-text",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Before')"
+    },
+    {
+     "name": "FILL: name (e.g. 'During')",
+     "headline": "FILL: headline (e.g. 'Side by side')",
+     "text": "FILL: text (e.g. 'Online and paper both accepted while staff train')",
+     "icon": "git-compare",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'During')"
+    },
+    {
+     "name": "FILL: name (e.g. 'After')",
+     "headline": "FILL: headline (e.g. 'Digital end to end')",
+     "text": "FILL: text (e.g. 'Same-day decisions for simple claims')",
+     "icon": "zap",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'After')"
+    }
+   ],
+   "id": "FILL: id (e.g. 'b61')"
+  },
+  {
+   "type": "architecture",
+   "label": "FILL: label (e.g. 'Stack')",
+   "kicker": "FILL: kicker (e.g. 'How it fits together')",
+   "headline": "FILL: headline (e.g. 'One platform under every service')",
+   "highlight": [
+    "platform"
+   ],
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Infrastructure sits at the bottom. Data flows up into the platform. Apps are built on top, and people use the apps.'...)",
+   "focus": "FILL: focus (e.g. 'Platform')",
+   "focusCue": "FILL: exact phrase from this scene's narration (e.g. 'platform')",
+   "layers": [
+    {
+     "label": "FILL: label (e.g. 'People')",
+     "sub": "FILL: sub (e.g. 'Albertans and staff')",
+     "icon": "users",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'people')",
+     "components": [
+      {
+       "label": "FILL: label (e.g. 'Albertans')",
+       "icon": "user"
+      },
+      {
+       "label": "FILL: label (e.g. 'Caseworkers')",
+       "icon": "briefcase"
+      },
+      {
+       "label": "FILL: label (e.g. 'Partners')",
+       "icon": "handshake"
+      }
+     ]
+    },
+    {
+     "label": "FILL: label (e.g. 'Apps')",
+     "sub": "FILL: sub (e.g. 'Built once, reused')",
+     "icon": "app-window",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Apps')",
+     "components": [
+      "FILL: components (e.g. 'Permits')",
+      "FILL: components (e.g. 'Benefits')",
+      "FILL: components (e.g. 'Licensing')",
+      "FILL: components (e.g. 'Health cards')",
+      "FILL: components (e.g. 'Grants')"
+     ]
+    },
+    {
+     "label": "FILL: label (e.g. 'Platform')",
+     "sub": "FILL: sub (e.g. 'Shared services')",
+     "icon": "cpu",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'platform')",
+     "components": [
+      {
+       "label": "FILL: label (e.g. 'Digital ID')",
+       "icon": "id-card"
+      },
+      {
+       "label": "FILL: label (e.g. 'Payments')",
+       "icon": "credit-card"
+      },
+      {
+       "label": "FILL: label (e.g. 'Notify')",
+       "icon": "bell"
+      },
+      {
+       "label": "FILL: label (e.g. 'AI agents')",
+       "icon": "bot"
+      }
+     ]
+    },
+    {
+     "label": "FILL: label (e.g. 'Data')",
+     "sub": "FILL: sub (e.g. 'Governed and shared')",
+     "icon": "database",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Data')",
+     "components": [
+      "FILL: components (e.g. 'Registries')",
+      "FILL: components (e.g. 'Open data')",
+      "FILL: components (e.g. 'Analytics')"
+     ]
+    },
+    {
+     "label": "FILL: label (e.g. 'Infrastructure')",
+     "sub": "FILL: sub (e.g. 'Hosted in Canada')",
+     "icon": "server",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Infrastructure')",
+     "components": [
+      {
+       "label": "FILL: label (e.g. 'Cloud')",
+       "icon": "cloud"
+      },
+      {
+       "label": "FILL: label (e.g. 'Network')",
+       "icon": "network"
+      },
+      {
+       "label": "FILL: label (e.g. 'Security')",
+       "icon": "shield-check"
+      }
+     ]
+    }
+   ],
+   "id": "FILL: id (e.g. 'b62')"
+  },
+  {
+   "type": "hub",
+   "label": "FILL: label (e.g. 'Hub')",
+   "kicker": "FILL: kicker (e.g. 'Digital ID')",
+   "headline": "FILL: headline (e.g. 'One sign-in, many services')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Your Alberta.ca Account connects to health, licensing, benefits, permits, education and your wallet.'...)",
+   "center": {
+    "label": "FILL: label (e.g. 'Alberta.ca Account')",
+    "sub": "FILL: sub (e.g. 'Verified digital identity')",
+    "icon": "fingerprint"
+   },
+   "direction": "out",
+   "satellites": [
+    {
+     "label": "FILL: label (e.g. 'MyHealth Records')",
+     "icon": "heart-pulse",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'health')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Driver licensing')",
+     "icon": "car",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'licensing')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Income supports')",
+     "note": "FILL: note (e.g. 'Apply and track')",
+     "icon": "hand-coins",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'benefits')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Burn permits')",
+     "icon": "flame",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'permits')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Student aid')",
+     "icon": "graduation-cap",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'education')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Alberta Wallet')",
+     "icon": "wallet",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'wallet')"
+    }
+   ],
+   "id": "FILL: id (e.g. 'b63')"
+  },
+  {
+   "type": "network",
+   "label": "FILL: label (e.g. 'Network')",
+   "kicker": "FILL: kicker (e.g. 'Wildfire response')",
+   "headline": "FILL: headline (e.g. 'Who talks to whom in a wildfire')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'The operations centre links crews, aircraft and weather. Municipalities and the public get alerts. Health and roads stay in the loop.'...)",
+   "focus": "ops",
+   "focusCue": "FILL: exact phrase from this scene's narration (e.g. 'loop')",
+   "nodes": [
+    {
+     "id": "ops",
+     "label": "FILL: label (e.g. 'Operations centre')",
+     "group": "FILL: group (e.g. 'Province')",
+     "icon": "radio-tower",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'operations')"
+    },
+    {
+     "id": "crews",
+     "label": "FILL: label (e.g. 'Fire crews')",
+     "group": "FILL: group (e.g. 'Field')",
+     "icon": "flame",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'crews')"
+    },
+    {
+     "id": "air",
+     "label": "FILL: label (e.g. 'Air tankers')",
+     "group": "FILL: group (e.g. 'Field')",
+     "icon": "plane",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'aircraft')"
+    },
+    {
+     "id": "wx",
+     "label": "FILL: label (e.g. 'Weather service')",
+     "group": "FILL: group (e.g. 'Province')",
+     "icon": "cloud-sun",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'weather')"
+    },
+    {
+     "id": "muni",
+     "label": "FILL: label (e.g. 'Municipalities')",
+     "group": "FILL: group (e.g. 'Partners')",
+     "icon": "landmark",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Municipalities')"
+    },
+    {
+     "id": "pub",
+     "label": "FILL: label (e.g. 'Public alerts')",
+     "group": "FILL: group (e.g. 'Partners')",
+     "icon": "megaphone",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'alerts')"
+    },
+    {
+     "id": "ahs",
+     "label": "FILL: label (e.g. 'Health services')",
+     "group": "FILL: group (e.g. 'Province')",
+     "icon": "hospital",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Health')"
+    },
+    {
+     "id": "roads",
+     "label": "FILL: label (e.g. 'Roads and closures')",
+     "group": "FILL: group (e.g. 'Partners')",
+     "icon": "construction",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'roads')"
+    }
+   ],
+   "edges": [
+    {
+     "from": "ops",
+     "to": "crews",
+     "label": "FILL: label (e.g. 'Dispatch')"
+    },
+    {
+     "from": "ops",
+     "to": "air"
+    },
+    {
+     "from": "wx",
+     "to": "ops",
+     "label": "FILL: label (e.g. 'Forecasts')"
+    },
+    {
+     "from": "ops",
+     "to": "muni"
+    },
+    {
+     "from": "muni",
+     "to": "pub",
+     "label": "FILL: label (e.g. 'Alerts')"
+    },
+    {
+     "from": "ops",
+     "to": "ahs"
+    },
+    {
+     "from": "ops",
+     "to": "roads"
+    },
+    {
+     "from": "crews",
+     "to": "air"
+    }
+   ],
+   "id": "FILL: id (e.g. 'b64')"
+  },
+  {
+   "type": "tree",
+   "label": "FILL: label (e.g. 'Org')",
+   "kicker": "FILL: kicker (e.g. 'Who does what')",
+   "headline": "FILL: headline (e.g. 'Inside the digital service team')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'The service owner leads three squads: product, engineering and support. Each squad has its own roles.'...)",
+   "root": {
+    "label": "FILL: label (e.g. 'Service owner')",
+    "sub": "FILL: sub (e.g. 'Accountable for outcomes')",
+    "icon": "user-round-check",
+    "children": [
+     {
+      "label": "FILL: label (e.g. 'Product')",
+      "cue": "FILL: exact phrase from this scene's narration (e.g. 'product')",
+      "children": [
+       {
+        "label": "FILL: label (e.g. 'Research')"
+       },
+       {
+        "label": "FILL: label (e.g. 'Design')"
+       },
+       {
+        "label": "FILL: label (e.g. 'Content')"
+       }
+      ]
+     },
+     {
+      "label": "FILL: label (e.g. 'Engineering')",
+      "cue": "FILL: exact phrase from this scene's narration (e.g. 'engineering')",
+      "children": [
+       {
+        "label": "FILL: label (e.g. 'Platform')"
+       },
+       {
+        "label": "FILL: label (e.g. 'Apps')"
+       },
+       {
+        "label": "FILL: label (e.g. 'AI agents')"
+       }
+      ]
+     },
+     {
+      "label": "FILL: label (e.g. 'Support')",
+      "cue": "FILL: exact phrase from this scene's narration (e.g. 'support')",
+      "children": [
+       {
+        "label": "FILL: label (e.g. 'Contact centre')"
+       },
+       {
+        "label": "FILL: label (e.g. 'Training')"
+       }
+      ]
+     }
+    ]
+   },
+   "id": "FILL: id (e.g. 'b65')"
+  },
+  {
+   "type": "matrix",
+   "label": "FILL: label (e.g. 'Priorities')",
+   "kicker": "FILL: kicker (e.g. 'Where to start')",
+   "headline": "FILL: headline (e.g. 'Pick the quick wins first')",
+   "highlight": [
+    "quick",
+    "wins"
+   ],
+   "support": "FILL: support (e.g. 'We scored twelve ideas on value to Albertans and effort to build.')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'We placed each idea by value and effort. Online renewals is the clearest quick win.'...)",
+   "xAxis": {
+    "label": "FILL: label (e.g. 'Effort')",
+    "low": "FILL: low (e.g. 'Low')",
+    "high": "FILL: high (e.g. 'High')"
+   },
+   "yAxis": {
+    "label": "FILL: label (e.g. 'Value')",
+    "low": "FILL: low (e.g. 'Low')",
+    "high": "FILL: high (e.g. 'High')"
+   },
+   "quadrants": [
+    "FILL: quadrants (e.g. 'Quick wins')",
+    "FILL: quadrants (e.g. 'Big bets')",
+    "FILL: quadrants (e.g. 'Nice to have')",
+    "FILL: quadrants (e.g. 'Rethink')"
+   ],
+   "focus": "FILL: focus (e.g. 'Online renewals')",
+   "focusCue": "FILL: exact phrase from this scene's narration (e.g. 'clearest')",
+   "items": [
+    {
+     "label": "FILL: label (e.g. 'Online renewals')",
+     "x": 0.2,
+     "y": 0.84,
+     "icon": "refresh-cw"
+    },
+    {
+     "label": "FILL: label (e.g. 'Chat assistant')",
+     "x": 0.38,
+     "y": 0.66
+    },
+    {
+     "label": "FILL: label (e.g. 'Digital ID')",
+     "x": 0.72,
+     "y": 0.88
+    },
+    {
+     "label": "FILL: label (e.g. 'Wildfire app')",
+     "x": 0.62,
+     "y": 0.6
+    },
+    {
+     "label": "FILL: label (e.g. 'New letterhead')",
+     "x": 0.18,
+     "y": 0.22
+    },
+    {
+     "label": "FILL: label (e.g. 'Legacy rewrite')",
+     "x": 0.86,
+     "y": 0.18
+    },
+    {
+     "label": "FILL: label (e.g. 'Form tidy-up')",
+     "x": 0.35,
+     "y": 0.36
+    }
+   ],
+   "id": "FILL: id (e.g. 'b66')"
+  },
+  {
+   "type": "venn",
+   "label": "FILL: label (e.g. 'Overlap')",
+   "kicker": "FILL: kicker (e.g. 'Responsible AI')",
+   "headline": "FILL: headline (e.g. 'Where good AI services live')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'A good service is useful, it is safe, and it is fair. Where all three meet, Albertans can trust it.'...)",
+   "sets": [
+    {
+     "title": "FILL: title (e.g. 'Useful')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'useful')",
+     "items": [
+      "FILL: items (e.g. 'Saves time')",
+      "FILL: items (e.g. 'Plain language')"
+     ]
+    },
+    {
+     "title": "FILL: title (e.g. 'Safe')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'safe')",
+     "items": [
+      "FILL: items (e.g. 'Private')",
+      "FILL: items (e.g. 'Secure')"
+     ]
+    },
+    {
+     "title": "FILL: title (e.g. 'Fair')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'fair')",
+     "items": [
+      "FILL: items (e.g. 'Explainable')",
+      "FILL: items (e.g. 'Appealable')"
+     ]
+    }
+   ],
+   "shared": [
+    {
+     "of": [
+      1,
+      2
+     ],
+     "items": [
+      "FILL: items (e.g. 'Reliable')"
+     ]
+    },
+    {
+     "of": [
+      2,
+      3
+     ],
+     "items": [
+      "FILL: items (e.g. 'Audited')"
+     ]
+    },
+    {
+     "of": [
+      1,
+      3
+     ],
+     "items": [
+      "FILL: items (e.g. 'Inclusive')"
+     ]
+    }
+   ],
+   "centre": "FILL: centre (e.g. 'Trusted')",
+   "centreCue": "FILL: exact phrase from this scene's narration (e.g. 'trust')",
+   "id": "FILL: id (e.g. 'b67')"
+  },
+  {
+   "type": "flow",
+   "label": "FILL: label (e.g. 'Flow')",
+   "kicker": "FILL: kicker (e.g. 'Health data')",
+   "headline": "FILL: headline (e.g. 'From many sources to better care')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Clinics, labs and pharmacies feed one secure record. Out come faster referrals, fewer repeat tests and better planning.'...)",
+   "sourcesTitle": "FILL: sourcesTitle (e.g. 'Sources')",
+   "outcomesTitle": "FILL: outcomesTitle (e.g. 'Outcomes')",
+   "stage": "FILL: stage (e.g. 'Single record')",
+   "sources": [
+    {
+     "label": "FILL: label (e.g. 'Family clinics')",
+     "icon": "stethoscope",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Clinics')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Labs')",
+     "icon": "flask-conical",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'labs')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Pharmacies')",
+     "icon": "pill",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'pharmacies')"
+    }
+   ],
+   "system": {
+    "label": "FILL: label (e.g. 'Provincial health record')",
+    "sub": "FILL: sub (e.g. 'Secure, consented access')",
+    "icon": "shield-check",
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'secure')"
+   },
+   "outcomes": [
+    {
+     "label": "FILL: label (e.g. 'Faster referrals')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'faster')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Fewer repeat tests')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'fewer')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Better planning')",
+     "note": "FILL: note (e.g. 'Capacity by region')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'planning')"
+    }
+   ],
+   "id": "FILL: id (e.g. 'b68')"
+  },
+  {
+   "type": "map",
+   "label": "FILL: label (e.g. 'Map')",
+   "kicker": "FILL: kicker (e.g. 'Registry agents')",
+   "headline": "FILL: headline (e.g. 'Same-day service across Alberta')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Edmonton and Calgary lead, with Red Deer, Lethbridge and the north close behind. The Edmonton to Calgary corridor carries most transfers.'...)",
+   "valueLabel": "FILL: valueLabel (e.g. 'Same-day rate')",
+   "places": [
+    {
+     "name": "FILL: name (e.g. 'Edmonton')",
+     "value": "FILL: value (e.g. '94%')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Edmonton')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Calgary')",
+     "value": "FILL: value (e.g. '92%')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Calgary')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Red Deer')",
+     "value": "FILL: value (e.g. '89%')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Red')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Lethbridge')",
+     "value": "FILL: value (e.g. '87%')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Lethbridge')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Grande Prairie')",
+     "value": "FILL: value (e.g. '81%')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'north')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Fort McMurray')",
+     "value": "FILL: value (e.g. '78%')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Medicine Hat')",
+     "value": "FILL: value (e.g. '85%')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Jasper')",
+     "value": "FILL: value (e.g. '72%')",
+     "note": "FILL: note (e.g. 'Seasonal staff')"
+    }
+   ],
+   "routes": [
+    {
+     "from": "FILL: from (e.g. 'Edmonton')",
+     "to": "FILL: to (e.g. 'Calgary')",
+     "label": "FILL: label (e.g. 'QE II corridor')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'corridor')"
+    }
+   ],
+   "id": "FILL: id (e.g. 'b69')"
+  },
+  {
+   "type": "layers",
+   "label": "FILL: label (e.g. 'Exploded')",
+   "kicker": "FILL: kicker (e.g. 'Anatomy of an agent')",
+   "headline": "FILL: headline (e.g. 'What is inside an AI agent')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'At the top is the conversation. Under it, the plan. Then the tools it may use, and at the base, the rules it must follow.'...)",
+   "layers": [
+    {
+     "label": "FILL: label (e.g. 'Conversation')",
+     "sub": "FILL: sub (e.g. 'Plain-language requests')",
+     "icon": "message-square",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'conversation')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Plan')",
+     "sub": "FILL: sub (e.g. 'Steps it will take')",
+     "icon": "list-checks",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'plan')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Tools')",
+     "sub": "FILL: sub (e.g. 'Forms, records, calendars')",
+     "icon": "wrench",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'tools')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Rules')",
+     "sub": "FILL: sub (e.g. 'Policy, privacy, approvals')",
+     "icon": "scale",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'rules')"
+    }
+   ],
+   "id": "FILL: id (e.g. 'b70')"
+  },
+  {
+   "type": "screen",
+   "label": "FILL: label (e.g. 'Walkthrough')",
+   "kicker": "FILL: kicker (e.g. 'Burn permits')",
+   "headline": "FILL: headline (e.g. 'Applying for a burn permit online')",
+   "device": "laptop",
+   "asset": "permit",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'The steps show where you are. Enter the land location, pin the burn site on the map, then continue to the burn type.'...)",
+   "callouts": [
+    {
+     "x": 0.03,
+     "y": 0.115,
+     "w": 0.19,
+     "h": 0.29,
+     "label": "FILL: label (e.g. 'Five short steps')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'steps')"
+    },
+    {
+     "x": 0.265,
+     "y": 0.27,
+     "w": 0.68,
+     "h": 0.085,
+     "label": "FILL: label (e.g. 'Land location, filled from your last permit')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'land')"
+    },
+    {
+     "x": 0.267,
+     "y": 0.403,
+     "w": 0.676,
+     "h": 0.15,
+     "label": "FILL: label (e.g. 'Pin the site; fire danger is checked live')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'pin')"
+    },
+    {
+     "x": 0.755,
+     "y": 0.654,
+     "w": 0.188,
+     "h": 0.06,
+     "label": "FILL: label (e.g. 'Continue to the burn type')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'continue')"
+    }
+   ],
+   "id": "FILL: id (e.g. 'b71')"
+  },
+  {
+   "type": "punch",
+   "lines": [
+    "FILL: lines (e.g. 'Module 2.')",
+    "FILL: lines (e.g. 'Prompting,')",
+    "FILL: lines (e.g. 'in practice.')"
+   ],
+   "ground": "spectrum",
+   "accent": "pink",
+   "duration": 2.6,
+   "transition": "cut",
+   "id": "FILL: id (e.g. 'b72')",
+   "kicker": "FILL: kicker (e.g. 'Alberta AI Academy')"
+  },
+  {
+   "type": "lesson-end",
+   "duration": 6,
+   "next": "FILL: next (e.g. 'Lesson 4: Working with documents')",
+   "lines": [
+    "FILL: lines (e.g. 'Summaries, comparisons and drafting from your own files')"
+   ],
+   "cta": "FILL: cta (e.g. 'Continue the course')",
+   "id": "FILL: id (e.g. 'b73')"
+  }
+ ]
+}

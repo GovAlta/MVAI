@@ -1,0 +1,128 @@
+import json, os
+# python3 scripts/make_presenter_schema.py: app/schemas/kits/academy-presenter.schema.json, the academy-presenter spec (presenter/academy/spec.py):
+# the lesson (paragraphs, presenters, where the presenter is on screen), the scene types and the blocks of a panel. Keep it in step with spec.py.
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R)
+TP = r"(P\d+|END|DUR|\d+:[^+\-#\s]+(#\d+)?|\d+(\.\d+)?)"
+TIME = {"oneOf": [{"type": "number", "minimum": 0}, {"type": "string", "pattern": rf"^{TP}(\s*[+-]\s*{TP})*$"}],
+        "description": 'Seconds, or terms joined by + and -: "P3" (paragraph 3 starts), "END" (narration ends), "DUR" (film ends), "5:handful" (paragraph 5 says the word starting "handful"; "5:every#2" the second time), numbers ("5:handful-0.35").'}
+TXT = lambda n=120, d=None: {"type": "string", "maxLength": n, **({"description": d} if d else {})}
+ASSET = {"type": "string", "pattern": r"^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$", "description": "file name of an uploaded asset (images[] on create_walkthrough)"}
+PX = lambda d=None: {"type": "integer", "minimum": 0, "maximum": 1080, **({"description": d} if d else {})}
+DUR = {"type": "number", "minimum": 0.1, "maximum": 2, "description": "entrance length in seconds (default 0.7; the glass motion never bounces)"}
+KEY = {"type": "string", "pattern": r"^[a-z0-9][a-z0-9-]{0,12}$", "description": "element id suffix (optional)"}
+FMT = {"enum": ["int", "plus", "thousands_plus", "thousands", "approx", "approx_dollars", "signed_seconds", "percent", "dollars", "one_decimal", "times"], "description": "how the number reads as it counts up: int 42, plus 42+, thousands 30,000, thousands_plus 30,000+, approx ≈ 5, approx_dollars ≈ $150, dollars $150, percent 42%, one_decimal 4.2, signed_seconds +0.41 s, times 20x"}
+
+
+def obj(desc, req, props, extra=None):
+    return {"type": "object", "description": desc, "additionalProperties": False, "required": req, "properties": props, **(extra or {})}
+
+
+TILE = obj("a tile", ["k", "v", "cue"], {"key": KEY, "k": TXT(40, "small mono label"), "v": TXT(48, "the value, Outfit bold"), "image": ASSET, "cue": TIME, "duration": DUR})
+BLOCKS = {
+ "text-card": obj("Panel block: a glass card with a bold line and a smaller line under it.", ["type", "top", "height", "cue"], {"big": TXT(60), "small": TXT(140), "top": PX(), "height": PX(), "cue": TIME, "duration": DUR, "key": KEY}),
+ "quote-card": obj("Panel block: a quotation in Outfit italic (lyrics, a line someone said).", ["type", "top", "height", "text", "cue"], {"text": TXT(220), "top": PX(), "height": PX(), "cue": TIME, "duration": DUR, "key": KEY}),
+ "request-card": obj("Panel block: a written request or prompt, with a mono label (default \"Request\").", ["type", "top", "height", "text", "cue"], {"label": TXT(24), "text": TXT(220), "top": PX(), "height": PX(), "cue": TIME, "duration": DUR, "key": KEY}),
+ "reveal-card": obj("Panel block: a line whose words appear one at a time as the presenter says them.", ["type", "top", "height", "text", "cue", "words_cue"], {"text": TXT(120), "top": PX(), "height": PX(), "cue": TIME, "words_cue": TIME, "step": {"type": "number", "minimum": 0.05, "maximum": 1, "description": "seconds between words (default 0.22)"}, "duration": DUR, "key": KEY, "words_key": KEY}),
+ "count-card": obj("Panel block: one big number counting up, its label, and a bar that fills.", ["type", "top", "height", "to", "label", "cue", "count_cue"], {"to": {"type": "number"}, "format": FMT, "label": TXT(90), "bar": {"type": "boolean", "description": "default true"}, "top": PX(), "height": PX(), "cue": TIME, "count_cue": TIME, "key": KEY, "number_key": KEY, "bar_key": KEY}),
+ "tiles": obj("Panel block: two (duo), three (trio) or four (row4) tiles, each a mono label and a bold value, optionally over a photo; each arrives on its own cue.", ["type", "top", "items"], {"layout": {"enum": ["duo", "trio", "row4"]}, "square": {"type": "boolean", "description": "taller photos"}, "top": PX(), "items": {"type": "array", "minItems": 1, "maxItems": 4, "items": TILE}, "key": KEY}),
+ "pills": obj("Panel block: a row of rounded labels that wrap (names, tags, choices), each on its cue; dark marks the one that matters.", ["type", "top", "items"], {"top": PX(), "duration": DUR, "key": KEY,
+   "items": {"type": "array", "minItems": 1, "maxItems": 10, "items": obj("a pill", ["text", "cue"], {"text": TXT(48), "cue": TIME, "dark": {"type": "boolean"}, "key": KEY, "duration": DUR})}}),
+ "flow": obj("Panel block: two to four pills joined by arrows, left to right (inputs into a tool, a short pipeline); every pill and every arrow on its own cue.", ["type", "top", "items"], {"top": PX(),
+   "items": {"type": "array", "minItems": 2, "maxItems": 4, "items": obj("a step", ["text", "cue"], {"text": TXT(28), "cue": TIME, "arrow_cue": {**TIME, "description": "when the arrow after this pill appears (all but the last)"}, "dark": {"type": "boolean"}, "duration": DUR, "arrow_duration": DUR})}}),
+ "steps": obj("Panel block: numbered rows in a column (a procedure, a loop written out); the last is dark unless set.", ["type", "top", "items"], {"top": PX(),
+   "items": {"type": "array", "minItems": 2, "maxItems": 5, "items": obj("a row", ["text", "cue"], {"text": TXT(40), "cue": TIME, "dark": {"type": "boolean"}, "duration": DUR})}}),
+ "photo-grid": obj("Panel block: four tall photos side by side, arriving one after another.", ["type", "top", "images", "cue"], {"top": PX(), "images": {"type": "array", "minItems": 4, "maxItems": 4, "items": ASSET}, "cue": TIME, "step": {"type": "number", "minimum": 0, "maximum": 1}}),
+ "track-tiles": obj("Panel block: three audio takes, each a name, a length and a moving waveform; rings mark the ones kept.", ["type", "top", "items", "cue"], {"top": PX(), "cue": TIME, "waves": {"type": "integer", "minimum": 1, "maximum": 20},
+   "items": {"type": "array", "minItems": 3, "maxItems": 3, "items": obj("a take", ["name", "value"], {"name": TXT(20), "value": TXT(10), "color": {"enum": ["teal", "gold", "blue", "rose", "slate"]}})},
+   "rings": {"type": "array", "items": obj("a ring", ["index", "cue"], {"index": {"type": "integer", "minimum": 0, "maximum": 2}, "cue": TIME})}}),
+ "window": obj("Panel block: an app window frame; put the clip in it with the panel's media field.", ["type", "top", "height", "cue"], {"top": PX(), "height": PX(), "cue": TIME}),
+ "key-row": obj("Panel block: a secret shown as dots (an API key, a password) with what it is.", ["type", "top", "height", "text", "cue", "dots_cue", "text_cue"], {"label": TXT(20), "text": TXT(70), "dots": {"type": "integer", "minimum": 4, "maximum": 20}, "top": PX(), "height": PX(), "cue": TIME, "dots_cue": TIME, "text_cue": TIME}),
+ "terminal": obj("Panel block: a dark terminal window listing files as they are added.", ["type", "top", "height", "title", "files", "cue"], {"title": TXT(40), "top": PX(), "height": PX(), "cue": TIME,
+   "files": {"type": "array", "minItems": 1, "maxItems": 6, "items": obj("a line", ["text", "cue"], {"text": TXT(40), "cue": TIME})}}),
+ "drift": obj("Panel block: words against lips. One long bar that drifts apart, then short segments that stay together, and a count.", ["type", "long", "short", "count"], {"words": TXT(10), "lips": TXT(10),
+   "long": obj("the long take", ["top", "height", "label", "gap_label", "cue", "gap_cue"], {"top": PX(), "height": PX(), "label": TXT(30), "gap_label": TXT(16), "cue": TIME, "gap_cue": TIME}),
+   "short": obj("the short takes", ["top", "height", "label", "cue"], {"top": PX(), "height": PX(), "label": TXT(30), "cue": TIME, "segments": {"type": "integer", "minimum": 2, "maximum": 12}}),
+   "count": obj("the count under them", ["top", "text", "to", "cue"], {"top": PX(), "text": TXT(50), "to": {"type": "number"}, "format": FMT, "cue": TIME})}),
+ "stats": obj("Panel block: up to six stat tiles counting up; from the fourth on they are wider.", ["type", "top", "items"], {"top": PX(), "wide_from": {"type": "integer", "minimum": 0, "maximum": 6},
+   "items": {"type": "array", "minItems": 1, "maxItems": 6, "items": obj("a stat", ["label", "to", "cue"], {"label": TXT(30), "to": {"type": "number"}, "format": FMT, "cue": TIME})}}),
+ "sheet": obj("Panel block: a contact sheet or long image that scrolls slowly.", ["type", "top", "height", "image", "cue"], {"top": PX(), "height": PX(), "image": ASSET, "cue": TIME, "scroll": {"type": "integer", "minimum": -2000, "maximum": 0}, "scroll_duration": {"type": "number", "minimum": 1, "maximum": 60}}),
+ "tray": obj("Panel block: a row of images that slides slowly sideways.", ["type", "top", "images", "cue", "duration"], {"top": PX(), "images": {"type": "array", "minItems": 3, "maxItems": 16, "items": ASSET}, "cue": TIME, "duration": {"type": "number", "minimum": 1, "maximum": 30}, "key": KEY}),
+ "end-card": obj("Panel block: the closing card (a mono label, a large line, a small line).", ["type", "title", "cue"], {"label": TXT(40), "title": TXT(40), "small": TXT(140), "top": PX(), "height": PX(), "cue": TIME}),
+}
+for k, v in BLOCKS.items(): v["properties"]["type"] = {"const": k}
+OVER = {"type": "object", "description": "an element on a full-frame clip: tile {k, v}, pill {text}, row {items[]}, meter {label, value, fill}; placed with left and top or bottom (px)",
+        "required": ["type"], "properties": {"type": {"enum": ["tile", "pill", "row", "meter"]}, "key": KEY, "left": PX(), "top": PX(), "bottom": PX(), "width": {"type": "integer", "minimum": 100, "maximum": 1840},
+        "k": TXT(40), "v": TXT(48), "text": TXT(60), "dark": {"type": "boolean"}, "cue": TIME, "duration": DUR, "items": {"type": "array", "maxItems": 4, "items": TILE},
+        "n": {"type": "integer", "minimum": 1, "maximum": 4}, "label": TXT(20), "value": TXT(12), "color": {"enum": ["teal", "rose"]}, "fill": {"type": "number", "minimum": 0, "maximum": 1},
+        "fill_duration": {"type": "number"}, "count_to": {"type": "number"}, "format": FMT}, "additionalProperties": False}
+COMMON = {"id": {"type": "string", "pattern": r"^[a-z][a-z0-9-]{0,24}$", "description": "unique, lower case"}, "from": {**TIME, "description": "when the scene starts. " + TIME["description"]}, "to": {**TIME, "description": "when it ends (it fades out in the last 0.34 s)"},
+          "chip": TXT(48, "the small mono chip above the headline"), "title": TXT(70, "the headline; *word* takes the teal accent"), "at": {**TIME, "description": "when the chip and headline come in (default: from)"}, "hold": {"type": "boolean", "description": "true: the scene does not fade out (the last scene of a part, with to: \"DUR+0.5\")"}}
+SCENES = {
+ "duet": obj("Both presenters on screen (layout 2), inside a together stretch: a centred chip and headline at the top and a glass band across the bottom between them; the one not speaking is generated listening.", ["type", "id", "from", "to"],
+   {**COMMON, "band": obj("the band across the bottom", ["cue"], {"big": TXT(50), "small": TXT(110), "cue": TIME, "top": PX(), "height": PX(), "duration": DUR})}),
+ "panel": obj("The glass panel beside the presenter (it moves to the left when Tristan, on the right, speaks): optional chip and headline, then blocks top to bottom (y in px from the panel's top, 0-860).", ["type", "id", "from", "to"],
+   {**COMMON, "blocks": {"type": "array", "maxItems": 6, "items": {"type": "object", "required": ["type"], "properties": {"type": {"enum": sorted(BLOCKS)}}, "allOf": [{"if": {"properties": {"type": {"const": k}}}, "then": {"$ref": f"#/$defs/{k}"}} for k in BLOCKS]}},
+    "media": obj("a clip in a window block", ["video", "from", "to"], {"video": ASSET, "from": TIME, "to": TIME, "style": TXT(160, "absolute CSS box (default the reference window)")})}),
+ "clip": obj("A full-frame video clip (the presenter is hidden while presenter_on leaves a gap) with a caption chip, optional overlays and a before/after pair.", ["type", "id", "from", "to", "caption"],
+   {**{k: COMMON[k] for k in ("id", "from", "to", "hold")}, "video": ASSET, "caption": TXT(80), "overlays": {"type": "array", "maxItems": 6, "items": OVER},
+    "before_after": obj("Before and After labels", [], {"before": TXT(16), "after": TXT(16)})}),
+ "shot": obj("A full-frame still that pushes in slowly, with a caption chip and a banner line (plain words, then teal words).", ["type", "id", "from", "to", "image", "caption"],
+   {**{k: COMMON[k] for k in ("id", "from", "to", "hold")}, "image": ASSET, "caption": TXT(80), "banner": obj("the banner", ["text", "accent", "cue"], {"text": TXT(40), "accent": TXT(30), "cue": TIME}),
+    "zoom": obj("the push-in", ["scale", "x", "y"], {"scale": {"type": "number", "minimum": 1, "maximum": 1.4}, "x": {"type": "integer"}, "y": {"type": "integer"}})}),
+ "stages": obj("Diagram on its own plate: up to five numbered stages along a line that draws itself; each lights up as it is named.", ["type", "id", "from", "to", "chip", "title", "stages"],
+   {**COMMON, "line_cue": TIME, "stages": {"type": "array", "minItems": 2, "maxItems": 5, "items": obj("a stage", ["title", "label", "cue"], {"title": TXT(18), "label": TXT(20), "cue": TIME})}}),
+ "fanout": obj("Diagram: three reference photos on the left, lines fanning out to up to eight frames made from them, a pill and a label.", ["type", "id", "from", "to", "chip", "title", "refs", "frames", "pill", "label", "refs_cue", "rings_cue", "frames_cue", "pill_cue"],
+   {**COMMON, "refs": {"type": "array", "minItems": 1, "maxItems": 3, "items": ASSET}, "frames": {"type": "array", "minItems": 1, "maxItems": 8, "items": ASSET}, "pill": TXT(40), "label": TXT(30),
+    "refs_cue": TIME, "rings_cue": TIME, "frames_cue": TIME, "pill_cue": TIME}),
+ "lanes": obj("Diagram: one audio lane splits into two, sung or spoken words drop in, a beat grid draws, a tempo counts up, frames land on the cuts.", ["type", "id", "from", "to", "chip", "title", "at", "lanes", "words", "tempo", "tempo_label", "tempo_unit", "frames", "pill", "mix_cue", "split_cue", "words_cue", "beats_cue", "tempo_cue", "cut_cue", "pill_cue"],
+   {**COMMON, "lanes": {"type": "array", "minItems": 3, "maxItems": 3, "items": TXT(16)}, "words": {"type": "array", "maxItems": 9, "items": TXT(12)}, "tempo": {"type": "number"}, "tempo_label": TXT(16), "tempo_unit": TXT(20),
+    "frames": {"type": "array", "minItems": 4, "maxItems": 4, "items": ASSET}, "pill": TXT(40), "x0": {"type": "integer"}, "width": {"type": "integer"},
+    **{k: TIME for k in ("mix_cue", "split_cue", "words_cue", "beats_cue", "tempo_cue", "cut_cue", "pill_cue")}}),
+ "storyboard": obj("Diagram: a contact sheet revealed by a wipe, with a row of up to three pills.", ["type", "id", "from", "to", "chip", "title", "at", "image", "sheet_cue", "wipe_cue", "pills"],
+   {**COMMON, "image": ASSET, "sheet_cue": TIME, "wipe_cue": TIME, "wipe_duration": {"type": "number", "minimum": 1, "maximum": 20},
+    "pills": {"type": "array", "maxItems": 3, "items": obj("a pill", ["text", "cue"], {"text": TXT(60), "cue": TIME, "dark": {"type": "boolean"}})}}),
+ "loop": obj("Diagram: a ring that draws itself through four steps, then a dot that orbits it, with the idea in the middle.", ["type", "id", "from", "to", "chip", "title", "at", "steps", "core_label", "core", "orbit_cue"],
+   {**COMMON, "steps": {"type": "array", "minItems": 4, "maxItems": 4, "items": obj("a step", ["text", "cue"], {"text": TXT(14), "cue": TIME})}, "core_label": TXT(20), "core": TXT(14), "orbit_cue": TIME}),
+}
+for k, v in SCENES.items(): v["properties"]["type"] = {"const": k}
+PARA = {"oneOf": [{"type": "string", "minLength": 1, "maxLength": 3000}, obj("a paragraph", ["text"], {"text": {"type": "string", "minLength": 1, "maxLength": 3000}, "presenter": {"enum": ["verity", "tristan", "marie-pierre", "michel"]}})]}
+SCENES_ARRAY = {"type": "array", "minItems": 1, "maxItems": 200, "items": {"type": "object", "required": ["type", "id"], "properties": {"type": {"enum": sorted(SCENES)}},
+     "allOf": [{"if": {"properties": {"type": {"const": k}}, "required": ["type"]}, "then": {"$ref": f"#/$defs/{k}"}} for k in SCENES]}}
+PRES_PART = {"type": "object", "additionalProperties": False, "required": ["part", "paragraphs", "scenes"], "description": "on camera: Verity and/or Tristan beside the glass panels (this track)",
+  "properties": {"part": {"const": "presenter"}, "presenter": {"enum": ["verity", "tristan", "marie-pierre", "michel"], "description": "who speaks first in this part (default: the last speaker before it)"},
+   "paragraphs": {"type": "array", "minItems": 1, "maxItems": 200, "items": PARA}, "presenter_on": None, "scenes": SCENES_ARRAY, "validate_edges": None, "blank_motion": None}}
+LESSON_PART = {"type": "object", "additionalProperties": False, "required": ["part", "scenes"], "description": "off camera: a talking-only teaching or quiz section in the Academy deck style (the goa-academy screens of academy-lesson; check_walkthrough checks them against that kit), voiced by the last speaker",
+  "properties": {"part": {"const": "lesson"}, "scenes": {"type": "array", "minItems": 1, "maxItems": 120, "items": {"type": "object", "required": ["type"]}, "description": "goa-academy scenes, each with its narration (get_video_type academy-lesson, get_screens)"},
+   "theme": {"enum": ["academy-light", "academy-dark"]}, "voice": {"type": "object", "description": "default: the last speaker's voice (Verity or Tristan). {\"name\": \"Verity\"}, {\"name\": \"Tristan\"} or {\"voice_id\": \"<id>\"}"},
+   "kit_options": {"type": "object"}, "captions": {"type": "boolean"}, "terms": {"type": "array", "items": {"type": "string"}}, "assets": {"type": "object"}}}
+out = {"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "academy-presenter video spec", "type": "object", "required": ["kit", "title"], "additionalProperties": False,
+ "anyOf": [{"required": ["paragraphs", "scenes"]}, {"required": ["parts"]}],
+ "properties": {
+  "kit": {"const": "academy-presenter"}, "design": {"enum": [1, 2], "description": "2 (default): accent words in navy with a teal underline (the owner's contrast fix); 1: the bundle's original teal accent"}, "title": TXT(120, "the lesson title (the film's name)"), "badge": TXT(60, 'top-right badge (default "Alberta AI Academy · Lesson")'),
+  "classification": {"type": "string", "maxLength": 40, "description": "Unclassified (default; Academy content is always Unclassified). Lip-sync sends the narration audio to Higgsfield, outside Canada, approved for Unclassified Academy content under the AI Usage Policy."},
+  "presenter": {"enum": ["verity", "tristan", "marie-pierre", "michel"], "description": "who speaks first (default verity; a French lesson: marie-pierre or michel); after that a paragraph that names nobody is spoken by the last speaker. Verity sits on the left, Tristan on the right; the panel takes the other side."},
+  "paragraphs": {"type": "array", "minItems": 1, "maxItems": 200, "items": PARA, "description": "the narration, spoken word for word by the paragraph's presenter (official voices, fixed settings). A change of presenter is a fade between them."},
+  "gap": {"type": "number", "minimum": 0.3, "maximum": 3, "description": "seconds of silence after each paragraph (default 1.0)"},
+  "end_hold": {"type": "number", "minimum": 0, "maximum": 6, "description": "seconds the last frame holds after the narration (default 1.6)"},
+  "presenter_on": {"oneOf": [{"const": "always"}, {"type": "array", "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": TIME}}], "description": 'where the presenter is on screen: "always" (default), or [[from, to], ...]. In the gaps a plate covers the presenter and full-frame scenes (clip, shot, diagrams) take the frame, with the voice over.'},
+  "together": {"type": "array", "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": TIME}, "description": "stretches [[from, to], ...] with both presenters on screen (layout 2: full size, a duet scene between them). While one speaks the other is generated listening (nods, reacts, mouth closed), at the same cost per second as speaking."},
+  "validate_edges": {"type": "array", "items": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}, "description": "[time, y0, y1]: panel entrances the film check tracks for overshoot (optional)"},
+  "blank_motion": {"type": "array", "items": {"type": "integer"}, "description": "advanced: motion lines to drop by index (the reference keeps its end card up by dropping its fade-out: [-2])"},
+  "language": {"enum": ["en", "fr"], "description": 'the language of the narration (default "en"). "fr": a French lesson with the French presenters Marie-Pierre (left) and Michel (right), Québec French voices; the narration is timed with the multilingual Whisper model. Write the chips, titles and cards in French too, and set "badge" (default "Alberta AI Academy · Lesson"). Example: "language": "fr"'},
+  "level": {"enum": [1, 2, 3, 4], "description": 'the Academy level the lesson belongs to (default 1). Each level has its own look for each presenter, the same person throughout, so the lessons of a level match and the presenters stay recognizable across levels. Level 1: Verity in the grey denim jacket, Tristan in the grey shirt turned to the side. Level 2: Verity curls in a bun, oatmeal sweater; Tristan light-blue shirt, facing the camera. Level 3: Verity half-up curls, navy blazer and white t-shirt; Tristan black shirt. Level 4: Verity shoulder-length curls, forest-green sweater; Tristan sage-green shirt. Example: "level": 2'},
+  "gate_mode": {"enum": ["strict", "review"], "description": 'strict (default): a piece passes only on a take that passes every gate. review: after the last take, a near miss goes through with a flag listed in presenter.flagged with its numbers and time range: "auto_fixed_edge" (only the frame edge failed, at most auto_fix_edge_px, default 60 px, in view: the clip is scaled up at most 5% about the face and checked again) or "needs_review_lipsync" (only lip-sync confidence failed, at 2.5 or more). A take whose audio match is under 0.93 (the video model voiced the line again) never passes. Example: "gate_mode": "review"'},
+  "auto_fix_edge_px": {"type": "number", "minimum": 0, "maximum": 150, "description": 'repair a take that fails only the frame-edge gate with at most this many px of edge in view, by scaling it up (at most 5%) about the face; any mode, every take (default 0: off; review mode uses 60 after the last take). Example: "auto_fix_edge_px": 60'},
+  "pose_continuity": {"enum": ["starter", "previous"], "description": 'starter (default): every take starts from the presenter\'s starter picture. previous: the first two takes of a piece start from the frame the previous piece\'s chosen take shows at the cut, so the presenter does not jump at the dissolve; later takes and first pieces use the starter; one presenter\'s pieces are then made in order. Example: "pose_continuity": "previous"'},
+  "seam": {"type": "object", "additionalProperties": False, "properties": {"tilt_deg": {"type": "number", "exclusiveMinimum": 0}, "scale_pct": {"type": "number", "exclusiveMinimum": 0}, "shift_px": {"type": "number", "exclusiveMinimum": 0}},
+           "description": 'seam check thresholds between two pieces of one presenter, after re-framing at 1080p (default {"tilt_deg": 5, "scale_pct": 5, "shift_px": 30}). Every seam\'s poses and result are in presenter.seams. Example: "seam": {"tilt_deg": 4}'},
+  "seam_check": {"enum": ["report", "retake"], "description": 'report (default): takes are chosen among those that passed by how well they meet their neighbours, and every seam is reported; nothing is generated for a seam. retake: a failing seam gets another take (paid) for the piece that drifted more, while it has takes left. Example: "seam_check": "retake"'},
+  "max_piece_seconds": {"type": "number", "minimum": 2, "maximum": 13, "description": 'unset (default): sentences are joined into pieces up to 7.5 s and a sentence is never cut. Set: pieces up to this length, and a sentence longer than it is cut at its longest pause of at least 0.3 s (a comma or clause break; never inside a word; the dissolve falls in the silence); one with no such pause stays whole and is listed in presenter.plan.long_sentences. Pieces of 6 s and over fail more often. Example: "max_piece_seconds": 6'},
+  "join_short_sentences": {"type": "boolean", "description": 'true (default): neighbouring short sentences share a piece up to the piece length. false: one sentence, one piece. Example: "join_short_sentences": false'},
+  "max_takes": {"type": "integer", "minimum": 1, "maximum": 8, "description": 'takes per piece in a paid run (default 4). Example: "max_takes": 6'},
+  "scenes": SCENES_ARRAY,
+  "parts": {"type": "array", "minItems": 1, "maxItems": 30, "items": {"oneOf": [PRES_PART, LESSON_PART]},
+    "description": "a mixed lesson, in order: presenter parts (on camera, glass) and lesson parts (talking-only teaching and quizzes in the Academy deck style, voiced by the last speaker), joined into one film. Instead of paragraphs and scenes."}},
+ "$defs": {**SCENES, **BLOCKS}}
+for k in ("presenter_on", "validate_edges", "blank_motion", "together", "design", "language", "level", "gate_mode", "auto_fix_edge_px", "pose_continuity", "seam", "seam_check", "max_piece_seconds", "join_short_sentences", "max_takes"): PRES_PART["properties"][k] = out["properties"][k]
+json.dump(out, open("app/schemas/kits/academy-presenter.schema.json", "w"), indent=1, ensure_ascii=False)
+print(f"academy-presenter.schema.json: {len(SCENES)} scene types, {len(BLOCKS)} panel blocks")

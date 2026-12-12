@@ -1,0 +1,1966 @@
+{
+ "$defs": {
+  "timeline": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "A horizontal bus with up to 8 milestones; a signal travels along it and each pad lights as it arrives; labels alternate above and below; optional now marker",
+   "properties": {
+    "type": {
+     "const": "timeline"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail",
+     "maxLength": 1200
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "description": "Scene id (used in warnings)",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "description": "Silkscreen scene label beside the Agency banner (e.g. 'T1 · Digital ID')",
+     "maxLength": 32
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Scene ground; default board (agency-dark renders board as night, paper as navy)"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Scene accent; default the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "Entrance transition (0.45 s); default sweep"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true draws edge traces (off on content screens by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list",
+     "maxLength": 60
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Headline words drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome (banner, logo, label, progress)"
+    },
+    "kicker": {
+     "type": "string",
+     "description": "Mono caps line above the headline, in the accent",
+     "maxLength": 48
+    },
+    "headline": {
+     "type": "string",
+     "description": "Scene headline, Inter 800 top-left, fitted 92 to 72 px, up to 2 lines (1 for cycle, agent-loop, countdown, phases)",
+     "maxLength": 90
+    },
+    "headlineCue": {
+     "description": "When the headline words start rising (default scene start + 0.3 s): an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "items": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 8,
+     "description": "Milestones, left to right",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "date": {
+        "type": "string",
+        "description": "Mono caps date line",
+        "maxLength": 24
+       },
+       "title": {
+        "type": "string",
+        "description": "Milestone title, 800, up to 2 lines",
+        "maxLength": 40
+       },
+       "text": {
+        "type": "string",
+        "description": "One short line, 500 soft (2-3 lines max)",
+        "maxLength": 70
+       },
+       "cue": {
+        "description": "When the signal reaches this milestone: an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 80
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       }
+      },
+      "required": [],
+      "description": "A milestone"
+     }
+    },
+    "now": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 8,
+     "description": "Where 'now' is: 1-based milestone number, fractions fall between milestones (e.g. 4.5). Later milestones are drawn hollow on a dashed bus"
+    },
+    "nowLabel": {
+     "type": "string",
+     "description": "Text of the now marker (default 'Now')",
+     "maxLength": 14
+    },
+    "nowCue": {
+     "description": "When the now marker pops (default when the signal reaches it): an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    }
+   },
+   "required": [
+    "type",
+    "items"
+   ]
+  },
+  "roadmap": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "2-4 swimlanes that draw on, with items as chips placed along them; optional column heads and a now line",
+   "properties": {
+    "type": {
+     "const": "roadmap"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail",
+     "maxLength": 1200
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "description": "Scene id (used in warnings)",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "description": "Silkscreen scene label beside the Agency banner (e.g. 'T1 · Digital ID')",
+     "maxLength": 32
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Scene ground; default board (agency-dark renders board as night, paper as navy)"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Scene accent; default the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "Entrance transition (0.45 s); default sweep"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true draws edge traces (off on content screens by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list",
+     "maxLength": 60
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Headline words drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome (banner, logo, label, progress)"
+    },
+    "kicker": {
+     "type": "string",
+     "description": "Mono caps line above the headline, in the accent",
+     "maxLength": 48
+    },
+    "headline": {
+     "type": "string",
+     "description": "Scene headline, Inter 800 top-left, fitted 92 to 72 px, up to 2 lines (1 for cycle, agent-loop, countdown, phases)",
+     "maxLength": 90
+    },
+    "headlineCue": {
+     "description": "When the headline words start rising (default scene start + 0.3 s): an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "columns": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 6,
+     "description": "Column heads along the top (e.g. quarters); item col/span refer to them",
+     "items": {
+      "type": "string",
+      "maxLength": 20
+     }
+    },
+    "lanes": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 4,
+     "description": "Swimlanes, top to bottom",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "type": "string",
+        "description": "Lane name, 800, up to 2 lines",
+        "maxLength": 36
+       },
+       "color": {
+        "enum": [
+         "purple",
+         "blue",
+         "lilac",
+         "pink",
+         "rose",
+         "coral",
+         "orange",
+         "yellow",
+         "green",
+         "cyan",
+         "maroon",
+         "navy"
+        ],
+        "description": "Lane colour (default spectrum)"
+       },
+       "cue": {
+        "description": "When the lane draws on: an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 80
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       },
+       "items": {
+        "type": "array",
+        "minItems": 0,
+        "maxItems": 6,
+        "description": "Chips on this lane",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "text": {
+           "type": "string",
+           "description": "Chip text, 600, 1-2 lines",
+           "maxLength": 44
+          },
+          "col": {
+           "type": "number",
+           "minimum": 1,
+           "maximum": 6.99,
+           "description": "1-based column where the chip starts (needs columns); without it chips spread evenly"
+          },
+          "span": {
+           "type": "number",
+           "minimum": 0.4,
+           "maximum": 6,
+           "description": "Columns the chip covers (default 1)"
+          },
+          "icon": {
+           "type": "string",
+           "description": "Lucide icon name (e.g. 'shield-check')",
+           "maxLength": 40
+          },
+          "cue": {
+           "description": "When the chip pops: an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+           "oneOf": [
+            {
+             "type": "string",
+             "maxLength": 80
+            },
+            {
+             "type": "number",
+             "minimum": 0
+            }
+           ]
+          }
+         },
+         "required": [
+          "text"
+         ]
+        }
+       }
+      },
+      "required": [
+       "label"
+      ]
+     }
+    },
+    "now": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 7,
+     "description": "A maroon now line at this column position (needs columns; 1.5 = middle of column 1)"
+    },
+    "nowLabel": {
+     "type": "string",
+     "description": "Now marker text (default 'Now')",
+     "maxLength": 14
+    },
+    "nowCue": {
+     "description": "When the now line draws: an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    }
+   },
+   "required": [
+    "type",
+    "lanes"
+   ]
+  },
+  "process": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "3-6 numbered step cards joined by traces; a signal passes from step to step as each lands. Five or more snake onto two rows",
+   "properties": {
+    "type": {
+     "const": "process"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail",
+     "maxLength": 1200
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "description": "Scene id (used in warnings)",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "description": "Silkscreen scene label beside the Agency banner (e.g. 'T1 · Digital ID')",
+     "maxLength": 32
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Scene ground; default board (agency-dark renders board as night, paper as navy)"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Scene accent; default the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "Entrance transition (0.45 s); default sweep"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true draws edge traces (off on content screens by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list",
+     "maxLength": 60
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Headline words drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome (banner, logo, label, progress)"
+    },
+    "kicker": {
+     "type": "string",
+     "description": "Mono caps line above the headline, in the accent",
+     "maxLength": 48
+    },
+    "headline": {
+     "type": "string",
+     "description": "Scene headline, Inter 800 top-left, fitted 92 to 72 px, up to 2 lines (1 for cycle, agent-loop, countdown, phases)",
+     "maxLength": 90
+    },
+    "headlineCue": {
+     "description": "When the headline words start rising (default scene start + 0.3 s): an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "steps": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 6,
+     "description": "Steps in order",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "title": {
+        "type": "string",
+        "description": "Step title, 800, up to 2 lines",
+        "maxLength": 36
+       },
+       "text": {
+        "type": "string",
+        "description": "Step detail, 500 soft, up to 4 lines (2 when snaking)",
+        "maxLength": 90
+       },
+       "icon": {
+        "type": "string",
+        "description": "Lucide icon name (e.g. 'shield-check')",
+        "maxLength": 40
+       },
+       "cue": {
+        "description": "When the signal arrives and the card pops: an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 80
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       }
+      },
+      "required": [
+       "title"
+      ]
+     }
+    },
+    "layout": {
+     "enum": [
+      "row",
+      "snake"
+     ],
+     "description": "row: one row; snake: two rows, the second right to left. Default snake for 5+ steps"
+    }
+   },
+   "required": [
+    "type",
+    "steps"
+   ]
+  },
+  "cycle": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "3-6 stages as cards on an elliptical ring trace drawn clockwise, with a dot that hops to each stage on its cue and then orbits; centre label",
+   "properties": {
+    "type": {
+     "const": "cycle"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail",
+     "maxLength": 1200
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "description": "Scene id (used in warnings)",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "description": "Silkscreen scene label beside the Agency banner (e.g. 'T1 · Digital ID')",
+     "maxLength": 32
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Scene ground; default board (agency-dark renders board as night, paper as navy)"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Scene accent; default the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "Entrance transition (0.45 s); default sweep"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true draws edge traces (off on content screens by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list",
+     "maxLength": 60
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Headline words drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome (banner, logo, label, progress)"
+    },
+    "kicker": {
+     "type": "string",
+     "description": "Mono caps line above the headline, in the accent",
+     "maxLength": 48
+    },
+    "headline": {
+     "type": "string",
+     "description": "Scene headline, Inter 800 top-left, fitted 92 to 72 px, up to 2 lines (1 for cycle, agent-loop, countdown, phases)",
+     "maxLength": 90
+    },
+    "headlineCue": {
+     "description": "When the headline words start rising (default scene start + 0.3 s): an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "stages": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 6,
+     "description": "Stages clockwise from the top",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "title": {
+        "type": "string",
+        "description": "Stage name, 800, 1 line",
+        "maxLength": 24
+       },
+       "text": {
+        "type": "string",
+        "description": "Stage detail, 500 soft, up to 2 lines",
+        "maxLength": 60
+       },
+       "icon": {
+        "type": "string",
+        "description": "Lucide icon name (e.g. 'shield-check')",
+        "maxLength": 40
+       },
+       "cue": {
+        "description": "When the stage pops and the dot reaches it: an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 80
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       }
+      },
+      "required": [
+       "title"
+      ]
+     }
+    },
+    "centre": {
+     "type": "string",
+     "description": "Centre label, 800, up to 2 lines",
+     "maxLength": 30
+    },
+    "centreSub": {
+     "type": "string",
+     "description": "Small line under the centre label",
+     "maxLength": 50
+    },
+    "centreCue": {
+     "description": "When the centre label rises: an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    }
+   },
+   "required": [
+    "type",
+    "stages"
+   ]
+  },
+  "funnel": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "3-6 stages as bars whose widths are proportional to their values, counts per stage, particles falling through and dropping out in proportion",
+   "properties": {
+    "type": {
+     "const": "funnel"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail",
+     "maxLength": 1200
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "description": "Scene id (used in warnings)",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "description": "Silkscreen scene label beside the Agency banner (e.g. 'T1 · Digital ID')",
+     "maxLength": 32
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Scene ground; default board (agency-dark renders board as night, paper as navy)"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Scene accent; default the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "Entrance transition (0.45 s); default sweep"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true draws edge traces (off on content screens by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list",
+     "maxLength": 60
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Headline words drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome (banner, logo, label, progress)"
+    },
+    "kicker": {
+     "type": "string",
+     "description": "Mono caps line above the headline, in the accent",
+     "maxLength": 48
+    },
+    "headline": {
+     "type": "string",
+     "description": "Scene headline, Inter 800 top-left, fitted 92 to 72 px, up to 2 lines (1 for cycle, agent-loop, countdown, phases)",
+     "maxLength": 90
+    },
+    "headlineCue": {
+     "description": "When the headline words start rising (default scene start + 0.3 s): an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "stages": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 6,
+     "description": "Stages from widest to narrowest",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "type": "string",
+        "description": "Stage name, 700, up to 2 lines",
+        "maxLength": 36
+       },
+       "value": {
+        "description": "The stage's number; sets the bar width (proportional to the largest)",
+        "oneOf": [
+         {
+          "type": "number",
+          "minimum": 0
+         },
+         {
+          "type": "string",
+          "maxLength": 20
+         }
+        ]
+       },
+       "display": {
+        "type": "string",
+        "description": "Count as shown (default the value with thousands separators); its first number counts up",
+        "maxLength": 20
+       },
+       "note": {
+        "type": "string",
+        "description": "Mono caps note under the label",
+        "maxLength": 30
+       },
+       "cue": {
+        "description": "When the bar grows and the count runs: an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 80
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       }
+      },
+      "required": [
+       "label",
+       "value"
+      ]
+     }
+    },
+    "rates": {
+     "type": "boolean",
+     "description": "true adds '% of previous' under each label (computed from the values)"
+    }
+   },
+   "required": [
+    "type",
+    "stages"
+   ]
+  },
+  "journey": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "3-7 touchpoints along a path with a mood curve above (chevron markers: up good, dash neutral, down bad); a pain point flagged in coral",
+   "properties": {
+    "type": {
+     "const": "journey"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail",
+     "maxLength": 1200
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "description": "Scene id (used in warnings)",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "description": "Silkscreen scene label beside the Agency banner (e.g. 'T1 · Digital ID')",
+     "maxLength": 32
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Scene ground; default board (agency-dark renders board as night, paper as navy)"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Scene accent; default the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "Entrance transition (0.45 s); default sweep"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true draws edge traces (off on content screens by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list",
+     "maxLength": 60
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Headline words drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome (banner, logo, label, progress)"
+    },
+    "kicker": {
+     "type": "string",
+     "description": "Mono caps line above the headline, in the accent",
+     "maxLength": 48
+    },
+    "headline": {
+     "type": "string",
+     "description": "Scene headline, Inter 800 top-left, fitted 92 to 72 px, up to 2 lines (1 for cycle, agent-loop, countdown, phases)",
+     "maxLength": 90
+    },
+    "headlineCue": {
+     "description": "When the headline words start rising (default scene start + 0.3 s): an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "touchpoints": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 7,
+     "description": "Touchpoints in order",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "type": "string",
+        "description": "Touchpoint name, 700, up to 2 lines",
+        "maxLength": 30
+       },
+       "text": {
+        "type": "string",
+        "description": "One short line under it",
+        "maxLength": 36
+       },
+       "score": {
+        "type": "number",
+        "minimum": -2,
+        "maximum": 2,
+        "description": "Mood from -2 (bad) to 2 (good); 0 neutral"
+       },
+       "pain": {
+        "type": "boolean",
+        "description": "true flags this as the pain point (coral marker, halo and flag)"
+       },
+       "note": {
+        "type": "string",
+        "description": "Text on the pain flag",
+        "maxLength": 34
+       },
+       "icon": {
+        "type": "string",
+        "description": "Lucide icon name (e.g. 'shield-check')",
+        "maxLength": 40
+       },
+       "cue": {
+        "description": "When the walker reaches this touchpoint: an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 80
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       }
+      },
+      "required": [
+       "label",
+       "score"
+      ]
+     }
+    },
+    "scaleTop": {
+     "type": "string",
+     "description": "Label for the top of the mood scale (e.g. 'Delighted')",
+     "maxLength": 20
+    },
+    "scaleBottom": {
+     "type": "string",
+     "description": "Label for the bottom (e.g. 'Frustrated')",
+     "maxLength": 20
+    }
+   },
+   "required": [
+    "type",
+    "touchpoints"
+   ]
+  },
+  "agent-loop": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "An AI agent's loop goal → plan → act (tools) → check → person approves (maroon human-in-the-loop gate) → done; the active step lights in turn, an optional loop back from check to plan",
+   "properties": {
+    "type": {
+     "const": "agent-loop"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail",
+     "maxLength": 1200
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "description": "Scene id (used in warnings)",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "description": "Silkscreen scene label beside the Agency banner (e.g. 'T1 · Digital ID')",
+     "maxLength": 32
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Scene ground; default board (agency-dark renders board as night, paper as navy)"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Scene accent; default the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "Entrance transition (0.45 s); default sweep"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true draws edge traces (off on content screens by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list",
+     "maxLength": 60
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Headline words drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome (banner, logo, label, progress)"
+    },
+    "kicker": {
+     "type": "string",
+     "description": "Mono caps line above the headline, in the accent",
+     "maxLength": 48
+    },
+    "headline": {
+     "type": "string",
+     "description": "Scene headline, Inter 800 top-left, fitted 92 to 72 px, up to 2 lines (1 for cycle, agent-loop, countdown, phases)",
+     "maxLength": 90
+    },
+    "headlineCue": {
+     "description": "When the headline words start rising (default scene start + 0.3 s): an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "goal": {
+     "type": "string",
+     "description": "Text in the goal node, 600, up to 4 lines; the node is drawn only when given",
+     "maxLength": 60
+    },
+    "plan": {
+     "type": "string",
+     "description": "Text in the plan node, 600, up to 4 lines; the node is drawn only when given",
+     "maxLength": 60
+    },
+    "act": {
+     "type": "string",
+     "description": "Text in the act node, 600, up to 4 lines; the node is drawn only when given",
+     "maxLength": 60
+    },
+    "check": {
+     "type": "string",
+     "description": "Text in the check node, 600, up to 4 lines; the node is drawn only when given",
+     "maxLength": 60
+    },
+    "gate": {
+     "type": "string",
+     "description": "Text in the gate node, 600, up to 4 lines; the node is drawn only when given",
+     "maxLength": 60
+    },
+    "done": {
+     "type": "string",
+     "description": "Text in the done node, 600, up to 4 lines; the node is drawn only when given",
+     "maxLength": 60
+    },
+    "goalCue": {
+     "description": "When the signal reaches the goal node: an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "planCue": {
+     "description": "When the signal reaches the plan node: an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "actCue": {
+     "description": "When the signal reaches the act node: an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "checkCue": {
+     "description": "When the signal reaches the check node: an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "gateCue": {
+     "description": "When the signal reaches the gate node: an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "doneCue": {
+     "description": "When the signal reaches the done node: an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "tools": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 5,
+     "description": "Tool names, shown as mono chips hanging off the act node",
+     "items": {
+      "type": "string",
+      "maxLength": 24
+     }
+    },
+    "retry": {
+     "type": "string",
+     "description": "Note on the loop back from check to plan (needs plan and check)",
+     "maxLength": 36
+    },
+    "retryCue": {
+     "description": "When the loop back draws and a signal runs back: an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "gateLabel": {
+     "type": "string",
+     "description": "Pill under the gate (default 'Human in the loop')",
+     "maxLength": 24
+    },
+    "names": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "goal": {
+       "type": "string",
+       "description": "Node title for goal",
+       "maxLength": 18
+      },
+      "plan": {
+       "type": "string",
+       "description": "Node title for plan",
+       "maxLength": 18
+      },
+      "act": {
+       "type": "string",
+       "description": "Node title for act",
+       "maxLength": 18
+      },
+      "check": {
+       "type": "string",
+       "description": "Node title for check",
+       "maxLength": 18
+      },
+      "gate": {
+       "type": "string",
+       "description": "Node title for gate",
+       "maxLength": 18
+      },
+      "done": {
+       "type": "string",
+       "description": "Node title for done",
+       "maxLength": 18
+      }
+     },
+     "required": [],
+     "description": "Override the mono node titles (defaults Goal, Plan, Act, Check, Approve, Done)"
+    }
+   },
+   "required": [
+    "type",
+    "act"
+   ]
+  },
+  "countdown": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "A date line and a number on rolling flip tiles ('32 days to go'), or value/unit pairs like an elapsed-time clock",
+   "properties": {
+    "type": {
+     "const": "countdown"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail",
+     "maxLength": 1200
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "description": "Scene id (used in warnings)",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "description": "Silkscreen scene label beside the Agency banner (e.g. 'T1 · Digital ID')",
+     "maxLength": 32
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Scene ground; default board (agency-dark renders board as night, paper as navy)"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Scene accent; default the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "Entrance transition (0.45 s); default sweep"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true draws edge traces (off on content screens by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list",
+     "maxLength": 60
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Headline words drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome (banner, logo, label, progress)"
+    },
+    "kicker": {
+     "type": "string",
+     "description": "Mono caps line above the headline, in the accent",
+     "maxLength": 48
+    },
+    "headline": {
+     "type": "string",
+     "description": "Scene headline, Inter 800 top-left, fitted 92 to 72 px, up to 2 lines (1 for cycle, agent-loop, countdown, phases)",
+     "maxLength": 90
+    },
+    "headlineCue": {
+     "description": "When the headline words start rising (default scene start + 0.3 s): an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "date": {
+     "type": "string",
+     "description": "Date line in maroon with the pink chip",
+     "maxLength": 30
+    },
+    "dateCue": {
+     "description": "When the date rises: an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "value": {
+     "description": "The number on the tiles (single mode); digits roll, other characters stay",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 6
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "unit": {
+     "type": "string",
+     "description": "Words beside the tiles (e.g. 'days to go'), 800, up to 2 lines",
+     "maxLength": 30
+    },
+    "units": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 4,
+     "description": "Clock mode: value/unit groups (replaces value/unit)",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "value": {
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 4
+         },
+         {
+          "type": "number"
+         }
+        ],
+        "description": "Digits for this group"
+       },
+       "unit": {
+        "type": "string",
+        "description": "Mono caps label under the group",
+        "maxLength": 14
+       }
+      },
+      "required": [
+       "value"
+      ]
+     }
+    },
+    "valueCue": {
+     "description": "When the tiles start rolling: an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "note": {
+     "type": "string",
+     "description": "Support line under the tiles, up to 2 lines",
+     "maxLength": 90
+    },
+    "noteCue": {
+     "description": "When the note rises: an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    }
+   },
+   "required": [
+    "type"
+   ]
+  },
+  "phases": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "2-4 phases (before → during → after) with a headline and a line each; a progress trace fills across as each lands and stops in the current phase, which is emphasised",
+   "properties": {
+    "type": {
+     "const": "phases"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail",
+     "maxLength": 1200
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "description": "Scene id (used in warnings)",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "description": "Silkscreen scene label beside the Agency banner (e.g. 'T1 · Digital ID')",
+     "maxLength": 32
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Scene ground; default board (agency-dark renders board as night, paper as navy)"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "Scene accent; default the scene's place in the spectrum"
+    },
+    "transition": {
+     "enum": [
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "Entrance transition (0.45 s); default sweep"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true draws edge traces (off on content screens by default)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list",
+     "maxLength": 60
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Headline words drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome (banner, logo, label, progress)"
+    },
+    "kicker": {
+     "type": "string",
+     "description": "Mono caps line above the headline, in the accent",
+     "maxLength": 48
+    },
+    "headline": {
+     "type": "string",
+     "description": "Scene headline, Inter 800 top-left, fitted 92 to 72 px, up to 2 lines (1 for cycle, agent-loop, countdown, phases)",
+     "maxLength": 90
+    },
+    "headlineCue": {
+     "description": "When the headline words start rising (default scene start + 0.3 s): an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "phases": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 4,
+     "description": "Phases in order",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string",
+        "description": "Mono caps phase name (e.g. 'Before')",
+        "maxLength": 16
+       },
+       "headline": {
+        "type": "string",
+        "description": "Phase headline, 800, up to 3 lines",
+        "maxLength": 40
+       },
+       "text": {
+        "type": "string",
+        "description": "Short line, 500 soft, up to 4 lines",
+        "maxLength": 90
+       },
+       "icon": {
+        "type": "string",
+        "description": "Lucide icon name (e.g. 'shield-check')",
+        "maxLength": 40
+       },
+       "cue": {
+        "description": "When the phase rises and the trace fills to it: an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 80
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       }
+      },
+      "required": []
+     }
+    },
+    "current": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 4,
+     "description": "1-based current phase: emphasised in a card with a maroon pill; later phases dimmed"
+    },
+    "currentLabel": {
+     "type": "string",
+     "description": "Pill on the current phase (default 'We are here')",
+     "maxLength": 18
+    },
+    "currentCue": {
+     "description": "When the current phase is emphasised (default after the last phase): an exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    }
+   },
+   "required": [
+    "type",
+    "phases"
+   ]
+  }
+ }
+}

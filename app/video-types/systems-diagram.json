@@ -1,0 +1,43 @@
+{
+ "slug": "systems-diagram",
+ "title": "Systems diagram explainer",
+ "description": "Animated architecture and process diagrams: flows, dependency fans, fan-out, converge, merge, mesh, rings, data exchange, layered architecture and environment promotion.",
+ "use_for": [
+  "explaining how systems or teams connect",
+  "architecture overviews",
+  "data flows and integrations"
+ ],
+ "kit": "goa-kinetic",
+ "theme": "goa-dark",
+ "length": "60-180 s (6-12 scenes)",
+ "order": "flow (overview) → the diagram scenes the story needs → flow (summary)",
+ "guide": "docs/kits/goa-kinetic-diagram.md",
+ "example": "examples/kits/goa-kinetic/diagram.json",
+ "template": "app/video-types/templates/systems-diagram.json",
+ "instructions": "app/video-types/instructions/systems-diagram.md",
+ "scene_types": [
+  "architecture",
+  "converge",
+  "dependency-fan",
+  "exchange",
+  "fan-out",
+  "flow",
+  "merge",
+  "mesh",
+  "promotion",
+  "rings"
+ ],
+ "example_assets": [
+  "avatar-ao.png",
+  "avatar-dk.png",
+  "avatar-jb.png",
+  "avatar-lf-tall.png",
+  "avatar-lf.png",
+  "avatar-ml.png",
+  "avatar-oh.png",
+  "avatar-rt.png",
+  "avatar-tr.png"
+ ],
+ "example_assets_dir": "examples/kits/goa-kinetic/assets",
+ "example_job": "25c5ed0faa69"
+}

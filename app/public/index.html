@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MVAI · motion video</title>
+<meta name="description" content="MVAI: narrated motion video. Explainers, walkthroughs, briefings, lyric and kinetic films, captioned and timed to the words.">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#17181B" media="(prefers-color-scheme: dark)">
+<meta name="application-name" content="MVAI"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MVAI"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/app.webmanifest" crossorigin="use-credentials">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png"><link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body class="at-home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="MVAI motion video, home"><span class="mark" aria-hidden="true"></span><span class="wm">MVAI</span><span class="wm-sub">motion<em>-</em>video</span></a>
+  <nav class="top-actions" aria-label="Main">
+    <span id="who" class="who mono" hidden></span>
+    <a class="btn ghost home-only" href="#mine" id="mineLink">My videos</a>
+    <a class="btn ghost home-only" href="#gallery" id="galleryLink">Styles</a>
+    <label class="sr" for="jobPicker">Recent jobs</label>
+    <select id="jobPicker" class="work-only"><option value="">Recent jobs…</option></select>
+    <button id="installBtn" class="btn ghost install" type="button" hidden>Install app</button>
+    <button id="fbBtn" class="btn ghost" type="button">Feedback</button>
+    <button id="keysBtn" class="btn ghost" type="button">API keys</button>
+    <button id="newJob" class="btn ghost work-only" type="button">New video</button>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <section id="start" class="start">
+    <!-- 1. the action line: what do you want to make? -->
+    <section class="hero" aria-labelledby="heroH">
+      <p class="eyebrow">MVAI · narrated motion video</p>
+      <h1 id="heroH">What do you want to make?</h1>
+      <p class="lede">Pick a starting point. Every video is narrated, captioned and timed to the words, and only you can see what you make.</p>
+      <ul class="starts" role="list">
+        <li><button type="button" class="start-card" data-go="types" aria-describedby="sc1d"><span class="sc-n mono" aria-hidden="true">01</span><b>Explainer, walkthrough or briefing</b><span id="sc1d" class="sc-d">Eight ready formats. Start from a template, or draft one from a transcript and screenshots.</span><span class="sc-go" aria-hidden="true">→</span></button></li>
+        <li><button type="button" class="start-card" data-go="song" aria-describedby="sc2d"><span class="sc-n mono" aria-hidden="true">02</span><b>Lyric film from a song</b><span id="sc2d" class="sc-d">Drop an audio file. The lyrics are transcribed and cut to the beat in any of <span class="n-styles">73</span> styles.</span><span class="sc-go" aria-hidden="true">→</span></button></li>
+        <li><button type="button" class="start-card" data-go="script" aria-describedby="sc3d"><span class="sc-n mono" aria-hidden="true">03</span><b>Kinetic film from a script</b><span id="sc3d" class="sc-d">Paste a script and an ElevenLabs voice reads it, or drop a voice-over you recorded.</span><span class="sc-go" aria-hidden="true">→</span></button></li>
+        <li><button type="button" class="start-card" data-go="agent" aria-describedby="sc4d"><span class="sc-n mono" aria-hidden="true">04</span><b>Connect an agent</b><span id="sc4d" class="sc-d">Create an API key for the REST API (<code>/api/v1</code>) or the MCP endpoint (<code>/mcp</code>).</span><span class="sc-go" aria-hidden="true">→</span></button></li>
+      </ul>
+      <p class="hero-links hint">For agents: <a href="/api/v1" target="_blank" rel="noopener">API index ↗</a> · <a href="/api/v1/openapi.json" target="_blank" rel="noopener">OpenAPI ↗</a> · <a href="/api/v1/video-types" target="_blank" rel="noopener">video types ↗</a> · MCP at <code id="mcpUrl">/mcp</code></p>
+    </section>
+
+    <!-- 2. the creation workspace: opens in place when a start action is picked -->
+    <section id="create" class="create" aria-labelledby="createH" hidden>
+      <div class="create-head"><h2 id="createH">New video</h2><button id="createClose" class="btn small ghost" type="button">Close</button></div>
+      <div class="modes" role="tablist" aria-label="What are you starting from?">
+        <button type="button" role="tab" class="mode on" data-mode="song" aria-selected="true"><b>Song</b><span>lyric &amp; music film</span></button>
+        <button type="button" role="tab" class="mode" data-mode="voice" aria-selected="false"><b>Voice-over</b><span>recorded narration → explainer</span></button>
+        <button type="button" role="tab" class="mode" data-mode="script" aria-selected="false"><b>Script</b><span>ElevenLabs v4 voice → explainer</span></button>
+        <button type="button" role="tab" class="mode" data-mode="deck" aria-selected="false"><b>Walkthrough</b><span>images + transcript → narrated slides</span></button>
+      </div>
+
+<!-- WALKTHROUGH BUILDER: images + transcript → narrated slide video -->
+    <div id="wtGrid" class="start-grid wt" hidden>
+      <div class="left">
+        <section id="wtTray" class="wt-tray" aria-labelledby="wtTrayH">
+          <div class="brief-head"><h2 id="wtTrayH">Images <span class="mono" id="wtCount"></span></h2>
+            <span class="hint">In the order they are used. Drag to reorder, or focus one and press ←/→.</span></div>
+          <input id="wtFiles" type="file" accept="image/*,.png,.jpg,.jpeg,.webp,.gif,.svg,video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v" multiple hidden>
+          <ol id="wtThumbs" class="wt-thumbs" aria-label="Images, in order of use"></ol>
+          <label id="wtDrop" class="drop wt-drop" for="wtFiles" tabindex="0">
+            <span class="drop-title">Drop screenshots &amp; images</span>
+            <span class="drop-sub">png · jpg · webp · svg, or mp4 · webm · mov clips, as many as you need, or click to choose</span>
+          </label>
+        </section>
+        <div class="script-pane">
+          <label for="wtTranscript">Transcript <small>what the narrator says, verbatim · <span id="wtStats">0 words</span></small></label>
+          <textarea id="wtTranscript" rows="12" placeholder="Paste the narration. Claude splits it into scenes, matches each image to the words that describe it, and adds titles, steps and callouts. Every word you paste is spoken; nothing is invented.&#10;&#10;e.g. This is the Ledgerline home page. To start a travel claim, select New claim in the top right…"></textarea>
+        </div>
+      </div>
+      <form id="wtForm" class="brief" autocomplete="off">
+        <div class="brief-head"><h2>Walkthrough</h2><button id="wtExampleQuick" class="btn link" type="button">Load the expenses example</button></div>
+        <div id="wtFrom" class="wt-from" role="status" hidden></div>
+        <p class="hint">Narrated, animated slides: each scene lasts as long as its narration, and every callout fires on the words that name it.</p>
+        <fieldset class="wt-types"><legend>Kind of video</legend>
+          <div class="seg wt-seg" role="radiogroup" aria-label="Kind of video">
+            <label><input type="radio" name="wtType" value="walkthrough" checked><span>Walkthrough</span></label>
+            <label><input type="radio" name="wtType" value="explainer"><span>Explainer</span></label>
+            <label><input type="radio" name="wtType" value="briefing"><span>Briefing</span></label>
+            <label><input type="radio" name="wtType" value="story"><span>Story</span></label>
+          </div>
+          <p id="wtTypeHint" class="hint"></p>
+        </fieldset>
+        <fieldset class="wt-types"><legend>Narration wording</legend>
+          <div class="seg wt-seg" role="radiogroup" aria-label="Narration wording">
+            <label><input type="radio" name="wtEdit" value="verbatim" checked><span>Keep my words</span></label>
+            <label><input type="radio" name="wtEdit" value="plain"><span>Rewrite in plain English</span></label>
+          </div>
+          <p class="hint">Every draft is checked against Simplified Technical English and plain spoken-narration rules. <b>Keep my words</b> voices your transcript as written and lists what breaks the rules; <b>Rewrite</b> lets the AI fix it, keeping every fact, name and number.</p>
+        </fieldset>
+        <fieldset><legend>Theme</legend>
+          <div id="wtThemes" class="themes" role="radiogroup" aria-label="Theme"></div>
+          <p id="wtThemeHint" class="hint"></p>
+        </fieldset>
+        <div class="row2">
+          <label>Title<input id="wt_title" placeholder="Submitting a travel claim in Ledgerline"></label>
+          <label>Subtitle <small>(optional)</small><input id="wt_subtitle" placeholder="A five-minute walkthrough for staff"></label>
+        </div>
+        <label>Footer <small>(optional, small text on every slide)</small><input id="wt_footer" placeholder="Example data · Draft for review"></label>
+        <div class="voice-pick">
+          <div class="vp-head"><b>Voice</b><span class="engine mono">engine: ElevenLabs v4 · fixed</span></div>
+          <div id="wtVoices" class="voices" role="radiogroup" aria-label="Voice"><p class="hint">Loading voices…</p></div>
+        </div>
+        <div class="wt-q"><b>Quality</b>
+          <div class="seg" role="radiogroup" aria-label="Render quality">
+            <label><input type="radio" name="wtQ" value="full" checked><span>HD · 1080p30</span></label>
+            <label><input type="radio" name="wtQ" value="smooth"><span>Smooth · 1080p60</span></label>
+            <label><input type="radio" name="wtQ" value="preview"><span>Quick · 540p30</span></label>
+          </div></div>
+        <div class="wt-go">
+          <button id="wtDraft" class="btn primary" type="submit" disabled>Draft with AI</button>
+          <button id="wtDraftBuild" class="btn" type="button" disabled>Draft &amp; build</button>
+        </div>
+        <p id="wtGoHint" class="hint">Draft with AI stops for your review of every scene. Draft &amp; build goes straight to the video in the chosen theme.</p>
+
+        <details class="adv wt-adv" id="wtAdv"><summary>Advanced: JSON spec, templates &amp; examples</summary>
+          <div class="wt-tools">
+            <label class="sr" for="wtExample">Example</label>
+            <select id="wtExample"><option value="">Load an example…</option></select>
+            <button id="wtTemplate" class="btn small" type="button">Start from template</button>
+            <a class="btn small" href="/api/v1/walkthrough/template?download" download>Download blank template</a>
+            <label class="btn small wt-up">Upload JSON spec<input id="wtUpload" type="file" accept="application/json,.json" hidden></label>
+            <span class="vec-wrap"><button id="vecBtn" class="btn small" type="button" aria-expanded="false" aria-controls="vecPop">Vectors…</button>
+              <div id="vecPop" class="vec-pop" role="dialog" aria-label="Vector picker" hidden>
+                <label class="sr" for="vecQ">Search vectors</label><input id="vecQ" type="search" placeholder="Search icons &amp; spots: security, upload, chart…" autocomplete="off">
+                <p id="vecInfo" class="hint"></p>
+                <ul id="vecList" class="vec-list" role="listbox" aria-label="Vectors"></ul>
+                <p class="hint">Click to insert at the cursor in the JSON editor (and copy it).</p>
+              </div></span>
+          </div>
+          <label for="wtJson" class="wt-json-l">Spec JSON <small>matches <a class="btn link" href="/api/v1/walkthrough/schema" target="_blank" rel="noopener">the schema ↗</a> · images are matched by file name (<code>"upload"</code>)</small></label>
+          <textarea id="wtJson" class="wt-json" rows="16" wrap="off" spellcheck="false" placeholder='{ "type": "walkthrough", "title": "…", "scenes": [ … ] }'></textarea>
+          <p id="wtJsonStat" class="wt-stat mono" aria-live="polite">Empty. Start from the template or an example.</p>
+          <div class="row-actions"><button id="wtBuildJson" class="btn primary" type="button" disabled>Build from JSON</button><button id="wtFormat" class="btn small" type="button">Format</button><button id="wtCheck" class="btn small" type="button">Check writing</button></div>
+          <div id="wtCheckOut" class="rv-writing" hidden></div>
+        </details>
+      </form>
+    </div>
+
+    <div class="start-grid" id="classicGrid">
+      <div class="left">
+      <label id="drop" class="drop" for="file" tabindex="0">
+        <input id="file" type="file" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,video/mp4" hidden>
+        <canvas id="dropWave" aria-hidden="true"></canvas>
+        <span class="drop-title">Drop an audio file</span>
+        <span class="drop-sub">mp3 · wav · m4a · flac · ogg — or click to choose</span>
+        <span id="dropFile" class="drop-file" hidden></span>
+      </label>
+      <div id="scriptPane" class="script-pane" hidden>
+        <label>Script <small>blank lines start a new section · <span id="scriptStats">0 words</span></small>
+          <textarea id="script" rows="12" placeholder="The Alberta AI Academy is launching something new: the Deputy's Maximalist Team.&#10;&#10;It's a special program for Technology and Innovation employees who have completed Level 3…"></textarea></label>
+        <div class="voice-pick">
+          <div class="vp-head"><b>Voice</b><span class="engine mono">engine: ElevenLabs v4 · fixed</span></div>
+          <div id="voices" class="voices" role="radiogroup" aria-label="Voice"><p class="hint">Loading voices…</p></div>
+          <details class="clone"><summary>Or clone a voice from a sample</summary>
+            <label>Voice sample <small>1–3 minutes of clean speech, one speaker</small><input id="sample" type="file" accept="audio/*,.mp3,.wav,.m4a"></label>
+            <label>Name for the cloned voice<input id="cloneName" placeholder="e.g. Program narrator"></label>
+            <label class="consent"><input id="consent" type="checkbox"> <span>I have the speaker's documented consent to clone and use this voice for this work.</span></label>
+          </details>
+          <div class="row2 vset"><label>Speed <output id="speedOut">1.00×</output><input id="speed" type="range" min="0.8" max="1.15" step="0.01" value="1"></label>
+          <label>Expressiveness <output id="styleOut">0.20</output><input id="style" type="range" min="0" max="0.8" step="0.05" value="0.2"></label></div>
+        </div>
+      </div>
+      <label id="bedRow" class="bed" hidden>Music bed <small>(optional) loops under the voice, ducked automatically</small><input id="bed" type="file" accept="audio/*,.mp3,.wav,.m4a"></label>
+      </div>
+      <form id="briefForm" class="brief" autocomplete="off">
+        <div class="brief-head"><h2>Brief</h2><button id="loadExample" class="btn link" type="button">Load the Maximalists example</button></div>
+        <p class="hint">Everything on screen comes from here or from the lyrics. Nothing is invented.</p>
+        <div class="row2">
+          <label>Title<input id="b_title" placeholder="The Deputy's Maximalist Team"></label>
+          <label>Kicker<input id="b_kicker" placeholder="Alberta AI Academy presents"></label>
+        </div>
+        <label>Subtitle<input id="b_subtitle" placeholder="A special program under …"></label>
+        <label>Opening card <small>(optional, shown first)</small><input id="b_intro" placeholder="An invitation"></label>
+        <fieldset class="facts"><legend>Facts <small>big text + label, placed in instrumental gaps</small></legend>
+          <div id="factRows"></div>
+          <button id="addFact" class="btn small" type="button">+ Add fact</button>
+        </fieldset>
+        <label>Captions <small>(one per line, shown over verses)</small><textarea id="b_captions" rows="2" placeholder="Learn directly from advanced AI practitioners"></textarea></label>
+        <fieldset class="cta"><legend>Call to action <small>owns the outro</small></legend>
+          <div class="row2"><label>Headline <small>| = line break</small><input id="c_text" placeholder="THE DEPUTY'S|MAXIMALIST TEAM"></label><label>Date / button<input id="c_date" placeholder="APPLY BY OCT 21, 2026"></label></div>
+          <div class="row2"><label>Kicker<input id="c_kicker" placeholder="Alberta AI Academy"></label><label>Small print<input id="c_sub" placeholder="Who it is for and how to act"></label></div>
+        </fieldset>
+        <details class="adv" id="advBox"><summary id="advSum">Lyrics &amp; transcription</summary>
+          <label>Transcription model
+            <select id="model"><option value="medium" selected>medium: good, ~2–4 min</option><option value="large-v3">large-v3: best, ~5–10 min</option><option value="small">small: fast draft</option><option value="none">none: instrumental</option></select></label>
+          <label id="lyricsLabel">Known lyrics <small>(optional: one sung line per row; timing still comes from the audio)</small><textarea id="lyrics" rows="5" placeholder="We were never built to stay small&#10;We got the call on a Monday"></textarea></label>
+        </details>
+        <button id="startBtn" class="btn primary" type="submit" disabled>Choose a song first</button>
+      </form>
+    </div>
+    </section>
+
+    <!-- 3. the tour (shown only when /tour.mp4 exists) -->
+    <section id="tour" class="tour" aria-labelledby="tourH" hidden>
+      <div class="tour-copy"><h2 id="tourH">Watch the 5-minute tour</h2><p class="hint">Every part of MVAI in five and a half minutes: the four ways to start, the eight video types, building from a template or a transcript, lyric and kinetic films, rendering, what you get, privacy, and connecting an agent.</p></div>
+      <video id="tourVideo" controls preload="none" playsinline hidden></video>
+    </section>
+
+    <!-- 4. the eight video types -->
+    <section id="types" class="block" aria-labelledby="typesH" tabindex="-1">
+      <div class="block-head"><div><h2 id="typesH">Explainers, walkthroughs &amp; briefings</h2>
+        <p class="hint">Eight ready formats. Watch the example, then start from its template: replace each <code>FILL:</code> value with your facts and add your own images.</p></div>
+        <button id="wtBlank" class="btn" type="button">Draft from a transcript instead</button></div>
+      <div id="vtGrid" class="vt-grid" aria-live="polite"><p class="hint">Loading video types…</p></div>
+      <details id="examples" class="more-ex" hidden><summary>More examples <span class="mono" id="exCount"></span></summary>
+        <p class="hint">Three older narrated slide videos, made from one JSON spec each, for fictional organisations. Watch one, download its spec, or use it as a starting point. <a class="btn link" href="/api/v1/walkthrough/template?download">Blank JSON template ↓</a></p>
+        <div id="exGrid" class="ex-grid"></div>
+      </details>
+    </section>
+
+    <!-- 5. the style gallery, paged -->
+    <section id="gallery" class="block gallery" aria-labelledby="galH" tabindex="-1">
+      <div class="block-head"><div><h2 id="galH">Style gallery <span class="mono" id="galCount"></span></h2>
+        <p class="hint">Looks for lyric and script films. Hover or focus to play a clip; open one for detail and to pick it for your next render.</p></div>
+        <a class="btn link" href="/gallery/contact-sheet.jpg" target="_blank" rel="noopener">Contact sheet ↗</a></div>
+      <div class="gal-tools">
+        <div class="seg gal-filter" role="group" aria-label="Filter styles"><button type="button" class="on" data-f="all" aria-pressed="true">All</button><button type="button" data-f="film" aria-pressed="false">Film-proven</button><button type="button" data-f="ported" aria-pressed="false">Ported</button><button type="button" data-f="library" aria-pressed="false">Library</button></div>
+        <div class="gal-find"><select id="galFamily" aria-label="Style family"><option value="">All families</option></select><input id="galSearch" type="search" placeholder="Search styles" aria-label="Search styles"></div>
+      </div>
+      <div id="galGrid" class="gal-grid"></div>
+      <div class="gal-foot"><button id="galMore" class="btn" type="button" hidden>Show more styles</button><span id="galShown" class="hint mono"></span></div>
+    </section>
+
+    <!-- 6. my videos: recent jobs and my library (private to the caller) -->
+    <section id="mine" class="block" aria-labelledby="mineH" tabindex="-1">
+      <div class="block-head"><div><h2 id="mineH">My videos <span class="mono" id="jobsCount"></span></h2>
+        <p class="hint">Your recent jobs and the videos you filed in your library. Only you (and admins) can open them.</p></div></div>
+      <div id="jobsGrid" class="jobs-grid"><p class="hint">Loading…</p></div>
+      <button id="jobsMore" class="btn small" type="button" hidden>Show all</button>
+      <div id="library" class="lib" hidden>
+        <div class="gal-head"><h3 id="libH">My library <span class="mono" id="libCount"></span></h3>
+          <div class="gal-find"><select id="libColl" aria-label="Collection"><option value="">All collections</option></select><input id="libSearch" type="search" placeholder="Search my videos" aria-label="Search my library"></div></div>
+        <div id="libGrid" class="ex-grid"></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- WORK: pipeline, analysis, styles, renders -->
+  <section id="work" class="work" hidden>
+    <div class="job-head">
+      <div><p class="eyebrow" id="jobId"></p><h1 id="jobName"></h1><p id="jobBy" class="hint" hidden></p></div>
+      <div id="chips" class="chips"></div>
+    </div>
+
+    <ol id="rail" class="rail" aria-label="Pipeline"></ol>
+    <p id="nowLine" class="now" aria-live="polite"></p>
+
+    <div class="panel song">
+      <div class="panel-head"><h2>Song map</h2>
+        <div class="player"><button id="play" class="btn small" type="button" aria-label="Play">▶</button><span id="clock" class="mono">0:00 / 0:00</span>
+          <span class="legend"><i class="lg sec"></i>sections <i class="lg beat"></i>downbeats <i class="lg word"></i>words</span></div></div>
+      <div class="wave-wrap"><canvas id="wave" height="220" aria-label="Waveform with beats, sections, words and timeline cues"></canvas><div id="tip" class="tip" hidden></div></div>
+      <audio id="audio" preload="auto"></audio>
+    </div>
+
+    <!-- Academy presenter lessons: the plan, the cost estimate and the owner's approval of the narration and a budget -->
+    <div id="presPanel" class="panel" hidden>
+      <div class="panel-head"><h2>Presenter lesson <span class="mono" id="presState"></span></h2></div>
+      <p id="presHint" class="hint">Listen to the narration above. Lip-sync is made from that exact audio and costs money, so it starts only when you approve the narration and set a budget.</p>
+      <dl id="presPlan" class="pres-plan"></dl>
+      <div id="presApprove" class="row-actions" hidden>
+        <label><input type="checkbox" id="presHeard"> I listened to the narration and approve it</label>
+        <label for="presBudget">Budget (USD)</label><input id="presBudget" type="number" min="1" step="1" style="width:7em">
+        <button id="presGo" class="btn primary" type="button" disabled>Approve and generate</button>
+      </div>
+      <p id="presMsg" class="hint mono"></p>
+    </div>
+
+    <!-- walkthrough jobs: scene-by-scene review of the (drafted) spec -->
+    <div id="reviewPanel" class="panel review" hidden>
+      <div class="panel-head"><h2>Spec review <span class="mono" id="rvInfo"></span></h2>
+        <div class="row-actions rv-actions"><label class="sr" for="rvTheme">Theme for the build</label><select id="rvTheme" aria-label="Theme for the build"></select><button id="rvDownload" class="btn small" type="button">Download spec JSON</button><button id="rvBuild" class="btn primary" type="button" disabled>Build video</button></div></div>
+      <p id="rvHint" class="hint">Every scene of the draft, in order. Fix wording, retitle, or move images between scenes, then build. Narration is spoken exactly as written.</p>
+      <div id="rvReport" class="rv-report" hidden></div>
+      <ol id="rvList" class="rv-list"></ol>
+      <details class="adv rv-raw"><summary>Edit the whole spec as JSON</summary>
+        <label class="sr" for="rvJson">Spec JSON</label><textarea id="rvJson" class="wt-json" rows="14" wrap="off" spellcheck="false"></textarea>
+        <p id="rvJsonStat" class="wt-stat mono"></p>
+        <div class="row-actions"><button id="rvApplyJson" class="btn small" type="button">Apply JSON to the list</button></div>
+      </details>
+    </div>
+
+    <div class="cols">
+      <div class="panel">
+        <div class="panel-head"><h2>Lyrics</h2><span class="hint" id="linesInfo"></span></div>
+        <p class="hint">One sung line per row. Fix wording here and re-time: timing is re-aligned to the audio. Rows marked ↻ repeat (chorus).</p>
+        <div id="lines" class="lines"></div>
+        <label class="sr" for="lyricEdit">Edit lyrics</label>
+        <textarea id="lyricEdit" class="lyric-edit" rows="10" hidden></textarea>
+        <div class="row-actions"><button id="editLyrics" class="btn small" type="button">Edit lyrics</button><button id="retime" class="btn small primary" type="button" hidden>Re-time &amp; rebuild timeline</button></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Timeline</h2><span class="hint" id="cueInfo"></span></div>
+        <ol id="cues" class="cues"></ol>
+        <p id="unused" class="hint warn" hidden></p>
+      </div>
+    </div>
+
+    <div class="panel" id="stylePanel">
+      <div class="panel-head"><h2>Style</h2><span class="hint">Pick one or more. Preview plays the real film live in your browser, before any render.</span></div>
+      <div id="styles" class="styles"></div>
+      <div class="render-bar">
+        <div class="seg" role="radiogroup" aria-label="Quality">
+          <label><input type="radio" name="q" value="smooth" checked><span>Smooth · 1080p60</span></label>
+          <label><input type="radio" name="q" value="full"><span>HD · 1080p30</span></label>
+          <label><input type="radio" name="q" value="preview"><span>Quick · 540p30</span></label>
+        </div>
+        <button id="renderBtn" class="btn primary" type="button" disabled>Pick a style</button>
+      </div>
+    </div>
+
+    <details class="panel more">
+      <summary><h2>More styles via Claude skills</h2><span class="hint" id="moreInfo"></span></summary>
+      <p class="hint">These film and art styles come from the open-licensed lemo-opuscar and huashu-art-motion libraries. Use them through their Claude Code skills (copy a prompt below), or ask <code>/motion-studio</code> to port one into this engine so it renders here.</p>
+      <div class="seg lib" role="tablist" aria-label="Library"><button type="button" class="on" data-lib="lemo">lemo-opuscar · film styles</button><button type="button" data-lib="huashu">huashu-art-motion · art recipes</button></div>
+      <div id="more" class="more-grid"></div>
+    </details>
+
+    <div id="rendersPanel" class="panel" hidden>
+      <div class="panel-head"><h2>Renders</h2><span class="hint">Live frames stream from the renderer as they are drawn.</span></div>
+      <div id="renders" class="renders"></div>
+    </div>
+
+    <details class="panel logp"><summary>Pipeline log</summary><pre id="log" class="log"></pre></details>
+  </section>
+</main>
+
+<dialog id="previewDlg" class="dlg">
+  <div class="dlg-head"><strong id="dlgTitle"></strong><span class="hint">Click the film to play with sound · ←/→ seek</span><button id="dlgClose" class="btn small" type="button">Close</button></div>
+  <div class="dlg-frame"><iframe id="dlgFrame" title="Live style preview"></iframe></div>
+</dialog>
+<dialog id="styleDlg" class="dlg">
+  <div class="dlg-head"><strong id="sdTitle"></strong><button id="sdClose" class="btn small" type="button">Close</button></div>
+  <div class="dlg-frame"><video id="sdVideo" controls playsinline preload="none"></video></div>
+  <div class="sd-body"><p id="sdPitch"></p><p id="sdUse" class="hint"></p><div id="sdSw" class="sw"></div><div id="sdStills" class="sd-stills"></div></div>
+  <div class="dlg-foot row-actions"><button id="sdUseBtn" class="btn primary" type="button">Use this style</button><code id="sdName" class="mono"></code></div>
+</dialog>
+<dialog id="fbDlg" class="dlg fb-dlg" aria-labelledby="fbH">
+  <div class="dlg-head"><strong id="fbH">Send feedback</strong><button id="fbClose" class="btn small" type="button">Close</button></div>
+  <form id="fbForm" class="fb-body">
+    <p class="hint">MVAI is in alpha. Tell us what broke, what confused you or what you would like. The open job and page are attached so we can find it.</p>
+    <div class="fb-row"><label for="fbKind">Kind</label><select id="fbKind"><option value="bug">Something is wrong</option><option value="idea">An idea</option><option value="question">A question</option><option value="praise">Something good</option><option value="comment" selected>Other</option></select></div>
+    <label for="fbMsg" class="fb-lab">What happened?</label>
+    <textarea id="fbMsg" rows="6" required minlength="3" maxlength="5000" placeholder="What you did, what you expected, what you saw"></textarea>
+    <p id="fbCtx" class="hint mono"></p>
+    <div class="fb-actions"><button class="btn primary" type="submit">Send</button></div>
+  </form>
+  <div class="fb-list"><div class="fb-list-head"><h3>Your reports</h3><label id="fbAllWrap" hidden><input type="checkbox" id="fbAll"> everyone's (admin)</label></div><ul id="fbItems"></ul></div>
+</dialog>
+<dialog id="keysDlg" class="dlg keys-dlg" aria-labelledby="keysH">
+  <div class="dlg-head"><strong id="keysH">API keys</strong><button id="keysClose" class="btn small" type="button">Close</button></div>
+  <div class="keys-body">
+    <p class="hint">A key lets an agent or service call this API or the MCP endpoint as you. Videos it makes are yours: they go to your private bucket, are tagged with the key name, and only you (and admins) can open them. Send it as the <code>X-API-Key</code> header. Filing a video in your (private) library stays opt-in.</p>
+    <form id="keyForm" class="key-form">
+      <div class="key-row"><label for="keyName">Name</label><input id="keyName" required minlength="2" maxlength="60" placeholder="e.g. Max workflow agent" autocomplete="off"><button class="btn primary" type="submit">Create key</button></div>
+      <details id="keySvcWrap" class="key-adv" hidden><summary>Admin: key for a service</summary>
+        <div class="key-adv-body">
+          <div class="key-field"><label for="keySvc">Service name</label><input id="keySvc" placeholder="e.g. atlas (lowercase, hyphens)" pattern="[a-z][a-z0-9-]{2,40}" autocomplete="off">
+            <p class="hint">Leave empty for a personal key. A service key's videos go to the service's own private bucket.</p></div>
+          <label class="key-check"><input type="checkbox" id="keyDelegate"><span><strong>May act for its users</strong><br><span class="hint">For platforms that sign people in, such as Atlas: when a call names the person (X-Forwarded-Email), the video goes to that person's bucket.</span></span></label>
+        </div></details>
+    </form>
+    <div id="keyNew" class="key-new" hidden><p><strong>Copy this key now.</strong> It is not shown again.</p><div class="key-copy"><code id="keyVal" class="mono"></code><button id="keyCopy" class="btn small" type="button">Copy</button></div></div>
+    <section id="connect" class="connect" aria-labelledby="connH" hidden></section>
+    <table class="key-table"><thead><tr><th>Name</th><th>Key</th><th>Owner</th><th>Created</th><th>Last used</th><th></th></tr></thead><tbody id="keyRows"></tbody></table>
+  </div>
+</dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="/sso.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

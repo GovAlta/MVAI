@@ -1,0 +1,412 @@
+{
+  "kit": "goa-briefing",
+  "theme": "briefing-light",
+  "title": "Prairie Well Grants: day 12 briefing",
+  "voice": {
+    "name": "Matilda"
+  },
+  "captions": true,
+  "style_check": "warn",
+  "kit_options": {
+    "speakers": {
+      "mara": {
+        "name": "Mara Ellison",
+        "role": "Program lead",
+        "portrait": "mara"
+      },
+      "devon": {
+        "name": "Devon Okafor",
+        "role": "Quality and release",
+        "portrait": "devon"
+      },
+      "priya": {
+        "name": "Priya Lindqvist",
+        "role": "Data and reporting",
+        "portrait": "priya"
+      }
+    },
+    "speaker": "mara"
+  },
+  "assets": {
+    "mara": {
+      "upload": "portrait-mara.jpg",
+      "kind": "photo",
+      "alt": "Generated avatar for the fictional speaker Mara Ellison"
+    },
+    "devon": {
+      "upload": "portrait-devon.jpg",
+      "kind": "photo",
+      "alt": "Generated avatar for the fictional speaker Devon Okafor"
+    },
+    "priya": {
+      "upload": "portrait-priya.jpg",
+      "kind": "photo",
+      "alt": "Generated avatar for the fictional speaker Priya Lindqvist"
+    },
+    "home": {
+      "upload": "screen-home.png",
+      "kind": "screenshot",
+      "alt": "Prairie Well Grants public front page (fictional app)"
+    },
+    "list": {
+      "upload": "screen-list.png",
+      "kind": "screenshot",
+      "alt": "Grant requests list with six synthetic requests"
+    },
+    "review": {
+      "upload": "screen-review.png",
+      "kind": "screenshot",
+      "alt": "Review form for one grant request"
+    },
+    "empty": {
+      "upload": "screen-empty.png",
+      "kind": "screenshot",
+      "alt": "Payment batches page with no batches"
+    },
+    "error": {
+      "upload": "screen-error.png",
+      "kind": "screenshot",
+      "alt": "Error 500 page"
+    },
+    "notfound": {
+      "upload": "screen-notfound.png",
+      "kind": "screenshot",
+      "alt": "Error 404 page"
+    }
+  },
+  "scenes": [
+    {
+      "type": "title",
+      "transition": "cut",
+      "duration": 6,
+      "chapter": "Title",
+      "kicker": "Prairie Well Grants day-12 briefing",
+      "title": "Day 12: the review screens, the payment gap and the next test",
+      "subtitle": "What moved, what we tested, what waits on a person, and the next 24 hours. Saturday, October 17, 2026. Synthetic data only. Narrated by Mara Ellison."
+    },
+    {
+      "type": "bullets",
+      "transition": "cut",
+      "chapter": "What moved",
+      "speaker": "mara",
+      "kicker": "Scope",
+      "section": "What moved today",
+      "title": "Three changes reached the test site",
+      "narration": "Three changes reached the test site today. The review form now saves a decision. The requests list shows the status of each request. Payment batches are still empty, because no approval has run yet. One question is open. The ministry must choose the grant limit for shared wells.",
+      "bullets": [
+        {
+          "text": "Review form saves a decision (change 41)",
+          "cue": "review form"
+        },
+        {
+          "text": "Requests list shows the status of each request",
+          "cue": "requests list"
+        },
+        {
+          "text": "Risk: payment batches stay empty until an approval runs",
+          "mark": "warn",
+          "cue": "payment batches"
+        },
+        {
+          "text": "Open: grant limit for shared wells, a ministry decision",
+          "mark": "open",
+          "cue": "one question"
+        }
+      ],
+      "source": "Source: release notes R-12, change log entries 38 to 41, test run 1207"
+    },
+    {
+      "type": "bullets",
+      "transition": "cut",
+      "speaker": "devon",
+      "kicker": "Testing",
+      "section": "What we tested",
+      "title": "Test run 1207: forty checks, thirty-four pass",
+      "narration": "Here is test run twelve oh seven, where forty checks ran on synthetic data and thirty-four passed. Sign in works for all four roles, and the review form saves and reloads. Two report pages return an error, and one map page loads blank. The payment page shows no batches. Three checks wait on test data from the data team.",
+      "bullets": [
+        {
+          "text": "40 checks on synthetic data; 34 pass",
+          "cue": "forty checks"
+        },
+        {
+          "text": "Sign-in works for all four roles",
+          "cue": "sign in"
+        },
+        {
+          "text": "Review form saves and reloads",
+          "cue": "saves and reloads"
+        },
+        {
+          "text": "Risk: two report pages return error 500",
+          "mark": "warn",
+          "cue": "two report pages"
+        },
+        {
+          "text": "Risk: the map page loads blank",
+          "mark": "warn",
+          "cue": "map page"
+        },
+        {
+          "text": "Payment page shows no batches",
+          "cue": "payment page"
+        },
+        {
+          "text": "Open: three checks wait on test data",
+          "mark": "open",
+          "sub": "Data team, due Monday",
+          "cue": "three checks"
+        }
+      ],
+      "source": "Source: test run 1207 summary, checks C01 to C40",
+      "position": "Part 2 of 4"
+    },
+    {
+      "type": "picture",
+      "transition": "cut",
+      "chapter": "Screens",
+      "speaker": "mara",
+      "kicker": "Screens",
+      "section": "What the screens show now",
+      "image": "list",
+      "title": "Applicants: grant requests",
+      "narration": "This is the requests list for an applicant. Each request shows its status, approved, in review or draft. An applicant can start a new application or upload a paper form. The search box filters the list by request number.",
+      "bullets": [
+        {
+          "text": "The applicant test account sees its own requests",
+          "cue": "requests list"
+        },
+        {
+          "text": "Status on each: approved, in review, draft",
+          "cue": "its status"
+        },
+        {
+          "text": "New application or paper form upload",
+          "cue": "new application"
+        },
+        {
+          "text": "Search filters by request number",
+          "cue": "search box"
+        }
+      ],
+      "source": "Source: test run 1207, screen A04 (applicant test account, /requests)"
+    },
+    {
+      "type": "grid",
+      "transition": "cut",
+      "speaker": "devon",
+      "kicker": "Screens",
+      "section": "What still fails",
+      "title": "What still fails",
+      "tiles": [
+        {
+          "image": "error",
+          "label": "R02 monthly report: error 500"
+        },
+        {
+          "image": "error",
+          "label": "R05 county summary: error 500"
+        },
+        {
+          "image": "notfound",
+          "label": "R09 export page: not found"
+        },
+        {
+          "image": "empty",
+          "label": "P01 payment batches: empty"
+        },
+        {
+          "image": "review",
+          "label": "D03 review form: works"
+        },
+        {
+          "image": "home",
+          "label": "A01 front page: works"
+        }
+      ],
+      "narration": "Six screens show where we stand. The monthly report and the county summary return error five hundred. The export page is not found. The payment batches page is empty, which is correct until an approval runs. The review form and the front page work.",
+      "bullets": [
+        {
+          "text": "Real gaps in the current build, on synthetic data",
+          "cue": "six screens"
+        },
+        {
+          "text": "Risk: error 500 on R02 and R05",
+          "mark": "warn",
+          "cue": "monthly report"
+        },
+        {
+          "text": "Risk: not found on R09",
+          "mark": "warn",
+          "cue": "export page"
+        },
+        {
+          "text": "Open: empty batches until an approval runs",
+          "mark": "open",
+          "cue": "payment batches page"
+        }
+      ],
+      "source": "Source: test run 1207 stills R02, R05, R09, P01, D03, A01 (read by eye)"
+    },
+    {
+      "type": "picture",
+      "transition": "cut",
+      "chapter": "Pipeline",
+      "speaker": "priya",
+      "kicker": "The pipeline",
+      "section": "A change to test",
+      "title": "A change to test: six steps, about five minutes",
+      "diagram": {
+        "trigger": {
+          "title": "A change to the test branch",
+          "note": "(the build team; the data team once they have access)"
+        },
+        "steps": [
+          {
+            "label": "Step 1",
+            "title": "Check the roles",
+            "text": "Applicant, reviewer and payer roles only"
+          },
+          {
+            "label": "Step 2",
+            "title": "Build the package",
+            "text": "One package for each change"
+          },
+          {
+            "label": "Step 3",
+            "title": "Load synthetic data",
+            "text": "Forty fictional applicants"
+          },
+          {
+            "label": "Step 4",
+            "title": "Deploy to test",
+            "text": "Stops on any failed step"
+          },
+          {
+            "label": "Step 5",
+            "title": "Run the checks",
+            "text": "Forty checks, about three minutes"
+          },
+          {
+            "label": "Step 6",
+            "title": "Publish the results",
+            "text": "Summary for the daily briefing"
+          },
+          {
+            "title": "Stops before more is changed",
+            "text": "on any failed check or missing data",
+            "dashed": true
+          }
+        ],
+        "foot": "Source: pipeline notes P-3, \"A change to test\". About five minutes a change."
+      },
+      "narration": "Every change to the test branch runs six steps. It checks the roles, builds the package and loads synthetic data. Then it deploys to the test site and runs the checks. A failed check stops the run before anything else changes.",
+      "bullets": [
+        {
+          "text": "Every change builds, deploys and tests",
+          "cue": "every change"
+        },
+        {
+          "text": "Roles, package, synthetic data",
+          "cue": "checks the roles"
+        },
+        {
+          "text": "Deploy, then forty checks",
+          "cue": "deploys"
+        },
+        {
+          "text": "A failed check stops the run",
+          "cue": "failed check"
+        }
+      ],
+      "source": "Source: pipeline notes P-3; build guide section 4"
+    },
+    {
+      "type": "bullets",
+      "transition": "cut",
+      "chapter": "Next",
+      "speaker": "mara",
+      "kicker": "Next 24 hours",
+      "section": "What waits on a person",
+      "title": "One decision waits on the ministry",
+      "narration": "One decision waits on a person. The ministry must set the grant limit for shared wells before we build the payment step.",
+      "bullets": [
+        {
+          "text": "Open: grant limit for shared wells, before the payment step is built",
+          "mark": "open",
+          "cue": "grant limit"
+        }
+      ],
+      "source": "Source: decision log entry D-07 (open)"
+    },
+    {
+      "type": "title",
+      "variant": "tour",
+      "transition": "cut",
+      "chapter": "Screen tour",
+      "kicker": "Prairie Well Grants today",
+      "title": "A tour of the screens, one at a time",
+      "subtitle": "Each screen with its status: works, shows empty, stub, error, blocked or not built. Synthetic data, test site, October 17, 2026.",
+      "narration": "Next, a tour of the screens, one screen at a time."
+    },
+    {
+      "type": "tour",
+      "transition": "cut",
+      "kicker": "1. The public site",
+      "title": "The front page",
+      "status": "works",
+      "who": "Signed out",
+      "screen": "Public site  /",
+      "image": "home",
+      "foot": [
+        "Shot A01",
+        "Test capture 1207, 17 Oct 2026"
+      ],
+      "narration": "The front page works. A visitor can read about the grant and start an application without signing in."
+    },
+    {
+      "type": "tour",
+      "transition": "cut",
+      "kicker": "2. Payments",
+      "title": "Payment batches",
+      "status": "shows-empty",
+      "note": "Correct until the first approval runs",
+      "who": "Payment officer (test account)",
+      "screen": "Staff app  /payments/batches",
+      "image": "empty",
+      "foot": [
+        "Shot P01",
+        "Test capture 1207, 17 Oct 2026"
+      ],
+      "narration": "The payment batches page loads, but it shows no batches. That is correct until the first approval runs."
+    },
+    {
+      "type": "tour",
+      "transition": "cut",
+      "kicker": "3. Reports",
+      "title": "Monthly report",
+      "status": "error",
+      "who": "Program director (test account)",
+      "screen": "Staff app  /reports/monthly-summary-by-county-and-well-type",
+      "image": "error",
+      "foot": "Shot R02",
+      "narration": "The monthly report returns error five hundred. The build team has a fix in review."
+    },
+    {
+      "type": "flow",
+      "transition": "cut",
+      "kicker": "4. The staff work",
+      "title": "Reviewing a request: the flow, as a diagram",
+      "diagram_tag": true,
+      "boxes": [
+        "Submitted request in the queue",
+        "Reviewer checks the well test",
+        "Approve, ask for more, or decline",
+        "Payment officer builds a batch",
+        "Finance system pays the grant",
+        "Applicant gets a notice"
+      ],
+      "foot": "From the program design, section 2. Not filmed: no approved request exists on the test site yet.",
+      "narration": "Here is the review flow, as a diagram. A submitted request waits in the queue. A reviewer checks the well test and makes a decision. After approval, a payment officer builds a batch, and the applicant gets a notice."
+    }
+  ]
+}

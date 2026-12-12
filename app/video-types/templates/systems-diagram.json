@@ -1,0 +1,603 @@
+{
+ "kit": "goa-kinetic",
+ "theme": "goa-dark",
+ "title": "FILL: title (e.g. 'ClearWell: how the well-water program fits together')",
+ "voice": {
+  "name": "Matilda"
+ },
+ "captions": false,
+ "classification": "Unclassified",
+ "assets": {
+  "lena": {
+   "upload": "avatar-lf-tall.png",
+   "kind": "illustration"
+  },
+  "p_dk": {
+   "upload": "avatar-dk.png",
+   "kind": "illustration"
+  },
+  "p_oh": {
+   "upload": "avatar-oh.png",
+   "kind": "illustration"
+  },
+  "p_lf": {
+   "upload": "avatar-lf.png",
+   "kind": "illustration"
+  },
+  "p_rt": {
+   "upload": "avatar-rt.png",
+   "kind": "illustration"
+  },
+  "p_ao": {
+   "upload": "avatar-ao.png",
+   "kind": "illustration"
+  },
+  "p_jb": {
+   "upload": "avatar-jb.png",
+   "kind": "illustration"
+  },
+  "p_ml": {
+   "upload": "avatar-ml.png",
+   "kind": "illustration"
+  },
+  "p_tr": {
+   "upload": "avatar-tr.png",
+   "kind": "illustration"
+  }
+ },
+ "scenes": [
+  {
+   "type": "flow",
+   "label": "FILL: label (e.g. 'How ClearWell works')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Here is how ClearWell works. A household sends a water sample. The lab tests it. A person reviews the result. Then the household gets a lett'...)",
+   "headline": "FILL: headline (e.g. 'Here is how ClearWell')",
+   "headlineAccent": "works",
+   "headlineCue": "FILL: exact phrase from this scene's narration (e.g. 'Here')",
+   "headlineAccentCue": "FILL: exact phrase from this scene's narration (e.g. 'works')",
+   "steps": [
+    {
+     "label": "FILL: label (e.g. 'Sample')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'sample')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Lab test')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'tests')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Human review')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'reviews')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Letter')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'letter')"
+    }
+   ]
+  },
+  {
+   "type": "dependency-fan",
+   "label": "FILL: label (e.g. 'What ClearWell connects to')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'ClearWell must connect to four systems that already exist. It takes payments, checks addresses, stores lab results and signs people in.'...)",
+   "eyebrow": "FILL: eyebrow (e.g. 'Section 2 · what already exists')",
+   "headline": "FILL: headline (e.g. 'It must connect')",
+   "headlineCue": "FILL: exact phrase from this scene's narration (e.g. 'connect')",
+   "source": {
+    "kicker": "FILL: kicker (e.g. 'The service')",
+    "title": "FILL: title (e.g. 'ClearWell')",
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'ClearWell')"
+   },
+   "targets": [
+    {
+     "label": "FILL: label (e.g. 'Payments service')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Address registry')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Lab results store')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Sign-in')"
+    }
+   ],
+   "edgesCue": "FILL: exact phrase from this scene's narration (e.g. 'exist')",
+   "tally": {
+    "text": "FILL: text (e.g. '4 existing systems')",
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'signs')"
+   },
+   "targetsCue": "FILL: exact phrase from this scene's narration (e.g. 'four')"
+  },
+  {
+   "type": "fan-out",
+   "label": "FILL: label (e.g. 'Where changes are recorded')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Lena Fischer, the program lead, records each change in four places. The case file, the decision log, the status page and the weekly report. '...)",
+   "headline": "FILL: headline (e.g. 'Recorded in four places')",
+   "source": {
+    "image": "lena",
+    "name": "FILL: name (e.g. 'Lena Fischer')",
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'Lena')"
+   },
+   "targets": [
+    {
+     "title": "FILL: title (e.g. 'The case file')",
+     "sub": "FILL: sub (e.g. 'every sample and its result')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'case')"
+    },
+    {
+     "title": "FILL: title (e.g. 'The decision log')",
+     "sub": "FILL: sub (e.g. '41 decisions so far')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'decision')"
+    },
+    {
+     "title": "FILL: title (e.g. 'The status page')",
+     "sub": "FILL: sub (e.g. 'updated each hour')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'status')"
+    },
+    {
+     "title": "FILL: title (e.g. 'The weekly report')",
+     "sub": "FILL: sub (e.g. 'each Friday at 16:00')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'weekly')"
+    }
+   ],
+   "edgesCue": "FILL: exact phrase from this scene's narration (e.g. 'records')",
+   "dotsCue": "FILL: exact phrase from this scene's narration (e.g. 'up')"
+  },
+  {
+   "type": "converge",
+   "label": "FILL: label (e.g. 'What the reviewers use')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'The review team takes three inputs. The sample, the lab result and the address. It combines them into one clear letter.'...)",
+   "eyebrow": "FILL: eyebrow (e.g. 'The review team takes')",
+   "inputs": [
+    {
+     "kicker": "FILL: kicker (e.g. 'Input 01')",
+     "title": "FILL: title (e.g. 'the sample')",
+     "icon": "download",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'sample')"
+    },
+    {
+     "kicker": "FILL: kicker (e.g. 'Input 02')",
+     "title": "FILL: title (e.g. 'the lab result')",
+     "icon": "lines",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'result')"
+    },
+    {
+     "kicker": "FILL: kicker (e.g. 'Input 03')",
+     "title": "FILL: title (e.g. 'the address')",
+     "icon": "graph",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'address')"
+    }
+   ],
+   "target": {
+    "title": "FILL: title (e.g. 'One clear letter')",
+    "icon": "mail",
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'takes')"
+   },
+   "wiresCue": "FILL: exact phrase from this scene's narration (e.g. 'combines')"
+  },
+  {
+   "type": "merge",
+   "label": "FILL: label (e.g. 'One results store')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Today, eight regional databases hold well results. Some results are kept twice. They will merge into one results store with six sections. Ea'...)",
+   "headline": "FILL: headline (e.g. 'One results store')",
+   "tag": "proposed",
+   "sources": [
+    {
+     "label": "FILL: label (e.g. 'north')"
+    },
+    {
+     "label": "FILL: label (e.g. 'south')",
+     "flag": "FILL: flag (e.g. 'kept twice')"
+    },
+    {
+     "label": "FILL: label (e.g. 'east')"
+    },
+    {
+     "label": "FILL: label (e.g. 'west')"
+    },
+    {
+     "label": "FILL: label (e.g. 'metro')"
+    },
+    {
+     "label": "FILL: label (e.g. 'lab a')",
+     "flag": "FILL: flag (e.g. 'kept twice')"
+    },
+    {
+     "label": "FILL: label (e.g. 'lab b')"
+    },
+    {
+     "label": "FILL: label (e.g. 'field')"
+    }
+   ],
+   "sourcesCue": "FILL: exact phrase from this scene's narration (e.g. 'eight')",
+   "flagsCue": "FILL: exact phrase from this scene's narration (e.g. 'twice')",
+   "mergeCue": "FILL: exact phrase from this scene's narration (e.g. 'merge')",
+   "target": {
+    "title": "FILL: title (e.g. 'One results store')"
+   },
+   "sections": [
+    "households",
+    "samples",
+    "results",
+    "letters",
+    "payments",
+    "reporting"
+   ],
+   "sectionsCue": "FILL: exact phrase from this scene's narration (e.g. 'sections')",
+   "notes": [
+    {
+     "title": "FILL: title (e.g. 'Each result once')",
+     "text": "FILL: text (e.g. 'kept by the team that owns it')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'once')"
+    },
+    {
+     "title": "FILL: title (e.g. 'A copy goes only after a check')",
+     "text": "FILL: text (e.g. 'a person rules on any difference')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'check')"
+    }
+   ],
+   "camera": [
+    {
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'sections')",
+     "until": "once",
+     "nodes": [
+      "target"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "mesh",
+   "label": "FILL: label (e.g. 'Regional leads')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'The eight regional leads work as peers. No region controls another. Each lead can message any other lead at any time.'...)",
+   "headline": "FILL: headline (e.g. 'Peers')",
+   "sub": "FILL: sub (e.g. 'No region controls another')",
+   "subCue": "FILL: exact phrase from this scene's narration (e.g. 'No')",
+   "nodes": [
+    {
+     "id": "dk",
+     "label": "FILL: label (e.g. 'Dana Kowalczyk')",
+     "image": "p_dk"
+    },
+    {
+     "id": "oh",
+     "label": "FILL: label (e.g. 'Omar Haddad')",
+     "image": "p_oh"
+    },
+    {
+     "id": "lf",
+     "label": "FILL: label (e.g. 'Lena Fischer')",
+     "image": "p_lf"
+    },
+    {
+     "id": "rt",
+     "label": "FILL: label (e.g. 'Rui Tanaka')",
+     "image": "p_rt"
+    },
+    {
+     "id": "ao",
+     "label": "FILL: label (e.g. 'Ama Owusu')",
+     "image": "p_ao"
+    },
+    {
+     "id": "jb",
+     "label": "FILL: label (e.g. 'Jonas Berg')",
+     "image": "p_jb"
+    },
+    {
+     "id": "ml",
+     "label": "FILL: label (e.g. 'Mei Lin')",
+     "image": "p_ml"
+    },
+    {
+     "id": "tr",
+     "label": "FILL: label (e.g. 'Tomas Ruiz')",
+     "image": "p_tr"
+    }
+   ],
+   "nodesCue": "FILL: exact phrase from this scene's narration (e.g. 'eight')",
+   "linksCue": "FILL: exact phrase from this scene's narration (e.g. 'peers')",
+   "messages": [
+    {
+     "from": "dk",
+     "to": "ao",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'message')"
+    },
+    {
+     "from": "rt",
+     "to": "ml",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'other')"
+    },
+    {
+     "from": "jb",
+     "to": "oh",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'any#2')"
+    },
+    {
+     "from": "tr",
+     "to": "lf",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'time')"
+    }
+   ]
+  },
+  {
+   "type": "rings",
+   "label": "FILL: label (e.g. 'Who can see results')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Any ministry staff member will see the status page. The review team will also open each case. Today, three people open cases: Dana Kowalczyk'...)",
+   "headline": "FILL: headline (e.g. 'Who can see results')",
+   "rings": [
+    {
+     "label": "FILL: label (e.g. 'Any ministry staff member')",
+     "title": "FILL: title (e.g. 'Any ministry staff member')",
+     "tag": "will",
+     "text": "FILL: text (e.g. 'sees the status page')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'staff')"
+    },
+    {
+     "label": "FILL: label (e.g. 'The review team')",
+     "title": "FILL: title (e.g. 'The review team')",
+     "tag": "will",
+     "text": "FILL: text (e.g. 'also opens each case')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'review')"
+    }
+   ],
+   "center": {
+    "value": "FILL: value (e.g. '3')",
+    "title": "FILL: title (e.g. 'Today, three people')",
+    "tag": "now",
+    "text": "FILL: text (e.g. 'open cases and hold the special roles')",
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'three')"
+   },
+   "names": [
+    {
+     "name": "FILL: name (e.g. 'Dana Kowalczyk')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Dana')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Omar Haddad')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Omar')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Mei Lin')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'Mei')"
+    }
+   ],
+   "roles": [
+    {
+     "text": "FILL: text (e.g. 'Sign letters')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'sign')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Correct a result')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'correct')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Close a case')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'close')"
+    }
+   ],
+   "pulseCue": "FILL: exact phrase from this scene's narration (e.g. 'cases')"
+  },
+  {
+   "type": "exchange",
+   "label": "FILL: label (e.g. 'Two teams, one secure link')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'The field team and the lab share one secure link. Samples, photos and notes go across. Results, flags and letters come back. Each card is si'...)",
+   "headline": "FILL: headline (e.g. 'Two teams, one secure link')",
+   "left": {
+    "title": "FILL: title (e.g. 'The field team')",
+    "items": [
+     "FILL: items (e.g. 'Samples')",
+     "FILL: items (e.g. 'Photos')",
+     "FILL: items (e.g. 'Notes')"
+    ],
+    "itemsCue": "FILL: exact phrase from this scene's narration (e.g. 'Samples')"
+   },
+   "right": {
+    "title": "FILL: title (e.g. 'The lab')",
+    "items": [
+     "FILL: items (e.g. 'Results')",
+     "FILL: items (e.g. 'Flags')",
+     "FILL: items (e.g. 'Letters')"
+    ],
+    "itemsCue": "FILL: exact phrase from this scene's narration (e.g. 'Results')"
+   },
+   "link": {
+    "label": "FILL: label (e.g. 'a secure link')",
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'secure')"
+   },
+   "sendCue": "FILL: exact phrase from this scene's narration (e.g. 'across')",
+   "returnCue": "FILL: exact phrase from this scene's narration (e.g. 'back')",
+   "signCue": "FILL: exact phrase from this scene's narration (e.g. 'signed')",
+   "checkCue": "FILL: exact phrase from this scene's narration (e.g. 'checks')",
+   "status": {
+    "text": "FILL: text (e.g. 'will · being set up')",
+    "kind": "will",
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'link')"
+   }
+  },
+  {
+   "type": "architecture",
+   "label": "FILL: label (e.g. 'Three parts')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'ClearWell has three parts. The public site runs a form in the browser and a small server. The case platform holds every rule. Its staff app '...)",
+   "headline": "FILL: headline (e.g. 'Three parts')",
+   "tag": "proposed",
+   "nodes": [
+    {
+     "id": "portal",
+     "label": "FILL: label (e.g. 'Public site')",
+     "sub": "FILL: sub (e.g. 'public zone')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'public')"
+    },
+    {
+     "id": "browser",
+     "parent": "portal",
+     "label": "FILL: label (e.g. 'Form in the browser')",
+     "sub": "public",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'browser')"
+    },
+    {
+     "id": "server",
+     "parent": "portal",
+     "label": "FILL: label (e.g. 'Small server')",
+     "sub": "FILL: sub (e.g. 'keeps the session, holds no rules')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'server')"
+    },
+    {
+     "id": "platform",
+     "label": "FILL: label (e.g. 'Case platform')",
+     "sub": "FILL: sub (e.g. 'internal zone · every rule')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'platform')"
+    },
+    {
+     "id": "staff",
+     "parent": "platform",
+     "label": "FILL: label (e.g. 'Staff app')",
+     "sub": "FILL: sub (e.g. 'served by the platform')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'staff')"
+    },
+    {
+     "id": "FILL: id (e.g. 'm1')",
+     "parent": "platform",
+     "kind": "chip",
+     "label": "FILL: label (e.g. 'Samples')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'samples')"
+    },
+    {
+     "id": "FILL: id (e.g. 'm2')",
+     "parent": "platform",
+     "kind": "chip",
+     "label": "FILL: label (e.g. 'Results')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'samples')"
+    },
+    {
+     "id": "FILL: id (e.g. 'm3')",
+     "parent": "platform",
+     "kind": "chip",
+     "label": "FILL: label (e.g. 'Letters')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'samples')"
+    },
+    {
+     "id": "FILL: id (e.g. 'm4')",
+     "parent": "platform",
+     "kind": "chip",
+     "label": "FILL: label (e.g. '… 9 modules in all')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'nine')"
+    },
+    {
+     "id": "db",
+     "kind": "drum",
+     "label": "FILL: label (e.g. 'Results store')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'store')"
+    },
+    {
+     "id": "shared",
+     "label": "FILL: label (e.g. 'Shared screen parts, such as forms: written once')",
+     "style": "dashed",
+     "place": "below",
+     "span": [
+      "portal",
+      "platform"
+     ],
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'share')"
+    }
+   ],
+   "zones": [
+    {
+     "id": "FILL: id (e.g. 'z1')",
+     "contains": [
+      "portal"
+     ],
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'public')"
+    },
+    {
+     "id": "FILL: id (e.g. 'z2')",
+     "contains": [
+      "platform",
+      "db"
+     ],
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'platform')"
+    }
+   ],
+   "edges": [
+    {
+     "from": "browser",
+     "to": "server",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'server')"
+    },
+    {
+     "from": "server",
+     "to": "FILL: to (e.g. 'm4')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'holds')"
+    },
+    {
+     "from": "staff",
+     "to": "FILL: to (e.g. 'm2')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'modules')"
+    },
+    {
+     "from": "platform",
+     "to": "db",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'store')"
+    }
+   ],
+   "camera": [
+    {
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'browser')",
+     "until": "platform",
+     "nodes": [
+      "portal"
+     ]
+    },
+    {
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'staff')",
+     "until": "store",
+     "nodes": [
+      "platform"
+     ]
+    },
+    {
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'store')",
+     "until": "share",
+     "nodes": [
+      "platform",
+      "db"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "promotion",
+   "label": "FILL: label (e.g. 'One path to production')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Each change is merged once, with a map of what came from where. It moves from dev to test, and then to production. Fixes always come back to'...)",
+   "headline": "FILL: headline (e.g. 'Merged once, then one path')",
+   "tag": "proposed",
+   "tagCue": "FILL: exact phrase from this scene's narration (e.g. 'moves')",
+   "origin": {
+    "label": "FILL: label (e.g. 'merged once')",
+    "note": "FILL: note (e.g. 'Map: what came from where')",
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'merged')",
+    "noteCue": "FILL: exact phrase from this scene's narration (e.g. 'map')"
+   },
+   "stages": [
+    {
+     "label": "FILL: label (e.g. 'dev')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'dev')",
+     "arrowCue": "FILL: exact phrase from this scene's narration (e.g. 'test')"
+    },
+    {
+     "label": "FILL: label (e.g. 'test')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'test')",
+     "arrowCue": "FILL: exact phrase from this scene's narration (e.g. 'then')"
+    },
+    {
+     "label": "FILL: label (e.g. 'production')",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'production')"
+    }
+   ],
+   "return": {
+    "from": 2,
+    "to": 0,
+    "label": "FILL: label (e.g. 'Fixes always come back to dev')",
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'Fixes')"
+   }
+  }
+ ]
+}

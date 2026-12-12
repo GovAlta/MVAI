@@ -1,0 +1,130 @@
+{
+ "kit": "academy-presenter",
+ "title": "Two presenters · test",
+ "design": 1,
+ "presenter": "verity",
+ "gap": 0.9,
+ "paragraphs": [
+  {
+   "presenter": "verity",
+   "text": "Hi, I'm Verity. Today, I'm joined by a new instructor at the Alberta AI Academy."
+  },
+  {
+   "presenter": "tristan",
+   "text": "Hi, I'm Tristan. Verity and I will guide you through each lesson, one step at a time."
+  },
+  {
+   "presenter": "verity",
+   "text": "I'll introduce each topic, and show you why it matters."
+  },
+  {
+   "presenter": "tristan",
+   "text": "And I'll walk you through the practice, so you can try it yourself."
+  }
+ ],
+ "scenes": [
+  {
+   "type": "panel",
+   "id": "a",
+   "from": 0.2,
+   "to": "P2-0.1",
+   "chip": "Your instructors",
+   "title": "Hi, I'm *Verity*",
+   "at": "1:Verity-0.3",
+   "blocks": [
+    {
+     "type": "text-card",
+     "key": "c",
+     "top": 230,
+     "height": 150,
+     "big": "Alberta AI Academy",
+     "small": "joined today by a new instructor",
+     "cue": "1:joined-0.2"
+    }
+   ]
+  },
+  {
+   "type": "panel",
+   "id": "b",
+   "from": "P2",
+   "to": "P3-0.1",
+   "chip": "Your instructors",
+   "title": "And I'm *Tristan*",
+   "at": "2:Tristan-0.3",
+   "blocks": [
+    {
+     "type": "text-card",
+     "key": "c",
+     "top": 230,
+     "height": 150,
+     "big": "Every lesson",
+     "small": "one step at a time",
+     "cue": "2:guide-0.2"
+    }
+   ]
+  },
+  {
+   "type": "panel",
+   "id": "c",
+   "from": "P3",
+   "to": "P4-0.1",
+   "chip": "How we work",
+   "title": "Verity *introduces*",
+   "at": "P3+0.3",
+   "blocks": [
+    {
+     "type": "tiles",
+     "layout": "duo",
+     "top": 240,
+     "items": [
+      {
+       "key": "1",
+       "k": "First",
+       "v": "The topic",
+       "cue": "3:topic-0.2"
+      },
+      {
+       "key": "2",
+       "k": "Then",
+       "v": "Why it matters",
+       "cue": "3:why-0.2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "panel",
+   "id": "d",
+   "from": "P4",
+   "to": "DUR+0.5",
+   "chip": "How we work",
+   "title": "Tristan *practises*",
+   "at": "P4+0.3",
+   "blocks": [
+    {
+     "type": "tiles",
+     "layout": "duo",
+     "top": 240,
+     "items": [
+      {
+       "key": "1",
+       "k": "Walk through",
+       "v": "The practice",
+       "cue": "4:practice-0.2"
+      },
+      {
+       "key": "2",
+       "k": "Your turn",
+       "v": "Try it yourself",
+       "cue": "4:try-0.2"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "blank_motion": [
+  -3
+ ]
+}

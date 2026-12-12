@@ -1,0 +1,5 @@
+{ "slug": "goa-briefing", "title": "GoA daily briefing",
+  "description": "Government of Alberta daily / plan briefing (family A) and screen tour (A2): navy header band with the speaker's portrait, H1 and square-marker bullets that cut in on their cue words, a picture card with a narrow list, labelled screenshot grids, a source footer, a progress bar that steps per scene, white captions on solid black boxes, status-chip screen tours and snake flows. Hard cuts, no motion inside a slide.",
+  "defaultTheme": "briefing-light",
+  "themes": [ { "name": "briefing-light", "title": "Briefing light", "pitch": "The daily briefing as recorded: a #f4f6f8 page under the navy header band." },
+              { "name": "briefing-dark", "title": "Briefing dark", "pitch": "The same slides on the dark #0b2135 page of the screen tour." } ] }

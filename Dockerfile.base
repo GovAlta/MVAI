@@ -1,0 +1,16 @@
+# motion-video base image: every network-heavy layer (system packages, Chromium + libs, npm, Python, Whisper model).
+# Chromium needs glibc, so this is Debian slim rather than Alpine; only Chromium is installed (no Firefox or WebKit).
+# Build with host networking (the SHELL VM's 1460 MTU stalls large downloads on Docker's default bridge):
+#   deploy/build-base.sh          → motion-video-base:latest (rebuild only when package*.json, requirements.txt or the apt packages change)
+FROM node:22-bookworm-slim
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright DEBIAN_FRONTEND=noninteractive
+# tesseract-ocr (+ English data): pipeline/locate_text.py finds on-screen text for walk/screen `target` regions (about 20 MB with the English data)
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg python3 python3-venv ca-certificates fonts-dejavu-core tesseract-ocr tesseract-ocr-eng \
+ && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev && npx playwright install --with-deps --only-shell chromium && rm -rf /var/lib/apt/lists/* /root/.npm
+COPY requirements.txt ./
+RUN python3 -m venv /app/.venv && /app/.venv/bin/pip install --no-cache-dir -r requirements.txt
+ENV HF_HOME=/app/.cache/huggingface
+RUN /app/.venv/bin/python -c "from faster_whisper import WhisperModel; WhisperModel('medium', device='cpu', compute_type='int8'); WhisperModel('base', device='cpu', compute_type='int8')"

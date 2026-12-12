@@ -1,0 +1,3991 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "academy-presenter video spec",
+ "type": "object",
+ "required": [
+  "kit",
+  "title"
+ ],
+ "additionalProperties": false,
+ "anyOf": [
+  {
+   "required": [
+    "paragraphs",
+    "scenes"
+   ]
+  },
+  {
+   "required": [
+    "parts"
+   ]
+  }
+ ],
+ "properties": {
+  "kit": {
+   "const": "academy-presenter"
+  },
+  "design": {
+   "enum": [
+    1,
+    2
+   ],
+   "description": "2 (default): accent words in navy with a teal underline (the owner's contrast fix); 1: the bundle's original teal accent"
+  },
+  "title": {
+   "type": "string",
+   "maxLength": 120,
+   "description": "the lesson title (the film's name)"
+  },
+  "badge": {
+   "type": "string",
+   "maxLength": 60,
+   "description": "top-right badge (default \"Alberta AI Academy · Lesson\")"
+  },
+  "classification": {
+   "type": "string",
+   "maxLength": 40,
+   "description": "Unclassified (default; Academy content is always Unclassified). Lip-sync sends the narration audio to Higgsfield, outside Canada, approved for Unclassified Academy content under the AI Usage Policy."
+  },
+  "presenter": {
+   "enum": [
+    "verity",
+    "tristan",
+    "marie-pierre",
+    "michel"
+   ],
+   "description": "who speaks first (default verity; a French lesson: marie-pierre or michel); after that a paragraph that names nobody is spoken by the last speaker. Verity sits on the left, Tristan on the right; the panel takes the other side."
+  },
+  "paragraphs": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 200,
+   "items": {
+    "oneOf": [
+     {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3000
+     },
+     {
+      "type": "object",
+      "description": "a paragraph",
+      "additionalProperties": false,
+      "required": [
+       "text"
+      ],
+      "properties": {
+       "text": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 3000
+       },
+       "presenter": {
+        "enum": [
+         "verity",
+         "tristan",
+         "marie-pierre",
+         "michel"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "description": "the narration, spoken word for word by the paragraph's presenter (official voices, fixed settings). A change of presenter is a fade between them."
+  },
+  "gap": {
+   "type": "number",
+   "minimum": 0.3,
+   "maximum": 3,
+   "description": "seconds of silence after each paragraph (default 1.0)"
+  },
+  "end_hold": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 6,
+   "description": "seconds the last frame holds after the narration (default 1.6)"
+  },
+  "presenter_on": {
+   "oneOf": [
+    {
+     "const": "always"
+    },
+    {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+       "oneOf": [
+        {
+         "type": "number",
+         "minimum": 0
+        },
+        {
+         "type": "string",
+         "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+        }
+       ],
+       "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+      }
+     }
+    }
+   ],
+   "description": "where the presenter is on screen: \"always\" (default), or [[from, to], ...]. In the gaps a plate covers the presenter and full-frame scenes (clip, shot, diagrams) take the frame, with the voice over."
+  },
+  "together": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "minItems": 2,
+    "maxItems": 2,
+    "items": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    }
+   },
+   "description": "stretches [[from, to], ...] with both presenters on screen (layout 2: full size, a duet scene between them). While one speaks the other is generated listening (nods, reacts, mouth closed), at the same cost per second as speaking."
+  },
+  "validate_edges": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "minItems": 3,
+    "maxItems": 3,
+    "items": {
+     "type": "number"
+    }
+   },
+   "description": "[time, y0, y1]: panel entrances the film check tracks for overshoot (optional)"
+  },
+  "blank_motion": {
+   "type": "array",
+   "items": {
+    "type": "integer"
+   },
+   "description": "advanced: motion lines to drop by index (the reference keeps its end card up by dropping its fade-out: [-2])"
+  },
+  "language": {
+   "enum": [
+    "en",
+    "fr"
+   ],
+   "description": "the language of the narration (default \"en\"). \"fr\": a French lesson with the French presenters Marie-Pierre (left) and Michel (right), Québec French voices; the narration is timed with the multilingual Whisper model. Write the chips, titles and cards in French too, and set \"badge\" (default \"Alberta AI Academy · Lesson\"). Example: \"language\": \"fr\""
+  },
+  "level": {
+   "enum": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "description": "the Academy level the lesson belongs to (default 1). Each level has its own look for each presenter, the same person throughout, so the lessons of a level match and the presenters stay recognizable across levels. Level 1: Verity in the grey denim jacket, Tristan in the grey shirt turned to the side. Level 2: Verity curls in a bun, oatmeal sweater; Tristan light-blue shirt, facing the camera. Level 3: Verity half-up curls, navy blazer and white t-shirt; Tristan black shirt. Level 4: Verity shoulder-length curls, forest-green sweater; Tristan sage-green shirt. Example: \"level\": 2"
+  },
+  "gate_mode": {
+   "enum": [
+    "strict",
+    "review"
+   ],
+   "description": "strict (default): a piece passes only on a take that passes every gate. review: after the last take, a near miss goes through with a flag listed in presenter.flagged with its numbers and time range: \"auto_fixed_edge\" (only the frame edge failed, at most auto_fix_edge_px, default 60 px, in view: the clip is scaled up at most 5% about the face and checked again) or \"needs_review_lipsync\" (only lip-sync confidence failed, at 2.5 or more). A take whose audio match is under 0.93 (the video model voiced the line again) never passes. Example: \"gate_mode\": \"review\""
+  },
+  "auto_fix_edge_px": {
+   "type": "number",
+   "minimum": 0,
+   "maximum": 150,
+   "description": "repair a take that fails only the frame-edge gate with at most this many px of edge in view, by scaling it up (at most 5%) about the face; any mode, every take (default 0: off; review mode uses 60 after the last take). Example: \"auto_fix_edge_px\": 60"
+  },
+  "pose_continuity": {
+   "enum": [
+    "starter",
+    "previous"
+   ],
+   "description": "starter (default): every take starts from the presenter's starter picture. previous: the first two takes of a piece start from the frame the previous piece's chosen take shows at the cut, so the presenter does not jump at the dissolve; later takes and first pieces use the starter; one presenter's pieces are then made in order. Example: \"pose_continuity\": \"previous\""
+  },
+  "seam": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "tilt_deg": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "scale_pct": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "shift_px": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    }
+   },
+   "description": "seam check thresholds between two pieces of one presenter, after re-framing at 1080p (default {\"tilt_deg\": 5, \"scale_pct\": 5, \"shift_px\": 30}). Every seam's poses and result are in presenter.seams. Example: \"seam\": {\"tilt_deg\": 4}"
+  },
+  "seam_check": {
+   "enum": [
+    "report",
+    "retake"
+   ],
+   "description": "report (default): takes are chosen among those that passed by how well they meet their neighbours, and every seam is reported; nothing is generated for a seam. retake: a failing seam gets another take (paid) for the piece that drifted more, while it has takes left. Example: \"seam_check\": \"retake\""
+  },
+  "max_piece_seconds": {
+   "type": "number",
+   "minimum": 2,
+   "maximum": 13,
+   "description": "unset (default): sentences are joined into pieces up to 7.5 s and a sentence is never cut. Set: pieces up to this length, and a sentence longer than it is cut at its longest pause of at least 0.3 s (a comma or clause break; never inside a word; the dissolve falls in the silence); one with no such pause stays whole and is listed in presenter.plan.long_sentences. Pieces of 6 s and over fail more often. Example: \"max_piece_seconds\": 6"
+  },
+  "join_short_sentences": {
+   "type": "boolean",
+   "description": "true (default): neighbouring short sentences share a piece up to the piece length. false: one sentence, one piece. Example: \"join_short_sentences\": false"
+  },
+  "max_takes": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 8,
+   "description": "takes per piece in a paid run (default 4). Example: \"max_takes\": 6"
+  },
+  "scenes": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 200,
+   "items": {
+    "type": "object",
+    "required": [
+     "type",
+     "id"
+    ],
+    "properties": {
+     "type": {
+      "enum": [
+       "clip",
+       "duet",
+       "fanout",
+       "lanes",
+       "loop",
+       "panel",
+       "shot",
+       "stages",
+       "storyboard"
+      ]
+     }
+    },
+    "allOf": [
+     {
+      "if": {
+       "properties": {
+        "type": {
+         "const": "duet"
+        }
+       },
+       "required": [
+        "type"
+       ]
+      },
+      "then": {
+       "$ref": "#/$defs/duet"
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "type": {
+         "const": "panel"
+        }
+       },
+       "required": [
+        "type"
+       ]
+      },
+      "then": {
+       "$ref": "#/$defs/panel"
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "type": {
+         "const": "clip"
+        }
+       },
+       "required": [
+        "type"
+       ]
+      },
+      "then": {
+       "$ref": "#/$defs/clip"
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "type": {
+         "const": "shot"
+        }
+       },
+       "required": [
+        "type"
+       ]
+      },
+      "then": {
+       "$ref": "#/$defs/shot"
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "type": {
+         "const": "stages"
+        }
+       },
+       "required": [
+        "type"
+       ]
+      },
+      "then": {
+       "$ref": "#/$defs/stages"
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "type": {
+         "const": "fanout"
+        }
+       },
+       "required": [
+        "type"
+       ]
+      },
+      "then": {
+       "$ref": "#/$defs/fanout"
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "type": {
+         "const": "lanes"
+        }
+       },
+       "required": [
+        "type"
+       ]
+      },
+      "then": {
+       "$ref": "#/$defs/lanes"
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "type": {
+         "const": "storyboard"
+        }
+       },
+       "required": [
+        "type"
+       ]
+      },
+      "then": {
+       "$ref": "#/$defs/storyboard"
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "type": {
+         "const": "loop"
+        }
+       },
+       "required": [
+        "type"
+       ]
+      },
+      "then": {
+       "$ref": "#/$defs/loop"
+      }
+     }
+    ]
+   }
+  },
+  "parts": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 30,
+   "items": {
+    "oneOf": [
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "part",
+       "paragraphs",
+       "scenes"
+      ],
+      "description": "on camera: Verity and/or Tristan beside the glass panels (this track)",
+      "properties": {
+       "part": {
+        "const": "presenter"
+       },
+       "presenter": {
+        "enum": [
+         "verity",
+         "tristan",
+         "marie-pierre",
+         "michel"
+        ],
+        "description": "who speaks first in this part (default: the last speaker before it)"
+       },
+       "paragraphs": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 200,
+        "items": {
+         "oneOf": [
+          {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 3000
+          },
+          {
+           "type": "object",
+           "description": "a paragraph",
+           "additionalProperties": false,
+           "required": [
+            "text"
+           ],
+           "properties": {
+            "text": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 3000
+            },
+            "presenter": {
+             "enum": [
+              "verity",
+              "tristan",
+              "marie-pierre",
+              "michel"
+             ]
+            }
+           }
+          }
+         ]
+        }
+       },
+       "presenter_on": {
+        "oneOf": [
+         {
+          "const": "always"
+         },
+         {
+          "type": "array",
+          "items": {
+           "type": "array",
+           "minItems": 2,
+           "maxItems": 2,
+           "items": {
+            "oneOf": [
+             {
+              "type": "number",
+              "minimum": 0
+             },
+             {
+              "type": "string",
+              "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+             }
+            ],
+            "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+           }
+          }
+         }
+        ],
+        "description": "where the presenter is on screen: \"always\" (default), or [[from, to], ...]. In the gaps a plate covers the presenter and full-frame scenes (clip, shot, diagrams) take the frame, with the voice over."
+       },
+       "scenes": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 200,
+        "items": {
+         "type": "object",
+         "required": [
+          "type",
+          "id"
+         ],
+         "properties": {
+          "type": {
+           "enum": [
+            "clip",
+            "duet",
+            "fanout",
+            "lanes",
+            "loop",
+            "panel",
+            "shot",
+            "stages",
+            "storyboard"
+           ]
+          }
+         },
+         "allOf": [
+          {
+           "if": {
+            "properties": {
+             "type": {
+              "const": "duet"
+             }
+            },
+            "required": [
+             "type"
+            ]
+           },
+           "then": {
+            "$ref": "#/$defs/duet"
+           }
+          },
+          {
+           "if": {
+            "properties": {
+             "type": {
+              "const": "panel"
+             }
+            },
+            "required": [
+             "type"
+            ]
+           },
+           "then": {
+            "$ref": "#/$defs/panel"
+           }
+          },
+          {
+           "if": {
+            "properties": {
+             "type": {
+              "const": "clip"
+             }
+            },
+            "required": [
+             "type"
+            ]
+           },
+           "then": {
+            "$ref": "#/$defs/clip"
+           }
+          },
+          {
+           "if": {
+            "properties": {
+             "type": {
+              "const": "shot"
+             }
+            },
+            "required": [
+             "type"
+            ]
+           },
+           "then": {
+            "$ref": "#/$defs/shot"
+           }
+          },
+          {
+           "if": {
+            "properties": {
+             "type": {
+              "const": "stages"
+             }
+            },
+            "required": [
+             "type"
+            ]
+           },
+           "then": {
+            "$ref": "#/$defs/stages"
+           }
+          },
+          {
+           "if": {
+            "properties": {
+             "type": {
+              "const": "fanout"
+             }
+            },
+            "required": [
+             "type"
+            ]
+           },
+           "then": {
+            "$ref": "#/$defs/fanout"
+           }
+          },
+          {
+           "if": {
+            "properties": {
+             "type": {
+              "const": "lanes"
+             }
+            },
+            "required": [
+             "type"
+            ]
+           },
+           "then": {
+            "$ref": "#/$defs/lanes"
+           }
+          },
+          {
+           "if": {
+            "properties": {
+             "type": {
+              "const": "storyboard"
+             }
+            },
+            "required": [
+             "type"
+            ]
+           },
+           "then": {
+            "$ref": "#/$defs/storyboard"
+           }
+          },
+          {
+           "if": {
+            "properties": {
+             "type": {
+              "const": "loop"
+             }
+            },
+            "required": [
+             "type"
+            ]
+           },
+           "then": {
+            "$ref": "#/$defs/loop"
+           }
+          }
+         ]
+        }
+       },
+       "validate_edges": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "minItems": 3,
+         "maxItems": 3,
+         "items": {
+          "type": "number"
+         }
+        },
+        "description": "[time, y0, y1]: panel entrances the film check tracks for overshoot (optional)"
+       },
+       "blank_motion": {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        },
+        "description": "advanced: motion lines to drop by index (the reference keeps its end card up by dropping its fade-out: [-2])"
+       },
+       "together": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "minItems": 2,
+         "maxItems": 2,
+         "items": {
+          "oneOf": [
+           {
+            "type": "number",
+            "minimum": 0
+           },
+           {
+            "type": "string",
+            "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+           }
+          ],
+          "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+         }
+        },
+        "description": "stretches [[from, to], ...] with both presenters on screen (layout 2: full size, a duet scene between them). While one speaks the other is generated listening (nods, reacts, mouth closed), at the same cost per second as speaking."
+       },
+       "design": {
+        "enum": [
+         1,
+         2
+        ],
+        "description": "2 (default): accent words in navy with a teal underline (the owner's contrast fix); 1: the bundle's original teal accent"
+       },
+       "language": {
+        "enum": [
+         "en",
+         "fr"
+        ],
+        "description": "the language of the narration (default \"en\"). \"fr\": a French lesson with the French presenters Marie-Pierre (left) and Michel (right), Québec French voices; the narration is timed with the multilingual Whisper model. Write the chips, titles and cards in French too, and set \"badge\" (default \"Alberta AI Academy · Lesson\"). Example: \"language\": \"fr\""
+       },
+       "level": {
+        "enum": [
+         1,
+         2,
+         3,
+         4
+        ],
+        "description": "the Academy level the lesson belongs to (default 1). Each level has its own look for each presenter, the same person throughout, so the lessons of a level match and the presenters stay recognizable across levels. Level 1: Verity in the grey denim jacket, Tristan in the grey shirt turned to the side. Level 2: Verity curls in a bun, oatmeal sweater; Tristan light-blue shirt, facing the camera. Level 3: Verity half-up curls, navy blazer and white t-shirt; Tristan black shirt. Level 4: Verity shoulder-length curls, forest-green sweater; Tristan sage-green shirt. Example: \"level\": 2"
+       },
+       "gate_mode": {
+        "enum": [
+         "strict",
+         "review"
+        ],
+        "description": "strict (default): a piece passes only on a take that passes every gate. review: after the last take, a near miss goes through with a flag listed in presenter.flagged with its numbers and time range: \"auto_fixed_edge\" (only the frame edge failed, at most auto_fix_edge_px, default 60 px, in view: the clip is scaled up at most 5% about the face and checked again) or \"needs_review_lipsync\" (only lip-sync confidence failed, at 2.5 or more). A take whose audio match is under 0.93 (the video model voiced the line again) never passes. Example: \"gate_mode\": \"review\""
+       },
+       "auto_fix_edge_px": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 150,
+        "description": "repair a take that fails only the frame-edge gate with at most this many px of edge in view, by scaling it up (at most 5%) about the face; any mode, every take (default 0: off; review mode uses 60 after the last take). Example: \"auto_fix_edge_px\": 60"
+       },
+       "pose_continuity": {
+        "enum": [
+         "starter",
+         "previous"
+        ],
+        "description": "starter (default): every take starts from the presenter's starter picture. previous: the first two takes of a piece start from the frame the previous piece's chosen take shows at the cut, so the presenter does not jump at the dissolve; later takes and first pieces use the starter; one presenter's pieces are then made in order. Example: \"pose_continuity\": \"previous\""
+       },
+       "seam": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "tilt_deg": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         },
+         "scale_pct": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         },
+         "shift_px": {
+          "type": "number",
+          "exclusiveMinimum": 0
+         }
+        },
+        "description": "seam check thresholds between two pieces of one presenter, after re-framing at 1080p (default {\"tilt_deg\": 5, \"scale_pct\": 5, \"shift_px\": 30}). Every seam's poses and result are in presenter.seams. Example: \"seam\": {\"tilt_deg\": 4}"
+       },
+       "seam_check": {
+        "enum": [
+         "report",
+         "retake"
+        ],
+        "description": "report (default): takes are chosen among those that passed by how well they meet their neighbours, and every seam is reported; nothing is generated for a seam. retake: a failing seam gets another take (paid) for the piece that drifted more, while it has takes left. Example: \"seam_check\": \"retake\""
+       },
+       "max_piece_seconds": {
+        "type": "number",
+        "minimum": 2,
+        "maximum": 13,
+        "description": "unset (default): sentences are joined into pieces up to 7.5 s and a sentence is never cut. Set: pieces up to this length, and a sentence longer than it is cut at its longest pause of at least 0.3 s (a comma or clause break; never inside a word; the dissolve falls in the silence); one with no such pause stays whole and is listed in presenter.plan.long_sentences. Pieces of 6 s and over fail more often. Example: \"max_piece_seconds\": 6"
+       },
+       "join_short_sentences": {
+        "type": "boolean",
+        "description": "true (default): neighbouring short sentences share a piece up to the piece length. false: one sentence, one piece. Example: \"join_short_sentences\": false"
+       },
+       "max_takes": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 8,
+        "description": "takes per piece in a paid run (default 4). Example: \"max_takes\": 6"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "part",
+       "scenes"
+      ],
+      "description": "off camera: a talking-only teaching or quiz section in the Academy deck style (the goa-academy screens of academy-lesson; check_walkthrough checks them against that kit), voiced by the last speaker",
+      "properties": {
+       "part": {
+        "const": "lesson"
+       },
+       "scenes": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 120,
+        "items": {
+         "type": "object",
+         "required": [
+          "type"
+         ]
+        },
+        "description": "goa-academy scenes, each with its narration (get_video_type academy-lesson, get_screens)"
+       },
+       "theme": {
+        "enum": [
+         "academy-light",
+         "academy-dark"
+        ]
+       },
+       "voice": {
+        "type": "object",
+        "description": "default: the last speaker's voice (Verity or Tristan). {\"name\": \"Verity\"}, {\"name\": \"Tristan\"} or {\"voice_id\": \"<id>\"}"
+       },
+       "kit_options": {
+        "type": "object"
+       },
+       "captions": {
+        "type": "boolean"
+       },
+       "terms": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "assets": {
+        "type": "object"
+       }
+      }
+     }
+    ]
+   },
+   "description": "a mixed lesson, in order: presenter parts (on camera, glass) and lesson parts (talking-only teaching and quizzes in the Academy deck style, voiced by the last speaker), joined into one film. Instead of paragraphs and scenes."
+  }
+ },
+ "$defs": {
+  "duet": {
+   "type": "object",
+   "description": "Both presenters on screen (layout 2), inside a together stretch: a centred chip and headline at the top and a glass band across the bottom between them; the one not speaking is generated listening.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "id",
+    "from",
+    "to"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9-]{0,24}$",
+     "description": "unique, lower case"
+    },
+    "from": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "when the scene starts. Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "to": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "when it ends (it fades out in the last 0.34 s)"
+    },
+    "chip": {
+     "type": "string",
+     "maxLength": 48,
+     "description": "the small mono chip above the headline"
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 70,
+     "description": "the headline; *word* takes the teal accent"
+    },
+    "at": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "when the chip and headline come in (default: from)"
+    },
+    "hold": {
+     "type": "boolean",
+     "description": "true: the scene does not fade out (the last scene of a part, with to: \"DUR+0.5\")"
+    },
+    "band": {
+     "type": "object",
+     "description": "the band across the bottom",
+     "additionalProperties": false,
+     "required": [
+      "cue"
+     ],
+     "properties": {
+      "big": {
+       "type": "string",
+       "maxLength": 50
+      },
+      "small": {
+       "type": "string",
+       "maxLength": 110
+      },
+      "cue": {
+       "oneOf": [
+        {
+         "type": "number",
+         "minimum": 0
+        },
+        {
+         "type": "string",
+         "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+        }
+       ],
+       "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+      },
+      "top": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 1080
+      },
+      "height": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 1080
+      },
+      "duration": {
+       "type": "number",
+       "minimum": 0.1,
+       "maximum": 2,
+       "description": "entrance length in seconds (default 0.7; the glass motion never bounces)"
+      }
+     }
+    },
+    "type": {
+     "const": "duet"
+    }
+   }
+  },
+  "panel": {
+   "type": "object",
+   "description": "The glass panel beside the presenter (it moves to the left when Tristan, on the right, speaks): optional chip and headline, then blocks top to bottom (y in px from the panel's top, 0-860).",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "id",
+    "from",
+    "to"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9-]{0,24}$",
+     "description": "unique, lower case"
+    },
+    "from": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "when the scene starts. Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "to": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "when it ends (it fades out in the last 0.34 s)"
+    },
+    "chip": {
+     "type": "string",
+     "maxLength": 48,
+     "description": "the small mono chip above the headline"
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 70,
+     "description": "the headline; *word* takes the teal accent"
+    },
+    "at": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "when the chip and headline come in (default: from)"
+    },
+    "hold": {
+     "type": "boolean",
+     "description": "true: the scene does not fade out (the last scene of a part, with to: \"DUR+0.5\")"
+    },
+    "blocks": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "object",
+      "required": [
+       "type"
+      ],
+      "properties": {
+       "type": {
+        "enum": [
+         "count-card",
+         "drift",
+         "end-card",
+         "flow",
+         "key-row",
+         "photo-grid",
+         "pills",
+         "quote-card",
+         "request-card",
+         "reveal-card",
+         "sheet",
+         "stats",
+         "steps",
+         "terminal",
+         "text-card",
+         "tiles",
+         "track-tiles",
+         "tray",
+         "window"
+        ]
+       }
+      },
+      "allOf": [
+       {
+        "if": {
+         "properties": {
+          "type": {
+           "const": "text-card"
+          }
+         }
+        },
+        "then": {
+         "$ref": "#/$defs/text-card"
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "type": {
+           "const": "quote-card"
+          }
+         }
+        },
+        "then": {
+         "$ref": "#/$defs/quote-card"
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "type": {
+           "const": "request-card"
+          }
+         }
+        },
+        "then": {
+         "$ref": "#/$defs/request-card"
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "type": {
+           "const": "reveal-card"
+          }
+         }
+        },
+        "then": {
+         "$ref": "#/$defs/reveal-card"
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "type": {
+           "const": "count-card"
+          }
+         }
+        },
+        "then": {
+         "$ref": "#/$defs/count-card"
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "type": {
+           "const": "tiles"
+          }
+         }
+        },
+        "then": {
+         "$ref": "#/$defs/tiles"
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "type": {
+           "const": "pills"
+          }
+         }
+        },
+        "then": {
+         "$ref": "#/$defs/pills"
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "type": {
+           "const": "flow"
+          }
+         }
+        },
+        "then": {
+         "$ref": "#/$defs/flow"
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "type": {
+           "const": "steps"
+          }
+         }
+        },
+        "then": {
+         "$ref": "#/$defs/steps"
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "type": {
+           "const": "photo-grid"
+          }
+         }
+        },
+        "then": {
+         "$ref": "#/$defs/photo-grid"
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "type": {
+           "const": "track-tiles"
+          }
+         }
+        },
+        "then": {
+         "$ref": "#/$defs/track-tiles"
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "type": {
+           "const": "window"
+          }
+         }
+        },
+        "then": {
+         "$ref": "#/$defs/window"
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "type": {
+           "const": "key-row"
+          }
+         }
+        },
+        "then": {
+         "$ref": "#/$defs/key-row"
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "type": {
+           "const": "terminal"
+          }
+         }
+        },
+        "then": {
+         "$ref": "#/$defs/terminal"
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "type": {
+           "const": "drift"
+          }
+         }
+        },
+        "then": {
+         "$ref": "#/$defs/drift"
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "type": {
+           "const": "stats"
+          }
+         }
+        },
+        "then": {
+         "$ref": "#/$defs/stats"
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "type": {
+           "const": "sheet"
+          }
+         }
+        },
+        "then": {
+         "$ref": "#/$defs/sheet"
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "type": {
+           "const": "tray"
+          }
+         }
+        },
+        "then": {
+         "$ref": "#/$defs/tray"
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "type": {
+           "const": "end-card"
+          }
+         }
+        },
+        "then": {
+         "$ref": "#/$defs/end-card"
+        }
+       }
+      ]
+     }
+    },
+    "media": {
+     "type": "object",
+     "description": "a clip in a window block",
+     "additionalProperties": false,
+     "required": [
+      "video",
+      "from",
+      "to"
+     ],
+     "properties": {
+      "video": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$",
+       "description": "file name of an uploaded asset (images[] on create_walkthrough)"
+      },
+      "from": {
+       "oneOf": [
+        {
+         "type": "number",
+         "minimum": 0
+        },
+        {
+         "type": "string",
+         "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+        }
+       ],
+       "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+      },
+      "to": {
+       "oneOf": [
+        {
+         "type": "number",
+         "minimum": 0
+        },
+        {
+         "type": "string",
+         "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+        }
+       ],
+       "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+      },
+      "style": {
+       "type": "string",
+       "maxLength": 160,
+       "description": "absolute CSS box (default the reference window)"
+      }
+     }
+    },
+    "type": {
+     "const": "panel"
+    }
+   }
+  },
+  "clip": {
+   "type": "object",
+   "description": "A full-frame video clip (the presenter is hidden while presenter_on leaves a gap) with a caption chip, optional overlays and a before/after pair.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "id",
+    "from",
+    "to",
+    "caption"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9-]{0,24}$",
+     "description": "unique, lower case"
+    },
+    "from": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "when the scene starts. Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "to": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "when it ends (it fades out in the last 0.34 s)"
+    },
+    "hold": {
+     "type": "boolean",
+     "description": "true: the scene does not fade out (the last scene of a part, with to: \"DUR+0.5\")"
+    },
+    "video": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$",
+     "description": "file name of an uploaded asset (images[] on create_walkthrough)"
+    },
+    "caption": {
+     "type": "string",
+     "maxLength": 80
+    },
+    "overlays": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "object",
+      "description": "an element on a full-frame clip: tile {k, v}, pill {text}, row {items[]}, meter {label, value, fill}; placed with left and top or bottom (px)",
+      "required": [
+       "type"
+      ],
+      "properties": {
+       "type": {
+        "enum": [
+         "tile",
+         "pill",
+         "row",
+         "meter"
+        ]
+       },
+       "key": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{0,12}$",
+        "description": "element id suffix (optional)"
+       },
+       "left": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1080
+       },
+       "top": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1080
+       },
+       "bottom": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1080
+       },
+       "width": {
+        "type": "integer",
+        "minimum": 100,
+        "maximum": 1840
+       },
+       "k": {
+        "type": "string",
+        "maxLength": 40
+       },
+       "v": {
+        "type": "string",
+        "maxLength": 48
+       },
+       "text": {
+        "type": "string",
+        "maxLength": 60
+       },
+       "dark": {
+        "type": "boolean"
+       },
+       "cue": {
+        "oneOf": [
+         {
+          "type": "number",
+          "minimum": 0
+         },
+         {
+          "type": "string",
+          "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+         }
+        ],
+        "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 2,
+        "description": "entrance length in seconds (default 0.7; the glass motion never bounces)"
+       },
+       "items": {
+        "type": "array",
+        "maxItems": 4,
+        "items": {
+         "type": "object",
+         "description": "a tile",
+         "additionalProperties": false,
+         "required": [
+          "k",
+          "v",
+          "cue"
+         ],
+         "properties": {
+          "key": {
+           "type": "string",
+           "pattern": "^[a-z0-9][a-z0-9-]{0,12}$",
+           "description": "element id suffix (optional)"
+          },
+          "k": {
+           "type": "string",
+           "maxLength": 40,
+           "description": "small mono label"
+          },
+          "v": {
+           "type": "string",
+           "maxLength": 48,
+           "description": "the value, Outfit bold"
+          },
+          "image": {
+           "type": "string",
+           "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$",
+           "description": "file name of an uploaded asset (images[] on create_walkthrough)"
+          },
+          "cue": {
+           "oneOf": [
+            {
+             "type": "number",
+             "minimum": 0
+            },
+            {
+             "type": "string",
+             "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+            }
+           ],
+           "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+          },
+          "duration": {
+           "type": "number",
+           "minimum": 0.1,
+           "maximum": 2,
+           "description": "entrance length in seconds (default 0.7; the glass motion never bounces)"
+          }
+         }
+        }
+       },
+       "n": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 4
+       },
+       "label": {
+        "type": "string",
+        "maxLength": 20
+       },
+       "value": {
+        "type": "string",
+        "maxLength": 12
+       },
+       "color": {
+        "enum": [
+         "teal",
+         "rose"
+        ]
+       },
+       "fill": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "fill_duration": {
+        "type": "number"
+       },
+       "count_to": {
+        "type": "number"
+       },
+       "format": {
+        "enum": [
+         "int",
+         "plus",
+         "thousands_plus",
+         "thousands",
+         "approx",
+         "approx_dollars",
+         "signed_seconds",
+         "percent",
+         "dollars",
+         "one_decimal",
+         "times"
+        ],
+        "description": "how the number reads as it counts up: int 42, plus 42+, thousands 30,000, thousands_plus 30,000+, approx ≈ 5, approx_dollars ≈ $150, dollars $150, percent 42%, one_decimal 4.2, signed_seconds +0.41 s, times 20x"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    "before_after": {
+     "type": "object",
+     "description": "Before and After labels",
+     "additionalProperties": false,
+     "required": [],
+     "properties": {
+      "before": {
+       "type": "string",
+       "maxLength": 16
+      },
+      "after": {
+       "type": "string",
+       "maxLength": 16
+      }
+     }
+    },
+    "type": {
+     "const": "clip"
+    }
+   }
+  },
+  "shot": {
+   "type": "object",
+   "description": "A full-frame still that pushes in slowly, with a caption chip and a banner line (plain words, then teal words).",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "id",
+    "from",
+    "to",
+    "image",
+    "caption"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9-]{0,24}$",
+     "description": "unique, lower case"
+    },
+    "from": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "when the scene starts. Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "to": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "when it ends (it fades out in the last 0.34 s)"
+    },
+    "hold": {
+     "type": "boolean",
+     "description": "true: the scene does not fade out (the last scene of a part, with to: \"DUR+0.5\")"
+    },
+    "image": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$",
+     "description": "file name of an uploaded asset (images[] on create_walkthrough)"
+    },
+    "caption": {
+     "type": "string",
+     "maxLength": 80
+    },
+    "banner": {
+     "type": "object",
+     "description": "the banner",
+     "additionalProperties": false,
+     "required": [
+      "text",
+      "accent",
+      "cue"
+     ],
+     "properties": {
+      "text": {
+       "type": "string",
+       "maxLength": 40
+      },
+      "accent": {
+       "type": "string",
+       "maxLength": 30
+      },
+      "cue": {
+       "oneOf": [
+        {
+         "type": "number",
+         "minimum": 0
+        },
+        {
+         "type": "string",
+         "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+        }
+       ],
+       "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+      }
+     }
+    },
+    "zoom": {
+     "type": "object",
+     "description": "the push-in",
+     "additionalProperties": false,
+     "required": [
+      "scale",
+      "x",
+      "y"
+     ],
+     "properties": {
+      "scale": {
+       "type": "number",
+       "minimum": 1,
+       "maximum": 1.4
+      },
+      "x": {
+       "type": "integer"
+      },
+      "y": {
+       "type": "integer"
+      }
+     }
+    },
+    "type": {
+     "const": "shot"
+    }
+   }
+  },
+  "stages": {
+   "type": "object",
+   "description": "Diagram on its own plate: up to five numbered stages along a line that draws itself; each lights up as it is named.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "id",
+    "from",
+    "to",
+    "chip",
+    "title",
+    "stages"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9-]{0,24}$",
+     "description": "unique, lower case"
+    },
+    "from": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "when the scene starts. Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "to": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "when it ends (it fades out in the last 0.34 s)"
+    },
+    "chip": {
+     "type": "string",
+     "maxLength": 48,
+     "description": "the small mono chip above the headline"
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 70,
+     "description": "the headline; *word* takes the teal accent"
+    },
+    "at": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "when the chip and headline come in (default: from)"
+    },
+    "hold": {
+     "type": "boolean",
+     "description": "true: the scene does not fade out (the last scene of a part, with to: \"DUR+0.5\")"
+    },
+    "line_cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "stages": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 5,
+     "items": {
+      "type": "object",
+      "description": "a stage",
+      "additionalProperties": false,
+      "required": [
+       "title",
+       "label",
+       "cue"
+      ],
+      "properties": {
+       "title": {
+        "type": "string",
+        "maxLength": 18
+       },
+       "label": {
+        "type": "string",
+        "maxLength": 20
+       },
+       "cue": {
+        "oneOf": [
+         {
+          "type": "number",
+          "minimum": 0
+         },
+         {
+          "type": "string",
+          "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+         }
+        ],
+        "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+       }
+      }
+     }
+    },
+    "type": {
+     "const": "stages"
+    }
+   }
+  },
+  "fanout": {
+   "type": "object",
+   "description": "Diagram: three reference photos on the left, lines fanning out to up to eight frames made from them, a pill and a label.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "id",
+    "from",
+    "to",
+    "chip",
+    "title",
+    "refs",
+    "frames",
+    "pill",
+    "label",
+    "refs_cue",
+    "rings_cue",
+    "frames_cue",
+    "pill_cue"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9-]{0,24}$",
+     "description": "unique, lower case"
+    },
+    "from": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "when the scene starts. Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "to": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "when it ends (it fades out in the last 0.34 s)"
+    },
+    "chip": {
+     "type": "string",
+     "maxLength": 48,
+     "description": "the small mono chip above the headline"
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 70,
+     "description": "the headline; *word* takes the teal accent"
+    },
+    "at": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "when the chip and headline come in (default: from)"
+    },
+    "hold": {
+     "type": "boolean",
+     "description": "true: the scene does not fade out (the last scene of a part, with to: \"DUR+0.5\")"
+    },
+    "refs": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 3,
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$",
+      "description": "file name of an uploaded asset (images[] on create_walkthrough)"
+     }
+    },
+    "frames": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 8,
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$",
+      "description": "file name of an uploaded asset (images[] on create_walkthrough)"
+     }
+    },
+    "pill": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 30
+    },
+    "refs_cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "rings_cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "frames_cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "pill_cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "type": {
+     "const": "fanout"
+    }
+   }
+  },
+  "lanes": {
+   "type": "object",
+   "description": "Diagram: one audio lane splits into two, sung or spoken words drop in, a beat grid draws, a tempo counts up, frames land on the cuts.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "id",
+    "from",
+    "to",
+    "chip",
+    "title",
+    "at",
+    "lanes",
+    "words",
+    "tempo",
+    "tempo_label",
+    "tempo_unit",
+    "frames",
+    "pill",
+    "mix_cue",
+    "split_cue",
+    "words_cue",
+    "beats_cue",
+    "tempo_cue",
+    "cut_cue",
+    "pill_cue"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9-]{0,24}$",
+     "description": "unique, lower case"
+    },
+    "from": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "when the scene starts. Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "to": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "when it ends (it fades out in the last 0.34 s)"
+    },
+    "chip": {
+     "type": "string",
+     "maxLength": 48,
+     "description": "the small mono chip above the headline"
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 70,
+     "description": "the headline; *word* takes the teal accent"
+    },
+    "at": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "when the chip and headline come in (default: from)"
+    },
+    "hold": {
+     "type": "boolean",
+     "description": "true: the scene does not fade out (the last scene of a part, with to: \"DUR+0.5\")"
+    },
+    "lanes": {
+     "type": "array",
+     "minItems": 3,
+     "maxItems": 3,
+     "items": {
+      "type": "string",
+      "maxLength": 16
+     }
+    },
+    "words": {
+     "type": "array",
+     "maxItems": 9,
+     "items": {
+      "type": "string",
+      "maxLength": 12
+     }
+    },
+    "tempo": {
+     "type": "number"
+    },
+    "tempo_label": {
+     "type": "string",
+     "maxLength": 16
+    },
+    "tempo_unit": {
+     "type": "string",
+     "maxLength": 20
+    },
+    "frames": {
+     "type": "array",
+     "minItems": 4,
+     "maxItems": 4,
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$",
+      "description": "file name of an uploaded asset (images[] on create_walkthrough)"
+     }
+    },
+    "pill": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "x0": {
+     "type": "integer"
+    },
+    "width": {
+     "type": "integer"
+    },
+    "mix_cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "split_cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "words_cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "beats_cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "tempo_cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "cut_cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "pill_cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "type": {
+     "const": "lanes"
+    }
+   }
+  },
+  "storyboard": {
+   "type": "object",
+   "description": "Diagram: a contact sheet revealed by a wipe, with a row of up to three pills.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "id",
+    "from",
+    "to",
+    "chip",
+    "title",
+    "at",
+    "image",
+    "sheet_cue",
+    "wipe_cue",
+    "pills"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9-]{0,24}$",
+     "description": "unique, lower case"
+    },
+    "from": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "when the scene starts. Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "to": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "when it ends (it fades out in the last 0.34 s)"
+    },
+    "chip": {
+     "type": "string",
+     "maxLength": 48,
+     "description": "the small mono chip above the headline"
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 70,
+     "description": "the headline; *word* takes the teal accent"
+    },
+    "at": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "when the chip and headline come in (default: from)"
+    },
+    "hold": {
+     "type": "boolean",
+     "description": "true: the scene does not fade out (the last scene of a part, with to: \"DUR+0.5\")"
+    },
+    "image": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$",
+     "description": "file name of an uploaded asset (images[] on create_walkthrough)"
+    },
+    "sheet_cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "wipe_cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "wipe_duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 20
+    },
+    "pills": {
+     "type": "array",
+     "maxItems": 3,
+     "items": {
+      "type": "object",
+      "description": "a pill",
+      "additionalProperties": false,
+      "required": [
+       "text",
+       "cue"
+      ],
+      "properties": {
+       "text": {
+        "type": "string",
+        "maxLength": 60
+       },
+       "cue": {
+        "oneOf": [
+         {
+          "type": "number",
+          "minimum": 0
+         },
+         {
+          "type": "string",
+          "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+         }
+        ],
+        "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+       },
+       "dark": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "type": {
+     "const": "storyboard"
+    }
+   }
+  },
+  "loop": {
+   "type": "object",
+   "description": "Diagram: a ring that draws itself through four steps, then a dot that orbits it, with the idea in the middle.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "id",
+    "from",
+    "to",
+    "chip",
+    "title",
+    "at",
+    "steps",
+    "core_label",
+    "core",
+    "orbit_cue"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9-]{0,24}$",
+     "description": "unique, lower case"
+    },
+    "from": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "when the scene starts. Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "to": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "when it ends (it fades out in the last 0.34 s)"
+    },
+    "chip": {
+     "type": "string",
+     "maxLength": 48,
+     "description": "the small mono chip above the headline"
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 70,
+     "description": "the headline; *word* takes the teal accent"
+    },
+    "at": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "when the chip and headline come in (default: from)"
+    },
+    "hold": {
+     "type": "boolean",
+     "description": "true: the scene does not fade out (the last scene of a part, with to: \"DUR+0.5\")"
+    },
+    "steps": {
+     "type": "array",
+     "minItems": 4,
+     "maxItems": 4,
+     "items": {
+      "type": "object",
+      "description": "a step",
+      "additionalProperties": false,
+      "required": [
+       "text",
+       "cue"
+      ],
+      "properties": {
+       "text": {
+        "type": "string",
+        "maxLength": 14
+       },
+       "cue": {
+        "oneOf": [
+         {
+          "type": "number",
+          "minimum": 0
+         },
+         {
+          "type": "string",
+          "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+         }
+        ],
+        "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+       }
+      }
+     }
+    },
+    "core_label": {
+     "type": "string",
+     "maxLength": 20
+    },
+    "core": {
+     "type": "string",
+     "maxLength": 14
+    },
+    "orbit_cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "type": {
+     "const": "loop"
+    }
+   }
+  },
+  "text-card": {
+   "type": "object",
+   "description": "Panel block: a glass card with a bold line and a smaller line under it.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "top",
+    "height",
+    "cue"
+   ],
+   "properties": {
+    "big": {
+     "type": "string",
+     "maxLength": 60
+    },
+    "small": {
+     "type": "string",
+     "maxLength": 140
+    },
+    "top": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "height": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 2,
+     "description": "entrance length in seconds (default 0.7; the glass motion never bounces)"
+    },
+    "key": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]{0,12}$",
+     "description": "element id suffix (optional)"
+    },
+    "type": {
+     "const": "text-card"
+    }
+   }
+  },
+  "quote-card": {
+   "type": "object",
+   "description": "Panel block: a quotation in Outfit italic (lyrics, a line someone said).",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "top",
+    "height",
+    "text",
+    "cue"
+   ],
+   "properties": {
+    "text": {
+     "type": "string",
+     "maxLength": 220
+    },
+    "top": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "height": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 2,
+     "description": "entrance length in seconds (default 0.7; the glass motion never bounces)"
+    },
+    "key": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]{0,12}$",
+     "description": "element id suffix (optional)"
+    },
+    "type": {
+     "const": "quote-card"
+    }
+   }
+  },
+  "request-card": {
+   "type": "object",
+   "description": "Panel block: a written request or prompt, with a mono label (default \"Request\").",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "top",
+    "height",
+    "text",
+    "cue"
+   ],
+   "properties": {
+    "label": {
+     "type": "string",
+     "maxLength": 24
+    },
+    "text": {
+     "type": "string",
+     "maxLength": 220
+    },
+    "top": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "height": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 2,
+     "description": "entrance length in seconds (default 0.7; the glass motion never bounces)"
+    },
+    "key": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]{0,12}$",
+     "description": "element id suffix (optional)"
+    },
+    "type": {
+     "const": "request-card"
+    }
+   }
+  },
+  "reveal-card": {
+   "type": "object",
+   "description": "Panel block: a line whose words appear one at a time as the presenter says them.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "top",
+    "height",
+    "text",
+    "cue",
+    "words_cue"
+   ],
+   "properties": {
+    "text": {
+     "type": "string",
+     "maxLength": 120
+    },
+    "top": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "height": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "words_cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "step": {
+     "type": "number",
+     "minimum": 0.05,
+     "maximum": 1,
+     "description": "seconds between words (default 0.22)"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 2,
+     "description": "entrance length in seconds (default 0.7; the glass motion never bounces)"
+    },
+    "key": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]{0,12}$",
+     "description": "element id suffix (optional)"
+    },
+    "words_key": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]{0,12}$",
+     "description": "element id suffix (optional)"
+    },
+    "type": {
+     "const": "reveal-card"
+    }
+   }
+  },
+  "count-card": {
+   "type": "object",
+   "description": "Panel block: one big number counting up, its label, and a bar that fills.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "top",
+    "height",
+    "to",
+    "label",
+    "cue",
+    "count_cue"
+   ],
+   "properties": {
+    "to": {
+     "type": "number"
+    },
+    "format": {
+     "enum": [
+      "int",
+      "plus",
+      "thousands_plus",
+      "thousands",
+      "approx",
+      "approx_dollars",
+      "signed_seconds",
+      "percent",
+      "dollars",
+      "one_decimal",
+      "times"
+     ],
+     "description": "how the number reads as it counts up: int 42, plus 42+, thousands 30,000, thousands_plus 30,000+, approx ≈ 5, approx_dollars ≈ $150, dollars $150, percent 42%, one_decimal 4.2, signed_seconds +0.41 s, times 20x"
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 90
+    },
+    "bar": {
+     "type": "boolean",
+     "description": "default true"
+    },
+    "top": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "height": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "count_cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "key": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]{0,12}$",
+     "description": "element id suffix (optional)"
+    },
+    "number_key": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]{0,12}$",
+     "description": "element id suffix (optional)"
+    },
+    "bar_key": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]{0,12}$",
+     "description": "element id suffix (optional)"
+    },
+    "type": {
+     "const": "count-card"
+    }
+   }
+  },
+  "tiles": {
+   "type": "object",
+   "description": "Panel block: two (duo), three (trio) or four (row4) tiles, each a mono label and a bold value, optionally over a photo; each arrives on its own cue.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "top",
+    "items"
+   ],
+   "properties": {
+    "layout": {
+     "enum": [
+      "duo",
+      "trio",
+      "row4"
+     ]
+    },
+    "square": {
+     "type": "boolean",
+     "description": "taller photos"
+    },
+    "top": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "items": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 4,
+     "items": {
+      "type": "object",
+      "description": "a tile",
+      "additionalProperties": false,
+      "required": [
+       "k",
+       "v",
+       "cue"
+      ],
+      "properties": {
+       "key": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{0,12}$",
+        "description": "element id suffix (optional)"
+       },
+       "k": {
+        "type": "string",
+        "maxLength": 40,
+        "description": "small mono label"
+       },
+       "v": {
+        "type": "string",
+        "maxLength": 48,
+        "description": "the value, Outfit bold"
+       },
+       "image": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$",
+        "description": "file name of an uploaded asset (images[] on create_walkthrough)"
+       },
+       "cue": {
+        "oneOf": [
+         {
+          "type": "number",
+          "minimum": 0
+         },
+         {
+          "type": "string",
+          "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+         }
+        ],
+        "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 2,
+        "description": "entrance length in seconds (default 0.7; the glass motion never bounces)"
+       }
+      }
+     }
+    },
+    "key": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]{0,12}$",
+     "description": "element id suffix (optional)"
+    },
+    "type": {
+     "const": "tiles"
+    }
+   }
+  },
+  "pills": {
+   "type": "object",
+   "description": "Panel block: a row of rounded labels that wrap (names, tags, choices), each on its cue; dark marks the one that matters.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "top",
+    "items"
+   ],
+   "properties": {
+    "top": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 2,
+     "description": "entrance length in seconds (default 0.7; the glass motion never bounces)"
+    },
+    "key": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]{0,12}$",
+     "description": "element id suffix (optional)"
+    },
+    "items": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 10,
+     "items": {
+      "type": "object",
+      "description": "a pill",
+      "additionalProperties": false,
+      "required": [
+       "text",
+       "cue"
+      ],
+      "properties": {
+       "text": {
+        "type": "string",
+        "maxLength": 48
+       },
+       "cue": {
+        "oneOf": [
+         {
+          "type": "number",
+          "minimum": 0
+         },
+         {
+          "type": "string",
+          "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+         }
+        ],
+        "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+       },
+       "dark": {
+        "type": "boolean"
+       },
+       "key": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{0,12}$",
+        "description": "element id suffix (optional)"
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 2,
+        "description": "entrance length in seconds (default 0.7; the glass motion never bounces)"
+       }
+      }
+     }
+    },
+    "type": {
+     "const": "pills"
+    }
+   }
+  },
+  "flow": {
+   "type": "object",
+   "description": "Panel block: two to four pills joined by arrows, left to right (inputs into a tool, a short pipeline); every pill and every arrow on its own cue.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "top",
+    "items"
+   ],
+   "properties": {
+    "top": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "items": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 4,
+     "items": {
+      "type": "object",
+      "description": "a step",
+      "additionalProperties": false,
+      "required": [
+       "text",
+       "cue"
+      ],
+      "properties": {
+       "text": {
+        "type": "string",
+        "maxLength": 28
+       },
+       "cue": {
+        "oneOf": [
+         {
+          "type": "number",
+          "minimum": 0
+         },
+         {
+          "type": "string",
+          "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+         }
+        ],
+        "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+       },
+       "arrow_cue": {
+        "oneOf": [
+         {
+          "type": "number",
+          "minimum": 0
+         },
+         {
+          "type": "string",
+          "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+         }
+        ],
+        "description": "when the arrow after this pill appears (all but the last)"
+       },
+       "dark": {
+        "type": "boolean"
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 2,
+        "description": "entrance length in seconds (default 0.7; the glass motion never bounces)"
+       },
+       "arrow_duration": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 2,
+        "description": "entrance length in seconds (default 0.7; the glass motion never bounces)"
+       }
+      }
+     }
+    },
+    "type": {
+     "const": "flow"
+    }
+   }
+  },
+  "steps": {
+   "type": "object",
+   "description": "Panel block: numbered rows in a column (a procedure, a loop written out); the last is dark unless set.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "top",
+    "items"
+   ],
+   "properties": {
+    "top": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "items": {
+     "type": "array",
+     "minItems": 2,
+     "maxItems": 5,
+     "items": {
+      "type": "object",
+      "description": "a row",
+      "additionalProperties": false,
+      "required": [
+       "text",
+       "cue"
+      ],
+      "properties": {
+       "text": {
+        "type": "string",
+        "maxLength": 40
+       },
+       "cue": {
+        "oneOf": [
+         {
+          "type": "number",
+          "minimum": 0
+         },
+         {
+          "type": "string",
+          "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+         }
+        ],
+        "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+       },
+       "dark": {
+        "type": "boolean"
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 2,
+        "description": "entrance length in seconds (default 0.7; the glass motion never bounces)"
+       }
+      }
+     }
+    },
+    "type": {
+     "const": "steps"
+    }
+   }
+  },
+  "photo-grid": {
+   "type": "object",
+   "description": "Panel block: four tall photos side by side, arriving one after another.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "top",
+    "images",
+    "cue"
+   ],
+   "properties": {
+    "top": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "images": {
+     "type": "array",
+     "minItems": 4,
+     "maxItems": 4,
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$",
+      "description": "file name of an uploaded asset (images[] on create_walkthrough)"
+     }
+    },
+    "cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "step": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "type": {
+     "const": "photo-grid"
+    }
+   }
+  },
+  "track-tiles": {
+   "type": "object",
+   "description": "Panel block: three audio takes, each a name, a length and a moving waveform; rings mark the ones kept.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "top",
+    "items",
+    "cue"
+   ],
+   "properties": {
+    "top": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "waves": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 20
+    },
+    "items": {
+     "type": "array",
+     "minItems": 3,
+     "maxItems": 3,
+     "items": {
+      "type": "object",
+      "description": "a take",
+      "additionalProperties": false,
+      "required": [
+       "name",
+       "value"
+      ],
+      "properties": {
+       "name": {
+        "type": "string",
+        "maxLength": 20
+       },
+       "value": {
+        "type": "string",
+        "maxLength": 10
+       },
+       "color": {
+        "enum": [
+         "teal",
+         "gold",
+         "blue",
+         "rose",
+         "slate"
+        ]
+       }
+      }
+     }
+    },
+    "rings": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "a ring",
+      "additionalProperties": false,
+      "required": [
+       "index",
+       "cue"
+      ],
+      "properties": {
+       "index": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2
+       },
+       "cue": {
+        "oneOf": [
+         {
+          "type": "number",
+          "minimum": 0
+         },
+         {
+          "type": "string",
+          "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+         }
+        ],
+        "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+       }
+      }
+     }
+    },
+    "type": {
+     "const": "track-tiles"
+    }
+   }
+  },
+  "window": {
+   "type": "object",
+   "description": "Panel block: an app window frame; put the clip in it with the panel's media field.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "top",
+    "height",
+    "cue"
+   ],
+   "properties": {
+    "top": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "height": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "type": {
+     "const": "window"
+    }
+   }
+  },
+  "key-row": {
+   "type": "object",
+   "description": "Panel block: a secret shown as dots (an API key, a password) with what it is.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "top",
+    "height",
+    "text",
+    "cue",
+    "dots_cue",
+    "text_cue"
+   ],
+   "properties": {
+    "label": {
+     "type": "string",
+     "maxLength": 20
+    },
+    "text": {
+     "type": "string",
+     "maxLength": 70
+    },
+    "dots": {
+     "type": "integer",
+     "minimum": 4,
+     "maximum": 20
+    },
+    "top": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "height": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "dots_cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "text_cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "type": {
+     "const": "key-row"
+    }
+   }
+  },
+  "terminal": {
+   "type": "object",
+   "description": "Panel block: a dark terminal window listing files as they are added.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "top",
+    "height",
+    "title",
+    "files",
+    "cue"
+   ],
+   "properties": {
+    "title": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "top": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "height": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "files": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 6,
+     "items": {
+      "type": "object",
+      "description": "a line",
+      "additionalProperties": false,
+      "required": [
+       "text",
+       "cue"
+      ],
+      "properties": {
+       "text": {
+        "type": "string",
+        "maxLength": 40
+       },
+       "cue": {
+        "oneOf": [
+         {
+          "type": "number",
+          "minimum": 0
+         },
+         {
+          "type": "string",
+          "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+         }
+        ],
+        "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+       }
+      }
+     }
+    },
+    "type": {
+     "const": "terminal"
+    }
+   }
+  },
+  "drift": {
+   "type": "object",
+   "description": "Panel block: words against lips. One long bar that drifts apart, then short segments that stay together, and a count.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "long",
+    "short",
+    "count"
+   ],
+   "properties": {
+    "words": {
+     "type": "string",
+     "maxLength": 10
+    },
+    "lips": {
+     "type": "string",
+     "maxLength": 10
+    },
+    "long": {
+     "type": "object",
+     "description": "the long take",
+     "additionalProperties": false,
+     "required": [
+      "top",
+      "height",
+      "label",
+      "gap_label",
+      "cue",
+      "gap_cue"
+     ],
+     "properties": {
+      "top": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 1080
+      },
+      "height": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 1080
+      },
+      "label": {
+       "type": "string",
+       "maxLength": 30
+      },
+      "gap_label": {
+       "type": "string",
+       "maxLength": 16
+      },
+      "cue": {
+       "oneOf": [
+        {
+         "type": "number",
+         "minimum": 0
+        },
+        {
+         "type": "string",
+         "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+        }
+       ],
+       "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+      },
+      "gap_cue": {
+       "oneOf": [
+        {
+         "type": "number",
+         "minimum": 0
+        },
+        {
+         "type": "string",
+         "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+        }
+       ],
+       "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+      }
+     }
+    },
+    "short": {
+     "type": "object",
+     "description": "the short takes",
+     "additionalProperties": false,
+     "required": [
+      "top",
+      "height",
+      "label",
+      "cue"
+     ],
+     "properties": {
+      "top": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 1080
+      },
+      "height": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 1080
+      },
+      "label": {
+       "type": "string",
+       "maxLength": 30
+      },
+      "cue": {
+       "oneOf": [
+        {
+         "type": "number",
+         "minimum": 0
+        },
+        {
+         "type": "string",
+         "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+        }
+       ],
+       "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+      },
+      "segments": {
+       "type": "integer",
+       "minimum": 2,
+       "maximum": 12
+      }
+     }
+    },
+    "count": {
+     "type": "object",
+     "description": "the count under them",
+     "additionalProperties": false,
+     "required": [
+      "top",
+      "text",
+      "to",
+      "cue"
+     ],
+     "properties": {
+      "top": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 1080
+      },
+      "text": {
+       "type": "string",
+       "maxLength": 50
+      },
+      "to": {
+       "type": "number"
+      },
+      "format": {
+       "enum": [
+        "int",
+        "plus",
+        "thousands_plus",
+        "thousands",
+        "approx",
+        "approx_dollars",
+        "signed_seconds",
+        "percent",
+        "dollars",
+        "one_decimal",
+        "times"
+       ],
+       "description": "how the number reads as it counts up: int 42, plus 42+, thousands 30,000, thousands_plus 30,000+, approx ≈ 5, approx_dollars ≈ $150, dollars $150, percent 42%, one_decimal 4.2, signed_seconds +0.41 s, times 20x"
+      },
+      "cue": {
+       "oneOf": [
+        {
+         "type": "number",
+         "minimum": 0
+        },
+        {
+         "type": "string",
+         "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+        }
+       ],
+       "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+      }
+     }
+    },
+    "type": {
+     "const": "drift"
+    }
+   }
+  },
+  "stats": {
+   "type": "object",
+   "description": "Panel block: up to six stat tiles counting up; from the fourth on they are wider.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "top",
+    "items"
+   ],
+   "properties": {
+    "top": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "wide_from": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 6
+    },
+    "items": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 6,
+     "items": {
+      "type": "object",
+      "description": "a stat",
+      "additionalProperties": false,
+      "required": [
+       "label",
+       "to",
+       "cue"
+      ],
+      "properties": {
+       "label": {
+        "type": "string",
+        "maxLength": 30
+       },
+       "to": {
+        "type": "number"
+       },
+       "format": {
+        "enum": [
+         "int",
+         "plus",
+         "thousands_plus",
+         "thousands",
+         "approx",
+         "approx_dollars",
+         "signed_seconds",
+         "percent",
+         "dollars",
+         "one_decimal",
+         "times"
+        ],
+        "description": "how the number reads as it counts up: int 42, plus 42+, thousands 30,000, thousands_plus 30,000+, approx ≈ 5, approx_dollars ≈ $150, dollars $150, percent 42%, one_decimal 4.2, signed_seconds +0.41 s, times 20x"
+       },
+       "cue": {
+        "oneOf": [
+         {
+          "type": "number",
+          "minimum": 0
+         },
+         {
+          "type": "string",
+          "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+         }
+        ],
+        "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+       }
+      }
+     }
+    },
+    "type": {
+     "const": "stats"
+    }
+   }
+  },
+  "sheet": {
+   "type": "object",
+   "description": "Panel block: a contact sheet or long image that scrolls slowly.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "top",
+    "height",
+    "image",
+    "cue"
+   ],
+   "properties": {
+    "top": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "height": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "image": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$",
+     "description": "file name of an uploaded asset (images[] on create_walkthrough)"
+    },
+    "cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "scroll": {
+     "type": "integer",
+     "minimum": -2000,
+     "maximum": 0
+    },
+    "scroll_duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60
+    },
+    "type": {
+     "const": "sheet"
+    }
+   }
+  },
+  "tray": {
+   "type": "object",
+   "description": "Panel block: a row of images that slides slowly sideways.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "top",
+    "images",
+    "cue",
+    "duration"
+   ],
+   "properties": {
+    "top": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "images": {
+     "type": "array",
+     "minItems": 3,
+     "maxItems": 16,
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$",
+      "description": "file name of an uploaded asset (images[] on create_walkthrough)"
+     }
+    },
+    "cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 30
+    },
+    "key": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9-]{0,12}$",
+     "description": "element id suffix (optional)"
+    },
+    "type": {
+     "const": "tray"
+    }
+   }
+  },
+  "end-card": {
+   "type": "object",
+   "description": "Panel block: the closing card (a mono label, a large line, a small line).",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "title",
+    "cue"
+   ],
+   "properties": {
+    "label": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "small": {
+     "type": "string",
+     "maxLength": 140
+    },
+    "top": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "height": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1080
+    },
+    "cue": {
+     "oneOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "string",
+       "pattern": "^(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?)(\\s*[+-]\\s*(P\\d+|END|DUR|\\d+:[^+\\-#\\s]+(#\\d+)?|\\d+(\\.\\d+)?))*$"
+      }
+     ],
+     "description": "Seconds, or terms joined by + and -: \"P3\" (paragraph 3 starts), \"END\" (narration ends), \"DUR\" (film ends), \"5:handful\" (paragraph 5 says the word starting \"handful\"; \"5:every#2\" the second time), numbers (\"5:handful-0.35\")."
+    },
+    "type": {
+     "const": "end-card"
+    }
+   }
+  }
+ }
+}

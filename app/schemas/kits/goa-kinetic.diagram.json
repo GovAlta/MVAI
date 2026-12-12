@@ -1,0 +1,2850 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "goa-kinetic diagram scene types",
+ "$defs": {
+  "flow": {
+   "type": "object",
+   "description": "A chain of steps: mono stations joined by chevron arrows (Lab method chain), or numbered nodes under a drawn line with a travelling pulse (story-briefing wake flow).",
+   "required": [
+    "type",
+    "narration",
+    "steps"
+   ],
+   "properties": {
+    "type": {
+     "const": "flow"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; cues are phrases from it."
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, bottom right (frame chrome)."
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ],
+     "description": "Opaque ground; goa-light swaps navy and light."
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "duration": {
+     "type": "number",
+     "description": "Length in seconds of a silent scene."
+    },
+    "eyebrow": {
+     "type": "string",
+     "description": "Mono kicker above the headline."
+    },
+    "headline": {
+     "type": "string"
+    },
+    "headlineAccent": {
+     "type": "string",
+     "description": "Second part in the accent colour."
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "headlineAccentCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "headlineStyle": {
+     "enum": [
+      "big",
+      "head"
+     ],
+     "description": "big = Archivo 900 uppercase (Lab film); head = 800 sentence case (story briefings)."
+    },
+    "headlineSize": {
+     "type": "number",
+     "minimum": 40,
+     "maximum": 240
+    },
+    "headlineAlign": {
+     "enum": [
+      "left",
+      "center"
+     ]
+    },
+    "headlineInline": {
+     "type": "boolean",
+     "description": "big style: the accent part runs on in the same line, word by word. When set to true by the spec the headline is kept on one line: it shrinks (to 72 % of its size, not below the type's minimum) before it wraps."
+    },
+    "camera": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "cue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "until": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "nodes": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of the parts to frame (node ids, or the type's named parts)."
+       },
+       "box": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3,
+        "description": "[x, y, width] of the frame on the 1920x1080 stage."
+       }
+      },
+      "additionalProperties": true,
+      "required": [
+       "cue"
+      ]
+     },
+     "description": "Camera shots: from cue to until (default: the next shot), the camera frames the union of the named parts plus 36 px, capped at 2.2x, moving .6 s power2.inOut; parts the frame cuts fade out for the shot."
+    },
+    "style": {
+     "enum": [
+      "stations",
+      "numbered"
+     ],
+     "default": "stations",
+     "description": "stations: mono stations in rows (a long chain wraps into balanced rows, e.g. 3 + 2). numbered: up to 6 nodes on one row; 7-12 wrap onto 2 rows (balanced, 4 + 4 for 8) laid out as a snake, with the line and the pulse dot following the rows."
+    },
+    "steps": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string",
+        "description": "Station label (mono, uppercase), or the numbered node title: 38/800 down to 24 px, one common size for every node, wrapped at word boundaries to 3 lines (2 when the flow wraps). A node is 300 px wide (242 px at 6 a row): about 12 characters a line at 38 px. A word too long for the node at 24 px is broken with a hyphen and reported in the build warnings."
+       },
+       "sub": {
+        "type": "string",
+        "description": "numbered style only: a 26 px line (24 px when the flow wraps) under the title, at most 2 lines; all subs share one size, down to 18 px; text that still does not fit is cut with an ellipsis and a warning."
+       },
+       "cue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "id": {
+        "type": "string"
+       },
+       "number": {
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "active": {
+        "type": "boolean",
+        "description": "stations: accent border."
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "label"
+      ]
+     },
+     "minItems": 1,
+     "maxItems": 12,
+     "description": "Steps in order. Each item is an object (the builder resolves its cue)."
+    },
+    "arrowsCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "settleCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "lineCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "lineY": {
+     "type": "number"
+    },
+    "chainTop": {
+     "type": "number"
+    },
+    "pulse": {
+     "type": "boolean",
+     "default": true
+    },
+    "highlight": {
+     "type": "boolean",
+     "default": true
+    }
+   },
+   "additionalProperties": true
+  },
+  "dependency-fan": {
+   "type": "object",
+   "description": "A source card wired to a column of systems with right-angle elbows staggered so no vertical runs overlap.",
+   "required": [
+    "type",
+    "narration",
+    "source",
+    "targets"
+   ],
+   "properties": {
+    "type": {
+     "const": "dependency-fan"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; cues are phrases from it."
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, bottom right (frame chrome)."
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ],
+     "description": "Opaque ground; goa-light swaps navy and light."
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "duration": {
+     "type": "number",
+     "description": "Length in seconds of a silent scene."
+    },
+    "eyebrow": {
+     "type": "string",
+     "description": "Mono kicker above the headline."
+    },
+    "headline": {
+     "type": "string"
+    },
+    "headlineAccent": {
+     "type": "string",
+     "description": "Second part in the accent colour."
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "headlineAccentCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "headlineStyle": {
+     "enum": [
+      "big",
+      "head"
+     ],
+     "description": "big = Archivo 900 uppercase (Lab film); head = 800 sentence case (story briefings)."
+    },
+    "headlineSize": {
+     "type": "number",
+     "minimum": 40,
+     "maximum": 240
+    },
+    "headlineAlign": {
+     "enum": [
+      "left",
+      "center"
+     ]
+    },
+    "headlineInline": {
+     "type": "boolean",
+     "description": "big style: the accent part runs on in the same line, word by word. When set to true by the spec the headline is kept on one line: it shrinks (to 72 % of its size, not below the type's minimum) before it wraps."
+    },
+    "camera": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "cue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "until": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "nodes": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of the parts to frame (node ids, or the type's named parts)."
+       },
+       "box": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3,
+        "description": "[x, y, width] of the frame on the 1920x1080 stage."
+       }
+      },
+      "additionalProperties": true,
+      "required": [
+       "cue"
+      ]
+     },
+     "description": "Camera shots: from cue to until (default: the next shot), the camera frames the union of the named parts plus 36 px, capped at 2.2x, moving .6 s power2.inOut; parts the frame cuts fade out for the shot."
+    },
+    "source": {
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "kicker": {
+         "type": "string"
+        },
+        "title": {
+         "type": "string"
+        },
+        "chip": {
+         "type": "string"
+        },
+        "cue": {
+         "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+         "type": [
+          "string",
+          "number"
+         ]
+        }
+       },
+       "additionalProperties": true
+      }
+     ]
+    },
+    "targets": {
+     "type": "array",
+     "items": {
+      "oneOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string"
+         },
+         "chip": {
+          "type": "string"
+         },
+         "chipCue": {
+          "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+          "type": [
+           "string",
+           "number"
+          ]
+         },
+         "cue": {
+          "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+          "type": [
+           "string",
+           "number"
+          ]
+         },
+         "id": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": true,
+        "required": [
+         "label"
+        ]
+       }
+      ]
+     },
+     "minItems": 1,
+     "maxItems": 20,
+     "description": "Rows stay at least 64 px tall with a 22 px label; targets past what fits (about 6 under a two-line headline) fold into one +N more row."
+    },
+    "moreLabel": {
+     "type": "string",
+     "description": "Text of the overflow row; {n} is the hidden count. Default +{n} more."
+    },
+    "targetsCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "edgesCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "chipsCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "settleCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "targetX": {
+     "type": "number"
+    },
+    "arrows": {
+     "type": "boolean"
+    },
+    "tally": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string"
+      },
+      "cue": {
+       "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+       "type": [
+        "string",
+        "number"
+       ]
+      }
+     },
+     "additionalProperties": true,
+     "required": [
+      "text"
+     ],
+     "description": "Mono line under the source, e.g. \"4 dependencies noted\"."
+    }
+   },
+   "additionalProperties": true
+  },
+  "fan-out": {
+   "type": "object",
+   "description": "One source fanned out to several white target cards along horizontal-tangent cubics; dots travel along them.",
+   "required": [
+    "type",
+    "narration",
+    "source",
+    "targets"
+   ],
+   "properties": {
+    "type": {
+     "const": "fan-out"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; cues are phrases from it."
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, bottom right (frame chrome)."
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ],
+     "description": "Opaque ground; goa-light swaps navy and light."
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "duration": {
+     "type": "number",
+     "description": "Length in seconds of a silent scene."
+    },
+    "eyebrow": {
+     "type": "string",
+     "description": "Mono kicker above the headline."
+    },
+    "headline": {
+     "type": "string"
+    },
+    "headlineAccent": {
+     "type": "string",
+     "description": "Second part in the accent colour."
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "headlineAccentCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "headlineStyle": {
+     "enum": [
+      "big",
+      "head"
+     ],
+     "description": "big = Archivo 900 uppercase (Lab film); head = 800 sentence case (story briefings)."
+    },
+    "headlineSize": {
+     "type": "number",
+     "minimum": 40,
+     "maximum": 240
+    },
+    "headlineAlign": {
+     "enum": [
+      "left",
+      "center"
+     ]
+    },
+    "headlineInline": {
+     "type": "boolean",
+     "description": "big style: the accent part runs on in the same line, word by word. When set to true by the spec the headline is kept on one line: it shrinks (to 72 % of its size, not below the type's minimum) before it wraps."
+    },
+    "camera": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "cue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "until": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "nodes": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of the parts to frame (node ids, or the type's named parts)."
+       },
+       "box": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3,
+        "description": "[x, y, width] of the frame on the 1920x1080 stage."
+       }
+      },
+      "additionalProperties": true,
+      "required": [
+       "cue"
+      ]
+     },
+     "description": "Camera shots: from cue to until (default: the next shot), the camera frames the union of the named parts plus 36 px, capped at 2.2x, moving .6 s power2.inOut; parts the frame cuts fade out for the shot."
+    },
+    "source": {
+     "type": "object",
+     "properties": {
+      "image": {
+       "type": "string",
+       "description": "Asset id of a portrait (360x420, name strip)."
+      },
+      "name": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      },
+      "kicker": {
+       "type": "string"
+      },
+      "sub": {
+       "type": "string"
+      },
+      "cue": {
+       "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+       "type": [
+        "string",
+        "number"
+       ]
+      }
+     },
+     "additionalProperties": true
+    },
+    "targets": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "title": {
+        "type": "string"
+       },
+       "sub": {
+        "type": "string"
+       },
+       "cue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "highlightCue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "id": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": true,
+      "required": [
+       "title"
+      ]
+     },
+     "minItems": 1,
+     "maxItems": 10
+    },
+    "edgesCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "dotsCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "dots": {
+     "type": "boolean"
+    }
+   },
+   "additionalProperties": true
+  },
+  "converge": {
+   "type": "object",
+   "description": "Input cards across the top whose S-curves converge into one block.",
+   "required": [
+    "type",
+    "narration",
+    "inputs",
+    "target"
+   ],
+   "properties": {
+    "type": {
+     "const": "converge"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; cues are phrases from it."
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, bottom right (frame chrome)."
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ],
+     "description": "Opaque ground; goa-light swaps navy and light."
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "duration": {
+     "type": "number",
+     "description": "Length in seconds of a silent scene."
+    },
+    "eyebrow": {
+     "type": "string",
+     "description": "Mono kicker above the headline."
+    },
+    "headline": {
+     "type": "string"
+    },
+    "headlineAccent": {
+     "type": "string",
+     "description": "Second part in the accent colour."
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "headlineAccentCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "headlineStyle": {
+     "enum": [
+      "big",
+      "head"
+     ],
+     "description": "big = Archivo 900 uppercase (Lab film); head = 800 sentence case (story briefings)."
+    },
+    "headlineSize": {
+     "type": "number",
+     "minimum": 40,
+     "maximum": 240
+    },
+    "headlineAlign": {
+     "enum": [
+      "left",
+      "center"
+     ]
+    },
+    "headlineInline": {
+     "type": "boolean",
+     "description": "big style: the accent part runs on in the same line, word by word. When set to true by the spec the headline is kept on one line: it shrinks (to 72 % of its size, not below the type's minimum) before it wraps."
+    },
+    "camera": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "cue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "until": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "nodes": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of the parts to frame (node ids, or the type's named parts)."
+       },
+       "box": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3,
+        "description": "[x, y, width] of the frame on the 1920x1080 stage."
+       }
+      },
+      "additionalProperties": true,
+      "required": [
+       "cue"
+      ]
+     },
+     "description": "Camera shots: from cue to until (default: the next shot), the camera frames the union of the named parts plus 36 px, capped at 2.2x, moving .6 s power2.inOut; parts the frame cuts fade out for the shot."
+    },
+    "inputs": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "kicker": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       },
+       "icon": {
+        "enum": [
+         "download",
+         "lines",
+         "graph",
+         "chip",
+         "database",
+         "doc",
+         "person",
+         "shield",
+         "mail",
+         "check",
+         "clock",
+         "search"
+        ]
+       },
+       "cue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "id": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": true,
+      "required": [
+       "title"
+      ]
+     },
+     "minItems": 1,
+     "maxItems": 5,
+     "description": "Input cards. Every card title is set at one common size: one line from 52 down to 42 px, then wrapped to 2-3 lines down to 24 px (about 10 characters a line at 52 px in a 5-across card). A title that still does not fit is cut with a warning."
+    },
+    "target": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "icon": {
+       "oneOf": [
+        {
+         "type": "string"
+        },
+        {
+         "const": false
+        }
+       ],
+       "description": "Stroke icon left of the title; none when omitted."
+      },
+      "cue": {
+       "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+       "type": [
+        "string",
+        "number"
+       ]
+      }
+     },
+     "additionalProperties": true,
+     "required": [
+      "title"
+     ]
+    },
+    "wiresCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    }
+   },
+   "additionalProperties": true
+  },
+  "merge": {
+   "type": "object",
+   "description": "Many small database drums fly into one point; one large drum pops with section chips; notes on the left. Camera parts: target, sources, notes.",
+   "required": [
+    "type",
+    "narration",
+    "sources",
+    "target"
+   ],
+   "properties": {
+    "type": {
+     "const": "merge"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; cues are phrases from it."
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, bottom right (frame chrome)."
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ],
+     "description": "Opaque ground; goa-light swaps navy and light."
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "duration": {
+     "type": "number",
+     "description": "Length in seconds of a silent scene."
+    },
+    "eyebrow": {
+     "type": "string",
+     "description": "Mono kicker above the headline."
+    },
+    "headline": {
+     "type": "string"
+    },
+    "headlineAccent": {
+     "type": "string",
+     "description": "Second part in the accent colour."
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "headlineAccentCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "headlineStyle": {
+     "enum": [
+      "big",
+      "head"
+     ],
+     "description": "big = Archivo 900 uppercase (Lab film); head = 800 sentence case (story briefings)."
+    },
+    "headlineSize": {
+     "type": "number",
+     "minimum": 40,
+     "maximum": 240
+    },
+    "headlineAlign": {
+     "enum": [
+      "left",
+      "center"
+     ]
+    },
+    "headlineInline": {
+     "type": "boolean",
+     "description": "big style: the accent part runs on in the same line, word by word. When set to true by the spec the headline is kept on one line: it shrinks (to 72 % of its size, not below the type's minimum) before it wraps."
+    },
+    "camera": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "cue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "until": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "nodes": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of the parts to frame (node ids, or the type's named parts)."
+       },
+       "box": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3,
+        "description": "[x, y, width] of the frame on the 1920x1080 stage."
+       }
+      },
+      "additionalProperties": true,
+      "required": [
+       "cue"
+      ]
+     },
+     "description": "Camera shots: from cue to until (default: the next shot), the camera frames the union of the named parts plus 36 px, capped at 2.2x, moving .6 s power2.inOut; parts the frame cuts fade out for the shot."
+    },
+    "tag": {
+     "description": "Status tag: now / live / decided (solid), will / proposed / planned (dashed), being checked / open (amber). A string, or {text, kind, cue}.",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "text": {
+         "type": "string"
+        },
+        "kind": {
+         "type": "string"
+        },
+        "cue": {
+         "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+         "type": [
+          "string",
+          "number"
+         ]
+        }
+       },
+       "additionalProperties": true
+      }
+     ]
+    },
+    "tagCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "sources": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "flag": {
+        "type": "string",
+        "description": "Amber chip under the drum (e.g. \"kept twice\")."
+       },
+       "flagCue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "cue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       }
+      },
+      "additionalProperties": true,
+      "required": [
+       "label"
+      ]
+     },
+     "minItems": 1,
+     "maxItems": 20,
+     "description": "Small drums. Labels share one mono size (28 px at most, 23 px with more than 10 drums), shrinking by up to 6 px to stay on one line, then wrapping to 2 lines down to 14 px; about 7 characters fit a 140 px drum at 28 px. A label that still does not fit is cut with a warning."
+    },
+    "sourcesCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "flagsCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "mergeCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "target": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "cue": {
+       "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+       "type": [
+        "string",
+        "number"
+       ]
+      }
+     },
+     "additionalProperties": true,
+     "required": [
+      "title"
+     ]
+    },
+    "sections": {
+     "type": "array",
+     "items": {
+      "oneOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "object",
+        "properties": {
+         "label": {
+          "type": "string"
+         }
+        },
+        "additionalProperties": true,
+        "required": [
+         "label"
+        ]
+       }
+      ]
+     },
+     "minItems": 0,
+     "maxItems": 16
+    },
+    "sectionsCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "notes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "title": {
+        "type": "string"
+       },
+       "value": {
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "text": {
+        "type": "string"
+       },
+       "cue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "id": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": true
+     },
+     "minItems": 0,
+     "maxItems": 4
+    }
+   },
+   "additionalProperties": true
+  },
+  "mesh": {
+   "type": "object",
+   "description": "Peers on an ellipse, every link drawn in a ripple, message dots travelling between pairs.",
+   "required": [
+    "type",
+    "narration",
+    "nodes"
+   ],
+   "properties": {
+    "type": {
+     "const": "mesh"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; cues are phrases from it."
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, bottom right (frame chrome)."
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ],
+     "description": "Opaque ground; goa-light swaps navy and light."
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "duration": {
+     "type": "number",
+     "description": "Length in seconds of a silent scene."
+    },
+    "eyebrow": {
+     "type": "string",
+     "description": "Mono kicker above the headline."
+    },
+    "headline": {
+     "type": "string"
+    },
+    "headlineAccent": {
+     "type": "string",
+     "description": "Second part in the accent colour."
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "headlineAccentCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "headlineStyle": {
+     "enum": [
+      "big",
+      "head"
+     ],
+     "description": "big = Archivo 900 uppercase (Lab film); head = 800 sentence case (story briefings)."
+    },
+    "headlineSize": {
+     "type": "number",
+     "minimum": 40,
+     "maximum": 240
+    },
+    "headlineAlign": {
+     "enum": [
+      "left",
+      "center"
+     ]
+    },
+    "headlineInline": {
+     "type": "boolean",
+     "description": "big style: the accent part runs on in the same line, word by word. When set to true by the spec the headline is kept on one line: it shrinks (to 72 % of its size, not below the type's minimum) before it wraps."
+    },
+    "camera": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "cue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "until": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "nodes": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of the parts to frame (node ids, or the type's named parts)."
+       },
+       "box": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3,
+        "description": "[x, y, width] of the frame on the 1920x1080 stage."
+       }
+      },
+      "additionalProperties": true,
+      "required": [
+       "cue"
+      ]
+     },
+     "description": "Camera shots: from cue to until (default: the next shot), the camera frames the union of the named parts plus 36 px, capped at 2.2x, moving .6 s power2.inOut; parts the frame cuts fade out for the shot."
+    },
+    "sub": {
+     "type": "string"
+    },
+    "subCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "nodes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "label": {
+        "type": "string"
+       },
+       "image": {
+        "type": "string",
+        "description": "Asset id; without one the initials are drawn."
+       },
+       "cue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "x": {
+        "type": "number"
+       },
+       "y": {
+        "type": "number"
+       },
+       "initials": {
+        "type": "string",
+        "maxLength": 4,
+        "description": "Initials drawn in the node when it has no image (1-4 characters). Default: first letter of the first and the last word of the label (\"A carrier\" -> AC); clashing initials use the number tokens (\"Lead 10\" -> L10), then every word's first letter, then a numeric suffix."
+       }
+      },
+      "additionalProperties": true,
+      "required": [
+       "label"
+      ]
+     },
+     "minItems": 2,
+     "maxItems": 16
+    },
+    "edges": {
+     "oneOf": [
+      {
+       "const": "all"
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "from": {
+          "type": "string"
+         },
+         "to": {
+          "type": "string"
+         },
+         "cue": {
+          "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+          "type": [
+           "string",
+           "number"
+          ]
+         }
+        },
+        "additionalProperties": true,
+        "required": [
+         "from",
+         "to"
+        ]
+       }
+      }
+     ],
+     "description": "Default: every pair."
+    },
+    "nodesCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "linksCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "labels": {
+     "type": "boolean"
+    },
+    "messages": {
+     "oneOf": [
+      {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 12
+      },
+      {
+       "const": false
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "from": {
+          "type": "string"
+         },
+         "to": {
+          "type": "string"
+         },
+         "cue": {
+          "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+          "type": [
+           "string",
+           "number"
+          ]
+         }
+        },
+        "additionalProperties": true,
+        "required": [
+         "from",
+         "to"
+        ]
+       }
+      }
+     ]
+    },
+    "layout": {
+     "type": "object",
+     "properties": {
+      "shape": {
+       "enum": [
+        "ellipse",
+        "circle"
+       ]
+      },
+      "cx": {
+       "type": "number"
+      },
+      "cy": {
+       "type": "number"
+      },
+      "rx": {
+       "type": "number"
+      },
+      "ry": {
+       "type": "number"
+      }
+     },
+     "additionalProperties": true
+    }
+   },
+   "additionalProperties": true
+  },
+  "rings": {
+   "type": "object",
+   "description": "Concentric access rings with a solid centre number, rows of who and what on the right, name cards and role chips.",
+   "required": [
+    "type",
+    "narration",
+    "rings",
+    "center"
+   ],
+   "properties": {
+    "type": {
+     "const": "rings"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; cues are phrases from it."
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, bottom right (frame chrome)."
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ],
+     "description": "Opaque ground; goa-light swaps navy and light."
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "duration": {
+     "type": "number",
+     "description": "Length in seconds of a silent scene."
+    },
+    "eyebrow": {
+     "type": "string",
+     "description": "Mono kicker above the headline."
+    },
+    "headline": {
+     "type": "string"
+    },
+    "headlineAccent": {
+     "type": "string",
+     "description": "Second part in the accent colour."
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "headlineAccentCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "headlineStyle": {
+     "enum": [
+      "big",
+      "head"
+     ],
+     "description": "big = Archivo 900 uppercase (Lab film); head = 800 sentence case (story briefings)."
+    },
+    "headlineSize": {
+     "type": "number",
+     "minimum": 40,
+     "maximum": 240
+    },
+    "headlineAlign": {
+     "enum": [
+      "left",
+      "center"
+     ]
+    },
+    "headlineInline": {
+     "type": "boolean",
+     "description": "big style: the accent part runs on in the same line, word by word. When set to true by the spec the headline is kept on one line: it shrinks (to 72 % of its size, not below the type's minimum) before it wraps."
+    },
+    "camera": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "cue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "until": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "nodes": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of the parts to frame (node ids, or the type's named parts)."
+       },
+       "box": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3,
+        "description": "[x, y, width] of the frame on the 1920x1080 stage."
+       }
+      },
+      "additionalProperties": true,
+      "required": [
+       "cue"
+      ]
+     },
+     "description": "Camera shots: from cue to until (default: the next shot), the camera frames the union of the named parts plus 36 px, capped at 2.2x, moving .6 s power2.inOut; parts the frame cuts fade out for the shot."
+    },
+    "rings": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       },
+       "tag": {
+        "description": "Status tag: now / live / decided (solid), will / proposed / planned (dashed), being checked / open (amber). A string, or {text, kind, cue}.",
+        "oneOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "object",
+          "properties": {
+           "text": {
+            "type": "string"
+           },
+           "kind": {
+            "type": "string"
+           },
+           "cue": {
+            "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+            "type": [
+             "string",
+             "number"
+            ]
+           }
+          },
+          "additionalProperties": true
+         }
+        ]
+       },
+       "cue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       }
+      },
+      "additionalProperties": true
+     },
+     "minItems": 1,
+     "maxItems": 4,
+     "description": "Outermost first."
+    },
+    "center": {
+     "type": "object",
+     "properties": {
+      "value": {
+       "type": [
+        "string",
+        "number"
+       ]
+      },
+      "title": {
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
+      },
+      "tag": {
+       "description": "Status tag: now / live / decided (solid), will / proposed / planned (dashed), being checked / open (amber). A string, or {text, kind, cue}.",
+       "oneOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "text": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "cue": {
+           "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+           "type": [
+            "string",
+            "number"
+           ]
+          }
+         },
+         "additionalProperties": true
+        }
+       ]
+      },
+      "cue": {
+       "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+       "type": [
+        "string",
+        "number"
+       ]
+      }
+     },
+     "additionalProperties": true
+    },
+    "names": {
+     "type": "array",
+     "items": {
+      "oneOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "cue": {
+          "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+          "type": [
+           "string",
+           "number"
+          ]
+         }
+        },
+        "additionalProperties": true,
+        "required": [
+         "name"
+        ]
+       }
+      ]
+     },
+     "minItems": 0,
+     "maxItems": 12,
+     "description": "Name cards (400x84); more than fit one column go to 2-4 columns; a long name shrinks and wraps, never cut."
+    },
+    "roles": {
+     "type": "array",
+     "items": {
+      "oneOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "object",
+        "properties": {
+         "text": {
+          "type": "string"
+         },
+         "cue": {
+          "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+          "type": [
+           "string",
+           "number"
+          ]
+         }
+        },
+        "additionalProperties": true,
+        "required": [
+         "text"
+        ]
+       }
+      ]
+     },
+     "minItems": 0,
+     "maxItems": 6
+    },
+    "pulseCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    }
+   },
+   "additionalProperties": true
+  },
+  "exchange": {
+   "type": "object",
+   "description": "Two homes joined by a link bar; the left cards fly across, the right cards fly back and are ticked, then turn green.",
+   "required": [
+    "type",
+    "narration",
+    "left",
+    "right"
+   ],
+   "properties": {
+    "type": {
+     "const": "exchange"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; cues are phrases from it."
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, bottom right (frame chrome)."
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ],
+     "description": "Opaque ground; goa-light swaps navy and light."
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "duration": {
+     "type": "number",
+     "description": "Length in seconds of a silent scene."
+    },
+    "eyebrow": {
+     "type": "string",
+     "description": "Mono kicker above the headline."
+    },
+    "headline": {
+     "type": "string"
+    },
+    "headlineAccent": {
+     "type": "string",
+     "description": "Second part in the accent colour."
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "headlineAccentCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "headlineStyle": {
+     "enum": [
+      "big",
+      "head"
+     ],
+     "description": "big = Archivo 900 uppercase (Lab film); head = 800 sentence case (story briefings)."
+    },
+    "headlineSize": {
+     "type": "number",
+     "minimum": 40,
+     "maximum": 240
+    },
+    "headlineAlign": {
+     "enum": [
+      "left",
+      "center"
+     ]
+    },
+    "headlineInline": {
+     "type": "boolean",
+     "description": "big style: the accent part runs on in the same line, word by word. When set to true by the spec the headline is kept on one line: it shrinks (to 72 % of its size, not below the type's minimum) before it wraps."
+    },
+    "camera": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "cue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "until": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "nodes": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of the parts to frame (node ids, or the type's named parts)."
+       },
+       "box": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3,
+        "description": "[x, y, width] of the frame on the 1920x1080 stage."
+       }
+      },
+      "additionalProperties": true,
+      "required": [
+       "cue"
+      ]
+     },
+     "description": "Camera shots: from cue to until (default: the next shot), the camera frames the union of the named parts plus 36 px, capped at 2.2x, moving .6 s power2.inOut; parts the frame cuts fade out for the shot."
+    },
+    "left": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "oneOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "object",
+          "properties": {
+           "label": {
+            "type": "string"
+           }
+          },
+          "additionalProperties": true,
+          "required": [
+           "label"
+          ]
+         }
+        ]
+       },
+       "minItems": 0,
+       "maxItems": 8
+      },
+      "itemsCue": {
+       "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+       "type": [
+        "string",
+        "number"
+       ]
+      }
+     },
+     "additionalProperties": true,
+     "required": [
+      "title"
+     ]
+    },
+    "right": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "oneOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "object",
+          "properties": {
+           "label": {
+            "type": "string"
+           }
+          },
+          "additionalProperties": true,
+          "required": [
+           "label"
+          ]
+         }
+        ]
+       },
+       "minItems": 0,
+       "maxItems": 8
+      },
+      "itemsCue": {
+       "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+       "type": [
+        "string",
+        "number"
+       ]
+      }
+     },
+     "additionalProperties": true,
+     "required": [
+      "title"
+     ]
+    },
+    "link": {
+     "type": "object",
+     "properties": {
+      "label": {
+       "type": "string"
+      },
+      "cue": {
+       "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+       "type": [
+        "string",
+        "number"
+       ]
+      },
+      "labelCue": {
+       "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+       "type": [
+        "string",
+        "number"
+       ]
+      }
+     },
+     "additionalProperties": true
+    },
+    "sendCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "returnCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "signCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "checkCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "ticks": {
+     "type": "boolean"
+    },
+    "status": {
+     "description": "Status tag: now / live / decided (solid), will / proposed / planned (dashed), being checked / open (amber). A string, or {text, kind, cue}.",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "text": {
+         "type": "string"
+        },
+        "kind": {
+         "type": "string"
+        },
+        "cue": {
+         "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+         "type": [
+          "string",
+          "number"
+         ]
+        }
+       },
+       "additionalProperties": true
+      }
+     ]
+    }
+   },
+   "additionalProperties": true
+  },
+  "architecture": {
+   "type": "object",
+   "description": "A block diagram laid out from nodes and edges: nested boxes, chips, drums, dashed zones, right-angle arrows routed around boxes, a camera on named nodes.",
+   "required": [
+    "type",
+    "narration",
+    "nodes"
+   ],
+   "properties": {
+    "type": {
+     "const": "architecture"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; cues are phrases from it."
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, bottom right (frame chrome)."
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ],
+     "description": "Opaque ground; goa-light swaps navy and light."
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "duration": {
+     "type": "number",
+     "description": "Length in seconds of a silent scene."
+    },
+    "eyebrow": {
+     "type": "string",
+     "description": "Mono kicker above the headline."
+    },
+    "headline": {
+     "type": "string"
+    },
+    "headlineAccent": {
+     "type": "string",
+     "description": "Second part in the accent colour."
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "headlineAccentCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "headlineStyle": {
+     "enum": [
+      "big",
+      "head"
+     ],
+     "description": "big = Archivo 900 uppercase (Lab film); head = 800 sentence case (story briefings)."
+    },
+    "headlineSize": {
+     "type": "number",
+     "minimum": 40,
+     "maximum": 240
+    },
+    "headlineAlign": {
+     "enum": [
+      "left",
+      "center"
+     ]
+    },
+    "headlineInline": {
+     "type": "boolean",
+     "description": "big style: the accent part runs on in the same line, word by word. When set to true by the spec the headline is kept on one line: it shrinks (to 72 % of its size, not below the type's minimum) before it wraps."
+    },
+    "camera": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "cue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "until": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "nodes": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of the parts to frame (node ids, or the type's named parts)."
+       },
+       "box": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3,
+        "description": "[x, y, width] of the frame on the 1920x1080 stage."
+       }
+      },
+      "additionalProperties": true,
+      "required": [
+       "cue"
+      ]
+     },
+     "description": "Camera shots: from cue to until (default: the next shot), the camera frames the union of the named parts plus 36 px, capped at 2.2x, moving .6 s power2.inOut; parts the frame cuts fade out for the shot."
+    },
+    "tag": {
+     "description": "Status tag: now / live / decided (solid), will / proposed / planned (dashed), being checked / open (amber). A string, or {text, kind, cue}.",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "text": {
+         "type": "string"
+        },
+        "kind": {
+         "type": "string"
+        },
+        "cue": {
+         "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+         "type": [
+          "string",
+          "number"
+         ]
+        }
+       },
+       "additionalProperties": true
+      }
+     ]
+    },
+    "tagCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "layout": {
+     "type": "object",
+     "properties": {
+      "direction": {
+       "enum": [
+        "lr",
+        "tb"
+       ],
+       "default": "lr"
+      },
+      "gap": {
+       "type": "number"
+      },
+      "stackGap": {
+       "type": "number"
+      },
+      "widen": {
+       "type": "boolean",
+       "default": true,
+       "description": "lr layouts limited by height widen each layer (up to 480 px) so the diagram fills the content width; false keeps the natural widths."
+      },
+      "textScale": {
+       "type": "number",
+       "minimum": 0.6,
+       "maximum": 2,
+       "description": "Text size factor for node titles and subs. Default: automatic, 1 to 1.4, raised when the diagram is scaled down so a top-level sub reads at about 23 px on screen."
+      }
+     },
+     "additionalProperties": true
+    },
+    "nodes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "label": {
+        "type": "string"
+       },
+       "sub": {
+        "type": "string"
+       },
+       "kind": {
+        "enum": [
+         "box",
+         "drum",
+         "chip"
+        ],
+        "default": "box"
+       },
+       "parent": {
+        "type": "string",
+        "description": "Id of the containing box."
+       },
+       "style": {
+        "enum": [
+         "solid",
+         "dashed",
+         "amber",
+         "red"
+        ]
+       },
+       "tag": {
+        "description": "Status tag: now / live / decided (solid), will / proposed / planned (dashed), being checked / open (amber). A string, or {text, kind, cue}.",
+        "oneOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "object",
+          "properties": {
+           "text": {
+            "type": "string"
+           },
+           "kind": {
+            "type": "string"
+           },
+           "cue": {
+            "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+            "type": [
+             "string",
+             "number"
+            ]
+           }
+          },
+          "additionalProperties": true
+         }
+        ]
+       },
+       "cue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "place": {
+        "enum": [
+         "below"
+        ]
+       },
+       "span": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "layer": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "order": {
+        "type": "number"
+       },
+       "x": {
+        "type": "number"
+       },
+       "y": {
+        "type": "number"
+       },
+       "w": {
+        "type": "number"
+       },
+       "h": {
+        "type": "number"
+       }
+      },
+      "additionalProperties": true,
+      "required": [
+       "label"
+      ]
+     },
+     "minItems": 1,
+     "maxItems": 40
+    },
+    "zones": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "contains": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "minItems": 1
+       },
+       "label": {
+        "type": "string"
+       },
+       "cue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "pad": {
+        "type": "number"
+       }
+      },
+      "additionalProperties": true,
+      "required": [
+       "contains"
+      ]
+     }
+    },
+    "edges": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       },
+       "cue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "dashed": {
+        "type": "boolean"
+       },
+       "head": {
+        "type": "boolean"
+       },
+       "label": {
+        "type": "string"
+       },
+       "style": {
+        "enum": [
+         "amber"
+        ]
+       },
+       "prefer": {
+        "enum": [
+         "horizontal",
+         "vertical"
+        ]
+       }
+      },
+      "additionalProperties": true,
+      "required": [
+       "from",
+       "to"
+      ]
+     }
+    }
+   },
+   "additionalProperties": true
+  },
+  "promotion": {
+   "type": "object",
+   "description": "A promotion path (dev to test to production) with arrows on cue, a dashed return arc, and optionally a merge origin or a trunk with branches.",
+   "required": [
+    "type",
+    "narration",
+    "stages"
+   ],
+   "properties": {
+    "type": {
+     "const": "promotion"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; cues are phrases from it."
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, bottom right (frame chrome)."
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ],
+     "description": "Opaque ground; goa-light swaps navy and light."
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "duration": {
+     "type": "number",
+     "description": "Length in seconds of a silent scene."
+    },
+    "eyebrow": {
+     "type": "string",
+     "description": "Mono kicker above the headline."
+    },
+    "headline": {
+     "type": "string"
+    },
+    "headlineAccent": {
+     "type": "string",
+     "description": "Second part in the accent colour."
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "headlineAccentCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "headlineStyle": {
+     "enum": [
+      "big",
+      "head"
+     ],
+     "description": "big = Archivo 900 uppercase (Lab film); head = 800 sentence case (story briefings)."
+    },
+    "headlineSize": {
+     "type": "number",
+     "minimum": 40,
+     "maximum": 240
+    },
+    "headlineAlign": {
+     "enum": [
+      "left",
+      "center"
+     ]
+    },
+    "headlineInline": {
+     "type": "boolean",
+     "description": "big style: the accent part runs on in the same line, word by word. When set to true by the spec the headline is kept on one line: it shrinks (to 72 % of its size, not below the type's minimum) before it wraps."
+    },
+    "camera": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "cue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "until": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "nodes": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of the parts to frame (node ids, or the type's named parts)."
+       },
+       "box": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3,
+        "description": "[x, y, width] of the frame on the 1920x1080 stage."
+       }
+      },
+      "additionalProperties": true,
+      "required": [
+       "cue"
+      ]
+     },
+     "description": "Camera shots: from cue to until (default: the next shot), the camera frames the union of the named parts plus 36 px, capped at 2.2x, moving .6 s power2.inOut; parts the frame cuts fade out for the shot."
+    },
+    "tag": {
+     "description": "Status tag: now / live / decided (solid), will / proposed / planned (dashed), being checked / open (amber). A string, or {text, kind, cue}.",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "text": {
+         "type": "string"
+        },
+        "kind": {
+         "type": "string"
+        },
+        "cue": {
+         "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+         "type": [
+          "string",
+          "number"
+         ]
+        }
+       },
+       "additionalProperties": true
+      }
+     ]
+    },
+    "tagCue": {
+     "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+     "type": [
+      "string",
+      "number"
+     ]
+    },
+    "origin": {
+     "type": "object",
+     "properties": {
+      "label": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "cue": {
+       "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+       "type": [
+        "string",
+        "number"
+       ]
+      },
+      "noteCue": {
+       "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+       "type": [
+        "string",
+        "number"
+       ]
+      }
+     },
+     "additionalProperties": true
+    },
+    "branches": {
+     "type": "object",
+     "properties": {
+      "count": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 8
+      },
+      "cue": {
+       "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+       "type": [
+        "string",
+        "number"
+       ]
+      },
+      "trunkCue": {
+       "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+       "type": [
+        "string",
+        "number"
+       ]
+      }
+     },
+     "additionalProperties": true
+    },
+    "stages": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "cue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "arrowCue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "solid": {
+        "type": "boolean"
+       },
+       "strike": {
+        "type": "boolean"
+       },
+       "strikeCue": {
+        "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "id": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": true,
+      "required": [
+       "label"
+      ]
+     },
+     "minItems": 1,
+     "maxItems": 6
+    },
+    "lastSolid": {
+     "type": "boolean",
+     "default": true
+    },
+    "stagesTop": {
+     "type": "number"
+    },
+    "return": {
+     "type": "object",
+     "properties": {
+      "from": {
+       "type": "integer"
+      },
+      "to": {
+       "type": "integer"
+      },
+      "label": {
+       "type": "string"
+      },
+      "cue": {
+       "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+       "type": [
+        "string",
+        "number"
+       ]
+      },
+      "labelCue": {
+       "description": "Exact phrase from this scene's narration (\"word#2\" = 2nd occurrence) or seconds from the scene start.",
+       "type": [
+        "string",
+        "number"
+       ]
+      }
+     },
+     "additionalProperties": true
+    }
+   },
+   "additionalProperties": true
+  }
+ }
+}

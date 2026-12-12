@@ -1,0 +1,162 @@
+{
+ "_about": "Screens grouped by what they are for. get_video_type shows each type's screens in these groups (a screen can sit in more than one), and check_walkthrough suggests other screens from the same group when a spec repeats one. Kits not listed here get a plain list.",
+ "kits": [
+  "goa-agency",
+  "goa-academy"
+ ],
+ "groups": [
+  {
+   "purpose": "Open, structure and close",
+   "use_when": "starting the video, a part or a lesson; showing where we are; closing",
+   "screens": [
+    "splash",
+    "course-open",
+    "title",
+    "lesson-title",
+    "chapter",
+    "agenda",
+    "objectives",
+    "module-map",
+    "recap",
+    "lesson-end",
+    "end"
+   ]
+  },
+  {
+   "purpose": "One strong message",
+   "use_when": "a single idea should land hard, between denser screens",
+   "screens": [
+    "statement",
+    "punch",
+    "big-number",
+    "quote",
+    "question"
+   ]
+  },
+  {
+   "purpose": "Explain an idea or a term",
+   "use_when": "teaching what something is or why it matters",
+   "screens": [
+    "definition",
+    "analogy",
+    "bullets",
+    "icons",
+    "glossary",
+    "tip",
+    "layers"
+   ]
+  },
+  {
+   "purpose": "Compare or contrast",
+   "use_when": "two or more options, before and after, right and wrong",
+   "screens": [
+    "compare",
+    "before-after",
+    "myth-fact",
+    "do-dont",
+    "prompt-compare",
+    "ui-compare",
+    "venn",
+    "matrix"
+   ]
+  },
+  {
+   "purpose": "Steps, sequences and time",
+   "use_when": "how to do something, what happens in what order, plans and dates",
+   "screens": [
+    "process",
+    "demo-steps",
+    "checklist",
+    "timeline",
+    "roadmap",
+    "phases",
+    "journey",
+    "cycle",
+    "funnel",
+    "agent-loop",
+    "countdown"
+   ]
+  },
+  {
+   "purpose": "Numbers and data",
+   "use_when": "the brief gives figures: one number, a few, a trend, a share, a ranking",
+   "screens": [
+    "big-number",
+    "stats",
+    "bars",
+    "columns",
+    "line",
+    "donut",
+    "gauge",
+    "ranking",
+    "waffle",
+    "before-after"
+   ]
+  },
+  {
+   "purpose": "Systems, parts and how they connect",
+   "use_when": "how a system, a team or a request is put together and flows",
+   "screens": [
+    "architecture",
+    "hub",
+    "network",
+    "tree",
+    "flow",
+    "layers",
+    "map",
+    "model-flow",
+    "agent-loop",
+    "roundtable"
+   ]
+  },
+  {
+   "purpose": "People and voices",
+   "use_when": "who is involved, who said what, a real example",
+   "screens": [
+    "people",
+    "instructor",
+    "quote",
+    "chat",
+    "case-study",
+    "picture",
+    "roundtable"
+   ]
+  },
+  {
+   "purpose": "Show the tool or the screen",
+   "use_when": "the viewer needs to see an application, a prompt or code",
+   "screens": [
+    "walk",
+    "screen",
+    "demo-steps",
+    "ui-compare",
+    "prompt",
+    "prompt-compare",
+    "code"
+   ]
+  },
+  {
+   "purpose": "Practise and check understanding",
+   "use_when": "every few minutes in a lesson: let the viewer think, answer or try",
+   "screens": [
+    "quiz",
+    "quiz-answer",
+    "knowledge-check",
+    "reflect",
+    "try-it",
+    "scenario"
+   ]
+  },
+  {
+   "purpose": "Point to more",
+   "use_when": "where to learn more or what comes next",
+   "screens": [
+    "resources",
+    "glossary",
+    "module-map",
+    "lesson-end"
+   ]
+  }
+ ],
+ "variety": "Pick the screen that fits each idea, not the first one that works. Look at every group before you write: most ideas fit two or three screens, so vary them. A 10-minute lesson usually uses 20 or more different screens; do not put the same screen three times in a row (walk, quiz and quiz-answer excepted) or use one screen for more than a third of the scenes."
+}

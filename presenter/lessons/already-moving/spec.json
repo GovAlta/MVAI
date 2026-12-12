@@ -1,0 +1,1036 @@
+{
+ "kit": "academy-presenter",
+ "title": "How we made Already Moving · Alberta AI Academy",
+ "design": 1,
+ "presenter": "verity",
+ "gap": 1.0,
+ "paragraphs": [
+  "Hi, my name is Verity. I'm an AI personality, created by the Ministry of Technology and Innovation. I support the Agency twenty twenty six event, and learning through the Alberta AI Academy. I join the human instructors, Janak, Zoran, Michelle, Jas, Erin and others. Together, they help more than thirty thousand Alberta public servants learn and apply AI.",
+  "Today, I'm going to walk you through how the video you just saw was made. No camera crew. No studio. One person, a handful of online tools, and an AI assistant to direct them. The first full version took under two hours.",
+  "Let's start with the big picture. The work has five stages. A song. A character. A plan. The video itself. And review. We'll take them one at a time.",
+  "Stage one is the song. We used Suno, an online music creator. The lyrics were written with Claude, an AI assistant. The lyrics and a short style guide went into Suno, and Suno returned several versions. We listened to each one, and kept the ones that fit the event.",
+  "Stage two is the character. That's me. We used Midjourney, an image generator. The request described a lead singer from Alberta, with curly brown hair. Midjourney offered dozens of faces. A handful were chosen, and those became my reference photos. Every later step uses those same photos, so I look like the same person in every shot.",
+  "Stage three is the plan. It starts with research. We used Grok to search X for the best AI music videos, and studied how they were made. Then everything went into Nexus, the secure Government of Alberta AI sandbox. Inside Nexus, a session was opened in Claude Code, with the song, the photos, the research, and a short description of the idea.",
+  "From there, Claude Fable five point two directed the work. It began by listening. It separated my voice from the instruments. It timed every word I sing. And it measured the tempo, at one hundred and twenty six beats a minute. That matters, because a music video is cut to the beat. If the timing is off, every cut feels off.",
+  "Next came the storyboard. Fable cut the song into small pieces, each one starting on the beat. Each piece became one shot, with its own picture and its own written request. GPT Image drew the pictures we didn't have yet. And Fable built a storyboard tool, so every shot could be reviewed and approved before any video was made. Pictures are cheap. Video is not.",
+  "Stage four is the video. We used Higgsfield, an online service that offers many video models in one place. An API key connects it to Claude Code. An API key is a password that lets one program use another.",
+  "But which video model? We tested two, Seedance and Minimax, on the same line of the song. Minimax matched my lips to the words more closely, so Minimax sings every close up. A third model, Kling, handles the dancing and the movement.",
+  "Here is the tip that makes the biggest difference. Keep each shot short. In a long shot, the lips slowly drift away from the words. In a short shot, they stay locked. So one song became seventy one short shots.",
+  "Stage five is review, and this is where people matter most. An AI can check a still frame. It can't always see what a person sees in motion. In one shot, my lips missed the words. In another, a truck drove backwards. Each time, a person flagged the problem. Fable found the cause, fixed it, and made that shot again. Then the fix became a rule, so the same mistake could not come back.",
+  "That loop is the heart of the method. Make it. Watch it. Flag it. Fix it. With every pass around the loop, the video gets better.",
+  "With the video working, we added one more layer. Animated text, placed over the picture, in time with the words. It's a livelier kind of subtitle, and it stays clear of faces.",
+  "Then we explored other styles. Back to Suno, for an acoustic version of the song. Back to Midjourney, for a folksy, rural look for Alberta. Same method, new ingredients, and two more videos.",
+  "So, what did it take? Three videos. One hundred and seventy four shots. More than two hundred generated clips. About five hours, from the first idea to the third video. And about one hundred and fifty dollars in video generation.",
+  "The last step was this lesson. My character was placed in front of a plain background, and given a voice. So I can be your instructor, as well as a singer.",
+  "And here's the second video, the acoustic version. There's also an alternate version, which pairs the pop recording with the folk visuals. I hope you found this Alberta AI Academy lesson helpful. I hope to see you in future lessons."
+ ],
+ "presenter_on": [
+  [
+   0.0,
+   "P2"
+  ],
+  [
+   "P4",
+   "P5"
+  ],
+  [
+   "P5",
+   "5:handful-0.35"
+  ],
+  [
+   "6:Then-0.15",
+   "P7"
+  ],
+  [
+   "P9",
+   "P10"
+  ],
+  [
+   "10:third-0.3",
+   "P11"
+  ],
+  [
+   "P11",
+   "P12"
+  ],
+  [
+   "P12",
+   "12:one-0.35"
+  ],
+  [
+   "12:Each-0.15",
+   "P13"
+  ],
+  [
+   "P16",
+   "END"
+  ]
+ ],
+ "validate_edges": [
+  [
+   2.34,
+   300,
+   430
+  ],
+  [
+   19.36,
+   540,
+   680
+  ]
+ ],
+ "scenes": [
+  {
+   "type": "panel",
+   "id": "s1a",
+   "from": 0.2,
+   "to": "1:join-0.35",
+   "chip": "Your instructor",
+   "title": "Hi, I'm *Verity*",
+   "at": "1:Verity-0.3",
+   "blocks": [
+    {
+     "type": "text-card",
+     "key": "c1",
+     "top": 230,
+     "height": 150,
+     "big": "AI personality",
+     "small": "created by the Ministry of Technology and Innovation",
+     "cue": "1:AI"
+    },
+    {
+     "type": "tiles",
+     "layout": "duo",
+     "top": 410,
+     "items": [
+      {
+       "key": "t1",
+       "k": "Supports",
+       "v": "Agency 2026",
+       "cue": "1:Agency"
+      },
+      {
+       "key": "t2",
+       "k": "Teaches at",
+       "v": "Alberta AI Academy",
+       "cue": "1:Alberta"
+      }
+     ]
+    },
+    {
+     "type": "tray",
+     "images": [
+      "b_sh01.jpg",
+      "b_sh04.jpg",
+      "b_sh09.jpg",
+      "b_sh13.jpg",
+      "b_sh14.jpg",
+      "b_sh16.jpg",
+      "b_sh18.jpg",
+      "b_sh29.jpg"
+     ],
+     "top": 620,
+     "cue": "1:Agency+1.2",
+     "duration": 7.5
+    }
+   ]
+  },
+  {
+   "type": "panel",
+   "id": "s1b",
+   "from": "1:join-0.35+0.15",
+   "to": "P2-0.1",
+   "chip": "The Academy",
+   "title": "Human instructors, *plus one*",
+   "at": "1:join-0.35+0.3",
+   "blocks": [
+    {
+     "type": "pills",
+     "top": 240,
+     "duration": 0.4,
+     "items": [
+      {
+       "text": "Janak",
+       "cue": "1:Jan"
+      },
+      {
+       "text": "Zoran",
+       "cue": "1:Zoran"
+      },
+      {
+       "text": "Michelle",
+       "cue": "1:Michelle"
+      },
+      {
+       "text": "Jas",
+       "cue": "1:Jazz"
+      },
+      {
+       "text": "Erin",
+       "cue": "1:Aaron"
+      },
+      {
+       "text": "and others",
+       "cue": "1:others"
+      }
+     ]
+    },
+    {
+     "type": "count-card",
+     "top": 470,
+     "height": 300,
+     "to": 30000,
+     "format": "thousands_plus",
+     "label": "Alberta public servants learning and applying AI",
+     "cue": "1:30-0.6",
+     "count_cue": "1:30"
+    }
+   ]
+  },
+  {
+   "type": "clip",
+   "id": "s2",
+   "from": "P2",
+   "to": "P3",
+   "video": "m_pop.mp4",
+   "caption": "The video you just saw",
+   "overlays": [
+    {
+     "type": "row",
+     "left": 80,
+     "bottom": 110,
+     "items": [
+      {
+       "k": "No",
+       "v": "camera crew",
+       "cue": "2:camera-0.1"
+      },
+      {
+       "k": "No",
+       "v": "studio",
+       "cue": "2:studio-0.1"
+      },
+      {
+       "k": "One",
+       "v": "person",
+       "cue": "2:person-0.1"
+      },
+      {
+       "k": "Under",
+       "v": "2 hours",
+       "cue": "2:under-0.1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "stages",
+   "id": "s3",
+   "from": "P3",
+   "to": "P4",
+   "chip": "The big picture",
+   "title": "Five stages, *one at a time*",
+   "at": "P3+0.3",
+   "line_cue": "3:five",
+   "stages": [
+    {
+     "title": "The song",
+     "label": "Suno",
+     "cue": "3:song"
+    },
+    {
+     "title": "The character",
+     "label": "Midjourney",
+     "cue": "3:character"
+    },
+    {
+     "title": "The plan",
+     "label": "Nexus and Claude",
+     "cue": "3:plan"
+    },
+    {
+     "title": "The video",
+     "label": "Higgsfield",
+     "cue": "3:video"
+    },
+    {
+     "title": "Review",
+     "label": "People",
+     "cue": "3:review"
+    }
+   ]
+  },
+  {
+   "type": "panel",
+   "id": "s4",
+   "from": "P4",
+   "to": "P5-0.1",
+   "chip": "Stage 1 · The song",
+   "title": "*Suno*, a music creator",
+   "at": "4:Suno-0.3",
+   "blocks": [
+    {
+     "type": "flow",
+     "top": 232,
+     "items": [
+      {
+       "text": "Lyrics, with Claude",
+       "cue": "4:lyrics",
+       "arrow_cue": "4:lyrics#2"
+      },
+      {
+       "text": "Style guide",
+       "cue": "4:style-0.1",
+       "arrow_cue": "4:into-0.1"
+      },
+      {
+       "text": "Suno",
+       "dark": true,
+       "cue": "4:into+0.2"
+      }
+     ]
+    },
+    {
+     "type": "quote-card",
+     "top": 330,
+     "height": 150,
+     "text": "“Don’t tell me slow down, we’re already moving. Ground’s shaking right now, can you feel it too?”",
+     "cue": "4:lyrics+0.7"
+    },
+    {
+     "type": "track-tiles",
+     "top": 510,
+     "cue": "4:returned",
+     "items": [
+      {
+       "name": "Pop",
+       "value": "2:53",
+       "color": "gold"
+      },
+      {
+       "name": "Folk ballad",
+       "value": "2:36",
+       "color": "blue"
+      },
+      {
+       "name": "Acoustic",
+       "value": "3:09",
+       "color": "teal"
+      }
+     ],
+     "rings": [
+      {
+       "index": 0,
+       "cue": "4:kept"
+      },
+      {
+       "index": 2,
+       "cue": "4:kept+0.35"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "panel",
+   "id": "s5a",
+   "from": "P5",
+   "to": "5:handful-0.35",
+   "chip": "Stage 2 · The character",
+   "title": "*Midjourney*, an image generator",
+   "at": "5:mid-0.3",
+   "blocks": [
+    {
+     "type": "request-card",
+     "top": 232,
+     "height": 170,
+     "label": "Request",
+     "text": "A lead singer for a music video called Already Moving, from Alberta, with curly brown hair",
+     "cue": "5:request-0.2"
+    },
+    {
+     "type": "photo-grid",
+     "top": 430,
+     "images": [
+      "mj_5.jpg",
+      "mj_3.jpg",
+      "mj_1.jpg",
+      "mj_4.jpg"
+     ],
+     "cue": "5:offered-0.3"
+    }
+   ]
+  },
+  {
+   "type": "fanout",
+   "id": "s5b",
+   "from": "5:handful-0.35",
+   "to": "P6",
+   "chip": "Stage 2 · The character",
+   "title": "The same photos, *in every shot*",
+   "refs": [
+    "mj_5.jpg",
+    "mj_3.jpg",
+    "mj_1.jpg"
+   ],
+   "frames": [
+    "b_sh04.jpg",
+    "b_sh13.jpg",
+    "b_sh16.jpg",
+    "b_sh47.jpg",
+    "b_sh58.jpg",
+    "b_sh62.jpg",
+    "folk_03.jpg",
+    "folk_13.jpg"
+   ],
+   "pill": "Same person in every shot",
+   "label": "Reference photos",
+   "refs_cue": "5:handful",
+   "rings_cue": "5:reference",
+   "frames_cue": "5:every",
+   "pill_cue": "5:same#2"
+  },
+  {
+   "type": "clip",
+   "id": "s6a",
+   "from": "P6",
+   "to": "6:Then-0.15",
+   "video": "m_x.mp4",
+   "caption": "Stage 3 · The plan · research first",
+   "overlays": [
+    {
+     "type": "pill",
+     "key": "a",
+     "left": 40,
+     "top": 815,
+     "text": "@jasondainter · “99% AI”",
+     "cue": "6:best",
+     "duration": 0.4
+    },
+    {
+     "type": "pill",
+     "key": "b",
+     "left": 980,
+     "top": 815,
+     "text": "@Extraltodeus · slopcore",
+     "cue": "6:best+0.5",
+     "duration": 0.4
+    },
+    {
+     "type": "tile",
+     "key": "c",
+     "left": 980,
+     "top": 120,
+     "width": 760,
+     "k": "Found with Grok, on X",
+     "v": "How the best ones were made",
+     "cue": "6:Grok-0.2"
+    }
+   ]
+  },
+  {
+   "type": "panel",
+   "id": "s6b",
+   "from": "6:Then-0.15",
+   "to": "P7-0.1",
+   "chip": "Stage 3 · The plan",
+   "title": "*Nexus*",
+   "at": "6:Nexus-0.3",
+   "blocks": [
+    {
+     "type": "reveal-card",
+     "top": 214,
+     "height": 150,
+     "text": "The secure Government of Alberta AI sandbox",
+     "cue": "6:Nexus",
+     "words_cue": "6:secure-0.1"
+    },
+    {
+     "type": "terminal",
+     "top": 392,
+     "height": 400,
+     "title": "claude code · session",
+     "cue": "6:session-0.3",
+     "files": [
+      {
+       "text": "already_moving.mp3",
+       "cue": "6:song-0.1"
+      },
+      {
+       "text": "reference photos of Verity",
+       "cue": "6:photos-0.1"
+      },
+      {
+       "text": "research notes from X",
+       "cue": "6:research-0.1"
+      },
+      {
+       "text": "the idea, in a few lines",
+       "cue": "6:description-0.1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "lanes",
+   "id": "s7",
+   "from": "P7",
+   "to": "P8",
+   "chip": "The director",
+   "title": "*Claude Fable 5.2* listens first",
+   "at": "7:Fabel-0.4",
+   "lanes": [
+    "The song",
+    "My voice",
+    "Instruments"
+   ],
+   "words": [
+    "Don’t",
+    "tell",
+    "me",
+    "slow",
+    "down",
+    "we’re",
+    "already",
+    "moving"
+   ],
+   "tempo_label": "Tempo",
+   "tempo_unit": "beats a minute",
+   "tempo": 126,
+   "frames": [
+    "b_sh13.jpg",
+    "b_sh14.jpg",
+    "b_sh16.jpg",
+    "b_sh18.jpg"
+   ],
+   "pill": "Every cut lands on the beat",
+   "mix_cue": "7:listening-0.3",
+   "split_cue": "7:separated",
+   "words_cue": "7:timed",
+   "beats_cue": "7:tempo",
+   "tempo_cue": "7:126-0.2",
+   "cut_cue": "7:cut",
+   "pill_cue": "7:every#2"
+  },
+  {
+   "type": "storyboard",
+   "id": "s8a",
+   "from": "P8",
+   "to": "8:built-0.5",
+   "chip": "The storyboard",
+   "title": "One song, cut into *shots*",
+   "at": "P8+0.3",
+   "image": "sheet_pop.jpg",
+   "sheet_cue": "8:cut-0.4",
+   "wipe_cue": "8:cut",
+   "pills": [
+    {
+     "text": "Each piece starts on the beat",
+     "cue": "8:starting-0.2"
+    },
+    {
+     "text": "One piece = one shot: a picture and a written request",
+     "cue": "8:Each+0.4"
+    },
+    {
+     "text": "GPT Image drew the missing pictures",
+     "dark": true,
+     "cue": "8:GPT"
+    }
+   ]
+  },
+  {
+   "type": "shot",
+   "id": "s8b",
+   "from": "8:built-0.5",
+   "to": "P9",
+   "image": "tool.jpg",
+   "caption": "The storyboard tool · review and approve every shot",
+   "banner": {
+    "text": "Pictures are cheap.",
+    "accent": "Video is not.",
+    "cue": "8:Pictures-0.15"
+   }
+  },
+  {
+   "type": "panel",
+   "id": "s9",
+   "from": "P9",
+   "to": "P10-0.1",
+   "chip": "Stage 4 · The video",
+   "title": "*Higgsfield*, many video models",
+   "at": "9:Higgsfield-0.3",
+   "media": {
+    "video": "m_hf.mp4",
+    "from": "9:Higgsfield+0.9",
+    "to": "P10-0.1"
+   },
+   "blocks": [
+    {
+     "type": "window",
+     "top": 216,
+     "height": 488,
+     "cue": "9:Higgsfield+0.5"
+    },
+    {
+     "type": "key-row",
+     "top": 726,
+     "height": 112,
+     "label": "API key",
+     "text": "a password that lets one program use another",
+     "cue": "9:API-0.2",
+     "dots_cue": "9:API+0.2",
+     "text_cue": "9:password-0.2"
+    }
+   ]
+  },
+  {
+   "type": "clip",
+   "id": "s10a",
+   "from": "P10",
+   "to": "10:third-0.3",
+   "video": "m_ab.mp4",
+   "caption": "Same line of the song, two video models",
+   "overlays": [
+    {
+     "type": "meter",
+     "n": 1,
+     "left": 40,
+     "top": 770,
+     "label": "Seedance",
+     "color": "rose",
+     "value": "+0.00 s",
+     "fill": 0.82,
+     "count_to": 0.41,
+     "cue": "10:CDance"
+    },
+    {
+     "type": "meter",
+     "n": 2,
+     "left": 980,
+     "top": 770,
+     "label": "Minimax",
+     "color": "teal",
+     "value": "0.00 s",
+     "fill": 0.03,
+     "fill_duration": 0.5,
+     "cue": "10:Minimax"
+    },
+    {
+     "type": "pill",
+     "key": "w",
+     "left": 980,
+     "top": 900,
+     "dark": true,
+     "text": "Closest match: it sings every close-up",
+     "cue": "10:Minimax#2",
+     "duration": 0.4
+    }
+   ]
+  },
+  {
+   "type": "panel",
+   "id": "s10b",
+   "from": "10:third-0.3",
+   "to": "P11-0.1",
+   "chip": "Stage 4 · The video",
+   "title": "Each model does *one job*",
+   "at": "10:third-0.3+0.1",
+   "blocks": [
+    {
+     "type": "tiles",
+     "layout": "duo",
+     "top": 240,
+     "items": [
+      {
+       "key": "a",
+       "image": "b_sh13.jpg",
+       "k": "Minimax",
+       "v": "Sings every close-up",
+       "cue": "10:third-0.3+0.3"
+      },
+      {
+       "key": "b",
+       "image": "b_sh14.jpg",
+       "k": "Kling",
+       "v": "Dancing and movement",
+       "cue": "10:Cling-0.1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "panel",
+   "id": "s11",
+   "from": "P11",
+   "to": "P12-0.1",
+   "chip": "The biggest tip",
+   "title": "Keep each shot *short*",
+   "at": "11:Keep-0.2",
+   "blocks": [
+    {
+     "type": "drift",
+     "long": {
+      "top": 232,
+      "height": 250,
+      "label": "One long shot",
+      "gap_label": "drifting",
+      "cue": "11:long",
+      "gap_cue": "11:drift"
+     },
+     "short": {
+      "top": 504,
+      "height": 226,
+      "label": "Short shots",
+      "cue": "11:short#2"
+     },
+     "count": {
+      "top": 752,
+      "text": "short shots in one song",
+      "to": 71,
+      "cue": "11:71"
+     }
+    }
+   ]
+  },
+  {
+   "type": "panel",
+   "id": "s12a",
+   "from": "P12",
+   "to": "12:one-0.35",
+   "chip": "Stage 5 · Review",
+   "title": "Where *people* matter most",
+   "at": "12:people-0.3",
+   "blocks": [
+    {
+     "type": "tiles",
+     "layout": "duo",
+     "top": 240,
+     "items": [
+      {
+       "key": "a",
+       "k": "An AI checks",
+       "v": "Still frames",
+       "cue": "12:check-0.2"
+      },
+      {
+       "key": "b",
+       "k": "A person sees",
+       "v": "Motion",
+       "cue": "12:person-0.2"
+      }
+     ]
+    },
+    {
+     "type": "tray",
+     "images": [
+      "b_sh13.jpg",
+      "b_sh14.jpg",
+      "b_sh16.jpg",
+      "b_sh18.jpg",
+      "b_sh29.jpg",
+      "b_sh40.jpg",
+      "b_sh47.jpg",
+      "b_sh58.jpg"
+     ],
+     "top": 430,
+     "cue": "12:check",
+     "duration": 6.5
+    }
+   ]
+  },
+  {
+   "type": "clip",
+   "id": "s12b",
+   "from": "12:one-0.35",
+   "to": "12:another-0.3",
+   "video": "m_fix1.mp4",
+   "caption": "Found by a person · her lips missed the words",
+   "before_after": {
+    "before": "Before",
+    "after": "After"
+   }
+  },
+  {
+   "type": "clip",
+   "id": "s12b2",
+   "from": "12:another-0.3",
+   "to": "12:Each-0.15",
+   "video": "m_fix2.mp4",
+   "caption": "Found by a person · the truck drove backwards",
+   "before_after": {
+    "before": "Before",
+    "after": "After"
+   }
+  },
+  {
+   "type": "panel",
+   "id": "s12c",
+   "from": "12:Each-0.15",
+   "to": "P13-0.1",
+   "chip": "Stage 5 · Review",
+   "title": "From a note *to a rule*",
+   "at": "12:Each-0.15+0.1",
+   "blocks": [
+    {
+     "type": "steps",
+     "top": 240,
+     "items": [
+      {
+       "text": "A person flags the problem",
+       "cue": "12:flagged-0.2"
+      },
+      {
+       "text": "Fable finds the cause",
+       "cue": "12:found-0.2"
+      },
+      {
+       "text": "The shot is made again",
+       "cue": "12:made-0.2"
+      },
+      {
+       "text": "The fix becomes a rule",
+       "cue": "12:rule-0.2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "loop",
+   "id": "s13",
+   "from": "P13",
+   "to": "P14",
+   "chip": "The method",
+   "title": "The loop that makes it *better*",
+   "at": "P13+0.2",
+   "steps": [
+    {
+     "text": "Make it",
+     "cue": "13:Make"
+    },
+    {
+     "text": "Watch it",
+     "cue": "13:watch"
+    },
+    {
+     "text": "Flag it",
+     "cue": "13:flag"
+    },
+    {
+     "text": "Fix it",
+     "cue": "13:fix"
+    }
+   ],
+   "core_label": "Every pass",
+   "core": "Better",
+   "orbit_cue": "13:every"
+  },
+  {
+   "type": "clip",
+   "id": "s14",
+   "from": "P14",
+   "to": "P15",
+   "video": "m_lyric.mp4",
+   "caption": "One more layer · animated text, in time with the words"
+  },
+  {
+   "type": "clip",
+   "id": "s15a",
+   "from": "P15",
+   "to": "15:Back#2-0.2",
+   "video": "m_ac.mp4",
+   "caption": "Suno · an acoustic version of the song"
+  },
+  {
+   "type": "clip",
+   "id": "s15b",
+   "from": "15:Back#2-0.2",
+   "to": "P16",
+   "video": "m_folk.mp4",
+   "caption": "Midjourney · a folksy, rural look for Alberta",
+   "overlays": [
+    {
+     "type": "row",
+     "left": 80,
+     "bottom": 110,
+     "items": [
+      {
+       "key": "1",
+       "k": "Same",
+       "v": "Method",
+       "cue": "15:Same-0.1"
+      },
+      {
+       "key": "2",
+       "k": "New",
+       "v": "Ingredients",
+       "cue": "15:new-0.1"
+      },
+      {
+       "key": "3",
+       "k": "Result",
+       "v": "Two more videos",
+       "cue": "15:two-0.1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "panel",
+   "id": "s16",
+   "from": "P16",
+   "to": "P17-0.1",
+   "chip": "Benchmarks",
+   "title": "What it *took*",
+   "at": "P16+0.4",
+   "blocks": [
+    {
+     "type": "stats",
+     "top": 232,
+     "items": [
+      {
+       "label": "Videos",
+       "to": 3,
+       "cue": "16:Three"
+      },
+      {
+       "label": "Shots",
+       "to": 174,
+       "cue": "16:174"
+      },
+      {
+       "label": "Generated clips",
+       "to": 200,
+       "cue": "16:200",
+       "format": "plus"
+      },
+      {
+       "label": "Hours, idea to third video",
+       "to": 5,
+       "cue": "16:five",
+       "format": "approx"
+      },
+      {
+       "label": "Video generation",
+       "to": 150,
+       "cue": "16:150",
+       "format": "approx_dollars"
+      }
+     ]
+    },
+    {
+     "type": "sheet",
+     "top": 668,
+     "height": 170,
+     "image": "sheet_pop.jpg",
+     "cue": "16:174+0.6",
+     "scroll": -110,
+     "scroll_duration": 11
+    }
+   ]
+  },
+  {
+   "type": "panel",
+   "id": "s17",
+   "from": "P17",
+   "to": "P18-0.1",
+   "chip": "The last step",
+   "title": "Singer and *instructor*",
+   "at": "P17+0.4",
+   "blocks": [
+    {
+     "type": "tiles",
+     "layout": "duo",
+     "top": 240,
+     "square": true,
+     "items": [
+      {
+       "key": "a",
+       "image": "singer_frame.jpg",
+       "k": "In the videos",
+       "v": "Singer",
+       "cue": "17:character-0.2"
+      },
+      {
+       "key": "b",
+       "image": "instr_frame.jpg",
+       "k": "In the Academy",
+       "v": "Instructor",
+       "cue": "17:placed"
+      }
+     ]
+    },
+    {
+     "type": "pills",
+     "top": 700,
+     "duration": 0.4,
+     "items": [
+      {
+       "key": "p1",
+       "text": "A plain background",
+       "cue": "17:plain"
+      },
+      {
+       "key": "p2",
+       "text": "A voice, from ElevenLabs",
+       "cue": "17:voice-0.1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "panel",
+   "id": "s18",
+   "from": "P18",
+   "to": "18:hope-0.4",
+   "chip": "Up next",
+   "title": "Two more *versions*",
+   "at": "P18+0.3",
+   "blocks": [
+    {
+     "type": "tiles",
+     "layout": "duo",
+     "top": 240,
+     "items": [
+      {
+       "key": "a",
+       "image": "th_ac.jpg",
+       "k": "Acoustic version · 3:09",
+       "v": "New recording, new pictures",
+       "cue": "18:acoustic-0.3"
+      },
+      {
+       "key": "b",
+       "image": "th_folk.jpg",
+       "k": "Folk version · 2:53",
+       "v": "Pop recording, folk visuals",
+       "cue": "18:alternate-0.2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "panel",
+   "id": "s19",
+   "from": "18:hope-0.4+0.1",
+   "to": "DUR+0.5",
+   "blocks": [
+    {
+     "type": "end-card",
+     "title": "See you in the next lesson",
+     "small": "Verity is an AI-generated instructor, created by the Ministry of Technology and Innovation",
+     "cue": "18:hope-0.4+0.3"
+    }
+   ]
+  }
+ ],
+ "blank_motion": [
+  -2
+ ]
+}

@@ -1,0 +1,16 @@
+{ "kit": "goa-academy", "theme": "academy-light", "captions": false,
+  "kit_options": { "course": "Working with AI in the Alberta public service", "lesson": 3, "lessons": 8, "lesson_title": "Writing good prompts", "instructor": "Taught by the AI Academy team" },
+  "scenes": [
+    { "type": "course-open", "duration": 6, "title": "Writing good prompts" },
+    { "type": "lesson-title", "duration": 5, "number": 3, "title": "Writing good prompts", "subtitle": "How to ask an AI model for what you actually need.", "duration_label": "18 min", "level": "Foundations" },
+    { "type": "objectives", "duration": 7, "items": ["Describe the four parts of a strong prompt", "Rewrite a vague request into a specific one", "Check a model's answer before you use it", "Know what information never goes into a prompt"] },
+    { "type": "agenda", "duration": 6, "current": 2, "items": [{ "title": "Why prompts matter", "time": "0:00" }, { "title": "The four parts of a prompt", "time": "3:10" }, { "title": "Weak and strong prompts", "time": "7:45" }, { "title": "Checking the answer", "time": "12:20" }, { "title": "What never goes in a prompt", "time": "15:05" }] },
+    { "type": "statement", "duration": 5, "headline": "A model can only answer the question you actually asked", "highlight": ["actually"], "label": "Key idea" },
+    { "type": "bullets", "duration": 6, "headline": "The four parts of a prompt", "points": [{ "text": "The role: who the model should act as", "icon": "user" }, { "text": "The task: what you want done", "icon": "list-checks" }, { "text": "The context: what it needs to know", "icon": "file-text" }, { "text": "The format: how the answer should look", "icon": "layout-template" }] },
+    { "type": "chapter", "duration": 4, "number": "02", "title": "Weak and strong prompts", "subtitle": "Seeing the difference on a real task." },
+    { "type": "bars", "duration": 6, "headline": "Rework needed, by prompt quality", "unit": "Example data", "items": [{ "label": "Vague prompt", "value": 64 }, { "label": "Task only", "value": 41 }, { "label": "Task and context", "value": 22, "highlight": true }, { "label": "All four parts", "value": 9 }], "suffix": "%", "source": "Example data (fictional)" },
+    { "type": "process", "duration": 6, "headline": "Check before you use it", "steps": [{ "title": "Read it", "text": "Does it answer your question?", "icon": "eye" }, { "title": "Verify facts", "text": "Check names, numbers and sources", "icon": "search-check" }, { "title": "Decide", "text": "Use it, fix it, or ask again", "icon": "check-circle" }] },
+    { "type": "statement", "duration": 4, "ground": "spectrum", "accent": "teal", "headline": "You stay responsible for what you send", "highlight": ["responsible"] },
+    { "type": "recap", "duration": 7, "items": [{ "text": "A strong prompt has a role, a task, context and a format", "highlight": "role, a task, context and a format" }, { "text": "Specific requests get usable answers the first time", "highlight": "Specific" }, { "text": "Always check facts before an answer leaves your desk", "highlight": "check facts" }] },
+    { "type": "lesson-end", "duration": 6, "next": "Lesson 4: Working with documents", "lines": ["Summaries, comparisons and drafting from your own files"], "cta": "Continue the course" }
+  ] }

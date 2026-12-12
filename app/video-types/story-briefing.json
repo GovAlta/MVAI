@@ -1,0 +1,53 @@
+{
+ "slug": "story-briefing",
+ "title": "Story briefing",
+ "description": "A narrated kinetic story in the GoA design system: chapters, people and roles, counters, clocks, checklists, status boards, decisions and a closing card. For change stories, programme updates and \"a day in the life\" pieces.",
+ "use_for": [
+  "a programme or change story",
+  "a narrated update for leadership",
+  "onboarding: who does what"
+ ],
+ "kit": "goa-kinetic",
+ "theme": "goa-dark",
+ "length": "90-300 s (8-20 scenes)",
+ "order": "story-title → story-chapter → any story-* scenes → story-end",
+ "guide": "docs/kits/goa-kinetic-story.md",
+ "example": "examples/kits/goa-kinetic/story.json",
+ "template": "app/video-types/templates/story-briefing.json",
+ "instructions": "app/video-types/instructions/story-briefing.md",
+ "scene_types": [
+  "story-cells",
+  "story-chapter",
+  "story-checklist",
+  "story-clock",
+  "story-counter",
+  "story-decisions",
+  "story-end",
+  "story-groups",
+  "story-number",
+  "story-portraits",
+  "story-profiles",
+  "story-punch",
+  "story-rhythm",
+  "story-roster",
+  "story-stairs",
+  "story-status",
+  "story-title"
+ ],
+ "example_assets": [
+  "story-dan.jpg",
+  "story-elena.jpg",
+  "story-felix.jpg",
+  "story-grace.jpg",
+  "story-ines.jpg",
+  "story-kofi.jpg",
+  "story-mira.jpg",
+  "story-noor.jpg",
+  "story-owen.jpg",
+  "story-priya.jpg",
+  "story-sam.jpg",
+  "story-tomas.jpg"
+ ],
+ "example_assets_dir": "examples/kits/goa-kinetic/assets",
+ "example_job": "5afdefca410b"
+}

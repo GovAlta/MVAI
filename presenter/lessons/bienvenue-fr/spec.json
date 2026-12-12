@@ -1,0 +1,135 @@
+{
+ "kit": "academy-presenter",
+ "title": "Bienvenue · Académie de l'IA de l'Alberta",
+ "badge": "Académie de l'IA de l'Alberta · Bienvenue",
+ "language": "fr",
+ "level": 1,
+ "presenter": "marie-pierre",
+ "gap": 0.8,
+ "end_hold": 1.6,
+ "classification": "Unclassified",
+ "auto_fix_edge_px": 30,
+ "together": [
+  [
+   0.0,
+   "END"
+  ]
+ ],
+ "paragraphs": [
+  {
+   "presenter": "marie-pierre",
+   "text": "Bonjour, je m'appelle Marie-Pierre."
+  },
+  {
+   "presenter": "michel",
+   "text": "Et moi, je m'appelle Michel. Nous sommes les instructeurs francophones de l'Académie de l'IA de l'Alberta."
+  },
+  {
+   "presenter": "marie-pierre",
+   "text": "Nous avons une grande nouvelle à vous annoncer. L'Alberta produit maintenant le contenu de l'Académie pour qu'il soit entièrement bilingue."
+  },
+  {
+   "presenter": "michel",
+   "text": "Avec l'appui de nos collègues bilingues du gouvernement, nous allons produire les textes, l'audio et les vidéos en français."
+  },
+  {
+   "presenter": "marie-pierre",
+   "text": "L'ensemble du matériel de l'Académie sera publié en français."
+  },
+  {
+   "presenter": "michel",
+   "text": "Vous pourrez donc apprendre dans la langue de votre choix, en français ou en anglais."
+  },
+  {
+   "presenter": "marie-pierre",
+   "text": "Bienvenue dans une expérience d'apprentissage bilingue. À bientôt!"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "duet",
+   "id": "bonjour",
+   "from": 0.2,
+   "to": "P3-0.1",
+   "chip": "Vos instructeurs",
+   "title": "Marie-Pierre et *Michel*",
+   "at": 0.4,
+   "band": {
+    "big": "Académie de l'IA de l'Alberta",
+    "small": "Instructeurs générés par IA",
+    "cue": "2:instructeurs-0.3"
+   }
+  },
+  {
+   "type": "duet",
+   "id": "nouvelle",
+   "from": "P3",
+   "to": "P4-0.1",
+   "chip": "Grande nouvelle",
+   "title": "Un contenu *entièrement bilingue*",
+   "at": "P3+0.2",
+   "band": {
+    "big": "Produit en Alberta",
+    "small": "en français et en anglais",
+    "cue": "3:bilingue-0.4"
+   }
+  },
+  {
+   "type": "duet",
+   "id": "equipe",
+   "from": "P4",
+   "to": "P5-0.1",
+   "chip": "Avec nos collègues",
+   "title": "Textes, audio et *vidéos*",
+   "at": "P4+0.2",
+   "band": {
+    "big": "Avec l'appui de nos collègues bilingues",
+    "small": "du gouvernement",
+    "cue": "4:appui-0.2"
+   }
+  },
+  {
+   "type": "duet",
+   "id": "materiel",
+   "from": "P5",
+   "to": "P6-0.1",
+   "chip": "En français",
+   "title": "Tout le *matériel*",
+   "at": "P5+0.2",
+   "band": {
+    "big": "L'ensemble du matériel",
+    "small": "publié en français",
+    "cue": "5:publié-0.3"
+   }
+  },
+  {
+   "type": "duet",
+   "id": "choix",
+   "from": "P6",
+   "to": "P7-0.1",
+   "chip": "À votre choix",
+   "title": "En français ou en *anglais*",
+   "at": "P6+0.2",
+   "band": {
+    "big": "Apprenez dans la langue",
+    "small": "de votre choix",
+    "cue": "6:langue-0.3"
+   }
+  },
+  {
+   "type": "duet",
+   "id": "bienvenue",
+   "from": "P7",
+   "to": "DUR+0.5",
+   "hold": true,
+   "chip": "Bienvenue",
+   "title": "Un apprentissage *bilingue*",
+   "at": "P7+0.2",
+   "band": {
+    "big": "Académie de l'IA de l'Alberta",
+    "small": "À bientôt!",
+    "cue": "7:bientôt-0.4"
+   }
+  }
+ ]
+}

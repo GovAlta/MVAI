@@ -1,0 +1,2403 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://aide-motion-video/schemas/kits/goa-showcase.schema.json",
+ "title": "goa-showcase video spec",
+ "description": "The Government of Alberta showcase documentary edit (F4 \"3D Builder\"): footage cut hard to narration over a ducked music bed, title and part cards, film overlays and two animated graphics. See docs/kits/goa-showcase-showcase.md.",
+ "type": "object",
+ "required": [
+  "kit",
+  "scenes"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "kit": {
+   "const": "goa-showcase"
+  },
+  "theme": {
+   "enum": [
+    "showcase"
+   ],
+   "default": "showcase"
+  },
+  "title": {
+   "type": "string"
+  },
+  "subtitle": {
+   "type": "string"
+  },
+  "voice": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "provider": {
+     "type": "string",
+     "enum": ["elevenlabs", "google-ca", "google"],
+     "description": "Who voices the narration. elevenlabs (default for Unclassified, outside Canada); google-ca (Google Cloud Text-to-Speech in Montréal, in Canada: the default for Protected A and Protected B); google (Google global endpoint, cross-border, allowed up to Protected B)."
+    },
+    "model": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Google TTS model for google-ca / google (default gemini-3.1-flash-tts-preview, falling back to gemini-2.5-flash-tts). Ignored for elevenlabs (always eleven_v4)."
+    },
+    "name": {
+     "type": "string",
+     "description": "Voice name or id (see GET /api/v1/voices). ElevenLabs: name or id, engine always eleven_v4. Google: Charon, Kore, Puck, Aoede, Iapetus, Sulafat, Achird, Zephyr, Orus, Leda, Gacrux or Sadaltager (an ElevenLabs name is mapped: female to Kore, male to Charon).",
+     "default": "Matilda"
+    },
+    "speed": {
+     "type": "number",
+     "minimum": 0.8,
+     "maximum": 1.15,
+     "default": 1.0
+    },
+    "style": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 0.8,
+     "default": 0.2
+    }
+   }
+  },
+  "captions": {
+   "type": "boolean",
+   "default": false,
+   "description": "Burned captions (the source shipped a sidecar VTT only; keep false)."
+  },
+  "kit_options": {
+   "type": "object",
+   "additionalProperties": true,
+   "description": "Kit options. Options other kits use (ministry, label_mode, ...) are accepted and ignored here.",
+   "properties": {
+    "signature": {
+     "type": "boolean",
+     "default": true,
+     "description": "The white Alberta signature at the bottom right of the title and end cards (60 px high, its foot on the amber bar line). false hides it."
+    }
+   }
+  },
+  "music": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "asset": {
+     "type": "string"
+    },
+    "volume_db": {
+     "type": "number",
+     "default": -24
+    }
+   },
+   "description": "Music bed, looped and ducked under the voice (the source: gain 0.3 = -10.5 dB, 2 s fade in, 4 s fade out, sidechain ducking)."
+  },
+  "style_check": {
+   "enum": [
+    "warn",
+    "strict",
+    "off"
+   ],
+   "default": "warn",
+   "description": "Writing checks on narration and on-screen text: ASD-STE100 Simplified Technical English (sentences of 25 words or fewer, instructions of 20 or fewer, active voice, approved simple words, no dashes or semicolon splices) and plain spoken-narration rules (no fragments, softeners, hype or rhetorical questions; numbers as words; acronyms spelled out once). warn (default) reports; strict refuses to build while an error remains; off skips. POST /api/v1/walkthrough/check runs them without building."
+  },
+  "classification": {
+   "type": "string",
+   "default": "Unclassified",
+   "description": "Security classification, drawn on every frame and recorded with the job. Unclassified unless the requester specifies otherwise (e.g. \"Protected A\"). Protected B or higher stops the build unless external_processing_ok is true (narration is voiced outside Canada)."
+  },
+  "marking": {
+   "type": "boolean",
+   "default": true,
+   "description": "Draw the classification marking on screen."
+  },
+  "external_processing_ok": {
+   "type": "boolean",
+   "description": "The content owner approved external processing (ElevenLabs narration) for a Protected B or higher spec."
+  },
+  "format": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "fps": {
+     "enum": [
+      24,
+      30,
+      60
+     ],
+     "default": 30
+    }
+   }
+  },
+  "assets": {
+   "type": "object",
+   "description": "Images used by scenes, keyed by an id you choose. Exactly one source per asset.",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "https image (png, jpg, webp, svg)."
+     },
+     "data": {
+      "type": "string",
+      "description": "data:image/...;base64,... inline image."
+     },
+     "upload": {
+      "type": "string",
+      "description": "Name of a file sent with the job: in images[] ({name, base64} or {name, url}) on the JSON API and MCP, or as the multipart field `asset:<name>`."
+     },
+     "generate": {
+      "type": "string",
+      "description": "Prompt for an AI illustration (gpt-image via Ent Tools, processed in the US). Shown with an 'AI-generated illustration' label. Never use for screenshots, people who exist, logos or data."
+     },
+     "video": {
+      "description": "A screen recording or clip shown inside the image frame (camera moves and callouts work on it). A file name attached with the job, or an object.",
+      "oneOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "upload": {
+          "type": "string",
+          "description": "file attached with the job (mp4, webm, mov)"
+         },
+         "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "https URL of the clip"
+         },
+         "from": {
+          "type": "number",
+          "description": "start second in the clip"
+         },
+         "to": {
+          "type": "number",
+          "description": "end second in the clip"
+         },
+         "fps": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 30,
+          "default": 15
+         },
+         "playback": {
+          "enum": [
+           "once",
+           "loop",
+           "fit"
+          ],
+          "default": "once",
+          "description": "once: play then hold the last frame; loop; fit: stretch the clip to the scene's length"
+         },
+         "speed": {
+          "type": "number",
+          "default": 1
+         },
+         "start": {
+          "type": "number",
+          "default": 0,
+          "description": "seconds into the scene before the clip starts"
+         }
+        }
+       }
+      ]
+     },
+     "screenshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "url"
+      ],
+      "properties": {
+       "url": {
+        "type": "string",
+        "format": "uri"
+       },
+       "width": {
+        "type": "integer",
+        "default": 1600
+       },
+       "height": {
+        "type": "integer",
+        "default": 1000
+       },
+       "selectors": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        },
+        "description": "name → CSS selector; their boxes become named regions usable in `focus[].target`."
+       }
+      }
+     },
+     "kind": {
+      "enum": [
+       "screenshot",
+       "photo",
+       "illustration",
+       "diagram",
+       "logo",
+       "chart",
+       "vector"
+      ],
+      "default": "screenshot"
+     },
+     "alt": {
+      "type": "string",
+      "description": "What the image shows (accessibility and review)."
+     },
+     "credit": {
+      "type": "string",
+      "description": "Source or credit line shown small on screen."
+     },
+     "vector": {
+      "type": "string",
+      "description": "Built-in vector graphic: 'spot:<name>' (composed spot illustration) or 'icon:<name>' (any Lucide icon). Tinted to the theme. Browse with GET /api/v1/vectors?q=..."
+     }
+    }
+   }
+  },
+  "scenes": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "oneOf": [
+     {
+      "$ref": "#/$defs/title"
+     },
+     {
+      "$ref": "#/$defs/part"
+     },
+     {
+      "$ref": "#/$defs/clip"
+     },
+     {
+      "$ref": "#/$defs/lower_third"
+     },
+     {
+      "$ref": "#/$defs/chapter_card"
+     },
+     {
+      "$ref": "#/$defs/ledger"
+     },
+     {
+      "$ref": "#/$defs/cost_bars"
+     },
+     {
+      "$ref": "#/$defs/layer_stack"
+     },
+     {
+      "$ref": "#/$defs/end"
+     }
+    ]
+   }
+  },
+  "marking_pos": {
+   "enum": [
+    "top-right",
+    "top-left",
+    "bottom-right",
+    "bottom-left"
+   ],
+   "default": "top-right",
+   "description": "Where the classification pill sits on every frame (default top-right)."
+  },
+  "meta": {
+   "type": "object",
+   "description": "Free-form metadata kept with the spec (not drawn). The engine builds its own TL.meta from title, subtitle, kicker, audience and type."
+  },
+  "kicker": {
+   "type": "string",
+   "description": "Film kicker (job metadata, passed to the kit as TL.meta.kicker)."
+  },
+  "audience": {
+   "type": "string",
+   "description": "Intended audience (job metadata, passed to the kit as TL.meta.audience)."
+  },
+  "type": {
+   "type": "string",
+   "description": "Video type label (job metadata, TL.meta.type), e.g. \"explainer\"."
+  },
+  "accent": {
+   "type": "string",
+   "description": "Base-engine accent colour override. This kit uses its own palette and ignores it."
+  },
+  "footer": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Base-engine footer text. This kit draws its own chrome and ignores it."
+  },
+  "progress": {
+   "type": "boolean",
+   "description": "Base-engine progress rail. This kit draws its own chrome and ignores it (goa-briefing: use kit_options.progress)."
+  },
+  "terms": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "names and acronyms accepted as they are by the narration check (e.g. a system called MAX)"
+  }
+ },
+ "$defs": {
+  "cue": {
+   "description": "When the element appears: a phrase (2-6 words) copied exactly from this scene's narration (\"phrase#2\" = its 2nd occurrence), or seconds from the scene start. Omit to spread the elements over the narration.",
+   "oneOf": [
+    {
+     "type": "string",
+     "minLength": 1
+    },
+    {
+     "type": "number",
+     "minimum": 0
+    }
+   ]
+  },
+  "range": {
+   "description": "A number, or {from, to}: the value moves linearly from `from` at the scene start to `to` at its end (the ledger runs on the clock).",
+   "oneOf": [
+    {
+     "type": "number"
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "from",
+      "to"
+     ],
+     "properties": {
+      "from": {
+       "type": "number"
+      },
+      "to": {
+       "type": "number"
+      }
+     }
+    }
+   ]
+  },
+  "caption": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "kicker": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Teal tab above the box, upper case (film and app styles; chapter cards). E.g. SOLVING, TIME-LAPSE."
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 140,
+     "description": "Bold headline line(s)."
+    },
+    "sub": {
+     "type": "string",
+     "maxLength": 220,
+     "description": "One or two lines of explanation (#d6e3ef)."
+    },
+    "meta": {
+     "type": "string",
+     "maxLength": 120,
+     "description": "Teal-cyan (#9fe3f2) note line, e.g. a time-lapse rate."
+    },
+    "cue": {
+     "description": "When the element appears: a phrase (2-6 words) copied exactly from this scene's narration (\"phrase#2\" = its 2nd occurrence), or seconds from the scene start. Omit to spread the elements over the narration.",
+     "oneOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "until": {
+     "description": "When the box goes; default: when the next one appears, else the end of the scene.",
+     "oneOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    }
+   }
+  },
+  "title": {
+   "type": "object",
+   "description": "Title card: radial navy ground, 150 px title at x 220, sub, 180x6 amber bar at bottom 120.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "title"
+   ],
+   "properties": {
+    "type": {
+     "const": "title"
+    },
+    "id": {
+     "type": "string"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1800,
+     "description": "What the voice says during this scene. Plain spoken language, numbers in words. The scene's duration follows it."
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, only for scenes without narration (the source held title cards 4 s, part cards 3.2 s, the end card 5 s)."
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration ends."
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade"
+     ],
+     "default": "cut",
+     "description": "The kit cuts hard on every scene change whatever this says; fades come from fadeIn / fadeOut."
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Amber (#f2a900) 30 px upper-case kicker, 6 px tracking. Usually omitted on the title card."
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "150 px bold title, -1 px tracking."
+    },
+    "sub": {
+     "type": "string",
+     "maxLength": 160,
+     "description": "40 px #c9d6e6 line, max 1400 px wide."
+    },
+    "fadeIn": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 3,
+     "default": 0.5,
+     "description": "Fade from black (0.5 s; none on the first scene, so frame 0 is the finished card)."
+    },
+    "fadeOut": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 3,
+     "default": 0.5
+    },
+    "marking_pos": {
+     "enum": [
+      "top-right",
+      "top-left",
+      "bottom-right",
+      "bottom-left"
+     ],
+     "description": "Where the classification pill sits on this scene. Footage that shows app chrome at the top right (a tab bar, menus) sets 'bottom-right' or another clear corner; the platform default is top-right."
+    },
+    "signature": {
+     "type": "boolean",
+     "description": "false hides the Alberta signature on this card (kit_options.signature: false hides it on every card)."
+    }
+   }
+  },
+  "part": {
+   "type": "object",
+   "description": "Part card: as the title card at x 180 with an amber kicker and a 92 px title.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "title"
+   ],
+   "properties": {
+    "type": {
+     "const": "part"
+    },
+    "id": {
+     "type": "string"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1800,
+     "description": "What the voice says during this scene. Plain spoken language, numbers in words. The scene's duration follows it."
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, only for scenes without narration (the source held title cards 4 s, part cards 3.2 s, the end card 5 s)."
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration ends."
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade"
+     ],
+     "default": "cut",
+     "description": "The kit cuts hard on every scene change whatever this says; fades come from fadeIn / fadeOut."
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Amber (#f2a900) 30 px upper-case kicker, 6 px tracking. E.g. \"Part one\"."
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 70,
+     "description": "92 px bold title, -1 px tracking."
+    },
+    "sub": {
+     "type": "string",
+     "maxLength": 160,
+     "description": "36 px #c9d6e6 line, max 1400 px wide."
+    },
+    "fadeIn": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 3,
+     "default": 0.5,
+     "description": "Fade from black (0.5 s; none on the first scene, so frame 0 is the finished card)."
+    },
+    "fadeOut": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 3,
+     "default": 0.5
+    },
+    "marking_pos": {
+     "enum": [
+      "top-right",
+      "top-left",
+      "bottom-right",
+      "bottom-left"
+     ],
+     "description": "Where the classification pill sits on this scene. Footage that shows app chrome at the top right (a tab bar, menus) sets 'bottom-right' or another clear corner; the platform default is top-right."
+    }
+   }
+  },
+  "end": {
+   "type": "object",
+   "description": "End card: the title card layout, held 5 s.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "title"
+   ],
+   "properties": {
+    "type": {
+     "const": "end"
+    },
+    "id": {
+     "type": "string"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1800,
+     "description": "What the voice says during this scene. Plain spoken language, numbers in words. The scene's duration follows it."
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, only for scenes without narration (the source held title cards 4 s, part cards 3.2 s, the end card 5 s)."
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration ends."
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade"
+     ],
+     "default": "cut",
+     "description": "The kit cuts hard on every scene change whatever this says; fades come from fadeIn / fadeOut."
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Amber (#f2a900) 30 px upper-case kicker, 6 px tracking. Usually omitted on the title card."
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "150 px bold title, -1 px tracking."
+    },
+    "sub": {
+     "type": "string",
+     "maxLength": 160,
+     "description": "40 px #c9d6e6 line, max 1400 px wide."
+    },
+    "fadeIn": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 3,
+     "default": 0.5,
+     "description": "Fade from black (0.5 s; none on the first scene, so frame 0 is the finished card)."
+    },
+    "fadeOut": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 3,
+     "default": 0.5
+    },
+    "marking_pos": {
+     "enum": [
+      "top-right",
+      "top-left",
+      "bottom-right",
+      "bottom-left"
+     ],
+     "description": "Where the classification pill sits on this scene. Footage that shows app chrome at the top right (a tab bar, menus) sets 'bottom-right' or another clear corner; the platform default is top-right."
+    },
+    "signature": {
+     "type": "boolean",
+     "description": "false hides the Alberta signature on this card (kit_options.signature: false hides it on every card)."
+    }
+   }
+  },
+  "clip": {
+   "type": "object",
+   "description": "A shot of footage (interface recording, construction film or still), hard cut, with optional crop, push-in, fades and cuts.",
+   "additionalProperties": false,
+   "required": [
+    "type"
+   ],
+   "properties": {
+    "type": {
+     "const": "clip"
+    },
+    "id": {
+     "type": "string"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1800,
+     "description": "What the voice says during this scene. Plain spoken language, numbers in words. The scene's duration follows it."
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, only for scenes without narration (the source held title cards 4 s, part cards 3.2 s, the end card 5 s)."
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration ends."
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade"
+     ],
+     "default": "cut",
+     "description": "The kit cuts hard on every scene change whatever this says; fades come from fadeIn / fadeOut."
+    },
+    "image": {
+     "type": "string",
+     "description": "Asset id (in `assets`) of the footage: a video segment (assets.<id>.video) or a still screenshot. Missing: a black frame."
+    },
+    "from": {
+     "type": "number",
+     "minimum": 0,
+     "default": 0,
+     "description": "Source second the shot starts at (after the asset's own video.from)."
+    },
+    "to": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Source second the shot ends at. A shot longer than to - from is slowed to fit (never sped up); without `to` it plays at `speed` and holds the last frame."
+    },
+    "speed": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "maximum": 4,
+     "description": "Playback rate; overrides the slow-to-fit rule."
+    },
+    "crop": {
+     "description": "Static zoom: the part of the source frame to show, in source pixels, scaled to fit 1920x1080 (padded black). [w, h, x, y] in ffmpeg order, as in the source EDL, or {x, y, w, h}.",
+     "oneOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "minimum": 0
+       },
+       "minItems": 4,
+       "maxItems": 4
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "w",
+        "h"
+       ],
+       "properties": {
+        "x": {
+         "type": "number",
+         "minimum": 0
+        },
+        "y": {
+         "type": "number",
+         "minimum": 0
+        },
+        "w": {
+         "type": "number",
+         "minimum": 0
+        },
+        "h": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     ]
+    },
+    "kb": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 1.5,
+     "description": "Push-in: the frame zooms linearly from 1 to this value over the shot (source used 1.08 to 1.12), so a held panel still moves."
+    },
+    "kbAnchor": {
+     "enum": [
+      "center",
+      "right"
+     ],
+     "default": "center",
+     "description": "Where the push-in is anchored."
+    },
+    "fadeIn": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 3,
+     "default": 0,
+     "description": "Seconds of fade from black at the start (shots cut hard by default)."
+    },
+    "fadeOut": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 3,
+     "default": 0,
+     "description": "Seconds of fade to black at the end (the source used 0.5 to 1.0 before a card)."
+    },
+    "cuts": {
+     "type": "array",
+     "maxItems": 12,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A hard cut to another shot while the same narration runs on.",
+      "properties": {
+       "image": {
+        "type": "string",
+        "description": "Asset id; omit to cut to another range of the previous shot's clip."
+       },
+       "from": {
+        "type": "number",
+        "minimum": 0,
+        "default": 0,
+        "description": "Source second the shot starts at (after the asset's own video.from)."
+       },
+       "to": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Source second the shot ends at. A shot longer than to - from is slowed to fit (never sped up); without `to` it plays at `speed` and holds the last frame."
+       },
+       "speed": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 4,
+        "description": "Playback rate; overrides the slow-to-fit rule."
+       },
+       "crop": {
+        "description": "Static zoom: the part of the source frame to show, in source pixels, scaled to fit 1920x1080 (padded black). [w, h, x, y] in ffmpeg order, as in the source EDL, or {x, y, w, h}.",
+        "oneOf": [
+         {
+          "type": "array",
+          "items": {
+           "type": "number",
+           "minimum": 0
+          },
+          "minItems": 4,
+          "maxItems": 4
+         },
+         {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "w",
+           "h"
+          ],
+          "properties": {
+           "x": {
+            "type": "number",
+            "minimum": 0
+           },
+           "y": {
+            "type": "number",
+            "minimum": 0
+           },
+           "w": {
+            "type": "number",
+            "minimum": 0
+           },
+           "h": {
+            "type": "number",
+            "minimum": 0
+           }
+          }
+         }
+        ]
+       },
+       "kb": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 1.5,
+        "description": "Push-in: the frame zooms linearly from 1 to this value over the shot (source used 1.08 to 1.12), so a held panel still moves."
+       },
+       "kbAnchor": {
+        "enum": [
+         "center",
+         "right"
+        ],
+        "default": "center",
+        "description": "Where the push-in is anchored."
+       },
+       "cue": {
+        "description": "When the element appears: a phrase (2-6 words) copied exactly from this scene's narration (\"phrase#2\" = its 2nd occurrence), or seconds from the scene start. Omit to spread the elements over the narration.",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       }
+      }
+     },
+     "description": "Hard cuts inside the scene, each on its cue."
+    },
+    "marking_pos": {
+     "enum": [
+      "top-right",
+      "top-left",
+      "bottom-right",
+      "bottom-left"
+     ],
+     "description": "Where the classification pill sits on this scene. Footage that shows app chrome at the top right (a tab bar, menus) sets 'bottom-right' or another clear corner; the platform default is top-right."
+    }
+   }
+  },
+  "lower_third": {
+   "type": "object",
+   "description": "Footage with navy lower-third caption boxes (film, app or tour style), one after another on their cues.",
+   "additionalProperties": false,
+   "required": [
+    "type"
+   ],
+   "properties": {
+    "type": {
+     "const": "lower_third"
+    },
+    "id": {
+     "type": "string"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1800,
+     "description": "What the voice says during this scene. Plain spoken language, numbers in words. The scene's duration follows it."
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, only for scenes without narration (the source held title cards 4 s, part cards 3.2 s, the end card 5 s)."
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration ends."
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade"
+     ],
+     "default": "cut",
+     "description": "The kit cuts hard on every scene change whatever this says; fades come from fadeIn / fadeOut."
+    },
+    "image": {
+     "type": "string",
+     "description": "Asset id (in `assets`) of the footage: a video segment (assets.<id>.video) or a still screenshot. Missing: a black frame."
+    },
+    "from": {
+     "type": "number",
+     "minimum": 0,
+     "default": 0,
+     "description": "Source second the shot starts at (after the asset's own video.from)."
+    },
+    "to": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Source second the shot ends at. A shot longer than to - from is slowed to fit (never sped up); without `to` it plays at `speed` and holds the last frame."
+    },
+    "speed": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "maximum": 4,
+     "description": "Playback rate; overrides the slow-to-fit rule."
+    },
+    "crop": {
+     "description": "Static zoom: the part of the source frame to show, in source pixels, scaled to fit 1920x1080 (padded black). [w, h, x, y] in ffmpeg order, as in the source EDL, or {x, y, w, h}.",
+     "oneOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "minimum": 0
+       },
+       "minItems": 4,
+       "maxItems": 4
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "w",
+        "h"
+       ],
+       "properties": {
+        "x": {
+         "type": "number",
+         "minimum": 0
+        },
+        "y": {
+         "type": "number",
+         "minimum": 0
+        },
+        "w": {
+         "type": "number",
+         "minimum": 0
+        },
+        "h": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     ]
+    },
+    "kb": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 1.5,
+     "description": "Push-in: the frame zooms linearly from 1 to this value over the shot (source used 1.08 to 1.12), so a held panel still moves."
+    },
+    "kbAnchor": {
+     "enum": [
+      "center",
+      "right"
+     ],
+     "default": "center",
+     "description": "Where the push-in is anchored."
+    },
+    "fadeIn": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 3,
+     "default": 0,
+     "description": "Seconds of fade from black at the start (shots cut hard by default)."
+    },
+    "fadeOut": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 3,
+     "default": 0,
+     "description": "Seconds of fade to black at the end (the source used 0.5 to 1.0 before a card)."
+    },
+    "cuts": {
+     "type": "array",
+     "maxItems": 12,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A hard cut to another shot while the same narration runs on.",
+      "properties": {
+       "image": {
+        "type": "string",
+        "description": "Asset id; omit to cut to another range of the previous shot's clip."
+       },
+       "from": {
+        "type": "number",
+        "minimum": 0,
+        "default": 0,
+        "description": "Source second the shot starts at (after the asset's own video.from)."
+       },
+       "to": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Source second the shot ends at. A shot longer than to - from is slowed to fit (never sped up); without `to` it plays at `speed` and holds the last frame."
+       },
+       "speed": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 4,
+        "description": "Playback rate; overrides the slow-to-fit rule."
+       },
+       "crop": {
+        "description": "Static zoom: the part of the source frame to show, in source pixels, scaled to fit 1920x1080 (padded black). [w, h, x, y] in ffmpeg order, as in the source EDL, or {x, y, w, h}.",
+        "oneOf": [
+         {
+          "type": "array",
+          "items": {
+           "type": "number",
+           "minimum": 0
+          },
+          "minItems": 4,
+          "maxItems": 4
+         },
+         {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "w",
+           "h"
+          ],
+          "properties": {
+           "x": {
+            "type": "number",
+            "minimum": 0
+           },
+           "y": {
+            "type": "number",
+            "minimum": 0
+           },
+           "w": {
+            "type": "number",
+            "minimum": 0
+           },
+           "h": {
+            "type": "number",
+            "minimum": 0
+           }
+          }
+         }
+        ]
+       },
+       "kb": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 1.5,
+        "description": "Push-in: the frame zooms linearly from 1 to this value over the shot (source used 1.08 to 1.12), so a held panel still moves."
+       },
+       "kbAnchor": {
+        "enum": [
+         "center",
+         "right"
+        ],
+        "default": "center",
+        "description": "Where the push-in is anchored."
+       },
+       "cue": {
+        "description": "When the element appears: a phrase (2-6 words) copied exactly from this scene's narration (\"phrase#2\" = its 2nd occurrence), or seconds from the scene start. Omit to spread the elements over the narration.",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       }
+      }
+     },
+     "description": "Hard cuts inside the scene, each on its cue."
+    },
+    "style": {
+     "enum": [
+      "film",
+      "app",
+      "tour"
+     ],
+     "default": "film",
+     "description": "film: film caption (left 24, bottom 64, scale 1.5, teal kicker tab and 5 px #3fc1dc bar, meta line); app: the app's caption (left 24, bottom 26, 1x); tour: the live-tour caption (centred, bottom 64, 6 px amber bar, no kicker)."
+    },
+    "scale": {
+     "type": "number",
+     "minimum": 0.6,
+     "maximum": 2.5,
+     "description": "Overlay scale (film default 1.5 = 1080/720; app and tour 1)."
+    },
+    "items": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 12,
+     "items": {
+      "$ref": "#/$defs/caption"
+     }
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Teal tab above the box, upper case (film and app styles; chapter cards). E.g. SOLVING, TIME-LAPSE."
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 140,
+     "description": "Bold headline line(s)."
+    },
+    "sub": {
+     "type": "string",
+     "maxLength": 220,
+     "description": "One or two lines of explanation (#d6e3ef)."
+    },
+    "meta": {
+     "type": "string",
+     "maxLength": 120,
+     "description": "Teal-cyan (#9fe3f2) note line, e.g. a time-lapse rate."
+    },
+    "cue": {
+     "description": "When the element appears: a phrase (2-6 words) copied exactly from this scene's narration (\"phrase#2\" = its 2nd occurrence), or seconds from the scene start. Omit to spread the elements over the narration.",
+     "oneOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "chapterCard": {
+     "description": "Optional top-left chapter card(s) on the same shot.",
+     "oneOf": [
+      {
+       "$ref": "#/$defs/caption"
+      },
+      {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/caption"
+       },
+       "maxItems": 12
+      }
+     ]
+    },
+    "marking_pos": {
+     "enum": [
+      "top-right",
+      "top-left",
+      "bottom-right",
+      "bottom-left"
+     ],
+     "description": "Where the classification pill sits on this scene. Footage that shows app chrome at the top right (a tab bar, menus) sets 'bottom-right' or another clear corner; the platform default is top-right."
+    }
+   }
+  },
+  "chapter_card": {
+   "type": "object",
+   "description": "Footage with the film's top-left chapter card (teal kicker tab, navy body, 17 px title, sub, meta), one after another on their cues.",
+   "additionalProperties": false,
+   "required": [
+    "type"
+   ],
+   "properties": {
+    "type": {
+     "const": "chapter_card"
+    },
+    "id": {
+     "type": "string"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1800,
+     "description": "What the voice says during this scene. Plain spoken language, numbers in words. The scene's duration follows it."
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, only for scenes without narration (the source held title cards 4 s, part cards 3.2 s, the end card 5 s)."
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration ends."
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade"
+     ],
+     "default": "cut",
+     "description": "The kit cuts hard on every scene change whatever this says; fades come from fadeIn / fadeOut."
+    },
+    "image": {
+     "type": "string",
+     "description": "Asset id (in `assets`) of the footage: a video segment (assets.<id>.video) or a still screenshot. Missing: a black frame."
+    },
+    "from": {
+     "type": "number",
+     "minimum": 0,
+     "default": 0,
+     "description": "Source second the shot starts at (after the asset's own video.from)."
+    },
+    "to": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Source second the shot ends at. A shot longer than to - from is slowed to fit (never sped up); without `to` it plays at `speed` and holds the last frame."
+    },
+    "speed": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "maximum": 4,
+     "description": "Playback rate; overrides the slow-to-fit rule."
+    },
+    "crop": {
+     "description": "Static zoom: the part of the source frame to show, in source pixels, scaled to fit 1920x1080 (padded black). [w, h, x, y] in ffmpeg order, as in the source EDL, or {x, y, w, h}.",
+     "oneOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "minimum": 0
+       },
+       "minItems": 4,
+       "maxItems": 4
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "w",
+        "h"
+       ],
+       "properties": {
+        "x": {
+         "type": "number",
+         "minimum": 0
+        },
+        "y": {
+         "type": "number",
+         "minimum": 0
+        },
+        "w": {
+         "type": "number",
+         "minimum": 0
+        },
+        "h": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     ]
+    },
+    "kb": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 1.5,
+     "description": "Push-in: the frame zooms linearly from 1 to this value over the shot (source used 1.08 to 1.12), so a held panel still moves."
+    },
+    "kbAnchor": {
+     "enum": [
+      "center",
+      "right"
+     ],
+     "default": "center",
+     "description": "Where the push-in is anchored."
+    },
+    "fadeIn": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 3,
+     "default": 0,
+     "description": "Seconds of fade from black at the start (shots cut hard by default)."
+    },
+    "fadeOut": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 3,
+     "default": 0,
+     "description": "Seconds of fade to black at the end (the source used 0.5 to 1.0 before a card)."
+    },
+    "cuts": {
+     "type": "array",
+     "maxItems": 12,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A hard cut to another shot while the same narration runs on.",
+      "properties": {
+       "image": {
+        "type": "string",
+        "description": "Asset id; omit to cut to another range of the previous shot's clip."
+       },
+       "from": {
+        "type": "number",
+        "minimum": 0,
+        "default": 0,
+        "description": "Source second the shot starts at (after the asset's own video.from)."
+       },
+       "to": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Source second the shot ends at. A shot longer than to - from is slowed to fit (never sped up); without `to` it plays at `speed` and holds the last frame."
+       },
+       "speed": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 4,
+        "description": "Playback rate; overrides the slow-to-fit rule."
+       },
+       "crop": {
+        "description": "Static zoom: the part of the source frame to show, in source pixels, scaled to fit 1920x1080 (padded black). [w, h, x, y] in ffmpeg order, as in the source EDL, or {x, y, w, h}.",
+        "oneOf": [
+         {
+          "type": "array",
+          "items": {
+           "type": "number",
+           "minimum": 0
+          },
+          "minItems": 4,
+          "maxItems": 4
+         },
+         {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "w",
+           "h"
+          ],
+          "properties": {
+           "x": {
+            "type": "number",
+            "minimum": 0
+           },
+           "y": {
+            "type": "number",
+            "minimum": 0
+           },
+           "w": {
+            "type": "number",
+            "minimum": 0
+           },
+           "h": {
+            "type": "number",
+            "minimum": 0
+           }
+          }
+         }
+        ]
+       },
+       "kb": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 1.5,
+        "description": "Push-in: the frame zooms linearly from 1 to this value over the shot (source used 1.08 to 1.12), so a held panel still moves."
+       },
+       "kbAnchor": {
+        "enum": [
+         "center",
+         "right"
+        ],
+        "default": "center",
+        "description": "Where the push-in is anchored."
+       },
+       "cue": {
+        "description": "When the element appears: a phrase (2-6 words) copied exactly from this scene's narration (\"phrase#2\" = its 2nd occurrence), or seconds from the scene start. Omit to spread the elements over the narration.",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       }
+      }
+     },
+     "description": "Hard cuts inside the scene, each on its cue."
+    },
+    "scale": {
+     "type": "number",
+     "minimum": 0.6,
+     "maximum": 2.5,
+     "default": 1.5
+    },
+    "items": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 12,
+     "items": {
+      "$ref": "#/$defs/caption"
+     }
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Teal tab above the box, upper case (film and app styles; chapter cards). E.g. SOLVING, TIME-LAPSE."
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 140,
+     "description": "Bold headline line(s)."
+    },
+    "sub": {
+     "type": "string",
+     "maxLength": 220,
+     "description": "One or two lines of explanation (#d6e3ef)."
+    },
+    "meta": {
+     "type": "string",
+     "maxLength": 120,
+     "description": "Teal-cyan (#9fe3f2) note line, e.g. a time-lapse rate."
+    },
+    "cue": {
+     "description": "When the element appears: a phrase (2-6 words) copied exactly from this scene's narration (\"phrase#2\" = its 2nd occurrence), or seconds from the scene start. Omit to spread the elements over the narration.",
+     "oneOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "marking_pos": {
+     "enum": [
+      "top-right",
+      "top-left",
+      "bottom-right",
+      "bottom-left"
+     ],
+     "description": "Where the classification pill sits on this scene. Footage that shows app chrome at the top right (a tab bar, menus) sets 'bottom-right' or another clear corner; the platform default is top-right."
+    }
+   }
+  },
+  "ledger": {
+   "type": "object",
+   "description": "Footage with the 4-column construction cost ledger lower third (in progress, cost to date, cost heads, burn rate); numbers given as {from, to} run on the clock.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "ledger"
+   ],
+   "properties": {
+    "type": {
+     "const": "ledger"
+    },
+    "id": {
+     "type": "string"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1800,
+     "description": "What the voice says during this scene. Plain spoken language, numbers in words. The scene's duration follows it."
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, only for scenes without narration (the source held title cards 4 s, part cards 3.2 s, the end card 5 s)."
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration ends."
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade"
+     ],
+     "default": "cut",
+     "description": "The kit cuts hard on every scene change whatever this says; fades come from fadeIn / fadeOut."
+    },
+    "image": {
+     "type": "string",
+     "description": "Asset id (in `assets`) of the footage: a video segment (assets.<id>.video) or a still screenshot. Missing: a black frame."
+    },
+    "from": {
+     "type": "number",
+     "minimum": 0,
+     "default": 0,
+     "description": "Source second the shot starts at (after the asset's own video.from)."
+    },
+    "to": {
+     "type": "number",
+     "minimum": 0,
+     "description": "Source second the shot ends at. A shot longer than to - from is slowed to fit (never sped up); without `to` it plays at `speed` and holds the last frame."
+    },
+    "speed": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "maximum": 4,
+     "description": "Playback rate; overrides the slow-to-fit rule."
+    },
+    "crop": {
+     "description": "Static zoom: the part of the source frame to show, in source pixels, scaled to fit 1920x1080 (padded black). [w, h, x, y] in ffmpeg order, as in the source EDL, or {x, y, w, h}.",
+     "oneOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "minimum": 0
+       },
+       "minItems": 4,
+       "maxItems": 4
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "w",
+        "h"
+       ],
+       "properties": {
+        "x": {
+         "type": "number",
+         "minimum": 0
+        },
+        "y": {
+         "type": "number",
+         "minimum": 0
+        },
+        "w": {
+         "type": "number",
+         "minimum": 0
+        },
+        "h": {
+         "type": "number",
+         "minimum": 0
+        }
+       }
+      }
+     ]
+    },
+    "kb": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 1.5,
+     "description": "Push-in: the frame zooms linearly from 1 to this value over the shot (source used 1.08 to 1.12), so a held panel still moves."
+    },
+    "kbAnchor": {
+     "enum": [
+      "center",
+      "right"
+     ],
+     "default": "center",
+     "description": "Where the push-in is anchored."
+    },
+    "fadeIn": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 3,
+     "default": 0,
+     "description": "Seconds of fade from black at the start (shots cut hard by default)."
+    },
+    "fadeOut": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 3,
+     "default": 0,
+     "description": "Seconds of fade to black at the end (the source used 0.5 to 1.0 before a card)."
+    },
+    "cuts": {
+     "type": "array",
+     "maxItems": 12,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A hard cut to another shot while the same narration runs on.",
+      "properties": {
+       "image": {
+        "type": "string",
+        "description": "Asset id; omit to cut to another range of the previous shot's clip."
+       },
+       "from": {
+        "type": "number",
+        "minimum": 0,
+        "default": 0,
+        "description": "Source second the shot starts at (after the asset's own video.from)."
+       },
+       "to": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Source second the shot ends at. A shot longer than to - from is slowed to fit (never sped up); without `to` it plays at `speed` and holds the last frame."
+       },
+       "speed": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 4,
+        "description": "Playback rate; overrides the slow-to-fit rule."
+       },
+       "crop": {
+        "description": "Static zoom: the part of the source frame to show, in source pixels, scaled to fit 1920x1080 (padded black). [w, h, x, y] in ffmpeg order, as in the source EDL, or {x, y, w, h}.",
+        "oneOf": [
+         {
+          "type": "array",
+          "items": {
+           "type": "number",
+           "minimum": 0
+          },
+          "minItems": 4,
+          "maxItems": 4
+         },
+         {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "w",
+           "h"
+          ],
+          "properties": {
+           "x": {
+            "type": "number",
+            "minimum": 0
+           },
+           "y": {
+            "type": "number",
+            "minimum": 0
+           },
+           "w": {
+            "type": "number",
+            "minimum": 0
+           },
+           "h": {
+            "type": "number",
+            "minimum": 0
+           }
+          }
+         }
+        ]
+       },
+       "kb": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 1.5,
+        "description": "Push-in: the frame zooms linearly from 1 to this value over the shot (source used 1.08 to 1.12), so a held panel still moves."
+       },
+       "kbAnchor": {
+        "enum": [
+         "center",
+         "right"
+        ],
+        "default": "center",
+        "description": "Where the push-in is anchored."
+       },
+       "cue": {
+        "description": "When the element appears: a phrase (2-6 words) copied exactly from this scene's narration (\"phrase#2\" = its 2nd occurrence), or seconds from the scene start. Omit to spread the elements over the narration.",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       }
+      }
+     },
+     "description": "Hard cuts inside the scene, each on its cue."
+    },
+    "scale": {
+     "type": "number",
+     "minimum": 0.6,
+     "maximum": 2.5,
+     "default": 1.5
+    },
+    "chapterCard": {
+     "description": "Optional top-left chapter card(s).",
+     "oneOf": [
+      {
+       "$ref": "#/$defs/caption"
+      },
+      {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/caption"
+       },
+       "maxItems": 12
+      }
+     ]
+    },
+    "ledger": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "cue": {
+       "description": "When the ledger slides in; default: already on at the scene start.",
+       "oneOf": [
+        {
+         "type": "string",
+         "minLength": 1
+        },
+        {
+         "type": "number",
+         "minimum": 0
+        }
+       ]
+      },
+      "kicker": {
+       "type": "string",
+       "maxLength": 60,
+       "default": "In progress",
+       "description": "Column 1 kicker, e.g. \"In progress · Superstructure\"."
+      },
+      "activity": {
+       "type": "string",
+       "maxLength": 80,
+       "description": "Column 1 title (17 px bold, ellipsized)."
+      },
+      "progress": {
+       "description": "Percent done (0-100), shown as \"N % done\"; a {from, to} runs on the clock.",
+       "oneOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "from",
+          "to"
+         ],
+         "properties": {
+          "from": {
+           "type": "number"
+          },
+          "to": {
+           "type": "number"
+          }
+         }
+        }
+       ]
+      },
+      "progressNote": {
+       "type": "string",
+       "maxLength": 60,
+       "description": "Appended to the percent line, e.g. \"pick 2 of 4\"."
+      },
+      "crew": {
+       "type": "string",
+       "maxLength": 80
+      },
+      "equipment": {
+       "type": "string",
+       "maxLength": 80
+      },
+      "cost": {
+       "description": "Cost to date in dollars (29 px bold, $10.8 M style).",
+       "oneOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "from",
+          "to"
+         ],
+         "properties": {
+          "from": {
+           "type": "number"
+          },
+          "to": {
+           "type": "number"
+          }
+         }
+        }
+       ]
+      },
+      "costTotal": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "description": "Estimate at completion: fills the progress bar and the \"N % of $X\" line."
+      },
+      "costBand": {
+       "type": "string",
+       "maxLength": 60,
+       "description": "E.g. \"P10–P90 $2.1–2.9 M\"."
+      },
+      "day": {
+       "description": "Working day, shown as \"Day N\".",
+       "oneOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "from",
+          "to"
+         ],
+         "properties": {
+          "from": {
+           "type": "number"
+          },
+          "to": {
+           "type": "number"
+          }
+         }
+        }
+       ]
+      },
+      "clock": {
+       "type": "string",
+       "maxLength": 12,
+       "description": "Time of day shown after the day, e.g. \"09:30\"."
+      },
+      "heads": {
+       "type": "array",
+       "maxItems": 4,
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "name"
+        ],
+        "properties": {
+         "name": {
+          "type": "string",
+          "maxLength": 40
+         },
+         "estimate": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Estimate at completion (light wash bar)."
+         },
+         "value": {
+          "description": "Actual to date (solid bar and value).",
+          "oneOf": [
+           {
+            "type": "number"
+           },
+           {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+             "from",
+             "to"
+            ],
+            "properties": {
+             "from": {
+              "type": "number"
+             },
+             "to": {
+              "type": "number"
+             }
+            }
+           }
+          ]
+         }
+        }
+       }
+      },
+      "burn": {
+       "description": "Burn rate: dollars per day as a number (or {from, to}), or a string.",
+       "oneOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "string",
+         "maxLength": 30
+        },
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "from",
+          "to"
+         ],
+         "properties": {
+          "from": {
+           "type": "number"
+          },
+          "to": {
+           "type": "number"
+          }
+         }
+        }
+       ]
+      },
+      "burnNotes": {
+       "type": "array",
+       "maxItems": 2,
+       "items": {
+        "type": "string",
+        "maxLength": 80
+       }
+      },
+      "chips": {
+       "type": "array",
+       "maxItems": 4,
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "label": {
+          "type": "string",
+          "maxLength": 30
+         },
+         "value": {
+          "description": "A number, or {from, to}: the value moves linearly from `from` at the scene start to `to` at its end (the ledger runs on the clock).",
+          "oneOf": [
+           {
+            "type": "number"
+           },
+           {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+             "from",
+             "to"
+            ],
+            "properties": {
+             "from": {
+              "type": "number"
+             },
+             "to": {
+              "type": "number"
+             }
+            }
+           }
+          ]
+         },
+         "of": {
+          "type": [
+           "number",
+           "string"
+          ]
+         }
+        }
+       }
+      },
+      "labels": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "cost": {
+         "type": "string",
+         "maxLength": 30
+        },
+        "heads": {
+         "type": "string",
+         "maxLength": 30
+        },
+        "burn": {
+         "type": "string",
+         "maxLength": 30
+        }
+       },
+       "description": "Column 2-4 kickers (default Cost to date, Cost heads, Burn rate)."
+      }
+     }
+    },
+    "marking_pos": {
+     "enum": [
+      "top-right",
+      "top-left",
+      "bottom-right",
+      "bottom-left"
+     ],
+     "description": "Where the classification pill sits on this scene. Footage that shows app chrome at the top right (a tab bar, menus) sets 'bottom-right' or another clear corner; the platform default is top-right."
+    }
+   }
+  },
+  "cost_bars": {
+   "type": "object",
+   "description": "Animated cost bars graphic: kicker, 58 px headline, sub, rows sliding in on their cues with bars on a square-root (default) or linear scale, then a total line.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "rows"
+   ],
+   "properties": {
+    "type": {
+     "const": "cost_bars"
+    },
+    "id": {
+     "type": "string"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1800,
+     "description": "What the voice says during this scene. Plain spoken language, numbers in words. The scene's duration follows it."
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, only for scenes without narration (the source held title cards 4 s, part cards 3.2 s, the end card 5 s)."
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration ends."
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade"
+     ],
+     "default": "cut",
+     "description": "The kit cuts hard on every scene change whatever this says; fades come from fadeIn / fadeOut."
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 50
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 70
+    },
+    "sub": {
+     "type": "string",
+     "maxLength": 120
+    },
+    "max": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "Value that fills the full 560 px bar; default the largest row value."
+    },
+    "rows": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 8,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "name",
+       "value"
+      ],
+      "properties": {
+       "name": {
+        "type": "string",
+        "maxLength": 60
+       },
+       "desc": {
+        "type": "string",
+        "maxLength": 110
+       },
+       "value": {
+        "type": "number",
+        "minimum": 0
+       },
+       "label": {
+        "type": "string",
+        "maxLength": 20,
+        "description": "Value as shown at the right (e.g. \"≈ $0.40\"); default the number."
+       },
+       "kind": {
+        "enum": [
+         "main",
+         "sub",
+         "zero"
+        ],
+        "description": "Bar colour: main #2fa4d9, sub #f2a900, zero #5c7a96 (default main, zero when value is 0)."
+       },
+       "cue": {
+        "description": "When the element appears: a phrase (2-6 words) copied exactly from this scene's narration (\"phrase#2\" = its 2nd occurrence), or seconds from the scene start. Omit to spread the elements over the narration.",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       }
+      }
+     }
+    },
+    "total": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "name": {
+       "type": "string",
+       "maxLength": 60
+      },
+      "label": {
+       "type": "string",
+       "maxLength": 20
+      },
+      "value": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "desc": {
+       "type": "string",
+       "maxLength": 110
+      },
+      "cue": {
+       "description": "When the element appears: a phrase (2-6 words) copied exactly from this scene's narration (\"phrase#2\" = its 2nd occurrence), or seconds from the scene start. Omit to spread the elements over the narration.",
+       "oneOf": [
+        {
+         "type": "string",
+         "minLength": 1
+        },
+        {
+         "type": "number",
+         "minimum": 0
+        }
+       ]
+      }
+     }
+    },
+    "footnote": {
+     "type": "string",
+     "maxLength": 200,
+     "description": "18 px #8fa5bf source line at y 1010, after the total."
+    },
+    "fadeIn": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 3,
+     "default": 0,
+     "description": "Seconds of fade from black at the start (shots cut hard by default)."
+    },
+    "fadeOut": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 3,
+     "default": 0,
+     "description": "Seconds of fade to black at the end (the source used 0.5 to 1.0 before a card)."
+    },
+    "marking_pos": {
+     "enum": [
+      "top-right",
+      "top-left",
+      "bottom-right",
+      "bottom-left"
+     ],
+     "description": "Where the classification pill sits on this scene. Footage that shows app chrome at the top right (a tab bar, menus) sets 'bottom-right' or another clear corner; the platform default is top-right."
+    },
+    "scale": {
+     "enum": [
+      "sqrt",
+      "linear"
+     ],
+     "default": "sqrt",
+     "description": "Bar length scale. sqrt (default, the source): 560 px x sqrt(value / max), so small money items stay visible. linear: 560 px x value / max; use it for counts and shares, where a bar must be proportional to its number."
+    }
+   }
+  },
+  "layer_stack": {
+   "type": "object",
+   "description": "Animated layer stack: up to 8 planes in CSS 3D drop onto the stack on their cues, each with a label at the right; the stack turns slowly.",
+   "additionalProperties": false,
+   "required": [
+    "type",
+    "layers"
+   ],
+   "properties": {
+    "type": {
+     "const": "layer_stack"
+    },
+    "id": {
+     "type": "string"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1800,
+     "description": "What the voice says during this scene. Plain spoken language, numbers in words. The scene's duration follows it."
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 60,
+     "description": "Seconds, only for scenes without narration (the source held title cards 4 s, part cards 3.2 s, the end card 5 s)."
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration ends."
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade"
+     ],
+     "default": "cut",
+     "description": "The kit cuts hard on every scene change whatever this says; fades come from fadeIn / fadeOut."
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 50
+    },
+    "layers": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 8,
+     "description": "Bottom layer first.",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "name"
+      ],
+      "properties": {
+       "name": {
+        "type": "string",
+        "maxLength": 40
+       },
+       "line": {
+        "type": "string",
+        "maxLength": 80
+       },
+       "color": {
+        "type": "string",
+        "pattern": "^#[0-9a-fA-F]{6}$",
+        "description": "Plane base colour and label dot."
+       },
+       "colors": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "maxItems": 8,
+        "description": "Pattern colours (bands: one per band)."
+       },
+       "dot": {
+        "type": "string",
+        "pattern": "^#[0-9a-fA-F]{6}$"
+       },
+       "pattern": {
+        "enum": [
+         "gradient",
+         "stripes",
+         "grid",
+         "dots",
+         "bands"
+        ],
+        "description": "Plane surface (default gradient; bands when 3+ colours)."
+       },
+       "angle": {
+        "type": "number",
+        "description": "Stripe angle in degrees (default 45)."
+       },
+       "width": {
+        "type": "number",
+        "minimum": 4,
+        "maximum": 60
+       },
+       "cue": {
+        "description": "When the element appears: a phrase (2-6 words) copied exactly from this scene's narration (\"phrase#2\" = its 2nd occurrence), or seconds from the scene start. Omit to spread the elements over the narration.",
+        "oneOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       }
+      }
+     }
+    },
+    "conclusion": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "42 px bold closing line at the foot of the labels, e.g. \"= a model you can change\"."
+    },
+    "conclusionCue": {
+     "description": "When the element appears: a phrase (2-6 words) copied exactly from this scene's narration (\"phrase#2\" = its 2nd occurrence), or seconds from the scene start. Omit to spread the elements over the narration.",
+     "oneOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "fadeIn": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 3,
+     "default": 0,
+     "description": "Seconds of fade from black at the start (shots cut hard by default)."
+    },
+    "fadeOut": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 3,
+     "default": 0,
+     "description": "Seconds of fade to black at the end (the source used 0.5 to 1.0 before a card)."
+    },
+    "marking_pos": {
+     "enum": [
+      "top-right",
+      "top-left",
+      "bottom-right",
+      "bottom-left"
+     ],
+     "description": "Where the classification pill sits on this scene. Footage that shows app chrome at the top right (a tab bar, menus) sets 'bottom-right' or another clear corner; the platform default is top-right."
+    }
+   }
+  }
+ }
+}

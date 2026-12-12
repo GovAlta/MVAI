@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<title>Offline · MVAI</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+<style>
+  :root{--bg:#F4F4F1;--panel:#FFFFFF;--ink:#121417;--mute:#666A70;--line:#E2E2DC;--acc:#E8412C;color-scheme:light}
+  @media (prefers-color-scheme:dark){:root{--bg:#0F1012;--panel:#17181B;--ink:#ECECE8;--mute:#9B9EA4;--line:#2A2C30;--acc:#FF5A43;color-scheme:dark}}
+  body{margin:0;min-height:100dvh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.5 "Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;padding:16px;box-sizing:border-box}
+  main{max-width:460px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px 24px;display:grid;gap:12px}
+  .mark{width:28px;height:28px;border-radius:4px;background:conic-gradient(var(--acc) 0 25%,var(--ink) 0 50%,var(--acc) 0 75%,var(--ink) 0)}
+  h1{margin:0;font:800 24px/1.15 "Archivo Black","Arial Black",sans-serif;letter-spacing:-.02em}
+  p{margin:0;color:var(--mute)}
+  button{justify-self:start;font:600 15px/1 inherit;font-family:inherit;padding:12px 18px;min-height:44px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+  button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <span class="mark" aria-hidden="true"></span>
+  <h1>You are offline</h1>
+  <p>MVAI needs the Government of Alberta network to make and play videos. Connect to the network or your VPN, then try again. Your videos stay on the server; nothing is lost.</p>
+  <button type="button" onclick="location.reload()">Try again</button>
+</main>
+<script>addEventListener('online', () => location.reload());</script>
+</body>
+</html>

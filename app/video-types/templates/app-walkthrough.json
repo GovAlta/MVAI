@@ -1,0 +1,128 @@
+{
+ "kit": "goa-kinetic",
+ "theme": "goa-dark",
+ "title": "FILL: title (e.g. 'Shoreline restoration grants')",
+ "voice": {
+  "name": "Matilda"
+ },
+ "captions": false,
+ "style_check": "warn",
+ "classification": "Unclassified",
+ "assets": {
+  "home": {
+   "upload": "screen-home.png",
+   "kind": "screenshot",
+   "alt": "Shoreline Grants home page (fictional service)"
+  },
+  "form": {
+   "upload": "screen-form.png",
+   "kind": "screenshot",
+   "alt": "New application form, empty"
+  },
+  "phone": {
+   "upload": "screen-phone.png",
+   "kind": "screenshot",
+   "alt": "Application status on a phone"
+  }
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "type": "walk_chapter",
+   "kicker": "FILL: kicker (e.g. 'System walkthrough')",
+   "title": "FILL: title (e.g. 'Shoreline restoration grants')",
+   "subtitle": "FILL: subtitle (e.g. 'Apply, assess and decide, shown with synthetic data')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'The Ministry of Lakes and Shorelines pays grants to people who restore the edge of a lake or a river. This walkthrough shows the grant syste'...)"
+  },
+  {
+   "id": "apply-home",
+   "type": "walk",
+   "image": "home",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Start as an applicant. Rowan Okafor opens the Shoreline Grants home page and reads what the grant pays for. Then Rowan chooses to start an a'...)",
+   "actions": [
+    {
+     "do": "highlight",
+     "region": [
+      0.1745,
+      0.1574,
+      0.651,
+      0.0475
+     ],
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'home page')"
+    },
+    {
+     "do": "highlight",
+     "region": [
+      0.1745,
+      0.3495,
+      0.651,
+      0.1662
+     ],
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'reads')"
+    },
+    {
+     "do": "click",
+     "region": [
+      0.1745,
+      0.272,
+      0.1203,
+      0.0475
+     ],
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'chooses')",
+     "then": "form"
+    }
+   ],
+   "marking_pos": "bottom-right"
+  },
+  {
+   "id": "phone",
+   "type": "screen",
+   "image": "home",
+   "label": "FILL: label (e.g. 'Follow it anywhere')",
+   "headline": "FILL: headline (e.g. 'Rowan follows the grant on a phone')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Today, Rowan can apply online and save a draft. Rowan can also track the grant on a phone. Later, the grant will pay in two parts, and a mes'...)",
+   "push": {
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'track')",
+    "region": [
+     0.1745,
+     0.3495,
+     0.651,
+     0.1662
+    ],
+    "dur": 2.0
+   },
+   "chips": [
+    {
+     "text": "FILL: text (e.g. 'Apply online')",
+     "tag": "now",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'apply')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Save a draft')",
+     "tag": "now",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'draft')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Track on a phone')",
+     "tag": "now",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'phone')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Pay in two parts')",
+     "tag": "will",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'two')"
+    },
+    {
+     "text": "FILL: text (e.g. 'Message the officer')",
+     "tag": "proposed",
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'message')"
+    }
+   ],
+   "phone": {
+    "image": "phone",
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'track')",
+    "scrollCue": "FILL: exact phrase from this scene's narration (e.g. 'phone')"
+   }
+  }
+ ]
+}

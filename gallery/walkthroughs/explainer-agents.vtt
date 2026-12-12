@@ -1,0 +1,159 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:04.400
+You give an AI agent a goal, and it
+works out the steps.
+
+00:00:04.430 --> 00:00:08.840
+This short explainer shows what happens
+between your request and the finished
+
+00:00:08.670 --> 00:00:09.640
+result.
+
+00:00:10.660 --> 00:00:14.110
+Imagine you run support at
+Brightwater Outfitters,
+
+00:00:13.940 --> 00:00:16.030
+a small outdoor shop.
+
+00:00:15.860 --> 00:00:20.030
+You ask an agent to summarise last
+month's customer tickets.
+
+00:00:19.820 --> 00:00:22.270
+It has to find them, read them,
+
+00:00:22.100 --> 00:00:24.750
+count them and write a short report.
+
+00:00:25.770 --> 00:00:28.740
+A chatbot answers one message at a time.
+
+00:00:28.970 --> 00:00:33.420
+An agent takes a goal and keeps going
+until the goal is met.
+
+00:00:33.450 --> 00:00:37.380
+Along the way it uses tools and
+checks its own work.
+
+00:00:38.400 --> 00:00:41.850
+Most agents repeat the same four moves.
+
+00:00:41.720 --> 00:00:43.930
+Each move is simple on its own.
+
+00:00:45.030 --> 00:00:47.760
+First, the agent makes a plan.
+
+00:00:47.830 --> 00:00:51.280
+Next, it uses tools to do each step.
+
+00:00:51.350 --> 00:00:54.320
+Then it checks the result
+against the goal.
+
+00:00:54.390 --> 00:00:57.280
+Finally, it hands the work back to you.
+
+00:00:58.300 --> 00:01:01.990
+For the ticket summary, the
+plan has three steps.
+
+00:01:02.060 --> 00:01:04.070
+Collect last month's tickets.
+
+00:01:04.300 --> 00:01:05.830
+Group them by topic.
+
+00:01:06.140 --> 00:01:09.510
+Write a one-page summary with
+the top issues.
+
+00:01:10.530 --> 00:01:14.300
+Tools let the agent reach beyond
+its own knowledge.
+
+00:01:14.130 --> 00:01:18.220
+It searches for the tickets and uses a
+spreadsheet to count them.
+
+00:01:18.050 --> 00:01:20.700
+It can only use the tools you allow.
+
+00:01:21.720 --> 00:01:25.090
+After each step, the agent looks
+at what happened.
+
+00:01:25.320 --> 00:01:27.970
+If a count looks wrong, it tries again.
+
+00:01:28.360 --> 00:01:33.810
+This loop of act, observe and adjust is
+what makes an agent useful.
+
+00:01:34.830 --> 00:01:38.800
+A well-designed agent stops at
+a few key moments.
+
+00:01:38.830 --> 00:01:41.720
+You approve the plan before work starts.
+
+00:01:41.710 --> 00:01:44.760
+It waits for a yes before it
+sends anything.
+
+00:01:44.750 --> 00:01:47.800
+And you review the result at the end.
+
+00:01:48.820 --> 00:01:52.110
+The agent hands back the summary
+with its evidence.
+
+00:01:52.100 --> 00:01:55.790
+It shows which tickets it read and
+how it counted them.
+
+00:01:55.660 --> 00:01:59.870
+That way, you can trust the result or
+spot a mistake quickly.
+
+00:02:00.890 --> 00:02:03.100
+A simple rule sums it up.
+
+00:02:03.130 --> 00:02:06.580
+Give the agent a clear goal,
+the right tools,
+
+00:02:06.370 --> 00:02:08.340
+and a way to check its work.
+
+00:02:09.360 --> 00:02:11.770
+When you hand a task to an agent,
+
+00:02:11.680 --> 00:02:13.370
+cover four things.
+
+00:02:13.440 --> 00:02:15.930
+State the goal in one sentence.
+
+00:02:15.920 --> 00:02:20.010
+Describe what done looks like,
+and name any limits,
+
+00:02:19.880 --> 00:02:21.770
+like a budget or a deadline.
+
+00:02:22.000 --> 00:02:24.330
+Ask it to show its evidence.
+
+00:02:25.350 --> 00:02:28.400
+That is how an agent completes a task.
+
+00:02:28.270 --> 00:02:31.440
+Try it with a small, low-risk job first,
+
+00:02:31.270 --> 00:02:33.360
+and review every result.

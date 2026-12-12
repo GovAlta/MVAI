@@ -1,0 +1,946 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "AIDE motion-video API",
+  "version": "1.3.0",
+  "description": "Make motion-graphics videos from a script (ElevenLabs v4 narration, or Google voices in Canada for Protected work), a voice-over, or a song, and narrated slide videos (walkthroughs, explainers, briefings, stories, 2 to 25 minutes) from one JSON spec or from a transcript plus images. Walkthrough loop: GET /walkthrough/template (blank spec) or /walkthrough/examples, fill it in, POST /walkthrough/check (writing checks), POST /walkthroughs {spec, images}, poll GET /jobs/{id}, download renders[].download. Or POST /walkthroughs {transcript, images} and the AI drafts the spec. Jobs are owned by the caller (X-Forwarded-Email via SHELL SSO, or an API key). Every call needs an API key (the live service sets MV_REQUIRE_KEY=1). A platform that signs its own people in (Atlas) uses one admin delegate key and names the person in X-Atlas-Person (or X-Forwarded-Email on the direct Cloud Run address); X-Atlas-Via, X-Atlas-Project, X-Atlas-Project-Title and X-Atlas-Agent are stored on the job as atlas. Without a delegate key these headers are ignored. An MCP endpoint with the same capabilities is at POST /mcp (Streamable HTTP)."
+ },
+ "servers": [
+  {
+   "url": "/api/v1"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "apiKey": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "X-API-Key"
+   },
+   "bearer": {
+    "type": "http",
+    "scheme": "bearer"
+   }
+  },
+  "schemas": {
+   "Brief": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "kicker": {
+      "type": "string"
+     },
+     "subtitle": {
+      "type": "string"
+     },
+     "intro": {
+      "type": "string"
+     },
+     "facts": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "big": {
+         "type": "string"
+        },
+        "label": {
+         "type": "string"
+        },
+        "kicker": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "big"
+       ]
+      }
+     },
+     "captions": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "cta": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "date": {
+        "type": "string"
+       },
+       "kicker": {
+        "type": "string"
+       },
+       "sub": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   },
+   "CreateVideo": {
+    "type": "object",
+    "required": [
+     "mode"
+    ],
+    "properties": {
+     "mode": {
+      "type": "string",
+      "enum": [
+       "script",
+       "voice",
+       "song"
+      ]
+     },
+     "script": {
+      "type": "string"
+     },
+     "voice": {
+      "type": "string",
+      "description": "voice name or id (script mode): an ElevenLabs voice (eleven_v4) or a Google voice such as Kore (voiced in Montréal). Optional for Protected A/B work."
+     },
+     "voice_provider": {
+      "type": "string",
+      "enum": [
+       "elevenlabs",
+       "google-ca",
+       "google"
+      ],
+      "description": "script mode: elevenlabs (default for Unclassified), google-ca (Google TTS in Montréal, default for Protected A/B), google (global endpoint, cross-border, up to Protected B)"
+     },
+     "voice_model": {
+      "type": "string",
+      "description": "Google only: TTS model (default gemini-3.1-flash-tts-preview, falls back to gemini-2.5-flash-tts)"
+     },
+     "classification": {
+      "type": "string",
+      "description": "Unclassified (default), Protected A or Protected B"
+     },
+     "external_processing_ok": {
+      "type": "boolean",
+      "description": "the content owner approved ElevenLabs outside Canada for Protected B work"
+     },
+     "audio_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "audio_base64": {
+      "type": "string"
+     },
+     "filename": {
+      "type": "string"
+     },
+     "music_bed_url": {
+      "type": "string",
+      "format": "uri"
+     },
+     "brief": {
+      "type": "object",
+      "properties": {
+       "title": {
+        "type": "string"
+       },
+       "kicker": {
+        "type": "string"
+       },
+       "subtitle": {
+        "type": "string"
+       },
+       "intro": {
+        "type": "string"
+       },
+       "facts": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "big": {
+           "type": "string"
+          },
+          "label": {
+           "type": "string"
+          },
+          "kicker": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "big"
+         ]
+        }
+       },
+       "captions": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "cta": {
+        "type": "object",
+        "properties": {
+         "text": {
+          "type": "string"
+         },
+         "date": {
+          "type": "string"
+         },
+         "kicker": {
+          "type": "string"
+         },
+         "sub": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "lyrics": {
+      "type": "string"
+     },
+     "transcription_model": {
+      "type": "string",
+      "enum": [
+       "medium",
+       "small",
+       "large-v3",
+       "none"
+      ]
+     },
+     "styles": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "quality": {
+      "type": "string",
+      "enum": [
+       "smooth",
+       "full",
+       "preview"
+      ]
+     },
+     "auto_render": {
+      "type": "boolean"
+     }
+    }
+   }
+  }
+ },
+ "security": [
+  {},
+  {
+   "apiKey": []
+  },
+  {
+   "bearer": []
+  }
+ ],
+ "paths": {
+  "/styles": {
+   "get": {
+    "summary": "List styles",
+    "responses": {
+     "200": {
+      "description": "All render styles (name, title, pitch, preview clip and stills)"
+     }
+    }
+   }
+  },
+  "/voices": {
+   "get": {
+    "summary": "List voices",
+    "responses": {
+     "200": {
+      "description": "ElevenLabs voices (eleven_v4) and Google voices (provider google-ca, Montréal; or google, global), each tagged with provider"
+     }
+    }
+   }
+  },
+  "/me": {
+   "get": {
+    "summary": "Who am I",
+    "responses": {
+     "200": {
+      "description": "Caller identity, storage bucket and console link"
+     }
+    }
+   }
+  },
+  "/me/log": {
+   "get": {
+    "summary": "My activity log",
+    "responses": {
+     "200": {
+      "description": "The caller's audit events"
+     }
+    }
+   }
+  },
+  "/jobs": {
+   "get": {
+    "summary": "List jobs",
+    "responses": {
+     "200": {
+      "description": "The caller's recent jobs (newest 50), each with api_key and atlas (who asked)"
+     }
+    },
+    "parameters": [
+     {
+      "name": "project",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "only jobs made for this Atlas project or team id (job.atlas.project)"
+     },
+     {
+      "name": "agent",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "only jobs this Atlas agent asked for (job.atlas.agent, exact)"
+     },
+     {
+      "name": "key",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "only jobs made with this API key (name or mvk_ prefix)"
+     }
+    ]
+   },
+   "post": {
+    "summary": "Create a video job",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CreateVideo"
+       }
+      },
+      "multipart/form-data": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "mode": {
+          "type": "string"
+         },
+         "audio": {
+          "type": "string",
+          "format": "binary"
+         },
+         "bed": {
+          "type": "string",
+          "format": "binary"
+         },
+         "sample": {
+          "type": "string",
+          "format": "binary"
+         },
+         "brief": {
+          "type": "string",
+          "description": "JSON"
+         },
+         "script": {
+          "type": "string"
+         },
+         "voice_id": {
+          "type": "string"
+         },
+         "consent": {
+          "type": "string",
+          "enum": [
+           "yes"
+          ]
+         },
+         "styles": {
+          "type": "string",
+          "description": "comma-separated, auto-render when ready"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "{job_id, status_url, app_url}"
+     },
+     "400": {
+      "description": "validation error"
+     }
+    }
+   }
+  },
+  "/jobs/{id}": {
+   "parameters": [
+    {
+     "name": "id",
+     "in": "path",
+     "required": true,
+     "schema": {
+      "type": "string"
+     }
+    }
+   ],
+   "get": {
+    "summary": "Get job",
+    "responses": {
+     "200": {
+      "description": "Status summary: stages, renders with download URLs, api_key and atlas (who asked), ready_to_download (true once a file can be fetched), download (its address, same origin and headers; Range requests work) and next (what to do). ?full for the raw snapshot"
+     }
+    }
+   },
+   "delete": {
+    "summary": "Delete job",
+    "responses": {
+     "200": {
+      "description": "Deletes the job, its files and its storage copy"
+     }
+    }
+   }
+  },
+  "/jobs/{id}/events": {
+   "parameters": [
+    {
+     "name": "id",
+     "in": "path",
+     "required": true,
+     "schema": {
+      "type": "string"
+     }
+    }
+   ],
+   "get": {
+    "summary": "Live progress (SSE)",
+    "responses": {
+     "200": {
+      "description": "Server-sent events: snapshot, stage, log, analysis, waveform, lines, timeline, status, render"
+     }
+    }
+   }
+  },
+  "/jobs/{id}/storyboard": {
+   "parameters": [
+    {
+     "name": "id",
+     "in": "path",
+     "required": true,
+     "schema": {
+      "type": "string"
+     }
+    }
+   ],
+   "get": {
+    "summary": "Get storyboard",
+    "responses": {
+     "200": {
+      "description": "Timeline cues"
+     }
+    }
+   }
+  },
+  "/jobs/{id}/log": {
+   "parameters": [
+    {
+     "name": "id",
+     "in": "path",
+     "required": true,
+     "schema": {
+      "type": "string"
+     }
+    }
+   ],
+   "get": {
+    "summary": "Job audit log",
+    "responses": {
+     "200": {
+      "description": "Audit events for the job"
+     }
+    }
+   }
+  },
+  "/jobs/{id}/content": {
+   "parameters": [
+    {
+     "name": "id",
+     "in": "path",
+     "required": true,
+     "schema": {
+      "type": "string"
+     }
+    }
+   ],
+   "post": {
+    "summary": "Replace lyrics/captions and/or brief, rebuild the storyboard",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "lyrics": {
+          "type": "string"
+         },
+         "brief": {
+          "type": "object",
+          "properties": {
+           "title": {
+            "type": "string"
+           },
+           "kicker": {
+            "type": "string"
+           },
+           "subtitle": {
+            "type": "string"
+           },
+           "intro": {
+            "type": "string"
+           },
+           "facts": {
+            "type": "array",
+            "items": {
+             "type": "object",
+             "properties": {
+              "big": {
+               "type": "string"
+              },
+              "label": {
+               "type": "string"
+              },
+              "kicker": {
+               "type": "string"
+              }
+             },
+             "required": [
+              "big"
+             ]
+            }
+           },
+           "captions": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           "cta": {
+            "type": "object",
+            "properties": {
+             "text": {
+              "type": "string"
+             },
+             "date": {
+              "type": "string"
+             },
+             "kicker": {
+              "type": "string"
+             },
+             "sub": {
+              "type": "string"
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "ok"
+     }
+    }
+   }
+  },
+  "/jobs/{id}/render": {
+   "parameters": [
+    {
+     "name": "id",
+     "in": "path",
+     "required": true,
+     "schema": {
+      "type": "string"
+     }
+    }
+   ],
+   "post": {
+    "summary": "Queue renders",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "styles"
+        ],
+        "properties": {
+         "styles": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "quality": {
+          "type": "string",
+          "enum": [
+           "smooth",
+           "full",
+           "preview"
+          ]
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "queued"
+     }
+    }
+   }
+  },
+  "/walkthrough/template": {
+   "get": {
+    "summary": "Blank walkthrough spec: one of every scene type with <placeholders>",
+    "parameters": [
+     {
+      "name": "download",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "present: send as a file"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON template"
+     }
+    }
+   }
+  },
+  "/walkthrough/schema": {
+   "get": {
+    "summary": "JSON Schema (draft 2020-12) of a walkthrough spec",
+    "responses": {
+     "200": {
+      "description": "schema"
+     }
+    }
+   }
+  },
+  "/walkthrough/themes": {
+   "get": {
+    "summary": "The five walkthrough themes",
+    "responses": {
+     "200": {
+      "description": "themes"
+     }
+    }
+   }
+  },
+  "/walkthrough/examples": {
+   "get": {
+    "summary": "Worked examples (walkthrough, explainer, briefing) with video, poster and spec URLs",
+    "responses": {
+     "200": {
+      "description": "examples"
+     }
+    }
+   }
+  },
+  "/walkthrough/examples/{name}": {
+   "parameters": [
+    {
+     "name": "name",
+     "in": "path",
+     "required": true,
+     "schema": {
+      "type": "string"
+     }
+    }
+   ],
+   "get": {
+    "summary": "An example's full spec (its images are at /walkthrough/examples/{name}/assets/{file})",
+    "responses": {
+     "200": {
+      "description": "spec"
+     }
+    }
+   }
+  },
+  "/walkthrough/check": {
+   "post": {
+    "summary": "Writing checks on a spec, without building: ASD-STE100 Simplified Technical English and plain spoken narration. Returns {ok, counts, findings[{level, rule, scene, field, text, fix}]}",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "spec"
+        ],
+        "properties": {
+         "spec": {
+          "type": "object"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "findings"
+     }
+    }
+   }
+  },
+  "/walkthroughs": {
+   "post": {
+    "summary": "Create a walkthrough video: from a filled-in spec, or let the AI draft the spec from a transcript + images",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "spec": {
+          "type": "object",
+          "description": "a filled-in template; omit to draft"
+         },
+         "transcript": {
+          "type": "string",
+          "description": "draft mode: what the narrator says"
+         },
+         "images": {
+          "type": "array",
+          "description": "raster images, in the order they appear",
+          "items": {
+           "type": "object",
+           "required": [
+            "name"
+           ],
+           "properties": {
+            "name": {
+             "type": "string",
+             "description": "file name the spec references as assets.<id>.upload"
+            },
+            "url": {
+             "type": "string"
+            },
+            "base64": {
+             "type": "string"
+            },
+            "note": {
+             "type": "string",
+             "description": "hint for AI matching (draft only)"
+            }
+           }
+          }
+         },
+         "type": {
+          "type": "string",
+          "enum": [
+           "walkthrough",
+           "explainer",
+           "briefing",
+           "story"
+          ]
+         },
+         "theme": {
+          "type": "string",
+          "enum": [
+           "civic",
+           "slate",
+           "paper",
+           "midnight",
+           "signal"
+          ]
+         },
+         "title": {
+          "type": "string"
+         },
+         "subtitle": {
+          "type": "string"
+         },
+         "voice": {
+          "type": "string",
+          "description": "voice name; default Matilda (ElevenLabs eleven_v4). A Google voice name (e.g. Kore) is voiced in Montréal; Protected A/B specs are voiced by Google in Canada unless voice.provider says otherwise"
+         },
+         "footer": {
+          "type": "string"
+         },
+         "edit": {
+          "type": "string",
+          "enum": [
+           "verbatim",
+           "plain"
+          ],
+          "description": "draft mode: verbatim (default) keeps the transcript word for word; plain rewrites it to Simplified Technical English, keeping every fact"
+         },
+         "auto_build": {
+          "type": "boolean",
+          "description": "draft mode: false stops after the draft for review (GET/POST /jobs/{id}/spec)"
+         },
+         "themes": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          },
+          "description": "themes to render when built (default: the spec's theme)"
+         },
+         "quality": {
+          "type": "string",
+          "enum": [
+           "full",
+           "smooth",
+           "preview"
+          ],
+          "description": "full = 1080p30 (walkthrough default), smooth = 1080p60, preview = 540p30"
+         },
+         "auto_render": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "{job_id, status_url, spec_url, app_url}"
+     }
+    }
+   }
+  },
+  "/jobs/{id}/spec": {
+   "parameters": [
+    {
+     "name": "id",
+     "in": "path",
+     "required": true,
+     "schema": {
+      "type": "string"
+     }
+    }
+   ],
+   "get": {
+    "summary": "A walkthrough job's spec, draft report (coverage, image matches) and writing report",
+    "responses": {
+     "200": {
+      "description": "{spec, draft_report, writing, warnings}"
+     }
+    }
+   },
+   "post": {
+    "summary": "Replace the spec and rebuild (unchanged narration is not re-voiced)",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "spec": {
+          "type": "object"
+         },
+         "images": {
+          "type": "array",
+          "description": "raster images, in the order they appear",
+          "items": {
+           "type": "object",
+           "required": [
+            "name"
+           ],
+           "properties": {
+            "name": {
+             "type": "string",
+             "description": "file name the spec references as assets.<id>.upload"
+            },
+            "url": {
+             "type": "string"
+            },
+            "base64": {
+             "type": "string"
+            },
+            "note": {
+             "type": "string",
+             "description": "hint for AI matching (draft only)"
+            }
+           }
+          }
+         },
+         "themes": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         },
+         "quality": {
+          "type": "string",
+          "enum": [
+           "full",
+           "smooth",
+           "preview"
+          ],
+          "description": "full = 1080p30 (walkthrough default), smooth = 1080p60, preview = 540p30"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "rebuilding"
+     }
+    }
+   }
+  },
+  "/vectors": {
+   "get": {
+    "summary": "Search built-in vector graphics: 28 spot illustrations (spot:<name>) and about 2,100 Lucide icons",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "matches"
+     }
+    }
+   }
+  }
+ }
+}

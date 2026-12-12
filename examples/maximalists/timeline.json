@@ -1,0 +1,2236 @@
+{
+ "title": "We Are the Maximalists",
+ "W": 1920,
+ "H": 1080,
+ "FPS": 30,
+ "duration": 216.8,
+ "audio": "../../audio/track.mp3",
+ "cues": [
+  {
+   "type": "title",
+   "t0": 0.0,
+   "t1": 4.39,
+   "kicker": "Alberta AI Academy",
+   "text": "AN INVITATION",
+   "sub": "Technology and Innovation"
+  },
+  {
+   "type": "title",
+   "t0": 4.39,
+   "t1": 9.36,
+   "kicker": "Alberta AI Academy presents",
+   "text": "THE DEPUTY'S MAXIMALIST TEAM",
+   "sub": "A special program under Deputy Minister Janak Alford"
+  },
+  {
+   "type": "fact",
+   "t0": 9.36,
+   "t1": 13.4,
+   "kicker": "Open to",
+   "big": "LEVEL 3",
+   "label": "graduates of the Alberta AI Academy",
+   "note": "Technology and Innovation employees"
+  },
+  {
+   "type": "lyric",
+   "t0": 13.4,
+   "t1": 17.72,
+   "lines": [
+    {
+     "text": "We were never built to stay small",
+     "t0": 13.5,
+     "t1": 18.1,
+     "words": [
+      {
+       "w": "We",
+       "s": 13.5,
+       "e": 14.38,
+       "aligned": true
+      },
+      {
+       "w": "were",
+       "s": 14.38,
+       "e": 14.84,
+       "aligned": true
+      },
+      {
+       "w": "never",
+       "s": 14.84,
+       "e": 15.18,
+       "aligned": true
+      },
+      {
+       "w": "built",
+       "s": 15.18,
+       "e": 15.58,
+       "aligned": true
+      },
+      {
+       "w": "to",
+       "s": 15.58,
+       "e": 16.16,
+       "aligned": true
+      },
+      {
+       "w": "stay",
+       "s": 16.16,
+       "e": 16.7,
+       "aligned": true
+      },
+      {
+       "w": "small",
+       "s": 16.7,
+       "e": 21.84,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    }
+   ],
+   "section": "verse"
+  },
+  {
+   "type": "fact",
+   "t0": 17.72,
+   "t1": 21.8,
+   "kicker": "The mission",
+   "big": "AGENTIC AI",
+   "label": "for some of government's biggest challenges"
+  },
+  {
+   "type": "lyric",
+   "t0": 21.8,
+   "t1": 49.2,
+   "lines": [
+    {
+     "text": "We got the call on a Monday",
+     "t0": 21.84,
+     "t1": 26.52,
+     "words": [
+      {
+       "w": "We",
+       "s": 21.84,
+       "e": 23.88,
+       "aligned": true
+      },
+      {
+       "w": "got",
+       "s": 23.88,
+       "e": 24.08,
+       "aligned": true
+      },
+      {
+       "w": "the",
+       "s": 24.08,
+       "e": 24.44,
+       "aligned": true
+      },
+      {
+       "w": "call",
+       "s": 24.44,
+       "e": 24.64,
+       "aligned": true
+      },
+      {
+       "w": "on",
+       "s": 24.64,
+       "e": 25.06,
+       "aligned": true
+      },
+      {
+       "w": "a",
+       "s": 25.06,
+       "e": 25.22,
+       "aligned": true
+      },
+      {
+       "w": "Monday",
+       "s": 25.22,
+       "e": 26.54,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "A map with no lines",
+     "t0": 26.54,
+     "t1": 29.2,
+     "words": [
+      {
+       "w": "A",
+       "s": 26.54,
+       "e": 27.5,
+       "aligned": true
+      },
+      {
+       "w": "map",
+       "s": 27.5,
+       "e": 27.78,
+       "aligned": true
+      },
+      {
+       "w": "with",
+       "s": 27.78,
+       "e": 28.08,
+       "aligned": true
+      },
+      {
+       "w": "no",
+       "s": 28.08,
+       "e": 28.4,
+       "aligned": true
+      },
+      {
+       "w": "lines",
+       "s": 28.4,
+       "e": 29.22,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "A deputy minister saying",
+     "t0": 29.22,
+     "t1": 31.74,
+     "words": [
+      {
+       "w": "A",
+       "s": 29.22,
+       "e": 30.52,
+       "aligned": true
+      },
+      {
+       "w": "deputy",
+       "s": 30.28,
+       "e": 30.54,
+       "aligned": true
+      },
+      {
+       "w": "minister",
+       "s": 30.54,
+       "e": 31.04,
+       "aligned": true
+      },
+      {
+       "w": "saying",
+       "s": 31.04,
+       "e": 31.76,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Leave the old rules behind",
+     "t0": 31.76,
+     "t1": 34.78,
+     "words": [
+      {
+       "w": "Leave",
+       "s": 31.76,
+       "e": 32.68,
+       "aligned": true
+      },
+      {
+       "w": "the",
+       "s": 32.68,
+       "e": 33.52,
+       "aligned": true
+      },
+      {
+       "w": "old",
+       "s": 33.52,
+       "e": 33.84,
+       "aligned": true
+      },
+      {
+       "w": "rules",
+       "s": 33.84,
+       "e": 34.38,
+       "aligned": true
+      },
+      {
+       "w": "behind",
+       "s": 34.38,
+       "e": 34.78,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Paper towers trembling",
+     "t0": 36.24,
+     "t1": 38.36,
+     "words": [
+      {
+       "w": "Paper",
+       "s": 36.24,
+       "e": 37.04,
+       "aligned": true
+      },
+      {
+       "w": "towers",
+       "s": 37.04,
+       "e": 37.66,
+       "aligned": true
+      },
+      {
+       "w": "trembling",
+       "s": 37.66,
+       "e": 38.36,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Red tape coming down",
+     "t0": 38.76,
+     "t1": 41.64,
+     "words": [
+      {
+       "w": "Red",
+       "s": 38.76,
+       "e": 40.18,
+       "aligned": true
+      },
+      {
+       "w": "tape",
+       "s": 40.18,
+       "e": 40.82,
+       "aligned": true
+      },
+      {
+       "w": "coming",
+       "s": 40.82,
+       "e": 41.28,
+       "aligned": true
+      },
+      {
+       "w": "down",
+       "s": 41.28,
+       "e": 41.64,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "We brought a drum and a dream to the capital town",
+     "t0": 42.6,
+     "t1": 47.96,
+     "words": [
+      {
+       "w": "We",
+       "s": 42.6,
+       "e": 43.4,
+       "aligned": true
+      },
+      {
+       "w": "brought",
+       "s": 43.4,
+       "e": 43.62,
+       "aligned": true
+      },
+      {
+       "w": "a",
+       "s": 43.62,
+       "e": 43.84,
+       "aligned": true
+      },
+      {
+       "w": "drum",
+       "s": 43.84,
+       "e": 44.0,
+       "aligned": true
+      },
+      {
+       "w": "and",
+       "s": 44.0,
+       "e": 44.38,
+       "aligned": true
+      },
+      {
+       "w": "a",
+       "s": 44.38,
+       "e": 44.6,
+       "aligned": true
+      },
+      {
+       "w": "dream",
+       "s": 44.6,
+       "e": 44.96,
+       "aligned": true
+      },
+      {
+       "w": "to",
+       "s": 44.96,
+       "e": 45.22,
+       "aligned": true
+      },
+      {
+       "w": "the",
+       "s": 45.22,
+       "e": 45.4,
+       "aligned": true
+      },
+      {
+       "w": "capital",
+       "s": 45.4,
+       "e": 45.84,
+       "aligned": true
+      },
+      {
+       "w": "town",
+       "s": 46.56,
+       "e": 49.44,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    }
+   ],
+   "section": "verse"
+  },
+  {
+   "type": "caption",
+   "t0": 29.2,
+   "t1": 35.2,
+   "text": "Deputy Minister Janak Alford \u00b7 Technology and Innovation"
+  },
+  {
+   "type": "caption",
+   "t0": 38.7,
+   "t1": 42.4,
+   "text": "Real AI projects. Real problems."
+  },
+  {
+   "type": "lyric",
+   "t0": 49.2,
+   "t1": 61.25,
+   "lines": [
+    {
+     "text": "Serious play, hearts on fire",
+     "t0": 49.22,
+     "t1": 51.68,
+     "words": [
+      {
+       "w": "Serious",
+       "s": 49.22,
+       "e": 50.02,
+       "aligned": true
+      },
+      {
+       "w": "play,",
+       "s": 50.02,
+       "e": 50.34,
+       "aligned": true
+      },
+      {
+       "w": "hearts",
+       "s": 50.46,
+       "e": 50.84,
+       "aligned": true
+      },
+      {
+       "w": "on",
+       "s": 50.84,
+       "e": 50.98,
+       "aligned": true
+      },
+      {
+       "w": "fire",
+       "s": 50.98,
+       "e": 51.7,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Every note just takes us higher",
+     "t0": 51.7,
+     "t1": 54.98,
+     "words": [
+      {
+       "w": "Every",
+       "s": 51.7,
+       "e": 52.92,
+       "aligned": true
+      },
+      {
+       "w": "note",
+       "s": 52.92,
+       "e": 53.44,
+       "aligned": true
+      },
+      {
+       "w": "just",
+       "s": 53.44,
+       "e": 53.64,
+       "aligned": true
+      },
+      {
+       "w": "takes",
+       "s": 53.64,
+       "e": 53.9,
+       "aligned": true
+      },
+      {
+       "w": "us",
+       "s": 53.9,
+       "e": 54.28,
+       "aligned": true
+      },
+      {
+       "w": "higher",
+       "s": 54.28,
+       "e": 54.98,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Pack your courage, lace your boots",
+     "t0": 55.58,
+     "t1": 57.76,
+     "words": [
+      {
+       "w": "Pack",
+       "s": 55.58,
+       "e": 56.18,
+       "aligned": true
+      },
+      {
+       "w": "your",
+       "s": 56.18,
+       "e": 56.46,
+       "aligned": true
+      },
+      {
+       "w": "courage,",
+       "s": 56.46,
+       "e": 56.9,
+       "aligned": true
+      },
+      {
+       "w": "lace",
+       "s": 57.0,
+       "e": 57.3,
+       "aligned": true
+      },
+      {
+       "w": "your",
+       "s": 57.3,
+       "e": 57.48,
+       "aligned": true
+      },
+      {
+       "w": "boots",
+       "s": 57.48,
+       "e": 57.76,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "We're pulling change up by the roots",
+     "t0": 57.88,
+     "t1": 61.26,
+     "words": [
+      {
+       "w": "We're",
+       "s": 57.88,
+       "e": 58.1,
+       "aligned": true
+      },
+      {
+       "w": "pulling",
+       "s": 58.1,
+       "e": 58.38,
+       "aligned": true
+      },
+      {
+       "w": "change",
+       "s": 58.38,
+       "e": 58.74,
+       "aligned": true
+      },
+      {
+       "w": "up",
+       "s": 58.74,
+       "e": 59.18,
+       "aligned": true
+      },
+      {
+       "w": "by",
+       "s": 59.18,
+       "e": 59.56,
+       "aligned": true
+      },
+      {
+       "w": "the",
+       "s": 59.56,
+       "e": 60.3,
+       "aligned": true
+      },
+      {
+       "w": "roots",
+       "s": 60.3,
+       "e": 61.28,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    }
+   ],
+   "section": "pre"
+  },
+  {
+   "type": "lyric",
+   "t0": 61.25,
+   "t1": 84.0,
+   "lines": [
+    {
+     "text": "We are the maximalists",
+     "t0": 61.28,
+     "t1": 63.66,
+     "words": [
+      {
+       "w": "We",
+       "s": 61.28,
+       "e": 61.92,
+       "aligned": true
+      },
+      {
+       "w": "are",
+       "s": 61.92,
+       "e": 62.16,
+       "aligned": true
+      },
+      {
+       "w": "the",
+       "s": 62.16,
+       "e": 62.36,
+       "aligned": true
+      },
+      {
+       "w": "maximalists",
+       "s": 62.36,
+       "e": 63.66,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Turning the dial past ten",
+     "t0": 63.7,
+     "t1": 66.9,
+     "words": [
+      {
+       "w": "Turning",
+       "s": 63.7,
+       "e": 65.28,
+       "aligned": true
+      },
+      {
+       "w": "the",
+       "s": 65.28,
+       "e": 65.56,
+       "aligned": true
+      },
+      {
+       "w": "dial",
+       "s": 65.56,
+       "e": 65.98,
+       "aligned": true
+      },
+      {
+       "w": "past",
+       "s": 65.98,
+       "e": 66.42,
+       "aligned": true
+      },
+      {
+       "w": "ten",
+       "s": 66.42,
+       "e": 66.9,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "We are the maximalists",
+     "t0": 67.76,
+     "t1": 70.08,
+     "words": [
+      {
+       "w": "We",
+       "s": 67.76,
+       "e": 68.36,
+       "aligned": true
+      },
+      {
+       "w": "are",
+       "s": 68.36,
+       "e": 68.66,
+       "aligned": true
+      },
+      {
+       "w": "the",
+       "s": 68.66,
+       "e": 68.84,
+       "aligned": true
+      },
+      {
+       "w": "maximalists",
+       "s": 68.84,
+       "e": 70.08,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Build it, break it, build it, build it again",
+     "t0": 70.16,
+     "t1": 72.26,
+     "words": [
+      {
+       "w": "Build",
+       "s": 70.16,
+       "e": 70.52,
+       "aligned": true
+      },
+      {
+       "w": "it,",
+       "s": 70.52,
+       "e": 70.7,
+       "aligned": true
+      },
+      {
+       "w": "break",
+       "s": 70.72,
+       "e": 70.9,
+       "aligned": true
+      },
+      {
+       "w": "it,",
+       "s": 70.9,
+       "e": 70.98,
+       "aligned": true
+      },
+      {
+       "w": "build",
+       "s": 71.14,
+       "e": 71.32,
+       "aligned": true
+      },
+      {
+       "w": "it,",
+       "s": 71.32,
+       "e": 71.52,
+       "aligned": true
+      },
+      {
+       "w": "build",
+       "s": 71.52,
+       "e": 71.68,
+       "aligned": true
+      },
+      {
+       "w": "it",
+       "s": 71.68,
+       "e": 71.9,
+       "aligned": true
+      },
+      {
+       "w": "again",
+       "s": 71.9,
+       "e": 72.26,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Not a little bit better",
+     "t0": 73.86,
+     "t1": 76.28,
+     "words": [
+      {
+       "w": "Not",
+       "s": 73.86,
+       "e": 74.46,
+       "aligned": true
+      },
+      {
+       "w": "a",
+       "s": 74.46,
+       "e": 74.7,
+       "aligned": true
+      },
+      {
+       "w": "little",
+       "s": 74.7,
+       "e": 75.08,
+       "aligned": true
+      },
+      {
+       "w": "bit",
+       "s": 75.08,
+       "e": 75.34,
+       "aligned": true
+      },
+      {
+       "w": "better",
+       "s": 75.34,
+       "e": 76.28,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "We want the whole world new",
+     "t0": 76.44,
+     "t1": 79.02,
+     "words": [
+      {
+       "w": "We",
+       "s": 76.44,
+       "e": 76.9,
+       "aligned": true
+      },
+      {
+       "w": "want",
+       "s": 76.9,
+       "e": 77.58,
+       "aligned": true
+      },
+      {
+       "w": "the",
+       "s": 77.58,
+       "e": 77.84,
+       "aligned": true
+      },
+      {
+       "w": "whole",
+       "s": 77.84,
+       "e": 78.18,
+       "aligned": true
+      },
+      {
+       "w": "world",
+       "s": 78.18,
+       "e": 78.68,
+       "aligned": true
+      },
+      {
+       "w": "new",
+       "s": 78.68,
+       "e": 79.02,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Maximalists, maximalists, maximalists",
+     "t0": 79.62,
+     "t1": 82.3,
+     "words": [
+      {
+       "w": "Maximalists,",
+       "s": 79.62,
+       "e": 81.02,
+       "aligned": true
+      },
+      {
+       "w": "maximalists,",
+       "s": 81.1,
+       "e": 81.7,
+       "aligned": true
+      },
+      {
+       "w": "maximalists",
+       "s": 81.7,
+       "e": 82.3,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    }
+   ],
+   "section": "chorus",
+   "hero": true
+  },
+  {
+   "type": "lyric",
+   "t0": 84.0,
+   "t1": 88.4,
+   "lines": [
+    {
+     "text": "Oh, hey, are you coming?",
+     "t0": 84.16,
+     "t1": 87.98,
+     "words": [
+      {
+       "w": "Oh,",
+       "s": 84.16,
+       "e": 85.46,
+       "aligned": true
+      },
+      {
+       "w": "hey,",
+       "s": 85.73,
+       "e": 85.93,
+       "aligned": false
+      },
+      {
+       "w": "are",
+       "s": 86.0,
+       "e": 86.76,
+       "aligned": true
+      },
+      {
+       "w": "you",
+       "s": 86.76,
+       "e": 87.52,
+       "aligned": true
+      },
+      {
+       "w": "coming?",
+       "s": 87.52,
+       "e": 87.98,
+       "aligned": true
+      }
+     ],
+     "confidence": 0.8
+    }
+   ],
+   "section": "call"
+  },
+  {
+   "type": "facts",
+   "t0": 88.4,
+   "t1": 91.65,
+   "kicker": "The cohort",
+   "items": [
+    {
+     "t": 88.4,
+     "big": "10\u201320",
+     "label": "participants"
+    },
+    {
+     "t": 89.37,
+     "big": "2\u20133 MONTHS",
+     "label": "cohort"
+    },
+    {
+     "t": 90.18,
+     "big": "FULL-TIME",
+     "label": "active participation"
+    },
+    {
+     "t": 91.0,
+     "big": "2\u00d7 / WEEK",
+     "label": "in person"
+    }
+   ]
+  },
+  {
+   "type": "lyric",
+   "t0": 91.65,
+   "t1": 124.4,
+   "lines": [
+    {
+     "text": "Spreadsheets into starlight",
+     "t0": 91.7,
+     "t1": 94.12,
+     "words": [
+      {
+       "w": "Spreadsheets",
+       "s": 91.7,
+       "e": 92.46,
+       "aligned": true
+      },
+      {
+       "w": "into",
+       "s": 92.46,
+       "e": 92.8,
+       "aligned": true
+      },
+      {
+       "w": "starlight",
+       "s": 92.8,
+       "e": 94.12,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Forms into flight",
+     "t0": 95.06,
+     "t1": 96.64,
+     "words": [
+      {
+       "w": "Forms",
+       "s": 95.06,
+       "e": 95.82,
+       "aligned": true
+      },
+      {
+       "w": "into",
+       "s": 95.82,
+       "e": 96.06,
+       "aligned": true
+      },
+      {
+       "w": "flight",
+       "s": 96.06,
+       "e": 96.64,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Systems that serve people",
+     "t0": 98.0,
+     "t1": 100.3,
+     "words": [
+      {
+       "w": "Systems",
+       "s": 98.0,
+       "e": 98.76,
+       "aligned": true
+      },
+      {
+       "w": "that",
+       "s": 98.76,
+       "e": 99.12,
+       "aligned": true
+      },
+      {
+       "w": "serve",
+       "s": 99.12,
+       "e": 99.46,
+       "aligned": true
+      },
+      {
+       "w": "people",
+       "s": 99.46,
+       "e": 100.32,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Built to get it right",
+     "t0": 100.32,
+     "t1": 103.16,
+     "words": [
+      {
+       "w": "Built",
+       "s": 100.32,
+       "e": 101.6,
+       "aligned": true
+      },
+      {
+       "w": "to",
+       "s": 101.6,
+       "e": 102.04,
+       "aligned": true
+      },
+      {
+       "w": "get",
+       "s": 102.04,
+       "e": 102.32,
+       "aligned": true
+      },
+      {
+       "w": "it",
+       "s": 102.32,
+       "e": 102.82,
+       "aligned": true
+      },
+      {
+       "w": "right",
+       "s": 102.82,
+       "e": 103.16,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Ask the bold question, test it in the day",
+     "t0": 104.04,
+     "t1": 107.2,
+     "words": [
+      {
+       "w": "Ask",
+       "s": 104.04,
+       "e": 104.8,
+       "aligned": true
+      },
+      {
+       "w": "the",
+       "s": 104.8,
+       "e": 104.94,
+       "aligned": true
+      },
+      {
+       "w": "bold",
+       "s": 104.94,
+       "e": 105.22,
+       "aligned": true
+      },
+      {
+       "w": "question,",
+       "s": 105.22,
+       "e": 105.64,
+       "aligned": true
+      },
+      {
+       "w": "test",
+       "s": 105.76,
+       "e": 106.08,
+       "aligned": true
+      },
+      {
+       "w": "it",
+       "s": 106.08,
+       "e": 106.6,
+       "aligned": true
+      },
+      {
+       "w": "in",
+       "s": 106.6,
+       "e": 106.78,
+       "aligned": true
+      },
+      {
+       "w": "the",
+       "s": 106.78,
+       "e": 106.94,
+       "aligned": true
+      },
+      {
+       "w": "day",
+       "s": 106.94,
+       "e": 107.22,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Fail fast, but faster than light",
+     "t0": 107.22,
+     "t1": 109.42,
+     "words": [
+      {
+       "w": "Fail",
+       "s": 107.22,
+       "e": 107.98,
+       "aligned": true
+      },
+      {
+       "w": "fast,",
+       "s": 107.98,
+       "e": 108.34,
+       "aligned": true
+      },
+      {
+       "w": "but",
+       "s": 108.4,
+       "e": 108.52,
+       "aligned": true
+      },
+      {
+       "w": "faster",
+       "s": 108.52,
+       "e": 108.92,
+       "aligned": true
+      },
+      {
+       "w": "than",
+       "s": 108.92,
+       "e": 109.16,
+       "aligned": true
+      },
+      {
+       "w": "light",
+       "s": 109.16,
+       "e": 109.44,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Another way",
+     "t0": 109.44,
+     "t1": 110.44,
+     "words": [
+      {
+       "w": "Another",
+       "s": 109.44,
+       "e": 109.84,
+       "aligned": true
+      },
+      {
+       "w": "way",
+       "s": 109.84,
+       "e": 110.44,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Serious play, eyes on the prize",
+     "t0": 110.52,
+     "t1": 112.88,
+     "words": [
+      {
+       "w": "Serious",
+       "s": 110.52,
+       "e": 111.24,
+       "aligned": true
+      },
+      {
+       "w": "play,",
+       "s": 111.24,
+       "e": 111.74,
+       "aligned": true
+      },
+      {
+       "w": "eyes",
+       "s": 111.74,
+       "e": 112.12,
+       "aligned": true
+      },
+      {
+       "w": "on",
+       "s": 112.12,
+       "e": 112.36,
+       "aligned": true
+      },
+      {
+       "w": "the",
+       "s": 112.36,
+       "e": 112.52,
+       "aligned": true
+      },
+      {
+       "w": "prize",
+       "s": 112.52,
+       "e": 112.88,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Trade the fear for wide open skies",
+     "t0": 113.6,
+     "t1": 116.14,
+     "words": [
+      {
+       "w": "Trade",
+       "s": 113.6,
+       "e": 114.28,
+       "aligned": true
+      },
+      {
+       "w": "the",
+       "s": 114.28,
+       "e": 114.54,
+       "aligned": true
+      },
+      {
+       "w": "fear",
+       "s": 114.54,
+       "e": 114.8,
+       "aligned": true
+      },
+      {
+       "w": "for",
+       "s": 114.8,
+       "e": 114.94,
+       "aligned": true
+      },
+      {
+       "w": "wide",
+       "s": 114.94,
+       "e": 115.28,
+       "aligned": true
+      },
+      {
+       "w": "open",
+       "s": 115.28,
+       "e": 115.64,
+       "aligned": true
+      },
+      {
+       "w": "skies",
+       "s": 115.64,
+       "e": 116.16,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "No one said it would be neat",
+     "t0": 116.16,
+     "t1": 120.84,
+     "words": [
+      {
+       "w": "No",
+       "s": 116.16,
+       "e": 117.52,
+       "aligned": true
+      },
+      {
+       "w": "one",
+       "s": 117.52,
+       "e": 118.38,
+       "aligned": true
+      },
+      {
+       "w": "said",
+       "s": 118.38,
+       "e": 119.22,
+       "aligned": true
+      },
+      {
+       "w": "it",
+       "s": 119.22,
+       "e": 119.8,
+       "aligned": true
+      },
+      {
+       "w": "would",
+       "s": 119.8,
+       "e": 120.04,
+       "aligned": true
+      },
+      {
+       "w": "be",
+       "s": 120.04,
+       "e": 120.46,
+       "aligned": true
+      },
+      {
+       "w": "neat",
+       "s": 120.46,
+       "e": 120.86,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Feel the city in the beat",
+     "t0": 120.86,
+     "t1": 124.38,
+     "words": [
+      {
+       "w": "Feel",
+       "s": 120.86,
+       "e": 121.7,
+       "aligned": true
+      },
+      {
+       "w": "the",
+       "s": 121.7,
+       "e": 122.14,
+       "aligned": true
+      },
+      {
+       "w": "city",
+       "s": 122.14,
+       "e": 122.6,
+       "aligned": true
+      },
+      {
+       "w": "in",
+       "s": 122.6,
+       "e": 123.3,
+       "aligned": true
+      },
+      {
+       "w": "the",
+       "s": 123.3,
+       "e": 123.56,
+       "aligned": true
+      },
+      {
+       "w": "beat",
+       "s": 123.56,
+       "e": 124.38,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    }
+   ],
+   "section": "verse"
+  },
+  {
+   "type": "caption",
+   "t0": 98.0,
+   "t1": 103.2,
+   "text": "Build systems that serve Albertans"
+  },
+  {
+   "type": "caption",
+   "t0": 104.0,
+   "t1": 109.4,
+   "text": "Learn directly from advanced AI practitioners"
+  },
+  {
+   "type": "fact",
+   "t0": 124.4,
+   "t1": 128.3,
+   "kicker": "Guidance from",
+   "big": "THE DMO",
+   "label": "Deputy Minister Alford and the Deputy Minister's Office"
+  },
+  {
+   "type": "lyric",
+   "t0": 128.3,
+   "t1": 144.8,
+   "lines": [
+    {
+     "text": "They said government moves slow",
+     "t0": 128.32,
+     "t1": 130.84,
+     "words": [
+      {
+       "w": "They",
+       "s": 128.32,
+       "e": 129.0,
+       "aligned": true
+      },
+      {
+       "w": "said",
+       "s": 129.0,
+       "e": 129.32,
+       "aligned": true
+      },
+      {
+       "w": "government",
+       "s": 129.32,
+       "e": 129.86,
+       "aligned": true
+      },
+      {
+       "w": "moves",
+       "s": 129.86,
+       "e": 130.34,
+       "aligned": true
+      },
+      {
+       "w": "slow",
+       "s": 130.34,
+       "e": 130.86,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Watch us go",
+     "t0": 130.86,
+     "t1": 132.12,
+     "words": [
+      {
+       "w": "Watch",
+       "s": 130.86,
+       "e": 131.62,
+       "aligned": true
+      },
+      {
+       "w": "us",
+       "s": 131.62,
+       "e": 131.88,
+       "aligned": true
+      },
+      {
+       "w": "go",
+       "s": 131.88,
+       "e": 132.14,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "They said dreams don't fit the code",
+     "t0": 132.14,
+     "t1": 134.12,
+     "words": [
+      {
+       "w": "They",
+       "s": 132.14,
+       "e": 132.42,
+       "aligned": true
+      },
+      {
+       "w": "said",
+       "s": 132.42,
+       "e": 132.68,
+       "aligned": true
+      },
+      {
+       "w": "dreams",
+       "s": 132.68,
+       "e": 132.94,
+       "aligned": true
+      },
+      {
+       "w": "don't",
+       "s": 132.94,
+       "e": 133.16,
+       "aligned": true
+      },
+      {
+       "w": "fit",
+       "s": 133.16,
+       "e": 133.3,
+       "aligned": true
+      },
+      {
+       "w": "the",
+       "s": 133.3,
+       "e": 133.54,
+       "aligned": true
+      },
+      {
+       "w": "code",
+       "s": 133.54,
+       "e": 134.14,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Rewrite, rewrite the road",
+     "t0": 134.14,
+     "t1": 135.48,
+     "words": [
+      {
+       "w": "Rewrite,",
+       "s": 134.14,
+       "e": 134.74,
+       "aligned": true
+      },
+      {
+       "w": "rewrite",
+       "s": 134.76,
+       "e": 134.96,
+       "aligned": true
+      },
+      {
+       "w": "the",
+       "s": 134.96,
+       "e": 135.24,
+       "aligned": true
+      },
+      {
+       "w": "road",
+       "s": 135.24,
+       "e": 135.5,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "One step, one team, one spark, one call",
+     "t0": 135.5,
+     "t1": 138.54,
+     "words": [
+      {
+       "w": "One",
+       "s": 135.5,
+       "e": 135.78,
+       "aligned": true
+      },
+      {
+       "w": "step,",
+       "s": 135.78,
+       "e": 136.12,
+       "aligned": true
+      },
+      {
+       "w": "one",
+       "s": 136.28,
+       "e": 136.54,
+       "aligned": true
+      },
+      {
+       "w": "team,",
+       "s": 136.54,
+       "e": 137.0,
+       "aligned": true
+      },
+      {
+       "w": "one",
+       "s": 137.08,
+       "e": 137.34,
+       "aligned": true
+      },
+      {
+       "w": "spark,",
+       "s": 137.34,
+       "e": 137.76,
+       "aligned": true
+      },
+      {
+       "w": "one",
+       "s": 137.88,
+       "e": 138.08,
+       "aligned": true
+      },
+      {
+       "w": "call",
+       "s": 138.08,
+       "e": 138.56,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Small wins built fast",
+     "t0": 138.56,
+     "t1": 140.2,
+     "words": [
+      {
+       "w": "Small",
+       "s": 138.56,
+       "e": 138.98,
+       "aligned": true
+      },
+      {
+       "w": "wins",
+       "s": 138.98,
+       "e": 139.48,
+       "aligned": true
+      },
+      {
+       "w": "built",
+       "s": 139.48,
+       "e": 139.74,
+       "aligned": true
+      },
+      {
+       "w": "fast",
+       "s": 139.74,
+       "e": 140.22,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "As we build it all",
+     "t0": 140.22,
+     "t1": 144.84,
+     "words": [
+      {
+       "w": "As",
+       "s": 140.22,
+       "e": 140.58,
+       "aligned": true
+      },
+      {
+       "w": "we",
+       "s": 140.58,
+       "e": 142.2,
+       "aligned": true
+      },
+      {
+       "w": "build",
+       "s": 142.2,
+       "e": 142.62,
+       "aligned": true
+      },
+      {
+       "w": "it",
+       "s": 142.62,
+       "e": 143.04,
+       "aligned": true
+      },
+      {
+       "w": "all",
+       "s": 143.82,
+       "e": 145.46,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    }
+   ],
+   "section": "bridge"
+  },
+  {
+   "type": "caption",
+   "t0": 135.5,
+   "t1": 140.2,
+   "text": "10\u201320 participants \u00b7 one team"
+  },
+  {
+   "type": "lyric",
+   "t0": 144.8,
+   "t1": 169.0,
+   "lines": [
+    {
+     "text": "We are the maximalists",
+     "t0": 144.86,
+     "t1": 147.28,
+     "words": [
+      {
+       "w": "We",
+       "s": 144.86,
+       "e": 145.64,
+       "aligned": true
+      },
+      {
+       "w": "are",
+       "s": 145.64,
+       "e": 145.92,
+       "aligned": true
+      },
+      {
+       "w": "the",
+       "s": 145.92,
+       "e": 146.12,
+       "aligned": true
+      },
+      {
+       "w": "maximalists",
+       "s": 146.12,
+       "e": 147.28,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Turning the dial past ten",
+     "t0": 148.08,
+     "t1": 150.58,
+     "words": [
+      {
+       "w": "Turning",
+       "s": 148.08,
+       "e": 148.86,
+       "aligned": true
+      },
+      {
+       "w": "the",
+       "s": 148.86,
+       "e": 149.26,
+       "aligned": true
+      },
+      {
+       "w": "dial",
+       "s": 149.26,
+       "e": 149.72,
+       "aligned": true
+      },
+      {
+       "w": "past",
+       "s": 149.72,
+       "e": 150.08,
+       "aligned": true
+      },
+      {
+       "w": "ten",
+       "s": 150.08,
+       "e": 150.6,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "We are the maximalists",
+     "t0": 150.6,
+     "t1": 153.7,
+     "words": [
+      {
+       "w": "We",
+       "s": 150.6,
+       "e": 152.1,
+       "aligned": true
+      },
+      {
+       "w": "are",
+       "s": 152.1,
+       "e": 152.34,
+       "aligned": true
+      },
+      {
+       "w": "the",
+       "s": 152.34,
+       "e": 152.5,
+       "aligned": true
+      },
+      {
+       "w": "maximalists",
+       "s": 152.5,
+       "e": 153.72,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Build it, break it, build it, build it again",
+     "t0": 153.72,
+     "t1": 155.84,
+     "words": [
+      {
+       "w": "Build",
+       "s": 153.72,
+       "e": 154.2,
+       "aligned": true
+      },
+      {
+       "w": "it,",
+       "s": 154.2,
+       "e": 154.36,
+       "aligned": true
+      },
+      {
+       "w": "break",
+       "s": 154.38,
+       "e": 154.54,
+       "aligned": true
+      },
+      {
+       "w": "it,",
+       "s": 154.54,
+       "e": 154.64,
+       "aligned": true
+      },
+      {
+       "w": "build",
+       "s": 154.76,
+       "e": 154.96,
+       "aligned": true
+      },
+      {
+       "w": "it,",
+       "s": 154.96,
+       "e": 155.14,
+       "aligned": true
+      },
+      {
+       "w": "build",
+       "s": 155.14,
+       "e": 155.32,
+       "aligned": true
+      },
+      {
+       "w": "it",
+       "s": 155.32,
+       "e": 155.52,
+       "aligned": true
+      },
+      {
+       "w": "again",
+       "s": 155.52,
+       "e": 155.84,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Not a little bit better",
+     "t0": 157.3,
+     "t1": 159.66,
+     "words": [
+      {
+       "w": "Not",
+       "s": 157.3,
+       "e": 158.08,
+       "aligned": true
+      },
+      {
+       "w": "a",
+       "s": 158.08,
+       "e": 158.3,
+       "aligned": true
+      },
+      {
+       "w": "little",
+       "s": 158.3,
+       "e": 158.68,
+       "aligned": true
+      },
+      {
+       "w": "bit",
+       "s": 158.68,
+       "e": 158.96,
+       "aligned": true
+      },
+      {
+       "w": "better",
+       "s": 158.96,
+       "e": 159.68,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "We want the whole world new",
+     "t0": 159.68,
+     "t1": 162.6,
+     "words": [
+      {
+       "w": "We",
+       "s": 159.68,
+       "e": 160.56,
+       "aligned": true
+      },
+      {
+       "w": "want",
+       "s": 160.56,
+       "e": 161.16,
+       "aligned": true
+      },
+      {
+       "w": "the",
+       "s": 161.16,
+       "e": 161.44,
+       "aligned": true
+      },
+      {
+       "w": "whole",
+       "s": 161.44,
+       "e": 161.76,
+       "aligned": true
+      },
+      {
+       "w": "world",
+       "s": 161.76,
+       "e": 162.26,
+       "aligned": true
+      },
+      {
+       "w": "new",
+       "s": 162.26,
+       "e": 162.6,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Maximalists, maximalists",
+     "t0": 164.18,
+     "t1": 165.72,
+     "words": [
+      {
+       "w": "Maximalists,",
+       "s": 164.18,
+       "e": 164.96,
+       "aligned": true
+      },
+      {
+       "w": "maximalists",
+       "s": 164.96,
+       "e": 165.74,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "The future's calling you",
+     "t0": 165.74,
+     "t1": 168.92,
+     "words": [
+      {
+       "w": "The",
+       "s": 165.74,
+       "e": 167.04,
+       "aligned": true
+      },
+      {
+       "w": "future's",
+       "s": 167.04,
+       "e": 167.9,
+       "aligned": true
+      },
+      {
+       "w": "calling",
+       "s": 167.9,
+       "e": 168.4,
+       "aligned": true
+      },
+      {
+       "w": "you",
+       "s": 168.4,
+       "e": 168.92,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    }
+   ],
+   "section": "chorus",
+   "hero": true
+  },
+  {
+   "type": "fact",
+   "t0": 169.0,
+   "t1": 172.1,
+   "kicker": "The commitment",
+   "big": "FULL-TIME",
+   "label": "active participation for 2\u20133 months"
+  },
+  {
+   "type": "fact",
+   "t0": 172.1,
+   "t1": 175.4,
+   "kicker": "Together",
+   "big": "2\u00d7 A WEEK",
+   "label": "in-person working sessions"
+  },
+  {
+   "type": "lyric",
+   "t0": 175.4,
+   "t1": 189.9,
+   "lines": [
+    {
+     "text": "Hey, hey, go big or go home",
+     "t0": 175.52,
+     "t1": 178.6,
+     "words": [
+      {
+       "w": "Hey,",
+       "s": 175.52,
+       "e": 176.0,
+       "aligned": true
+      },
+      {
+       "w": "hey,",
+       "s": 176.24,
+       "e": 177.02,
+       "aligned": true
+      },
+      {
+       "w": "go",
+       "s": 177.04,
+       "e": 177.28,
+       "aligned": true
+      },
+      {
+       "w": "big",
+       "s": 177.28,
+       "e": 177.76,
+       "aligned": true
+      },
+      {
+       "w": "or",
+       "s": 177.76,
+       "e": 177.92,
+       "aligned": true
+      },
+      {
+       "w": "go",
+       "s": 177.92,
+       "e": 178.12,
+       "aligned": true
+      },
+      {
+       "w": "home",
+       "s": 178.12,
+       "e": 178.6,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Hey, hey, go big or go home",
+     "t0": 178.94,
+     "t1": 182.04,
+     "words": [
+      {
+       "w": "Hey,",
+       "s": 178.94,
+       "e": 179.42,
+       "aligned": true
+      },
+      {
+       "w": "hey,",
+       "s": 179.46,
+       "e": 180.18,
+       "aligned": true
+      },
+      {
+       "w": "go",
+       "s": 180.26,
+       "e": 180.48,
+       "aligned": true
+      },
+      {
+       "w": "big",
+       "s": 180.48,
+       "e": 180.96,
+       "aligned": true
+      },
+      {
+       "w": "or",
+       "s": 180.96,
+       "e": 181.12,
+       "aligned": true
+      },
+      {
+       "w": "go",
+       "s": 181.12,
+       "e": 181.3,
+       "aligned": true
+      },
+      {
+       "w": "home",
+       "s": 181.3,
+       "e": 182.06,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Hey, hey, yeah",
+     "t0": 182.06,
+     "t1": 184.18,
+     "words": [
+      {
+       "w": "Hey,",
+       "s": 182.06,
+       "e": 182.62,
+       "aligned": true
+      },
+      {
+       "w": "hey,",
+       "s": 182.62,
+       "e": 183.42,
+       "aligned": true
+      },
+      {
+       "w": "yeah",
+       "s": 183.42,
+       "e": 184.18,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "We're the maximalists",
+     "t0": 185.86,
+     "t1": 188.32,
+     "words": [
+      {
+       "w": "We're",
+       "s": 185.86,
+       "e": 186.82,
+       "aligned": true
+      },
+      {
+       "w": "the",
+       "s": 186.82,
+       "e": 187.1,
+       "aligned": true
+      },
+      {
+       "w": "maximalists",
+       "s": 187.1,
+       "e": 188.32,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    }
+   ],
+   "section": "outro",
+   "hero": true
+  },
+  {
+   "type": "fact",
+   "t0": 189.9,
+   "t1": 197.5,
+   "kicker": "Expression of interest",
+   "big": "OCT 21",
+   "label": "complete the short survey by October 21, 2026"
+  },
+  {
+   "type": "lyric",
+   "t0": 197.5,
+   "t1": 201.6,
+   "lines": [
+    {
+     "text": "For the team",
+     "t0": 197.66,
+     "t1": 201.06,
+     "words": [
+      {
+       "w": "For",
+       "s": 197.66,
+       "e": 199.28,
+       "aligned": true
+      },
+      {
+       "w": "the",
+       "s": 199.28,
+       "e": 200.14,
+       "aligned": true
+      },
+      {
+       "w": "team",
+       "s": 200.14,
+       "e": 201.06,
+       "aligned": true
+      }
+     ],
+     "confidence": 1.0
+    }
+   ],
+   "section": "outro",
+   "hero": true
+  },
+  {
+   "type": "cta",
+   "t0": 201.6,
+   "t1": 216.8,
+   "kicker": "Alberta AI Academy \u00b7 Technology and Innovation",
+   "text": "THE DEPUTY'S|MAXIMALIST TEAM",
+   "date": "APPLY BY OCT 21, 2026",
+   "sub": "For TI employees who completed Level 3 \u00b7 10\u201320 participants \u00b7 2\u20133 months, full-time \u00b7 two in-person sessions a week"
+  }
+ ]
+}

@@ -1,0 +1,374 @@
+{
+ "kit": "academy-presenter",
+ "title": "The Alberta AI Academy relaunch",
+ "presenter": "verity",
+ "gap": 0.8,
+ "classification": "Unclassified",
+ "parts": [
+  {
+   "part": "presenter",
+   "presenter": "verity",
+   "paragraphs": [
+    {
+     "presenter": "verity",
+     "text": "Hi, I'm Verity."
+    },
+    {
+     "presenter": "tristan",
+     "text": "And I'm Tristan. We're the AI instructors at the Alberta AI Academy."
+    },
+    {
+     "presenter": "verity",
+     "text": "And we have some big news to share. The Academy is relaunching, and it goes live at the Agency twenty twenty six event, on December seventh."
+    },
+    {
+     "presenter": "tristan",
+     "text": "It's been quite a year. We've collected dozens of long-form lectures and classes, and assembled hundreds of lessons and quizzes."
+    },
+    {
+     "presenter": "verity",
+     "text": "And more than forty-eight thousand students have learned with us, through our public website."
+    },
+    {
+     "presenter": "tristan",
+     "text": "But technology keeps changing. And when the tools change, the lessons need to change too."
+    },
+    {
+     "presenter": "verity",
+     "text": "That's why we're relaunching our core lessons as videos. Deep explainers, quizzes, and animated walkthroughs of the apps you use."
+    },
+    {
+     "presenter": "tristan",
+     "text": "So you can learn the way you like best: by watching, listening, reading materials, taking quizzes, and chatting with an AI mentor right on the Academy platform, across all of Levels one, two and three. And of course, the Ministry of Technology and Innovation will continue to lead hybrid classes, to continue to train public servants in Alberta and across Canada."
+    }
+   ],
+   "together": [
+    [
+     0.0,
+     "P6"
+    ]
+   ],
+   "scenes": [
+    {
+     "type": "duet",
+     "id": "hello",
+     "from": 0.2,
+     "to": "P3-0.1",
+     "chip": "Your instructors",
+     "title": "Verity and *Tristan*",
+     "at": "1:Verity-0.3",
+     "band": {
+      "big": "Alberta AI Academy",
+      "small": "AI-generated instructors",
+      "cue": "2:instructors-0.3"
+     }
+    },
+    {
+     "type": "duet",
+     "id": "news",
+     "from": "P3",
+     "to": "P4-0.1",
+     "chip": "Big news",
+     "title": "The Academy is *relaunching*",
+     "at": "P3+0.2",
+     "band": {
+      "big": "Live at Agency 2026",
+      "small": "December 7",
+      "cue": "3:live-0.2"
+     }
+    },
+    {
+     "type": "duet",
+     "id": "year",
+     "from": "P4",
+     "to": "P5-0.1",
+     "chip": "One year",
+     "title": "Hundreds of *lessons*",
+     "at": "P4+0.2",
+     "band": {
+      "big": "Dozens of lectures and classes",
+      "small": "and hundreds of lessons and quizzes",
+      "cue": "4:collected-0.2"
+     }
+    },
+    {
+     "type": "duet",
+     "id": "learners",
+     "from": "P5",
+     "to": "P6-0.1",
+     "chip": "Our learners",
+     "title": "*48,000+* students",
+     "at": "P5+0.2",
+     "band": {
+      "big": "Learning with us",
+      "small": "through our public website",
+      "cue": "5:public-0.3"
+     }
+    },
+    {
+     "type": "panel",
+     "id": "change",
+     "from": "P6",
+     "to": "P7-0.1",
+     "chip": "Why now",
+     "title": "Technology keeps *changing*",
+     "at": "6:technology-0.3",
+     "blocks": [
+      {
+       "type": "text-card",
+       "top": 230,
+       "height": 150,
+       "big": "New tools, new lessons",
+       "small": "the lessons need to change too",
+       "cue": "6:tools-0.2"
+      }
+     ]
+    },
+    {
+     "type": "panel",
+     "id": "videos",
+     "from": "P7",
+     "to": "P8-0.1",
+     "chip": "The relaunch",
+     "title": "Core lessons as *videos*",
+     "at": "7:relaunching-0.3",
+     "blocks": [
+      {
+       "type": "steps",
+       "top": 240,
+       "items": [
+        {
+         "text": "Deep explainers",
+         "cue": "7:Deep-0.2"
+        },
+        {
+         "text": "Quizzes",
+         "cue": "7:quizzes-0.2"
+        },
+        {
+         "text": "Animated app walkthroughs",
+         "cue": "7:animated-0.2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "panel",
+     "id": "yourway",
+     "from": "P8",
+     "to": "DUR+0.5",
+     "hold": true,
+     "chip": "Learn your way",
+     "title": "Learn *your way*",
+     "at": "P8+0.2",
+     "blocks": [
+      {
+       "type": "pills",
+       "top": 240,
+       "duration": 0.4,
+       "items": [
+        {
+         "text": "Watching",
+         "cue": "8:watching"
+        },
+        {
+         "text": "Listening",
+         "cue": "8:listening"
+        },
+        {
+         "text": "Reading",
+         "cue": "8:reading"
+        },
+        {
+         "text": "Quizzes",
+         "cue": "8:quizzes"
+        },
+        {
+         "text": "AI mentor",
+         "dark": true,
+         "cue": "8:mentor"
+        }
+       ]
+      },
+      {
+       "type": "text-card",
+       "top": 420,
+       "height": 150,
+       "big": "Levels 1, 2 and 3",
+       "small": "on the Academy platform",
+       "cue": "8:Levels-0.2"
+      },
+      {
+       "type": "text-card",
+       "top": 600,
+       "height": 150,
+       "big": "Hybrid classes",
+       "small": "led by the Ministry of Technology and Innovation",
+       "cue": "8:Ministry-0.2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "part": "lesson",
+   "theme": "academy-light",
+   "kit_options": {
+    "course": "Alberta AI Academy",
+    "lesson_title": "The relaunch"
+   },
+   "scenes": [
+    {
+     "type": "stats",
+     "id": "launch",
+     "label": "The relaunch",
+     "headline": "What goes live on December 7",
+     "narration": "Here's what goes live. Twenty-four video lessons for each of Levels one, two and three. That's seventy-two lessons at launch, for more than forty-eight thousand learners.",
+     "items": [
+      {
+       "value": 24,
+       "label": "video lessons per level",
+       "sub": "Levels 1, 2 and 3",
+       "cue": "Twenty-four",
+       "icon": "play"
+      },
+      {
+       "value": 72,
+       "label": "lessons at launch",
+       "sub": "on December 7",
+       "cue": "seventy-two",
+       "icon": "layers"
+      },
+      {
+       "value": 48000,
+       "suffix": "+",
+       "label": "learners so far",
+       "sub": "through the public website",
+       "cue": "forty-eight thousand",
+       "icon": "users"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "part": "presenter",
+   "presenter": "verity",
+   "paragraphs": [
+    {
+     "presenter": "verity",
+     "text": "And there's more to come. We're also bringing over Level four, the lectures from our AI Maximalist program."
+    },
+    {
+     "presenter": "tristan",
+     "text": "Those go deep on agentic orchestration: how to direct teams of AI agents, and reach up to twenty times the productivity."
+    },
+    {
+     "presenter": "verity",
+     "text": "And we'll keep adding to the Academy. More in-depth videos, walkthroughs of custom platforms like Atlas, and training on open source and enterprise tools."
+    },
+    {
+     "presenter": "tristan",
+     "text": "Join us at Agency twenty twenty six, on December seventh."
+    },
+    {
+     "presenter": "verity",
+     "text": "We'll see you there."
+    }
+   ],
+   "together": [
+    [
+     "P4",
+     "END"
+    ]
+   ],
+   "scenes": [
+    {
+     "type": "panel",
+     "id": "level4",
+     "from": 0.2,
+     "to": "P2-0.1",
+     "chip": "Also coming",
+     "title": "Level 4: *AI Maximalist*",
+     "at": "1:Level-0.3",
+     "blocks": [
+      {
+       "type": "text-card",
+       "top": 230,
+       "height": 150,
+       "big": "The program's lectures",
+       "small": "in depth, as videos",
+       "cue": "1:lectures-0.2"
+      }
+     ]
+    },
+    {
+     "type": "panel",
+     "id": "agents",
+     "from": "P2",
+     "to": "P3-0.1",
+     "chip": "Level 4",
+     "title": "Agentic *orchestration*",
+     "at": "P2+0.2",
+     "blocks": [
+      {
+       "type": "count-card",
+       "top": 230,
+       "height": 300,
+       "to": 20,
+       "format": "times",
+       "label": "up to, directing teams of AI agents",
+       "cue": "2:twenty-0.6",
+       "count_cue": "2:twenty"
+      }
+     ]
+    },
+    {
+     "type": "panel",
+     "id": "more",
+     "from": "P3",
+     "to": "P4-0.1",
+     "chip": "And more",
+     "title": "Always *adding*",
+     "at": "P3+0.2",
+     "blocks": [
+      {
+       "type": "steps",
+       "top": 240,
+       "items": [
+        {
+         "text": "More in-depth videos",
+         "cue": "3:More-0.2"
+        },
+        {
+         "text": "Custom platforms like Atlas",
+         "cue": "3:walkthroughs-0.2"
+        },
+        {
+         "text": "Open source and enterprise tools",
+         "cue": "3:training-0.2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "duet",
+     "id": "seeyou",
+     "from": "P4",
+     "to": "DUR+0.5",
+     "hold": true,
+     "chip": "Agency 2026",
+     "title": "See you on *December 7*",
+     "at": "P4+0.2",
+     "band": {
+      "big": "Alberta AI Academy",
+      "small": "relaunching at Agency 2026",
+      "cue": "4:Join-0.2"
+     }
+    }
+   ]
+  }
+ ]
+}

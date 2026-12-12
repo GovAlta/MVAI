@@ -1,0 +1,27 @@
+{
+ "status": "template: copy this folder, add a starter portrait on the grey wall and a voice id, then set status to ready",
+ "display_name": "Name",
+ "plate": "AI-generated instructor",
+ "side": "left",
+ "voice": {
+  "provider": "elevenlabs",
+  "voice_id": "TODO",
+  "model": "eleven_v4",
+  "speed": 0.92
+ },
+ "starter": "starters/b_neutral.png",
+ "refs": [],
+ "look": "short dark hair greying at the temples, grey button-up shirt, seated on the right, plain light-grey wall",
+ "framing": {
+  "face_x": 0.215,
+  "face_y": 0.385,
+  "face_h": 0.275
+ },
+ "wall_bgr": [
+  172.2,
+  168.3,
+  162.8
+ ],
+ "video_model": "minimax/h3/reference-to-video",
+ "prompt": "@Image1 is the first frame and the only reference: animate exactly this image. Same man, same framing and size, seated, same plain flat light-grey studio wall filling the frame behind him. Medium shot from the waist up for the whole clip: never a close-up, no zoom in, no zoom out. The background never changes: no room, no lamps, no doorway, no furniture. He stays seated in the same place and never leaves the frame. @Audio1 is his voice. Use this exact audio unchanged as the soundtrack; do not re-voice, rewrite or re-time it. He says exactly: \"{text}\" He speaks it to the camera with precise, natural lip-sync on every syllable, warm and engaged. Natural blinking, small head movements, small natural hand gestures close to his body. Bright, soft, even studio lighting: a large soft key light from the front and a strong soft fill light, the whole face evenly lit with no shadowed side, bright catchlights in the eyes, the same exposure for the whole clip. Photorealistic, real skin texture. Static locked-off camera on a tripod. No cuts, no music, no subtitles, no text."
+}

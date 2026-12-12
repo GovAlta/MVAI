@@ -1,0 +1,22 @@
+node_modules/
+.venv
+.venv/
+jobs/*
+!jobs/.gitkeep
+out/
+films/
+*.parts/
+__pycache__/
+*.pyc
+.DS_Store
+_incoming/
+app/e2e-shots/
+deploy/local.env
+# secrets and per-install files: the guides keep keys and passwords in ~/ (outside the checkout); these catch strays
+.env
+.env.*
+!.env.example
+*.key
+*-key.json
+# your own CA bundle, when your network needs one (docs/INSTALL-GOA.md section 0); the internal copy tracks its own
+deploy/goa-ca-bundle.pem

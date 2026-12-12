@@ -1,0 +1,37 @@
+{
+ "slug": "workflow-explainer",
+ "title": "Workflow explainer",
+ "description": "One video per business workflow: a title card, the workflow as an animated flow diagram, then each step on its real screen (walk scenes with highlights and clicks), grouped into chapters, ending on who does what. Built for large catalogues such as a set of 40+ workflows.",
+ "use_for": [
+  "one training video per workflow in a large app",
+  "standard operating procedures",
+  "trainer series (same structure every video)"
+ ],
+ "kit": "goa-kinetic",
+ "theme": "goa-dark",
+ "length": "60-300 s per workflow",
+ "order": "walk_chapter (title card: workflow name, audience, who takes part) → flow (the steps as a diagram) → walk_chapter per phase → walk per step (one screenshot each) → flow (recap: who does what)",
+ "guide": [
+  "docs/kits/goa-kinetic-screen.md",
+  "docs/kits/goa-kinetic-diagram.md#Rules shared by every type",
+  "docs/kits/goa-kinetic-diagram.md#flow"
+ ],
+ "example": "examples/kits/goa-kinetic/workflow.json",
+ "template": "app/video-types/templates/workflow-explainer.json",
+ "instructions": "app/video-types/instructions/workflow-explainer.md",
+ "scene_types": [
+  "flow",
+  "walk",
+  "walk_chapter"
+ ],
+ "example_assets": [
+  "ledger-claim-form.png",
+  "ledger-dashboard.png",
+  "ledger-mileage.png",
+  "ledger-receipt.png",
+  "ledger-review.png",
+  "ledger-status.png"
+ ],
+ "example_assets_dir": "examples/kits/goa-kinetic/assets",
+ "example_job": "ae8e68eab02d"
+}

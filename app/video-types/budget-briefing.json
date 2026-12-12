@@ -1,0 +1,45 @@
+{
+ "slug": "budget-briefing",
+ "title": "Budget briefing",
+ "description": "The Budget-2027-style presentation video: an agenda, section dividers, big numbers, bar, line and mix charts, tables, step cards and a close, with the blue narration band under each slide.",
+ "use_for": [
+  "budget and financial briefings",
+  "performance reviews with charts",
+  "minister or deputy briefings"
+ ],
+ "kit": "goa-b27",
+ "theme": "b27-review",
+ "length": "120-600 s (10-30 slides)",
+ "order": "title → outcomes/agenda → section → charts, facts, tables … → close",
+ "guide": "docs/kits/goa-b27-b27.md",
+ "example": "examples/kits/goa-b27/b27.json",
+ "template": "app/video-types/templates/budget-briefing.json",
+ "instructions": "app/video-types/instructions/budget-briefing.md",
+ "scene_types": [
+  "agenda",
+  "bignumber",
+  "cards",
+  "close",
+  "comparebars",
+  "drivers",
+  "facts",
+  "groupedbars",
+  "linechart",
+  "list",
+  "mix",
+  "outcomes",
+  "section",
+  "statement",
+  "statgrid",
+  "stepcards",
+  "table",
+  "tiles",
+  "title",
+  "yearbars"
+ ],
+ "example_assets": [
+  "permit-icon.png"
+ ],
+ "example_assets_dir": "examples/kits/goa-b27/assets",
+ "example_job": "5662fda06189"
+}

@@ -1,0 +1,128 @@
+[
+ {
+  "skill": "mg-hyperframes",
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "source": "heygen-com_hyperframes/skills/hyperframes",
+  "orig_name": "hyperframes"
+ },
+ {
+  "skill": "mg-hyperframes-animation",
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "source": "heygen-com_hyperframes/skills/hyperframes-animation",
+  "orig_name": "hyperframes-animation"
+ },
+ {
+  "skill": "mg-music-to-video",
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "source": "heygen-com_hyperframes/skills/music-to-video",
+  "orig_name": "music-to-video"
+ },
+ {
+  "skill": "mg-motion-doctrine",
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "source": "heygen-com_hyperframes/.claude/skills/motion-doctrine",
+  "orig_name": "motion-doctrine"
+ },
+ {
+  "skill": "mg-cut-the-curve",
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "source": "heygen-com_hyperframes/.claude/skills/cut-the-curve",
+  "orig_name": "cut-the-curve"
+ },
+ {
+  "skill": "mg-seam-craft",
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "source": "heygen-com_hyperframes/.claude/skills/seam-craft",
+  "orig_name": "seam-craft"
+ },
+ {
+  "skill": "mg-remotion-motion-graphics",
+  "repo": "https://github.com/haidrrrry/claude-remotion-skill",
+  "source": "haidrrrry_claude-remotion-skill/remotion-motion-graphics",
+  "orig_name": "remotion-motion-graphics"
+ },
+ {
+  "skill": "mg-gsap-core",
+  "repo": "https://github.com/greensock/gsap-skills",
+  "source": "greensock_gsap-skills/skills/gsap-core",
+  "orig_name": "gsap-core"
+ },
+ {
+  "skill": "mg-gsap-timeline",
+  "repo": "https://github.com/greensock/gsap-skills",
+  "source": "greensock_gsap-skills/skills/gsap-timeline",
+  "orig_name": "gsap-timeline"
+ },
+ {
+  "skill": "mg-lottie-motion-principles",
+  "repo": "https://github.com/LottieFiles/motion-design-skill",
+  "source": "LottieFiles_motion-design-skill/skills/motion-design",
+  "orig_name": "motion-design"
+ },
+ {
+  "skill": "mg-animate-styles",
+  "repo": "https://github.com/cth9191/animate",
+  "source": "cth9191_animate/plugins/animate/skills/animate",
+  "orig_name": "animate"
+ },
+ {
+  "skill": "mg-howseen-motion-design",
+  "repo": "https://github.com/howseen-ai/claude-motion-design",
+  "source": "howseen-ai_claude-motion-design/skill/motion-design",
+  "orig_name": "motion-design"
+ },
+ {
+  "skill": "mg-claude-motion",
+  "repo": "https://github.com/whaleyxbt/claude-motion",
+  "source": "whaleyxbt_claude-motion/.claude/skills/motion-design",
+  "orig_name": "motion-design"
+ },
+ {
+  "skill": "mg-product-launch-motion",
+  "repo": "https://github.com/AbubakrChan/product-launch-motion",
+  "source": "AbubakrChan_product-launch-motion",
+  "orig_name": "product-launch-motion"
+ },
+ {
+  "skill": "mg-claude-animation",
+  "repo": "https://github.com/buildwithhanif/claude-animation-skill",
+  "source": "buildwithhanif_claude-animation-skill/plugins/claude-animation/skills/claude-animation",
+  "orig_name": "claude-animation"
+ },
+ {
+  "skill": "mg-motion-broll",
+  "repo": "https://github.com/Barty-Bart/motion-graphics",
+  "source": "Barty-Bart_motion-graphics/skills/motion-broll",
+  "orig_name": "motion-broll"
+ },
+ {
+  "skill": "mg-sound-effects",
+  "repo": "https://github.com/Barty-Bart/motion-graphics",
+  "source": "Barty-Bart_motion-graphics/skills/sound-effects",
+  "orig_name": "sound-effects"
+ },
+ {
+  "skill": "mg-brand-intake",
+  "repo": "https://github.com/charlie947/motion-graphics-skills",
+  "source": "charlie947_motion-graphics-skills/skills/brand-intake",
+  "orig_name": "brand-intake"
+ },
+ {
+  "skill": "mg-motion-effects",
+  "repo": "https://github.com/charlie947/motion-graphics-skills",
+  "source": "charlie947_motion-graphics-skills/skills/motion-effects",
+  "orig_name": "motion-effects"
+ },
+ {
+  "skill": "mg-vox-explainer",
+  "repo": "https://github.com/charlie947/motion-graphics-skills",
+  "source": "charlie947_motion-graphics-skills/skills/vox-explainer",
+  "orig_name": "vox-explainer"
+ },
+ {
+  "skill": "mg-apple-launch-film",
+  "repo": "https://github.com/charlie947/motion-graphics-skills",
+  "source": "charlie947_motion-graphics-skills/skills/apple-launch-film",
+  "orig_name": "apple-launch-film"
+ }
+]

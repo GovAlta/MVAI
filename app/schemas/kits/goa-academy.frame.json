@@ -1,0 +1,867 @@
+{
+ "$defs": {
+  "course-open": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "The series opener: Alberta AI Academy kicker, the course, the lesson title with a highlighter mark, a Lesson N of M tag and the instructor; the learning path draws across and the lesson's stop is ringed. Fields default to kit_options.",
+   "properties": {
+    "type": {
+     "const": "course-open"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1200,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 120,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 28,
+     "description": "Small silkscreen tag top-left, like a PCB reference designator (e.g. \"U3 \u00b7 Data\")"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "board = white circuit board, paper = soft grey, night/navy = dark, spectrum = full-bleed gradient in the accent. agency-dark swaps board\u2192night, paper\u2192navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "The scene accent; default = the scene's place along the spectrum, so a film travels through the rainbow"
+    },
+    "transition": {
+     "enum": [
+      "tab",
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (tab = the academy page wipe, default)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "Edge traces: covers (splash, title) and the end card have them, content screens do not; true adds them, false removes them"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Words in the headline drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo on this scene"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress trace"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides the event tag, logo, label and progress trace"
+    },
+    "banner": {
+     "type": "boolean",
+     "description": "false hides the Agency banner on this scene"
+    },
+    "course": {
+     "type": "string",
+     "maxLength": 80,
+     "description": "Default kit_options.course"
+    },
+    "lesson": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 99
+    },
+    "lessons": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 99
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 90,
+     "description": "Lesson title (default kit_options.lesson_title)"
+    },
+    "instructor": {
+     "type": "string",
+     "maxLength": 80,
+     "description": "e.g. 'Taught by the AI Academy team'"
+    },
+    "kicker": {
+     "type": "string",
+     "maxLength": 40,
+     "description": "Default 'Alberta AI Academy'"
+    }
+   }
+  },
+  "lesson-title": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "A lesson card on slate: a big lesson number that fills with the accent, the title, a subtitle and tags for length and level.",
+   "properties": {
+    "type": {
+     "const": "lesson-title"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1200,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 120,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 28,
+     "description": "Small silkscreen tag top-left, like a PCB reference designator (e.g. \"U3 \u00b7 Data\")"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "board = white circuit board, paper = soft grey, night/navy = dark, spectrum = full-bleed gradient in the accent. agency-dark swaps board\u2192night, paper\u2192navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "The scene accent; default = the scene's place along the spectrum, so a film travels through the rainbow"
+    },
+    "transition": {
+     "enum": [
+      "tab",
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (tab = the academy page wipe, default)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "Edge traces: covers (splash, title) and the end card have them, content screens do not; true adds them, false removes them"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Words in the headline drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo on this scene"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress trace"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides the event tag, logo, label and progress trace"
+    },
+    "banner": {
+     "type": "boolean",
+     "description": "false hides the Agency banner on this scene"
+    },
+    "number": {
+     "type": [
+      "integer",
+      "string"
+     ]
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 90,
+     "description": ""
+    },
+    "subtitle": {
+     "type": "string",
+     "maxLength": 160,
+     "description": ""
+    },
+    "duration_label": {
+     "type": "string",
+     "maxLength": 16,
+     "description": "e.g. '18 min'"
+    },
+    "level": {
+     "type": "string",
+     "maxLength": 24,
+     "description": "e.g. 'Foundations'"
+    }
+   },
+   "required": [
+    "type",
+    "title"
+   ]
+  },
+  "objectives": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "Learning objectives: a headline (default 'By the end of this lesson, you can') and 2-6 objectives; each ticks as it is said and its first word (the verb) is highlighted.",
+   "properties": {
+    "type": {
+     "const": "objectives"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1200,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 120,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 28,
+     "description": "Small silkscreen tag top-left, like a PCB reference designator (e.g. \"U3 \u00b7 Data\")"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "board = white circuit board, paper = soft grey, night/navy = dark, spectrum = full-bleed gradient in the accent. agency-dark swaps board\u2192night, paper\u2192navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "The scene accent; default = the scene's place along the spectrum, so a film travels through the rainbow"
+    },
+    "transition": {
+     "enum": [
+      "tab",
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (tab = the academy page wipe, default)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "Edge traces: covers (splash, title) and the end card have them, content screens do not; true adds them, false removes them"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Words in the headline drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo on this scene"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress trace"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides the event tag, logo, label and progress trace"
+    },
+    "banner": {
+     "type": "boolean",
+     "description": "false hides the Agency banner on this scene"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 80,
+     "description": ""
+    },
+    "items": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 6,
+     "items": {
+      "oneOf": [
+       {
+        "type": "string",
+        "maxLength": 110
+       },
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "text": {
+          "type": "string",
+          "maxLength": 110,
+          "description": ""
+         },
+         "cue": {
+          "type": [
+           "string",
+           "number"
+          ]
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   "required": [
+    "type",
+    "items"
+   ]
+  },
+  "agenda": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "The lesson's chapters as a vertical path with times; `current` (1-based) is highlighted and earlier chapters are ticked. Use it at the start and between chapters of a long lesson.",
+   "properties": {
+    "type": {
+     "const": "agenda"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1200,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 120,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 28,
+     "description": "Small silkscreen tag top-left, like a PCB reference designator (e.g. \"U3 \u00b7 Data\")"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "board = white circuit board, paper = soft grey, night/navy = dark, spectrum = full-bleed gradient in the accent. agency-dark swaps board\u2192night, paper\u2192navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "The scene accent; default = the scene's place along the spectrum, so a film travels through the rainbow"
+    },
+    "transition": {
+     "enum": [
+      "tab",
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (tab = the academy page wipe, default)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "Edge traces: covers (splash, title) and the end card have them, content screens do not; true adds them, false removes them"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Words in the headline drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo on this scene"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress trace"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides the event tag, logo, label and progress trace"
+    },
+    "banner": {
+     "type": "boolean",
+     "description": "false hides the Agency banner on this scene"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Default 'In this lesson'"
+    },
+    "current": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 8
+    },
+    "items": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 8,
+     "items": {
+      "oneOf": [
+       {
+        "type": "string",
+        "maxLength": 60
+       },
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "title": {
+          "type": "string",
+          "maxLength": 60,
+          "description": ""
+         },
+         "time": {
+          "type": "string",
+          "maxLength": 10,
+          "description": "e.g. '7:45'"
+         },
+         "cue": {
+          "type": [
+           "string",
+           "number"
+          ]
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   "required": [
+    "type",
+    "items"
+   ]
+  },
+  "recap": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "Key takeaways: 2-5 numbered cards; each card's `highlight` words get a highlighter mark.",
+   "properties": {
+    "type": {
+     "const": "recap"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1200,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 120,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 28,
+     "description": "Small silkscreen tag top-left, like a PCB reference designator (e.g. \"U3 \u00b7 Data\")"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "board = white circuit board, paper = soft grey, night/navy = dark, spectrum = full-bleed gradient in the accent. agency-dark swaps board\u2192night, paper\u2192navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "The scene accent; default = the scene's place along the spectrum, so a film travels through the rainbow"
+    },
+    "transition": {
+     "enum": [
+      "tab",
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (tab = the academy page wipe, default)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "Edge traces: covers (splash, title) and the end card have them, content screens do not; true adds them, false removes them"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Words in the headline drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo on this scene"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress trace"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides the event tag, logo, label and progress trace"
+    },
+    "banner": {
+     "type": "boolean",
+     "description": "false hides the Agency banner on this scene"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Default 'Key takeaways'"
+    },
+    "items": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 5,
+     "items": {
+      "oneOf": [
+       {
+        "type": "string",
+        "maxLength": 120
+       },
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "text": {
+          "type": "string",
+          "maxLength": 120,
+          "description": ""
+         },
+         "highlight": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Exact words of the text to highlight"
+         },
+         "cue": {
+          "type": [
+           "string",
+           "number"
+          ]
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   "required": [
+    "type",
+    "items"
+   ]
+  },
+  "lesson-end": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "What's next: the next lesson, up to 3 short lines, course progress dots (lesson of lessons) and a call to action.",
+   "properties": {
+    "type": {
+     "const": "lesson-end"
+    },
+    "narration": {
+     "type": "string",
+     "maxLength": 1200,
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 120,
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10,
+     "description": "Extra seconds after the narration"
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "maxLength": 28,
+     "description": "Small silkscreen tag top-left, like a PCB reference designator (e.g. \"U3 \u00b7 Data\")"
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "board = white circuit board, paper = soft grey, night/navy = dark, spectrum = full-bleed gradient in the accent. agency-dark swaps board\u2192night, paper\u2192navy"
+    },
+    "accent": {
+     "enum": [
+      "purple",
+      "blue",
+      "lilac",
+      "pink",
+      "rose",
+      "coral",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "maroon",
+      "navy"
+     ],
+     "description": "The scene accent; default = the scene's place along the spectrum, so a film travels through the rainbow"
+    },
+    "transition": {
+     "enum": [
+      "tab",
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (tab = the academy page wipe, default)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "Edge traces: covers (splash, title) and the end card have them, content screens do not; true adds them, false removes them"
+    },
+    "chapter": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "description": "Words in the headline drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo on this scene"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress trace"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides the event tag, logo, label and progress trace"
+    },
+    "banner": {
+     "type": "boolean",
+     "description": "false hides the Agency banner on this scene"
+    },
+    "headline": {
+     "type": "string",
+     "maxLength": 30,
+     "description": "Default 'Up next'"
+    },
+    "next": {
+     "type": "string",
+     "maxLength": 90,
+     "description": "The next lesson"
+    },
+    "lesson": {
+     "type": "integer"
+    },
+    "lessons": {
+     "type": "integer"
+    },
+    "lines": {
+     "type": "array",
+     "maxItems": 3,
+     "items": {
+      "type": "string",
+      "maxLength": 90
+     }
+    },
+    "cta": {
+     "type": "string",
+     "maxLength": 40,
+     "description": ""
+    }
+   }
+  }
+ }
+}

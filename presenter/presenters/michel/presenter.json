@@ -1,0 +1,77 @@
+{
+ "status": "ready",
+ "status_note": "2026-11-27: ready for French lessons (spec \"language\": \"fr\"): looks, voice and the French track (multilingual Whisper) done.",
+ "display_name": "Michel",
+ "plate": "Instructeur généré par IA",
+ "plate_en": "AI-generated instructor",
+ "language": "fr",
+ "side": "right",
+ "about": "AI instructor for the French lessons of the Alberta AI Academy.",
+ "voice": {
+  "provider": "elevenlabs",
+  "voice_id": "IPgYtHTNLjC7Bq7IPHrm",
+  "name": "Alexandre Boutin",
+  "model": "eleven_v4",
+  "speed": 1.0
+ },
+ "framing": {
+  "face_x": 0.735,
+  "face_y": 0.37,
+  "face_h": 0.245
+ },
+ "wall_bgr": [
+  172.2,
+  168.3,
+  162.8
+ ],
+ "wall_sample_x": [
+  920,
+  1060
+ ],
+ "video_model": "minimax/h3/reference-to-video",
+ "pronoun": "his",
+ "prompt": "@Image1 is the first frame and the only reference: animate exactly this image. Same man, same framing and size, seated, same plain flat light-grey studio wall filling the frame behind him. Medium shot from the waist up for the whole clip: never a close-up, no zoom in, no zoom out. The background never changes: no room, no lamps, no doorway, no furniture. He stays seated in the same place and never leaves the frame. @Audio1 is his voice. Use this exact audio unchanged as the soundtrack; do not re-voice, rewrite or re-time it. He says exactly: \"{text}\" He speaks it to the camera with precise, natural lip-sync on every syllable, warm and engaged. Natural blinking, small head movements, small natural hand gestures close to his body. Bright, soft, even studio lighting: a large soft key light from the front and a strong soft fill light, the whole face evenly lit with no shadowed side, bright catchlights in the eyes, the same exposure for the whole clip. Photorealistic, real skin texture. Static locked-off camera on a tripod. No cuts, no music, no subtitles, no text.",
+ "starter": "starters/level1.png",
+ "other_starters": [
+  "starters/level1_unsmiling.png",
+  "starters/level1_gesture_a.png",
+  "starters/level1_gesture_b.png"
+ ],
+ "refs": [
+  "refs/ref1.png",
+  "refs/ref2.png",
+  "refs/ref3.png",
+  "refs/ref4.png",
+  "refs/ref5.png"
+ ],
+ "face_luma": 117,
+ "look": "short dark-brown hair swept up at the front, light stubble, black blazer over a black button-up shirt, seated square to the camera, hands together, plain light-grey wall",
+ "variants": {
+  "unsmiling": "starters/level1_unsmiling.png",
+  "gesture_a": "starters/level1_gesture_a.png",
+  "gesture_b": "starters/level1_gesture_b.png"
+ },
+ "looks": {
+  "2": {
+   "starter": "starters/level2.png",
+   "look": "short dark-brown hair, light stubble, heather-grey crew-neck sweater over a white collared shirt, seated turned slightly to the right of the picture, hands together in his lap, plain light-grey wall",
+   "face_luma": 117,
+   "variants": {
+    "unsmiling": "starters/level2_unsmiling.png",
+    "gesture_a": "starters/level2_gesture_a.png",
+    "gesture_b": "starters/level2_gesture_b.png"
+   }
+  },
+  "3": {
+   "starter": "starters/level3.png",
+   "look": "short dark-brown hair, light stubble, mid-blue chambray shirt with rolled sleeves, leaning slightly forward, forearms on his thighs, fingers interlaced, plain light-grey wall",
+   "face_luma": 117,
+   "variants": {
+    "unsmiling": "starters/level3_unsmiling.png",
+    "gesture_a": "starters/level3_gesture_a.png",
+    "gesture_b": "starters/level3_gesture_b.png"
+   }
+  }
+ },
+ "looks_note": "2026-11-27, the owner: French presenter, Levels 1-3, each with a smiling starter, an unsmiling one and two gesture shots. Made from the owner's five portraits with Gemini 3 Pro Image (Ent Tools), Tristan's level-3 starter as the guide for camera, framing, wall and light only; variants edited from each level's starter with two portraits for the face (level 1 gesture A composed afresh: the edit kept the portraits' white wall). Every starter normalized to Tristan's placement (face centre 0.69, 0.30, height 0.255, never scaled down) and its wall matched in colour to Tristan's level-1 starter. face_luma 117: the lighting gate's measure on the level-1 starter (122.6) scaled as Tristan's (125 / 131); levels 2 and 3 measure 115-122; level-1 gesture A lifted 14% and level-3 gesture A 7% on the person. Level 2 turns towards the right of the picture so his arms stay out of the panel mask."
+}

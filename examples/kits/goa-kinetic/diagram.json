@@ -1,0 +1,677 @@
+{
+  "kit": "goa-kinetic",
+  "theme": "goa-dark",
+  "title": "ClearWell: how the well-water program fits together",
+  "voice": {
+    "name": "Matilda"
+  },
+  "captions": false,
+  "kit_options": {
+    "ministry": "Ministry of Prairie Water (fictional)"
+  },
+  "assets": {
+    "lena": {
+      "upload": "avatar-lf-tall.png",
+      "kind": "illustration"
+    },
+    "p_dk": {
+      "upload": "avatar-dk.png",
+      "kind": "illustration"
+    },
+    "p_oh": {
+      "upload": "avatar-oh.png",
+      "kind": "illustration"
+    },
+    "p_lf": {
+      "upload": "avatar-lf.png",
+      "kind": "illustration"
+    },
+    "p_rt": {
+      "upload": "avatar-rt.png",
+      "kind": "illustration"
+    },
+    "p_ao": {
+      "upload": "avatar-ao.png",
+      "kind": "illustration"
+    },
+    "p_jb": {
+      "upload": "avatar-jb.png",
+      "kind": "illustration"
+    },
+    "p_ml": {
+      "upload": "avatar-ml.png",
+      "kind": "illustration"
+    },
+    "p_tr": {
+      "upload": "avatar-tr.png",
+      "kind": "illustration"
+    }
+  },
+  "scenes": [
+    {
+      "type": "flow",
+      "label": "How ClearWell works",
+      "narration": "Here is how ClearWell works. A household sends a water sample. The lab tests it. A person reviews the result. Then the household gets a letter.",
+      "headline": "Here is how ClearWell",
+      "headlineAccent": "works",
+      "headlineCue": "Here",
+      "headlineAccentCue": "works",
+      "steps": [
+        {
+          "label": "Sample",
+          "cue": "sample"
+        },
+        {
+          "label": "Lab test",
+          "cue": "tests"
+        },
+        {
+          "label": "Human review",
+          "cue": "reviews"
+        },
+        {
+          "label": "Letter",
+          "cue": "letter"
+        }
+      ]
+    },
+    {
+      "type": "dependency-fan",
+      "label": "What ClearWell connects to",
+      "narration": "ClearWell must connect to four systems that already exist. It takes payments, checks addresses, stores lab results and signs people in.",
+      "eyebrow": "Section 2 · what already exists",
+      "headline": "It must connect",
+      "headlineCue": "connect",
+      "source": {
+        "kicker": "The service",
+        "title": "ClearWell",
+        "cue": "ClearWell"
+      },
+      "targets": [
+        {
+          "label": "Payments service"
+        },
+        {
+          "label": "Address registry"
+        },
+        {
+          "label": "Lab results store"
+        },
+        {
+          "label": "Sign-in"
+        }
+      ],
+      "edgesCue": "exist",
+      "tally": {
+        "text": "4 existing systems",
+        "cue": "signs"
+      },
+      "targetsCue": "four"
+    },
+    {
+      "type": "dependency-fan",
+      "ground": "sky",
+      "label": "What the pilot is",
+      "narration": "The pilot cannot reach those systems yet. So instead we map the dependencies, and we note each one for later.",
+      "eyebrow": "Dependency map · noted, not built",
+      "headline": "So instead we",
+      "headlineAccent": "map the dependencies",
+      "headlineCue": "instead",
+      "headlineAccentCue": "map",
+      "source": {
+        "kicker": "Your pilot",
+        "title": "ClearWell",
+        "chip": "simulated"
+      },
+      "targets": [
+        {
+          "label": "Payments service",
+          "chip": "noted for later"
+        },
+        {
+          "label": "Address registry",
+          "chip": "noted for later"
+        },
+        {
+          "label": "Lab results store",
+          "chip": "noted for later"
+        },
+        {
+          "label": "Sign-in",
+          "chip": "noted for later"
+        }
+      ],
+      "targetsCue": "So",
+      "edgesCue": "dependencies",
+      "chipsCue": "note",
+      "settleCue": "later",
+      "tally": {
+        "text": "4 dependencies noted",
+        "cue": "note"
+      }
+    },
+    {
+      "type": "fan-out",
+      "label": "Where changes are recorded",
+      "narration": "Lena Fischer, the program lead, records each change in four places. The case file, the decision log, the status page and the weekly report. So every team stays up to date.",
+      "headline": "Recorded in four places",
+      "source": {
+        "image": "lena",
+        "name": "Lena Fischer",
+        "cue": "Lena"
+      },
+      "targets": [
+        {
+          "title": "The case file",
+          "sub": "every sample and its result",
+          "cue": "case"
+        },
+        {
+          "title": "The decision log",
+          "sub": "41 decisions so far",
+          "cue": "decision"
+        },
+        {
+          "title": "The status page",
+          "sub": "updated each hour",
+          "cue": "status"
+        },
+        {
+          "title": "The weekly report",
+          "sub": "each Friday at 16:00",
+          "cue": "weekly"
+        }
+      ],
+      "edgesCue": "records",
+      "dotsCue": "up"
+    },
+    {
+      "type": "converge",
+      "label": "What the reviewers use",
+      "narration": "The review team takes three inputs. The sample, the lab result and the address. It combines them into one clear letter.",
+      "eyebrow": "The review team takes",
+      "inputs": [
+        {
+          "kicker": "Input 01",
+          "title": "the sample",
+          "icon": "download",
+          "cue": "sample"
+        },
+        {
+          "kicker": "Input 02",
+          "title": "the lab result",
+          "icon": "lines",
+          "cue": "result"
+        },
+        {
+          "kicker": "Input 03",
+          "title": "the address",
+          "icon": "graph",
+          "cue": "address"
+        }
+      ],
+      "target": {
+        "title": "One clear letter",
+        "icon": "mail",
+        "cue": "takes"
+      },
+      "wiresCue": "combines"
+    },
+    {
+      "type": "merge",
+      "label": "One results store",
+      "narration": "Today, eight regional databases hold well results. Some results are kept twice. They will merge into one results store with six sections. Each result is kept once. A copy is dropped only after a check.",
+      "headline": "One results store",
+      "tag": "proposed",
+      "sources": [
+        {
+          "label": "north"
+        },
+        {
+          "label": "south",
+          "flag": "kept twice"
+        },
+        {
+          "label": "east"
+        },
+        {
+          "label": "west"
+        },
+        {
+          "label": "metro"
+        },
+        {
+          "label": "lab a",
+          "flag": "kept twice"
+        },
+        {
+          "label": "lab b"
+        },
+        {
+          "label": "field"
+        }
+      ],
+      "sourcesCue": "eight",
+      "flagsCue": "twice",
+      "mergeCue": "merge",
+      "target": {
+        "title": "One results store"
+      },
+      "sections": [
+        "households",
+        "samples",
+        "results",
+        "letters",
+        "payments",
+        "reporting"
+      ],
+      "sectionsCue": "sections",
+      "notes": [
+        {
+          "title": "Each result once",
+          "text": "kept by the team that owns it",
+          "cue": "once"
+        },
+        {
+          "title": "A copy goes only after a check",
+          "text": "a person rules on any difference",
+          "cue": "check"
+        }
+      ],
+      "camera": [
+        {
+          "cue": "sections",
+          "until": "once",
+          "nodes": [
+            "target"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "mesh",
+      "label": "Regional leads",
+      "narration": "The eight regional leads work as peers. No region controls another. Each lead can message any other lead at any time.",
+      "headline": "Peers",
+      "sub": "No region controls another",
+      "subCue": "No",
+      "nodes": [
+        {
+          "id": "dk",
+          "label": "Dana Kowalczyk",
+          "image": "p_dk"
+        },
+        {
+          "id": "oh",
+          "label": "Omar Haddad",
+          "image": "p_oh"
+        },
+        {
+          "id": "lf",
+          "label": "Lena Fischer",
+          "image": "p_lf"
+        },
+        {
+          "id": "rt",
+          "label": "Rui Tanaka",
+          "image": "p_rt"
+        },
+        {
+          "id": "ao",
+          "label": "Ama Owusu",
+          "image": "p_ao"
+        },
+        {
+          "id": "jb",
+          "label": "Jonas Berg",
+          "image": "p_jb"
+        },
+        {
+          "id": "ml",
+          "label": "Mei Lin",
+          "image": "p_ml"
+        },
+        {
+          "id": "tr",
+          "label": "Tomas Ruiz",
+          "image": "p_tr"
+        }
+      ],
+      "nodesCue": "eight",
+      "linksCue": "peers",
+      "messages": [
+        {
+          "from": "dk",
+          "to": "ao",
+          "cue": "message"
+        },
+        {
+          "from": "rt",
+          "to": "ml",
+          "cue": "other"
+        },
+        {
+          "from": "jb",
+          "to": "oh",
+          "cue": "any#2"
+        },
+        {
+          "from": "tr",
+          "to": "lf",
+          "cue": "time"
+        }
+      ]
+    },
+    {
+      "type": "rings",
+      "label": "Who can see results",
+      "narration": "Any ministry staff member will see the status page. The review team will also open each case. Today, three people open cases: Dana Kowalczyk, Omar Haddad and Mei Lin. They sign letters, correct a result and close a case.",
+      "headline": "Who can see results",
+      "rings": [
+        {
+          "label": "Any ministry staff member",
+          "title": "Any ministry staff member",
+          "tag": "will",
+          "text": "sees the status page",
+          "cue": "staff"
+        },
+        {
+          "label": "The review team",
+          "title": "The review team",
+          "tag": "will",
+          "text": "also opens each case",
+          "cue": "review"
+        }
+      ],
+      "center": {
+        "value": "3",
+        "title": "Today, three people",
+        "tag": "now",
+        "text": "open cases and hold the special roles",
+        "cue": "three"
+      },
+      "names": [
+        {
+          "name": "Dana Kowalczyk",
+          "cue": "Dana"
+        },
+        {
+          "name": "Omar Haddad",
+          "cue": "Omar"
+        },
+        {
+          "name": "Mei Lin",
+          "cue": "Mei"
+        }
+      ],
+      "roles": [
+        {
+          "text": "Sign letters",
+          "cue": "sign"
+        },
+        {
+          "text": "Correct a result",
+          "cue": "correct"
+        },
+        {
+          "text": "Close a case",
+          "cue": "close"
+        }
+      ],
+      "pulseCue": "cases"
+    },
+    {
+      "type": "exchange",
+      "label": "Two teams, one secure link",
+      "narration": "The field team and the lab share one secure link. Samples, photos and notes go across. Results, flags and letters come back. Each card is signed, and the field team checks each signature.",
+      "headline": "Two teams, one secure link",
+      "left": {
+        "title": "The field team",
+        "items": [
+          "Samples",
+          "Photos",
+          "Notes"
+        ],
+        "itemsCue": "Samples"
+      },
+      "right": {
+        "title": "The lab",
+        "items": [
+          "Results",
+          "Flags",
+          "Letters"
+        ],
+        "itemsCue": "Results"
+      },
+      "link": {
+        "label": "a secure link",
+        "cue": "secure"
+      },
+      "sendCue": "across",
+      "returnCue": "back",
+      "signCue": "signed",
+      "checkCue": "checks",
+      "status": {
+        "text": "will · being set up",
+        "kind": "will",
+        "cue": "link"
+      }
+    },
+    {
+      "type": "architecture",
+      "label": "Three parts",
+      "narration": "ClearWell has three parts. The public site runs a form in the browser and a small server. The case platform holds every rule. Its staff app uses nine modules, such as samples, results and letters. Both parts use one results store. They share screen parts, such as forms.",
+      "headline": "Three parts",
+      "tag": "proposed",
+      "nodes": [
+        {
+          "id": "portal",
+          "label": "Public site",
+          "sub": "public zone",
+          "cue": "public"
+        },
+        {
+          "id": "browser",
+          "parent": "portal",
+          "label": "Form in the browser",
+          "sub": "public",
+          "cue": "browser"
+        },
+        {
+          "id": "server",
+          "parent": "portal",
+          "label": "Small server",
+          "sub": "keeps the session, holds no rules",
+          "cue": "server"
+        },
+        {
+          "id": "platform",
+          "label": "Case platform",
+          "sub": "internal zone · every rule",
+          "cue": "platform"
+        },
+        {
+          "id": "staff",
+          "parent": "platform",
+          "label": "Staff app",
+          "sub": "served by the platform",
+          "cue": "staff"
+        },
+        {
+          "id": "m1",
+          "parent": "platform",
+          "kind": "chip",
+          "label": "Samples",
+          "cue": "samples"
+        },
+        {
+          "id": "m2",
+          "parent": "platform",
+          "kind": "chip",
+          "label": "Results",
+          "cue": "samples"
+        },
+        {
+          "id": "m3",
+          "parent": "platform",
+          "kind": "chip",
+          "label": "Letters",
+          "cue": "samples"
+        },
+        {
+          "id": "m4",
+          "parent": "platform",
+          "kind": "chip",
+          "label": "… 9 modules in all",
+          "cue": "nine"
+        },
+        {
+          "id": "db",
+          "kind": "drum",
+          "label": "Results store",
+          "cue": "store"
+        },
+        {
+          "id": "shared",
+          "label": "Shared screen parts, such as forms: written once",
+          "style": "dashed",
+          "place": "below",
+          "span": [
+            "portal",
+            "platform"
+          ],
+          "cue": "share"
+        }
+      ],
+      "zones": [
+        {
+          "id": "z1",
+          "contains": [
+            "portal"
+          ],
+          "cue": "public"
+        },
+        {
+          "id": "z2",
+          "contains": [
+            "platform",
+            "db"
+          ],
+          "cue": "platform"
+        }
+      ],
+      "edges": [
+        {
+          "from": "browser",
+          "to": "server",
+          "cue": "server"
+        },
+        {
+          "from": "server",
+          "to": "m4",
+          "cue": "holds"
+        },
+        {
+          "from": "staff",
+          "to": "m2",
+          "cue": "modules"
+        },
+        {
+          "from": "platform",
+          "to": "db",
+          "cue": "store"
+        }
+      ],
+      "camera": [
+        {
+          "cue": "browser",
+          "until": "platform",
+          "nodes": [
+            "portal"
+          ]
+        },
+        {
+          "cue": "staff",
+          "until": "store",
+          "nodes": [
+            "platform"
+          ]
+        },
+        {
+          "cue": "store",
+          "until": "share",
+          "nodes": [
+            "platform",
+            "db"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "promotion",
+      "label": "One path to production",
+      "narration": "Each change is merged once, with a map of what came from where. It moves from dev to test, and then to production. Fixes always come back to dev.",
+      "headline": "Merged once, then one path",
+      "tag": "proposed",
+      "tagCue": "moves",
+      "origin": {
+        "label": "merged once",
+        "note": "Map: what came from where",
+        "cue": "merged",
+        "noteCue": "map"
+      },
+      "stages": [
+        {
+          "label": "dev",
+          "cue": "dev",
+          "arrowCue": "test"
+        },
+        {
+          "label": "test",
+          "cue": "test",
+          "arrowCue": "then"
+        },
+        {
+          "label": "production",
+          "cue": "production"
+        }
+      ],
+      "return": {
+        "from": 2,
+        "to": 0,
+        "label": "Fixes always come back to dev",
+        "cue": "Fixes"
+      }
+    },
+    {
+      "type": "flow",
+      "style": "numbered",
+      "label": "How a sample moves",
+      "narration": "Now, how a sample moves. A household books a kit. The sample is logged first. The lab runs the test. A person reads the result. Then the letter is sent.",
+      "headline": "How a sample moves",
+      "lineCue": "Now",
+      "steps": [
+        {
+          "label": "A household books a kit",
+          "cue": "books"
+        },
+        {
+          "label": "The sample is logged first",
+          "cue": "logged"
+        },
+        {
+          "label": "The lab runs the test",
+          "cue": "runs"
+        },
+        {
+          "label": "A person reads the result",
+          "cue": "reads"
+        },
+        {
+          "label": "The letter is sent",
+          "cue": "sent"
+        }
+      ]
+    }
+  ]
+}

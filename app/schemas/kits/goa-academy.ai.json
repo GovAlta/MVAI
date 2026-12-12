@@ -1,0 +1,2243 @@
+{
+ "$defs": {
+  "prompt": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "A prompt typed into an input box with a caret at a readable speed, then the model's answer below (or beside) it; optional coloured underlines with tags for the parts of the prompt",
+   "properties": {
+    "type": {
+     "const": "prompt"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail",
+     "maxLength": 1200
+    },
+    "duration": {
+     "type": "number",
+     "description": "Seconds, for a silent scene",
+     "minimum": 1,
+     "maximum": 60
+    },
+    "hold": {
+     "type": "number",
+     "description": "Extra seconds after the narration",
+     "minimum": 0,
+     "maximum": 10
+    },
+    "id": {
+     "type": "string",
+     "description": "Scene id (used in warnings and links)",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label beside the academy banner (mono caps); default \"Lesson N · lesson title\"",
+     "maxLength": 40
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Scene ground (academy-dark renders board as night, paper as navy)"
+    },
+    "accent": {
+     "enum": [
+      "blue",
+      "teal",
+      "green",
+      "gold",
+      "coral",
+      "violet",
+      "navy",
+      "purple",
+      "cyan",
+      "yellow",
+      "orange",
+      "pink",
+      "maroon"
+     ],
+     "description": "Scene accent; default its place in the academy spectrum"
+    },
+    "transition": {
+     "enum": [
+      "tab",
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (default tab wipe)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true draws the cover motif (content screens default to none)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list (a tick on the progress line)",
+     "maxLength": 60
+    },
+    "highlight": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "maxItems": 8,
+     "description": "Headline words drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome on this scene"
+    },
+    "headline": {
+     "type": "string",
+     "description": "Headline top-left, up to 2 lines (fitted 76..52 px); optional",
+     "maxLength": 90
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "prompt": {
+     "type": "string",
+     "description": "The prompt, typed out (up to about 6 lines)",
+     "maxLength": 500
+    },
+    "parts": {
+     "type": "array",
+     "maxItems": 6,
+     "description": "Parts of the prompt, underlined in colour as they are typed, each with a small tag",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A part",
+      "properties": {
+       "label": {
+        "type": "string",
+        "description": "Tag text: Role, Task, Context, Format (each has its own colour) or any short word",
+        "maxLength": 16
+       },
+       "text": {
+        "type": "string",
+        "description": "The exact phrase of the prompt it covers",
+        "maxLength": 300
+       },
+       "color": {
+        "description": "Underline colour (an academy colour name or #RRGGBB)",
+        "oneOf": [
+         {
+          "enum": [
+           "blue",
+           "teal",
+           "green",
+           "gold",
+           "coral",
+           "violet",
+           "navy",
+           "purple",
+           "cyan",
+           "yellow",
+           "orange",
+           "pink",
+           "maroon"
+          ]
+         },
+         {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+         }
+        ]
+       }
+      },
+      "required": [
+       "label",
+       "text"
+      ]
+     }
+    },
+    "answer": {
+     "description": "The answer: a string (\"\\n\" between paragraphs; lines starting \"- \" or \"1.\" are list items) or a list of lines",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 900
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "maxLength": 200
+       },
+       "maxItems": 10
+      }
+     ]
+    },
+    "answer_mode": {
+     "enum": [
+      "lines",
+      "type"
+     ],
+     "description": "How the answer appears: lines (default, line by line) or type (typed out)"
+    },
+    "layout": {
+     "enum": [
+      "stacked",
+      "side"
+     ],
+     "description": "stacked (default: the answer below) or side (the answer beside the prompt)"
+    },
+    "tool": {
+     "type": "string",
+     "description": "Label in the input box (default \"Prompt\")",
+     "maxLength": 30
+    },
+    "model": {
+     "type": "string",
+     "description": "Label on the answer panel (default \"Answer\")",
+     "maxLength": 40
+    },
+    "promptCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "answerCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    }
+   },
+   "required": [
+    "type",
+    "prompt"
+   ]
+  },
+  "prompt-compare": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "A weak and a strong prompt stacked, each with its short result; 2–4 numbered notes with leader lines say what changed; the strong card gets a green \"Better\" tag",
+   "properties": {
+    "type": {
+     "const": "prompt-compare"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail",
+     "maxLength": 1200
+    },
+    "duration": {
+     "type": "number",
+     "description": "Seconds, for a silent scene",
+     "minimum": 1,
+     "maximum": 60
+    },
+    "hold": {
+     "type": "number",
+     "description": "Extra seconds after the narration",
+     "minimum": 0,
+     "maximum": 10
+    },
+    "id": {
+     "type": "string",
+     "description": "Scene id (used in warnings and links)",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label beside the academy banner (mono caps); default \"Lesson N · lesson title\"",
+     "maxLength": 40
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Scene ground (academy-dark renders board as night, paper as navy)"
+    },
+    "accent": {
+     "enum": [
+      "blue",
+      "teal",
+      "green",
+      "gold",
+      "coral",
+      "violet",
+      "navy",
+      "purple",
+      "cyan",
+      "yellow",
+      "orange",
+      "pink",
+      "maroon"
+     ],
+     "description": "Scene accent; default its place in the academy spectrum"
+    },
+    "transition": {
+     "enum": [
+      "tab",
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (default tab wipe)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true draws the cover motif (content screens default to none)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list (a tick on the progress line)",
+     "maxLength": 60
+    },
+    "highlight": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "maxItems": 8,
+     "description": "Headline words drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome on this scene"
+    },
+    "headline": {
+     "type": "string",
+     "description": "Headline top-left, up to 2 lines (fitted 76..52 px); optional",
+     "maxLength": 90
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "weak": {
+     "type": "object",
+     "additionalProperties": false,
+     "description": "The weak prompt",
+     "properties": {
+      "prompt": {
+       "type": "string",
+       "description": "The prompt text",
+       "maxLength": 400
+      },
+      "result": {
+       "type": "string",
+       "description": "Its result, in a short line or two",
+       "maxLength": 220
+      },
+      "label": {
+       "type": "string",
+       "description": "Card tag (default \"Weak prompt\" / \"Strong prompt\")",
+       "maxLength": 30
+      },
+      "result_label": {
+       "type": "string",
+       "description": "Label over the result (default \"Result\")",
+       "maxLength": 20
+      },
+      "cue": {
+       "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+       "oneOf": [
+        {
+         "type": "string",
+         "maxLength": 80
+        },
+        {
+         "type": "number",
+         "minimum": 0
+        }
+       ]
+      }
+     },
+     "required": []
+    },
+    "strong": {
+     "type": "object",
+     "additionalProperties": false,
+     "description": "The strong prompt",
+     "properties": {
+      "prompt": {
+       "type": "string",
+       "description": "The prompt text",
+       "maxLength": 400
+      },
+      "result": {
+       "type": "string",
+       "description": "Its result, in a short line or two",
+       "maxLength": 220
+      },
+      "label": {
+       "type": "string",
+       "description": "Card tag (default \"Weak prompt\" / \"Strong prompt\")",
+       "maxLength": 30
+      },
+      "result_label": {
+       "type": "string",
+       "description": "Label over the result (default \"Result\")",
+       "maxLength": 20
+      },
+      "cue": {
+       "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+       "oneOf": [
+        {
+         "type": "string",
+         "maxLength": 80
+        },
+        {
+         "type": "number",
+         "minimum": 0
+        }
+       ]
+      }
+     },
+     "required": []
+    },
+    "notes": {
+     "type": "array",
+     "maxItems": 4,
+     "description": "What changed, numbered, in a column on the right",
+     "items": {
+      "oneOf": [
+       {
+        "type": "string",
+        "description": "Note text",
+        "maxLength": 90
+       },
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "A note",
+        "properties": {
+         "text": {
+          "type": "string",
+          "description": "Note text, up to 3 lines",
+          "maxLength": 90
+         },
+         "anchor": {
+          "type": "string",
+          "description": "The exact phrase of the strong prompt it points at (underlined)",
+          "maxLength": 200
+         },
+         "color": {
+          "description": "Note colour (an academy colour name or #RRGGBB)",
+          "oneOf": [
+           {
+            "enum": [
+             "blue",
+             "teal",
+             "green",
+             "gold",
+             "coral",
+             "violet",
+             "navy",
+             "purple",
+             "cyan",
+             "yellow",
+             "orange",
+             "pink",
+             "maroon"
+            ]
+           },
+           {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+           }
+          ]
+         },
+         "cue": {
+          "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+          "oneOf": [
+           {
+            "type": "string",
+            "maxLength": 80
+           },
+           {
+            "type": "number",
+            "minimum": 0
+           }
+          ]
+         }
+        },
+        "required": [
+         "text"
+        ]
+       }
+      ]
+     }
+    },
+    "better": {
+     "type": "boolean",
+     "description": "false hides the \"Better\" tag"
+    },
+    "better_label": {
+     "type": "string",
+     "description": "Tag text (default \"Better\")",
+     "maxLength": 16
+    }
+   },
+   "required": [
+    "type",
+    "weak",
+    "strong"
+   ]
+  },
+  "code": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "A code or JSON block in a dark editor panel with line numbers (JetBrains Mono); lines appear in order; optional highlighted line ranges with notes",
+   "properties": {
+    "type": {
+     "const": "code"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail",
+     "maxLength": 1200
+    },
+    "duration": {
+     "type": "number",
+     "description": "Seconds, for a silent scene",
+     "minimum": 1,
+     "maximum": 60
+    },
+    "hold": {
+     "type": "number",
+     "description": "Extra seconds after the narration",
+     "minimum": 0,
+     "maximum": 10
+    },
+    "id": {
+     "type": "string",
+     "description": "Scene id (used in warnings and links)",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label beside the academy banner (mono caps); default \"Lesson N · lesson title\"",
+     "maxLength": 40
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Scene ground (academy-dark renders board as night, paper as navy)"
+    },
+    "accent": {
+     "enum": [
+      "blue",
+      "teal",
+      "green",
+      "gold",
+      "coral",
+      "violet",
+      "navy",
+      "purple",
+      "cyan",
+      "yellow",
+      "orange",
+      "pink",
+      "maroon"
+     ],
+     "description": "Scene accent; default its place in the academy spectrum"
+    },
+    "transition": {
+     "enum": [
+      "tab",
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (default tab wipe)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true draws the cover motif (content screens default to none)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list (a tick on the progress line)",
+     "maxLength": 60
+    },
+    "highlight": {
+     "type": "array",
+     "maxItems": 3,
+     "description": "Highlighted line ranges (line numbers as shown)",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A highlight",
+      "properties": {
+       "lines": {
+        "description": "\"4-8\", \"9\" or [4, 8]",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 12
+         },
+         {
+          "type": "integer",
+          "minimum": 1
+         },
+         {
+          "type": "array",
+          "items": {
+           "type": "integer",
+           "minimum": 1
+          },
+          "minItems": 1,
+          "maxItems": 2
+         }
+        ]
+       },
+       "note": {
+        "type": "string",
+        "description": "A note in a card beside the panel, up to 4 lines",
+        "maxLength": 140
+       },
+       "color": {
+        "description": "Band colour (an academy colour name or #RRGGBB)",
+        "oneOf": [
+         {
+          "enum": [
+           "blue",
+           "teal",
+           "green",
+           "gold",
+           "coral",
+           "violet",
+           "navy",
+           "purple",
+           "cyan",
+           "yellow",
+           "orange",
+           "pink",
+           "maroon"
+          ]
+         },
+         {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+         }
+        ]
+       },
+       "cue": {
+        "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 80
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       }
+      },
+      "required": [
+       "lines"
+      ]
+     }
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome on this scene"
+    },
+    "headline": {
+     "type": "string",
+     "description": "Headline top-left, up to 2 lines (fitted 76..52 px); optional",
+     "maxLength": 90
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "code": {
+     "type": "string",
+     "description": "The code (\"\\n\" between lines; up to about 26 lines at the floor size)",
+     "maxLength": 3000
+    },
+    "language": {
+     "type": "string",
+     "description": "Language tag shown top-right; json, python, js, sql, yaml, bash … also choose the comment style",
+     "maxLength": 20
+    },
+    "filename": {
+     "type": "string",
+     "description": "File name in the tab bar",
+     "maxLength": 60
+    },
+    "start_line": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "Number of the first line (default 1)"
+    },
+    "codeCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    }
+   },
+   "required": [
+    "type",
+    "code"
+   ]
+  },
+  "instructor": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "An instructor or guest speaker: portrait (or initials), name, role, organisation and a 1–2 line bio, as a card or as a lower-third band",
+   "properties": {
+    "type": {
+     "const": "instructor"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail",
+     "maxLength": 1200
+    },
+    "duration": {
+     "type": "number",
+     "description": "Seconds, for a silent scene",
+     "minimum": 1,
+     "maximum": 60
+    },
+    "hold": {
+     "type": "number",
+     "description": "Extra seconds after the narration",
+     "minimum": 0,
+     "maximum": 10
+    },
+    "id": {
+     "type": "string",
+     "description": "Scene id (used in warnings and links)",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label beside the academy banner (mono caps); default \"Lesson N · lesson title\"",
+     "maxLength": 40
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Scene ground (academy-dark renders board as night, paper as navy)"
+    },
+    "accent": {
+     "enum": [
+      "blue",
+      "teal",
+      "green",
+      "gold",
+      "coral",
+      "violet",
+      "navy",
+      "purple",
+      "cyan",
+      "yellow",
+      "orange",
+      "pink",
+      "maroon"
+     ],
+     "description": "Scene accent; default its place in the academy spectrum"
+    },
+    "transition": {
+     "enum": [
+      "tab",
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (default tab wipe)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true draws the cover motif (content screens default to none)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list (a tick on the progress line)",
+     "maxLength": 60
+    },
+    "highlight": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "maxItems": 8,
+     "description": "Headline words drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome on this scene"
+    },
+    "headline": {
+     "type": "string",
+     "description": "Headline top-left, up to 2 lines (fitted 76..52 px); optional",
+     "maxLength": 90
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "variant": {
+     "enum": [
+      "card",
+      "lower-third"
+     ],
+     "description": "card (default) or lower-third (a band across the bottom of the content area)"
+    },
+    "name": {
+     "type": "string",
+     "description": "Full name",
+     "maxLength": 60
+    },
+    "role": {
+     "type": "string",
+     "description": "Role or title",
+     "maxLength": 70
+    },
+    "organisation": {
+     "type": "string",
+     "description": "Organisation",
+     "maxLength": 80
+    },
+    "bio": {
+     "type": "string",
+     "description": "1–2 lines (lower-third: up to 2 short lines)",
+     "maxLength": 200
+    },
+    "kicker": {
+     "type": "string",
+     "description": "Small label above the name, e.g. \"Your instructor\", \"Guest speaker\"",
+     "maxLength": 30
+    },
+    "portrait": {
+     "type": "string",
+     "description": "Portrait image; initials when missing (an id in spec.assets)",
+     "maxLength": 60
+    },
+    "backdrop": {
+     "type": "string",
+     "description": "lower-third only: an image behind the band (a slide or session still) (an id in spec.assets)",
+     "maxLength": 60
+    }
+   },
+   "required": [
+    "type",
+    "name"
+   ]
+  },
+  "demo-steps": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "A screenshot in a browser or app frame on the right and a numbered step list on the left; as each step is cued it highlights and its region on the screenshot is boxed (the rest dims)",
+   "properties": {
+    "type": {
+     "const": "demo-steps"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail",
+     "maxLength": 1200
+    },
+    "duration": {
+     "type": "number",
+     "description": "Seconds, for a silent scene",
+     "minimum": 1,
+     "maximum": 60
+    },
+    "hold": {
+     "type": "number",
+     "description": "Extra seconds after the narration",
+     "minimum": 0,
+     "maximum": 10
+    },
+    "id": {
+     "type": "string",
+     "description": "Scene id (used in warnings and links)",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label beside the academy banner (mono caps); default \"Lesson N · lesson title\"",
+     "maxLength": 40
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Scene ground (academy-dark renders board as night, paper as navy)"
+    },
+    "accent": {
+     "enum": [
+      "blue",
+      "teal",
+      "green",
+      "gold",
+      "coral",
+      "violet",
+      "navy",
+      "purple",
+      "cyan",
+      "yellow",
+      "orange",
+      "pink",
+      "maroon"
+     ],
+     "description": "Scene accent; default its place in the academy spectrum"
+    },
+    "transition": {
+     "enum": [
+      "tab",
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (default tab wipe)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true draws the cover motif (content screens default to none)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list (a tick on the progress line)",
+     "maxLength": 60
+    },
+    "highlight": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "maxItems": 8,
+     "description": "Headline words drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome on this scene"
+    },
+    "headline": {
+     "type": "string",
+     "description": "Headline top-left, up to 2 lines (fitted 76..52 px); optional",
+     "maxLength": 90
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "asset": {
+     "type": "string",
+     "description": "The screenshot (an id in spec.assets)",
+     "maxLength": 60
+    },
+    "frame": {
+     "enum": [
+      "browser",
+      "app",
+      "none"
+     ],
+     "description": "The frame round the screenshot: browser (dots and address bar), app (title bar) or none"
+    },
+    "url": {
+     "type": "string",
+     "description": "Address bar text (browser frame)",
+     "maxLength": 80
+    },
+    "title": {
+     "type": "string",
+     "description": "Title bar text (app frame)",
+     "maxLength": 60
+    },
+    "steps": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 6,
+     "items": {
+      "oneOf": [
+       {
+        "type": "string",
+        "description": "Step text",
+        "maxLength": 90
+       },
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "A step",
+        "properties": {
+         "text": {
+          "type": "string",
+          "description": "Step text, up to 3 lines",
+          "maxLength": 90
+         },
+         "box": {
+          "description": "The region on the screenshot as fractions of the image: [x, y, w, h] (0..1, from the top-left) or {x, y, w, h}",
+          "oneOf": [
+           {
+            "type": "array",
+            "items": {
+             "type": "number",
+             "minimum": 0,
+             "maximum": 1
+            },
+            "minItems": 4,
+            "maxItems": 4
+           },
+           {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "Region",
+            "properties": {
+             "x": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+             },
+             "y": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+             },
+             "w": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+             },
+             "h": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+             }
+            },
+            "required": [
+             "x",
+             "y",
+             "w",
+             "h"
+            ]
+           }
+          ]
+         },
+         "color": {
+          "description": "Step colour (an academy colour name or #RRGGBB)",
+          "oneOf": [
+           {
+            "enum": [
+             "blue",
+             "teal",
+             "green",
+             "gold",
+             "coral",
+             "violet",
+             "navy",
+             "purple",
+             "cyan",
+             "yellow",
+             "orange",
+             "pink",
+             "maroon"
+            ]
+           },
+           {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+           }
+          ]
+         },
+         "cue": {
+          "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+          "oneOf": [
+           {
+            "type": "string",
+            "maxLength": 80
+           },
+           {
+            "type": "number",
+            "minimum": 0
+           }
+          ]
+         }
+        },
+        "required": [
+         "text"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "required": [
+    "type",
+    "asset",
+    "steps"
+   ]
+  },
+  "ui-compare": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "Two screenshots side by side (before and after, or two tools) in frames with titles, each with up to 3 numbered callouts",
+   "properties": {
+    "type": {
+     "const": "ui-compare"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail",
+     "maxLength": 1200
+    },
+    "duration": {
+     "type": "number",
+     "description": "Seconds, for a silent scene",
+     "minimum": 1,
+     "maximum": 60
+    },
+    "hold": {
+     "type": "number",
+     "description": "Extra seconds after the narration",
+     "minimum": 0,
+     "maximum": 10
+    },
+    "id": {
+     "type": "string",
+     "description": "Scene id (used in warnings and links)",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label beside the academy banner (mono caps); default \"Lesson N · lesson title\"",
+     "maxLength": 40
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Scene ground (academy-dark renders board as night, paper as navy)"
+    },
+    "accent": {
+     "enum": [
+      "blue",
+      "teal",
+      "green",
+      "gold",
+      "coral",
+      "violet",
+      "navy",
+      "purple",
+      "cyan",
+      "yellow",
+      "orange",
+      "pink",
+      "maroon"
+     ],
+     "description": "Scene accent; default its place in the academy spectrum"
+    },
+    "transition": {
+     "enum": [
+      "tab",
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (default tab wipe)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true draws the cover motif (content screens default to none)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list (a tick on the progress line)",
+     "maxLength": 60
+    },
+    "highlight": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "maxItems": 8,
+     "description": "Headline words drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome on this scene"
+    },
+    "headline": {
+     "type": "string",
+     "description": "Headline top-left, up to 2 lines (fitted 76..52 px); optional",
+     "maxLength": 90
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "frame": {
+     "enum": [
+      "browser",
+      "app",
+      "none"
+     ],
+     "description": "The frame round the screenshot: browser (dots and address bar), app (title bar) or none"
+    },
+    "left": {
+     "type": "object",
+     "additionalProperties": false,
+     "description": "The left screenshot",
+     "properties": {
+      "title": {
+       "type": "string",
+       "description": "Title above the frame",
+       "maxLength": 60
+      },
+      "tag": {
+       "type": "string",
+       "description": "Small tag before the title, e.g. \"Before\"",
+       "maxLength": 16
+      },
+      "asset": {
+       "type": "string",
+       "description": "The screenshot (an id in spec.assets)",
+       "maxLength": 60
+      },
+      "app": {
+       "type": "string",
+       "description": "Frame bar text (app title, or the address in a browser frame)",
+       "maxLength": 60
+      },
+      "url": {
+       "type": "string",
+       "description": "Address bar text (browser frame)",
+       "maxLength": 80
+      },
+      "color": {
+       "description": "Callout colour (default coral left, teal right) (an academy colour name or #RRGGBB)",
+       "oneOf": [
+        {
+         "enum": [
+          "blue",
+          "teal",
+          "green",
+          "gold",
+          "coral",
+          "violet",
+          "navy",
+          "purple",
+          "cyan",
+          "yellow",
+          "orange",
+          "pink",
+          "maroon"
+         ]
+        },
+        {
+         "type": "string",
+         "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+       ]
+      },
+      "cue": {
+       "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+       "oneOf": [
+        {
+         "type": "string",
+         "maxLength": 80
+        },
+        {
+         "type": "number",
+         "minimum": 0
+        }
+       ]
+      },
+      "callouts": {
+       "type": "array",
+       "maxItems": 3,
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "A callout",
+        "properties": {
+         "text": {
+          "type": "string",
+          "description": "Callout text under the frame, up to 2 lines",
+          "maxLength": 80
+         },
+         "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Marker point (or box left) as a fraction of the image width"
+         },
+         "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Marker point (or box top) as a fraction of the image height"
+         },
+         "w": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Box width (optional)"
+         },
+         "h": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Box height (optional)"
+         },
+         "cue": {
+          "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+          "oneOf": [
+           {
+            "type": "string",
+            "maxLength": 80
+           },
+           {
+            "type": "number",
+            "minimum": 0
+           }
+          ]
+         }
+        },
+        "required": [
+         "text",
+         "x",
+         "y"
+        ]
+       }
+      }
+     },
+     "required": [
+      "asset"
+     ]
+    },
+    "right": {
+     "type": "object",
+     "additionalProperties": false,
+     "description": "The right screenshot",
+     "properties": {
+      "title": {
+       "type": "string",
+       "description": "Title above the frame",
+       "maxLength": 60
+      },
+      "tag": {
+       "type": "string",
+       "description": "Small tag before the title, e.g. \"Before\"",
+       "maxLength": 16
+      },
+      "asset": {
+       "type": "string",
+       "description": "The screenshot (an id in spec.assets)",
+       "maxLength": 60
+      },
+      "app": {
+       "type": "string",
+       "description": "Frame bar text (app title, or the address in a browser frame)",
+       "maxLength": 60
+      },
+      "url": {
+       "type": "string",
+       "description": "Address bar text (browser frame)",
+       "maxLength": 80
+      },
+      "color": {
+       "description": "Callout colour (default coral left, teal right) (an academy colour name or #RRGGBB)",
+       "oneOf": [
+        {
+         "enum": [
+          "blue",
+          "teal",
+          "green",
+          "gold",
+          "coral",
+          "violet",
+          "navy",
+          "purple",
+          "cyan",
+          "yellow",
+          "orange",
+          "pink",
+          "maroon"
+         ]
+        },
+        {
+         "type": "string",
+         "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+       ]
+      },
+      "cue": {
+       "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+       "oneOf": [
+        {
+         "type": "string",
+         "maxLength": 80
+        },
+        {
+         "type": "number",
+         "minimum": 0
+        }
+       ]
+      },
+      "callouts": {
+       "type": "array",
+       "maxItems": 3,
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "A callout",
+        "properties": {
+         "text": {
+          "type": "string",
+          "description": "Callout text under the frame, up to 2 lines",
+          "maxLength": 80
+         },
+         "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Marker point (or box left) as a fraction of the image width"
+         },
+         "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Marker point (or box top) as a fraction of the image height"
+         },
+         "w": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Box width (optional)"
+         },
+         "h": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Box height (optional)"
+         },
+         "cue": {
+          "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+          "oneOf": [
+           {
+            "type": "string",
+            "maxLength": 80
+           },
+           {
+            "type": "number",
+            "minimum": 0
+           }
+          ]
+         }
+        },
+        "required": [
+         "text",
+         "x",
+         "y"
+        ]
+       }
+      }
+     },
+     "required": [
+      "asset"
+     ]
+    }
+   },
+   "required": [
+    "type",
+    "left",
+    "right"
+   ]
+  },
+  "model-flow": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "How a model request flows: input (prompt and files) → the model → output, with optional guard stations (an automatic check, human review); a signal travels through and each station lights on its cue",
+   "properties": {
+    "type": {
+     "const": "model-flow"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail",
+     "maxLength": 1200
+    },
+    "duration": {
+     "type": "number",
+     "description": "Seconds, for a silent scene",
+     "minimum": 1,
+     "maximum": 60
+    },
+    "hold": {
+     "type": "number",
+     "description": "Extra seconds after the narration",
+     "minimum": 0,
+     "maximum": 10
+    },
+    "id": {
+     "type": "string",
+     "description": "Scene id (used in warnings and links)",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label beside the academy banner (mono caps); default \"Lesson N · lesson title\"",
+     "maxLength": 40
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Scene ground (academy-dark renders board as night, paper as navy)"
+    },
+    "accent": {
+     "enum": [
+      "blue",
+      "teal",
+      "green",
+      "gold",
+      "coral",
+      "violet",
+      "navy",
+      "purple",
+      "cyan",
+      "yellow",
+      "orange",
+      "pink",
+      "maroon"
+     ],
+     "description": "Scene accent; default its place in the academy spectrum"
+    },
+    "transition": {
+     "enum": [
+      "tab",
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (default tab wipe)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true draws the cover motif (content screens default to none)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list (a tick on the progress line)",
+     "maxLength": 60
+    },
+    "highlight": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "maxItems": 8,
+     "description": "Headline words drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome on this scene"
+    },
+    "headline": {
+     "type": "string",
+     "description": "Headline top-left, up to 2 lines (fitted 76..52 px); optional",
+     "maxLength": 90
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "input": {
+     "type": "object",
+     "additionalProperties": false,
+     "description": "The input card",
+     "properties": {
+      "title": {
+       "type": "string",
+       "description": "Card title, e.g. \"Your request\"",
+       "maxLength": 40
+      },
+      "prompt": {
+       "type": "string",
+       "description": "The prompt, up to 5 lines",
+       "maxLength": 240
+      },
+      "files": {
+       "type": "array",
+       "maxItems": 3,
+       "items": {
+        "oneOf": [
+         {
+          "type": "string",
+          "description": "File name",
+          "maxLength": 60
+         },
+         {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "File",
+          "properties": {
+           "name": {
+            "type": "string",
+            "description": "File name",
+            "maxLength": 60
+           }
+          },
+          "required": [
+           "name"
+          ]
+         }
+        ]
+       }
+      },
+      "tag": {
+       "type": "string",
+       "description": "Card tag (default \"Input\")",
+       "maxLength": 16
+      },
+      "cue": {
+       "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+       "oneOf": [
+        {
+         "type": "string",
+         "maxLength": 80
+        },
+        {
+         "type": "number",
+         "minimum": 0
+        }
+       ]
+      }
+     },
+     "required": []
+    },
+    "model": {
+     "type": "object",
+     "additionalProperties": false,
+     "description": "The model station",
+     "properties": {
+      "label": {
+       "type": "string",
+       "description": "Default \"Large language model\"",
+       "maxLength": 50
+      },
+      "name": {
+       "type": "string",
+       "description": "A tool or model name under it",
+       "maxLength": 40
+      },
+      "cue": {
+       "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+       "oneOf": [
+        {
+         "type": "string",
+         "maxLength": 80
+        },
+        {
+         "type": "number",
+         "minimum": 0
+        }
+       ]
+      }
+     },
+     "required": []
+    },
+    "guards": {
+     "type": "array",
+     "maxItems": 3,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A guard station on the line",
+      "properties": {
+       "kind": {
+        "enum": [
+         "check",
+         "human"
+        ],
+        "description": "check (shield) or human (person)"
+       },
+       "label": {
+        "type": "string",
+        "description": "Default \"Automatic check\" / \"Human review\"",
+        "maxLength": 40
+       },
+       "position": {
+        "enum": [
+         "before",
+         "after"
+        ],
+        "description": "Before or after the model (default after)"
+       },
+       "icon": {
+        "type": "string",
+        "description": "Lucide icon name instead of the drawn glyph",
+        "maxLength": 40
+       },
+       "color": {
+        "description": "Station colour (an academy colour name or #RRGGBB)",
+        "oneOf": [
+         {
+          "enum": [
+           "blue",
+           "teal",
+           "green",
+           "gold",
+           "coral",
+           "violet",
+           "navy",
+           "purple",
+           "cyan",
+           "yellow",
+           "orange",
+           "pink",
+           "maroon"
+          ]
+         },
+         {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+         }
+        ]
+       },
+       "cue": {
+        "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string",
+          "maxLength": 80
+         },
+         {
+          "type": "number",
+          "minimum": 0
+         }
+        ]
+       }
+      },
+      "required": []
+     }
+    },
+    "output": {
+     "type": "object",
+     "additionalProperties": false,
+     "description": "The output card",
+     "properties": {
+      "title": {
+       "type": "string",
+       "description": "Card title",
+       "maxLength": 40
+      },
+      "text": {
+       "type": "string",
+       "description": "The output, up to 6 lines",
+       "maxLength": 260
+      },
+      "tag": {
+       "type": "string",
+       "description": "Card tag (default \"Output\")",
+       "maxLength": 16
+      },
+      "cue": {
+       "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+       "oneOf": [
+        {
+         "type": "string",
+         "maxLength": 80
+        },
+        {
+         "type": "number",
+         "minimum": 0
+        }
+       ]
+      }
+     },
+     "required": []
+    }
+   },
+   "required": [
+    "type",
+    "input",
+    "output"
+   ]
+  },
+  "analogy": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "A concept and an everyday comparison in two cards joined by \"is like\", then a strip on where the comparison breaks down",
+   "properties": {
+    "type": {
+     "const": "analogy"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail",
+     "maxLength": 1200
+    },
+    "duration": {
+     "type": "number",
+     "description": "Seconds, for a silent scene",
+     "minimum": 1,
+     "maximum": 60
+    },
+    "hold": {
+     "type": "number",
+     "description": "Extra seconds after the narration",
+     "minimum": 0,
+     "maximum": 10
+    },
+    "id": {
+     "type": "string",
+     "description": "Scene id (used in warnings and links)",
+     "maxLength": 40
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label beside the academy banner (mono caps); default \"Lesson N · lesson title\"",
+     "maxLength": 40
+    },
+    "ground": {
+     "enum": [
+      "board",
+      "paper",
+      "night",
+      "navy",
+      "spectrum"
+     ],
+     "description": "Scene ground (academy-dark renders board as night, paper as navy)"
+    },
+    "accent": {
+     "enum": [
+      "blue",
+      "teal",
+      "green",
+      "gold",
+      "coral",
+      "violet",
+      "navy",
+      "purple",
+      "cyan",
+      "yellow",
+      "orange",
+      "pink",
+      "maroon"
+     ],
+     "description": "Scene accent; default its place in the academy spectrum"
+    },
+    "transition": {
+     "enum": [
+      "tab",
+      "sweep",
+      "rise",
+      "iris",
+      "cut"
+     ],
+     "description": "How this scene enters (default tab wipe)"
+    },
+    "traces": {
+     "type": "boolean",
+     "description": "true draws the cover motif (content screens default to none)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list (a tick on the progress line)",
+     "maxLength": 60
+    },
+    "highlight": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "maxLength": 30
+     },
+     "maxItems": 8,
+     "description": "Headline words drawn in the accent"
+    },
+    "logo": {
+     "type": "boolean",
+     "description": "false hides the Alberta logo"
+    },
+    "rail": {
+     "type": "boolean",
+     "description": "false hides the progress line"
+    },
+    "chrome": {
+     "type": "boolean",
+     "description": "false hides all chrome on this scene"
+    },
+    "headline": {
+     "type": "string",
+     "description": "Headline top-left, up to 2 lines (fitted 76..52 px); optional",
+     "maxLength": 90
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    },
+    "concept": {
+     "type": "object",
+     "additionalProperties": false,
+     "description": "The concept",
+     "properties": {
+      "term": {
+       "type": "string",
+       "description": "The term",
+       "maxLength": 50
+      },
+      "text": {
+       "type": "string",
+       "description": "1–2 lines",
+       "maxLength": 160
+      },
+      "icon": {
+       "type": "string",
+       "description": "Lucide icon name",
+       "maxLength": 40
+      },
+      "kicker": {
+       "type": "string",
+       "description": "Small label",
+       "maxLength": 24
+      },
+      "color": {
+       "description": "Card colour (an academy colour name or #RRGGBB)",
+       "oneOf": [
+        {
+         "enum": [
+          "blue",
+          "teal",
+          "green",
+          "gold",
+          "coral",
+          "violet",
+          "navy",
+          "purple",
+          "cyan",
+          "yellow",
+          "orange",
+          "pink",
+          "maroon"
+         ]
+        },
+        {
+         "type": "string",
+         "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+       ]
+      },
+      "cue": {
+       "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+       "oneOf": [
+        {
+         "type": "string",
+         "maxLength": 80
+        },
+        {
+         "type": "number",
+         "minimum": 0
+        }
+       ]
+      }
+     },
+     "required": [
+      "term"
+     ]
+    },
+    "analogy": {
+     "type": "object",
+     "additionalProperties": false,
+     "description": "The everyday comparison",
+     "properties": {
+      "title": {
+       "type": "string",
+       "description": "The comparison",
+       "maxLength": 50
+      },
+      "text": {
+       "type": "string",
+       "description": "1–2 lines",
+       "maxLength": 160
+      },
+      "icon": {
+       "type": "string",
+       "description": "Lucide icon name",
+       "maxLength": 40
+      },
+      "kicker": {
+       "type": "string",
+       "description": "Small label",
+       "maxLength": 24
+      },
+      "color": {
+       "description": "Card colour (an academy colour name or #RRGGBB)",
+       "oneOf": [
+        {
+         "enum": [
+          "blue",
+          "teal",
+          "green",
+          "gold",
+          "coral",
+          "violet",
+          "navy",
+          "purple",
+          "cyan",
+          "yellow",
+          "orange",
+          "pink",
+          "maroon"
+         ]
+        },
+        {
+         "type": "string",
+         "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+       ]
+      },
+      "cue": {
+       "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+       "oneOf": [
+        {
+         "type": "string",
+         "maxLength": 80
+        },
+        {
+         "type": "number",
+         "minimum": 0
+        }
+       ]
+      }
+     },
+     "required": [
+      "title"
+     ]
+    },
+    "joiner": {
+     "type": "string",
+     "description": "The words between the cards (default \"is like\")",
+     "maxLength": 14
+    },
+    "breaks": {
+     "type": "string",
+     "description": "Where the comparison breaks down, up to 3 lines",
+     "maxLength": 240
+    },
+    "breaks_label": {
+     "type": "string",
+     "description": "Default \"Where it breaks down\"",
+     "maxLength": 30
+    },
+    "breaksCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string",
+       "maxLength": 80
+      },
+      {
+       "type": "number",
+       "minimum": 0
+      }
+     ]
+    }
+   },
+   "required": [
+    "type",
+    "concept",
+    "analogy"
+   ]
+  }
+ }
+}

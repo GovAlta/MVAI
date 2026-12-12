@@ -1,0 +1,4 @@
+{ "slug": "goa-showcase", "title": "GoA showcase documentary",
+  "description": "Government of Alberta \"3D Builder\" documentary edit: interface recordings and construction films cut hard to narration over a ducked music bed, radial-navy title and part cards with an amber kicker and bar, the navy lower thirds, top-left chapter card and 4-column cost ledger of the app films, sqrt-scaled cost bars and a CSS-3D layer stack graphic, DejaVu Sans type.",
+  "defaultTheme": "showcase",
+  "themes": [ { "name": "showcase", "title": "Showcase navy", "pitch": "Radial navy cards and graphics, amber accents, teal-barred navy overlays on footage (the only look the source used)." } ] }

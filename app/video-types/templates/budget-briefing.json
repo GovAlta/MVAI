@@ -1,0 +1,504 @@
+{
+ "kit": "goa-b27",
+ "theme": "b27-review",
+ "title": "FILL: title (e.g. 'Watershed Permit System business case review')",
+ "voice": {
+  "name": "Eric"
+ },
+ "captions": false,
+ "style_check": "off",
+ "classification": "Unclassified",
+ "assets": {
+  "permitIcon": {
+   "upload": "permit-icon.png",
+   "kind": "screenshot"
+  }
+ },
+ "scenes": [
+  {
+   "type": "title",
+   "kicker": "FILL: kicker (e.g. 'Business case review')",
+   "headline": "FILL: headline (e.g. 'Watershed Permit System renewal')",
+   "subtitle": "FILL: subtitle (e.g. 'Rural Water Services, Ministry of Waterways')",
+   "footer": "FILL: footer (e.g. 'Spring estimates capital planning cycle')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Hello. Thank you for joining this review of the assumptions behind the Watershed Permit System renewal.'...)"
+  },
+  {
+   "type": "outcomes",
+   "eyebrow": "FILL: eyebrow (e.g. '1 · Introduction')",
+   "headline": "FILL: headline (e.g. 'Purpose of this review')",
+   "cards": [
+    {
+     "kicker": "FILL: kicker (e.g. 'Outcome one')",
+     "title": "FILL: title (e.g. 'A complete funding request')"
+    },
+    {
+     "kicker": "FILL: kicker (e.g. 'Outcome two')",
+     "title": "FILL: title (e.g. 'A smooth move to the new system')"
+    }
+   ],
+   "lead": "FILL: lead (e.g. 'To get there, we confirm three things with you:')",
+   "chips": [
+    {
+     "text": "FILL: text (e.g. 'Our assumptions')",
+     "icon": "document"
+    },
+    {
+     "text": "FILL: text (e.g. 'Scope of the renewal')",
+     "icon": "signpost"
+    },
+    {
+     "text": "FILL: text (e.g. 'Permit holders and partner systems')",
+     "icon": "permitIcon"
+    }
+   ],
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'The program office wants two results: a complete funding request, and a smooth move to the new system. To do that, we confirm our assumption'...)"
+  },
+  {
+   "type": "agenda",
+   "eyebrow": "FILL: eyebrow (e.g. '1 · Introduction')",
+   "headline": "FILL: headline (e.g. 'What this review covers')",
+   "items": [
+    {
+     "label": "FILL: label (e.g. 'Our understanding of the program')"
+    },
+    {
+     "label": "FILL: label (e.g. 'The permit systems today')"
+    },
+    {
+     "label": "FILL: label (e.g. 'How we size the work')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Two ways to cost it')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Capital and operating split')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Delivery plan and dates')"
+    },
+    {
+     "label": "FILL: label (e.g. 'What we need from you')"
+    }
+   ],
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'This review walks through our understanding of the program and the permit systems as they run today. Then it shows how we size the work and '...)"
+  },
+  {
+   "type": "section",
+   "eyebrow": "FILL: eyebrow (e.g. 'Section 2')",
+   "number": "FILL: number (e.g. '02')",
+   "headline": "FILL: headline (e.g. 'The permit systems today')",
+   "note": "FILL: note (e.g. 'These figures come from the system inventory as it stands this month. They chang')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'The next part describes the permit systems as they run today.'...)"
+  },
+  {
+   "type": "tiles",
+   "eyebrow": "FILL: eyebrow (e.g. '2 · Systems today')",
+   "headline": "FILL: headline (e.g. 'Five measures that drive the estimate')",
+   "tiles": [
+    {
+     "label": "FILL: label (e.g. 'Applications')",
+     "value": "FILL: value (e.g. '12')",
+     "note": "FILL: note (e.g. 'In scope for the renewal.')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Integrations')",
+     "value": "FILL: value (e.g. '41')",
+     "note": "FILL: note (e.g. 'Links to other systems.')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Lines of code')",
+     "value": "FILL: value (e.g. '2.4M')",
+     "note": "FILL: note (e.g. 'An indicator of size.')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Screens & forms')",
+     "value": "FILL: value (e.g. '3,215')",
+     "note": "FILL: note (e.g. 'Used by staff and the public.')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Open weaknesses')",
+     "value": "FILL: value (e.g. '386')",
+     "note": "FILL: note (e.g. 'Known issues in the current code.')",
+     "warn": true
+    }
+   ],
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Five measures drive the estimate. The first is the number of applications. The second is integrations, the links to other systems. The third'...)"
+  },
+  {
+   "type": "groupedbars",
+   "eyebrow": "FILL: eyebrow (e.g. '2 · Systems today')",
+   "kicker": "FILL: kicker (e.g. 'Source: service desk')",
+   "headline": "FILL: headline (e.g. 'Recent activity on the system')",
+   "series": [
+    {
+     "name": "FILL: name (e.g. 'Requests raised')"
+    },
+    {
+     "name": "FILL: name (e.g. 'Outages recorded')"
+    }
+   ],
+   "groups": [
+    {
+     "label": "FILL: label (e.g. 'This year')",
+     "values": [
+      612,
+      9
+     ]
+    },
+    {
+     "label": "FILL: label (e.g. 'Last year')",
+     "values": [
+      845,
+      21
+     ],
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'last year')"
+    },
+    {
+     "label": "FILL: label (e.g. 'Two years ago')",
+     "values": [
+      1033,
+      37
+     ],
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'two years ago')"
+    }
+   ],
+   "note": "FILL: note (e.g. 'Counts by calendar year from service desk request and outage records.')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'The service desk also tracks requests and outages. You can see the counts for this year so far, for last year, and for two years ago.'...)"
+  },
+  {
+   "type": "statement",
+   "eyebrow": "FILL: eyebrow (e.g. '2 · Systems today')",
+   "headline": "FILL: headline (e.g. 'Check the scope, and tell us what is missing.')",
+   "callout": "FILL: callout (e.g. 'This is not your last chance to change it, but scope drives the estimate and the')",
+   "calloutCue": "FILL: exact phrase from this scene's narration (e.g. 'scope drives')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Please check the scope, and tell us what is missing. Scope drives the estimate and the figures in the funding request.'...)"
+  },
+  {
+   "type": "facts",
+   "eyebrow": "FILL: eyebrow (e.g. '3 · Sizing the work')",
+   "headline": "FILL: headline (e.g. 'What the record says about your systems')",
+   "facts": [
+    {
+     "fact": "FILL: fact (e.g. 'Four of the twelve applications still run on a platform that loses vendor suppor')",
+     "why": "FILL: why (e.g. 'they must move first, or the renewal carries a support gap.')"
+    },
+    {
+     "fact": "FILL: fact (e.g. 'Permit fees are calculated in three places, and the three results do not always ')",
+     "why": "FILL: why (e.g. 'one fee service removes rework at the counter.')"
+    },
+    {
+     "fact": "FILL: fact (e.g. 'Most integrations pass files overnight rather than calling a live service.')",
+     "why": "FILL: why (e.g. 'overnight files delay a permit decision by a day.')"
+    },
+    {
+     "fact": "FILL: fact (e.g. 'About a third of the screens are used fewer than ten times a year.')",
+     "why": "FILL: why (e.g. 'they can be retired instead of rebuilt.')"
+    }
+   ],
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'The system record shows four things. Some applications lose vendor support soon. Fees are calculated in three places. Most links to other sy'...)"
+  },
+  {
+   "type": "bignumber",
+   "eyebrow": "FILL: eyebrow (e.g. '3 · Sizing the work')",
+   "value": "FILL: value (e.g. '4 to 6×')",
+   "text": "FILL: text (e.g. 'faster delivery with small automated teams')",
+   "callout": "FILL: callout (e.g. 'Build is not the only cost of a system, but it is a large one, and it changes ho')",
+   "calloutCue": "FILL: exact phrase from this scene's narration (e.g. 'build is not')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Small teams with automated testing deliver four to six times faster than a traditional project team. Build is not the only cost of a system,'...)"
+  },
+  {
+   "type": "comparebars",
+   "eyebrow": "FILL: eyebrow (e.g. '4 · Costing')",
+   "headline": "FILL: headline (e.g. 'Three ways of costing the same system')",
+   "columns": [
+    {
+     "label": "FILL: label (e.g. 'Business case submission')",
+     "value": "FILL: value (e.g. '$18.6M')",
+     "amount": 18.6
+    },
+    {
+     "label": "FILL: label (e.g. 'Traditional estimate')",
+     "value": "FILL: value (e.g. '$22.9M')",
+     "amount": 22.9
+    },
+    {
+     "label": "FILL: label (e.g. 'Automated team estimate')",
+     "value": "FILL: value (e.g. '$9.8M')",
+     "amount": 9.8,
+     "highlight": true
+    }
+   ],
+   "delta": {
+    "text": "FILL: text (e.g. 'Difference, submission to automated team:')",
+    "value": "FILL: value (e.g. '−$8.8M')",
+    "note": "FILL: note (e.g. 'Same scope, same quality checks.')",
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'difference')"
+   },
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Here are three costs for the same system: the business case submission, the traditional estimate, and the automated team estimate. The diffe'...)"
+  },
+  {
+   "type": "yearbars",
+   "eyebrow": "FILL: eyebrow (e.g. '4 · Costing')",
+   "headline": "FILL: headline (e.g. 'Your request by year, as submitted')",
+   "legend": {
+    "capital": "FILL: capital (e.g. 'Capital (business case)')",
+    "operating": "FILL: operating (e.g. 'Operating (support plan)')"
+   },
+   "summary": "FILL: summary (e.g. 'Capital total $9.8M · operating total $3.2M')",
+   "years": [
+    {
+     "label": "FILL: label (e.g. '2027-28')",
+     "capital": 6.1,
+     "operating": 0.9
+    },
+    {
+     "label": "FILL: label (e.g. '2028-29')",
+     "capital": 2.9,
+     "operating": 1.1
+    },
+    {
+     "label": "FILL: label (e.g. '2029-30')",
+     "capital": 0.8,
+     "operating": 1.2
+    }
+   ],
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Here is the request by year, as submitted. Most of the capital falls in the first year, and the operating amount grows slowly as the old sys'...)"
+  },
+  {
+   "type": "mix",
+   "eyebrow": "FILL: eyebrow (e.g. '4 · Costing')",
+   "headline": "FILL: headline (e.g. 'Capital and operating: as submitted and as we estimate it')",
+   "rows": [
+    {
+     "label": "FILL: label (e.g. 'As submitted')",
+     "note": "FILL: note (e.g. 'capital ask plus the support plan over three years')",
+     "capital": 9.8,
+     "operating": 3.2
+    },
+    {
+     "label": "FILL: label (e.g. 'Program office estimate')",
+     "note": "FILL: note (e.g. 'five years, with the operating rules applied line by line')",
+     "capital": 6.4,
+     "operating": 7.1,
+     "cue": "FILL: exact phrase from this scene's narration (e.g. 'program office estimate')"
+    }
+   ],
+   "footnote": "FILL: footnote (e.g. 'Most renewals of this size end near one-third capital and two-thirds operating o')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'As submitted, the request is mostly capital. In the program office estimate, with the operating rules applied, the split moves close to half'...)"
+  },
+  {
+   "type": "drivers",
+   "eyebrow": "FILL: eyebrow (e.g. '4 · Costing')",
+   "headline": "FILL: headline (e.g. 'Why the estimate moves for this renewal')",
+   "drivers": [
+    {
+     "title": "FILL: title (e.g. 'Fee service built once')",
+     "note": "FILL: note (e.g. 'replaces three separate fee calculations')",
+     "amount": "FILL: amount (e.g. '$1.4M')",
+     "direction": "down"
+    },
+    {
+     "title": "FILL: title (e.g. 'Contingency at fifteen percent')",
+     "note": "FILL: note (e.g. 'falls by five points for each sign-off')",
+     "amount": "FILL: amount (e.g. '$1.1M')",
+     "direction": "up"
+    },
+    {
+     "title": "FILL: title (e.g. 'Hosting moved to the shared platform')",
+     "note": "FILL: note (e.g. 'carried in the platform budget, not the program')",
+     "amount": "FILL: amount (e.g. '$0.6M')",
+     "direction": "down"
+    },
+    {
+     "title": "FILL: title (e.g. 'Integrations measured in the code')",
+     "note": "FILL: note (e.g. 'nine links the case did not price')",
+     "amount": "FILL: amount (e.g. '$0.4M')",
+     "direction": "up"
+    }
+   ],
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Four things move the estimate. The fee service, built once, saves one point four million. Contingency adds one point one million. Shared hos'...)"
+  },
+  {
+   "type": "linechart",
+   "eyebrow": "FILL: eyebrow (e.g. '5 · Capital and operating')",
+   "kicker": "FILL: kicker (e.g. 'Ten-year pressure')",
+   "headline": "FILL: headline (e.g. 'Operating funds have not kept pace')",
+   "line": {
+    "name": "FILL: name (e.g. 'System running cost')",
+    "values": [
+     68,
+     104,
+     160,
+     226,
+     290
+    ]
+   },
+   "flat": {
+    "name": "FILL: name (e.g. 'Operating allocation')",
+    "value": 68
+   },
+   "yMax": 300,
+   "xLabels": [
+    "FILL: xLabels (e.g. 'Year 1')",
+    "FILL: xLabels (e.g. 'Year 5')",
+    "FILL: xLabels (e.g. 'Year 10')"
+   ],
+   "stat": {
+    "value": "FILL: value (e.g. '2 to 3×')",
+    "text": "FILL: text (e.g. 'Running costs often grow faster than inflation by this multiple.')",
+    "cue": "FILL: exact phrase from this scene's narration (e.g. 'two to three')"
+   },
+   "body": "FILL: body (e.g. 'New systems often start with too little operating money for licences, hosting an')",
+   "bodyCue": "FILL: exact phrase from this scene's narration (e.g. 'new systems')",
+   "goal": "FILL: goal (e.g. 'Goal: lower long-term running cost and set the right level of support funding.')",
+   "goalCue": "FILL: exact phrase from this scene's narration (e.g. 'our goal')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Running costs often grow two to three times faster than inflation, while the operating allocation stays flat. New systems often start with t'...)"
+  },
+  {
+   "type": "stepcards",
+   "eyebrow": "FILL: eyebrow (e.g. '6 · Next steps')",
+   "headline": "FILL: headline (e.g. 'Next steps and dates')",
+   "cards": [
+    {
+     "title": "FILL: title (e.g. 'March 14')",
+     "body": "FILL: body (e.g. 'Program office review of every document in the pack.')"
+    },
+    {
+     "title": "FILL: title (e.g. 'Late March')",
+     "body": "FILL: body (e.g. 'Review of the material with the deputy minister.')"
+    },
+    {
+     "title": "FILL: title (e.g. 'Then')",
+     "body": "FILL: body (e.g. 'Final package shared with you before it goes to the budget committee.')"
+    }
+   ],
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Please return your review by March fourteenth. In late March we review the material with the deputy minister. Then we share the final packag'...)"
+  },
+  {
+   "type": "table",
+   "eyebrow": "FILL: eyebrow (e.g. '6 · Figures')",
+   "headline": "FILL: headline (e.g. 'Filed by fiscal year ($)')",
+   "columns": [
+    "FILL: columns (e.g. '')",
+    "FILL: columns (e.g. '2027-28')",
+    "FILL: columns (e.g. '2028-29')",
+    "FILL: columns (e.g. '2029-30')",
+    "FILL: columns (e.g. 'Three years')"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "FILL: cells (e.g. 'Capital filed')",
+      "FILL: cells (e.g. '$6.1M')",
+      "FILL: cells (e.g. '$2.9M')",
+      "FILL: cells (e.g. '$0.8M')",
+      "FILL: cells (e.g. '$9.8M')"
+     ]
+    },
+    {
+     "cells": [
+      "FILL: cells (e.g. 'Operating filed')",
+      "FILL: cells (e.g. '$0.9M')",
+      "FILL: cells (e.g. '$1.1M')",
+      "FILL: cells (e.g. '$1.2M')",
+      "FILL: cells (e.g. '$3.2M')"
+     ]
+    },
+    {
+     "cells": [
+      "FILL: cells (e.g. 'Total filed')",
+      "FILL: cells (e.g. '$7.0M')",
+      "FILL: cells (e.g. '$4.0M')",
+      "FILL: cells (e.g. '$2.0M')",
+      "FILL: cells (e.g. '$13.0M')"
+     ],
+     "total": true
+    },
+    {
+     "cells": [
+      "FILL: cells (e.g. 'Asked, as submitted')",
+      "FILL: cells (e.g. '$8.4M')",
+      "FILL: cells (e.g. '$6.9M')",
+      "FILL: cells (e.g. '$6.1M')",
+      "FILL: cells (e.g. '$21.4M')"
+     ],
+     "muted": true
+    }
+   ],
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'By fiscal year, most of the capital falls in the first year. The total filed is thirteen million dollars over three years.'...)"
+  },
+  {
+   "type": "list",
+   "eyebrow": "FILL: eyebrow (e.g. '6 · Next steps')",
+   "headline": "FILL: headline (e.g. 'What we ask of the program office')",
+   "items": [
+    "FILL: items (e.g. 'Confirm the scope and the list of partner systems')",
+    "FILL: items (e.g. 'Mark each requirement as kept, changed or removed')",
+    "FILL: items (e.g. 'Name one contact for costing questions')"
+   ],
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'We ask three things. Confirm the scope and the partner systems. Mark each requirement as kept, changed or removed. Name one contact for cost'...)"
+  },
+  {
+   "type": "cards",
+   "eyebrow": "FILL: eyebrow (e.g. '6 · Feedback')",
+   "headline": "FILL: headline (e.g. 'Regional offices that responded')",
+   "cards": [
+    {
+     "kicker": "FILL: kicker (e.g. 'North')",
+     "name": "FILL: name (e.g. 'Northern Basins office')",
+     "body": "FILL: body (e.g. 'Signed. Two forms added, one report removed.')"
+    },
+    {
+     "kicker": "FILL: kicker (e.g. 'South')",
+     "name": "FILL: name (e.g. 'Southern Plains office')",
+     "body": "FILL: body (e.g. 'Signed. Asked for a fee calculator in the first release.')"
+    },
+    {
+     "kicker": "FILL: kicker (e.g. 'Central')",
+     "name": "FILL: name (e.g. 'Central Lakes office')",
+     "body": "FILL: body (e.g. 'Comments on every document, not yet signed.')"
+    }
+   ],
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Three regional offices responded. The Northern Basins office signed. The Southern Plains office signed and asked for a fee calculator. The C'...)"
+  },
+  {
+   "type": "statgrid",
+   "eyebrow": "FILL: eyebrow (e.g. '6 · Feedback')",
+   "headline": "FILL: headline (e.g. 'What came back')",
+   "figures": [
+    {
+     "value": "FILL: value (e.g. '3 of 4')",
+     "label": "FILL: label (e.g. 'regional offices responded')"
+    },
+    {
+     "value": "FILL: value (e.g. '2')",
+     "label": "FILL: label (e.g. 'requirement lists signed')"
+    },
+    {
+     "value": "FILL: value (e.g. '118')",
+     "label": "FILL: label (e.g. 'comments, each answered')"
+    },
+    {
+     "value": "FILL: value (e.g. '$13.0M')",
+     "label": "FILL: label (e.g. 'filed over three years')"
+    },
+    {
+     "value": "FILL: value (e.g. '$8.4M')",
+     "label": "FILL: label (e.g. 'below the original request')"
+    },
+    {
+     "value": "FILL: value (e.g. '1')",
+     "label": "FILL: label (e.g. 'decision for the deputy minister')"
+    }
+   ],
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Three of four regional offices responded, and two signed their requirement lists. We answered one hundred and eighteen comments.'...)"
+  },
+  {
+   "type": "close",
+   "headline": "FILL: headline (e.g. 'Thank you.')",
+   "footer": "FILL: footer (e.g. 'Rural Water Services, Ministry of Waterways')",
+   "narration": "FILL: what the voice says in this scene, plain spoken English, short sentences (example: 'Thank you. Please send your questions to the program office.'...)"
+  }
+ ]
+}

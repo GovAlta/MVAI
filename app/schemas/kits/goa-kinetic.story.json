@@ -1,0 +1,2490 @@
+{
+ "$defs": {
+  "story-title": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "story-title"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "description": "Extra seconds after the narration"
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, top-right in mono 28 (uppercase)"
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ]
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade",
+      "slide",
+      "wipe",
+      "zoom"
+     ],
+     "description": "Anything but cut uses the kit wipe (0.3 s power3.inOut)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "id": {
+     "type": "string"
+    },
+    "signature": {
+     "type": "boolean",
+     "description": "false hides the Alberta signature on this scene"
+    },
+    "grid": {
+     "type": "boolean",
+     "description": "false hides the drifting dot grid"
+    },
+    "date": {
+     "type": "string",
+     "description": "Mono 40 accent line above the title"
+    },
+    "title": {
+     "type": "string",
+     "description": "150/900 title, line reveal"
+    },
+    "titleCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "sub": {
+     "type": "string",
+     "description": "48 px soft subtitle, up to 3 lines"
+    },
+    "subCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "tag": {
+     "type": "string",
+     "description": "Status tag, mono 34"
+    },
+    "tagCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "tagStyle": {
+     "enum": [
+      "dashed",
+      "solid"
+     ]
+    }
+   },
+   "required": [
+    "type",
+    "title"
+   ],
+   "description": "Title card"
+  },
+  "story-punch": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "story-punch"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "description": "Extra seconds after the narration"
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, top-right in mono 28 (uppercase)"
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ]
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade",
+      "slide",
+      "wipe",
+      "zoom"
+     ],
+     "description": "Anything but cut uses the kit wipe (0.3 s power3.inOut)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "id": {
+     "type": "string"
+    },
+    "signature": {
+     "type": "boolean",
+     "description": "false hides the Alberta signature on this scene"
+    },
+    "grid": {
+     "type": "boolean",
+     "description": "false hides the drifting dot grid"
+    },
+    "word": {
+     "type": "string",
+     "description": "The punch word; a newline breaks lines"
+    },
+    "cue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "under": {
+     "type": "string",
+     "description": "Line under the word"
+    },
+    "underCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "underStyle": {
+     "enum": [
+      "head",
+      "mono"
+     ]
+    },
+    "accentLine": {
+     "type": "integer",
+     "description": "1-based line drawn in the accent colour",
+     "minimum": 1
+    },
+    "size": {
+     "type": "number",
+     "description": "Word size in px"
+    }
+   },
+   "required": [
+    "type",
+    "word"
+   ],
+   "description": "Punch word card"
+  },
+  "story-chapter": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "story-chapter"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "description": "Extra seconds after the narration"
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, top-right in mono 28 (uppercase)"
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ]
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade",
+      "slide",
+      "wipe",
+      "zoom"
+     ],
+     "description": "Anything but cut uses the kit wipe (0.3 s power3.inOut)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "id": {
+     "type": "string"
+    },
+    "signature": {
+     "type": "boolean",
+     "description": "false hides the Alberta signature on this scene"
+    },
+    "grid": {
+     "type": "boolean",
+     "description": "false hides the drifting dot grid"
+    },
+    "n": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "of": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "kicker": {
+     "type": "string",
+     "description": "Replaces 'Chapter n of m'"
+    },
+    "title": {
+     "type": "string"
+    },
+    "barUntil": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    }
+   },
+   "required": [
+    "type",
+    "title"
+   ],
+   "description": "Chapter card"
+  },
+  "story-roster": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "story-roster"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "description": "Extra seconds after the narration"
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, top-right in mono 28 (uppercase)"
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ]
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade",
+      "slide",
+      "wipe",
+      "zoom"
+     ],
+     "description": "Anything but cut uses the kit wipe (0.3 s power3.inOut)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "id": {
+     "type": "string"
+    },
+    "signature": {
+     "type": "boolean",
+     "description": "false hides the Alberta signature on this scene"
+    },
+    "grid": {
+     "type": "boolean",
+     "description": "false hides the drifting dot grid"
+    },
+    "headline": {
+     "type": "string",
+     "description": "H1: 800 weight, 100 px fitted down to 72, two lines at most, line reveal"
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "people": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "portrait": {
+        "type": "string",
+        "description": "Asset id from spec.assets: a portrait (photo or generated) or a spot: vector; not a screenshot"
+       },
+       "cue": {
+        "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "number"
+         }
+        ]
+       }
+      }
+     },
+     "minItems": 1,
+     "maxItems": 24
+    },
+    "lanes": {
+     "type": "boolean",
+     "description": "false hides the lane bars"
+    },
+    "laneCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "zoomCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    }
+   },
+   "required": [
+    "type",
+    "people"
+   ],
+   "description": "Crew roster"
+  },
+  "story-groups": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "story-groups"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "description": "Extra seconds after the narration"
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, top-right in mono 28 (uppercase)"
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ]
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade",
+      "slide",
+      "wipe",
+      "zoom"
+     ],
+     "description": "Anything but cut uses the kit wipe (0.3 s power3.inOut)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "id": {
+     "type": "string"
+    },
+    "signature": {
+     "type": "boolean",
+     "description": "false hides the Alberta signature on this scene"
+    },
+    "grid": {
+     "type": "boolean",
+     "description": "false hides the drifting dot grid"
+    },
+    "headline": {
+     "type": "string",
+     "description": "H1: 800 weight, 100 px fitted down to 72, two lines at most, line reveal"
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "groups": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "title": {
+        "type": "string"
+       },
+       "sub": {
+        "type": "string",
+        "description": "Subtitle, soft; about 26 characters for one full-size line in four columns (then smaller, then two lines; ~70 max)"
+       },
+       "cue": {
+        "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "number"
+         }
+        ]
+       },
+       "weight": {
+        "type": "number",
+        "minimum": 0.2
+       },
+       "portraits": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "description": "Asset id from spec.assets: a portrait (photo or generated) or a spot: vector; not a screenshot"
+        },
+        "minItems": 0,
+        "maxItems": 9,
+        "description": "Asset ids (spec.assets): portraits, or one spot: vector for a group without people"
+       },
+       "people": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "name": {
+           "type": "string"
+          },
+          "portrait": {
+           "type": "string",
+           "description": "Asset id from spec.assets: a portrait (photo or generated) or a spot: vector; not a screenshot"
+          }
+         }
+        },
+        "minItems": 0,
+        "maxItems": 9
+       },
+       "chips": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "properties": {
+          "text": {
+           "type": "string",
+           "description": "About 21 characters for one full-size line in four columns (then smaller, then a two-line chip; ~65 max)"
+          },
+          "cue": {
+           "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+           "oneOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "number"
+            }
+           ]
+          }
+         },
+         "required": [
+          "text"
+         ]
+        },
+        "minItems": 0,
+        "maxItems": 3
+       }
+      },
+      "required": [
+       "title"
+      ]
+     },
+     "minItems": 1,
+     "maxItems": 4
+    }
+   },
+   "required": [
+    "type",
+    "groups"
+   ],
+   "description": "Group columns that light up"
+  },
+  "story-profiles": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "story-profiles"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "description": "Extra seconds after the narration"
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, top-right in mono 28 (uppercase)"
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ]
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade",
+      "slide",
+      "wipe",
+      "zoom"
+     ],
+     "description": "Anything but cut uses the kit wipe (0.3 s power3.inOut)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "id": {
+     "type": "string"
+    },
+    "signature": {
+     "type": "boolean",
+     "description": "false hides the Alberta signature on this scene"
+    },
+    "grid": {
+     "type": "boolean",
+     "description": "false hides the drifting dot grid"
+    },
+    "headline": {
+     "type": "string",
+     "description": "H1: 800 weight, 100 px fitted down to 72, two lines at most, line reveal"
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "cards": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "portrait": {
+        "type": "string",
+        "description": "Asset id from spec.assets: a portrait (photo or generated) or a spot: vector; not a screenshot"
+       },
+       "cue": {
+        "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "number"
+         }
+        ]
+       },
+       "title": {
+        "type": "string",
+        "description": "Engine / specialty line, 46/800 accent"
+       },
+       "titleCue": {
+        "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "number"
+         }
+        ]
+       },
+       "by": {
+        "type": "string",
+        "description": "Mono 'FROM ...' line"
+       },
+       "text": {
+        "type": "string",
+        "description": "Role text"
+       }
+      },
+      "required": [
+       "name"
+      ]
+     },
+     "minItems": 1,
+     "maxItems": 3
+    }
+   },
+   "required": [
+    "type",
+    "cards"
+   ],
+   "description": "Agent / profile cards"
+  },
+  "story-portraits": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "story-portraits"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "description": "Extra seconds after the narration"
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, top-right in mono 28 (uppercase)"
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ]
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade",
+      "slide",
+      "wipe",
+      "zoom"
+     ],
+     "description": "Anything but cut uses the kit wipe (0.3 s power3.inOut)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "id": {
+     "type": "string"
+    },
+    "signature": {
+     "type": "boolean",
+     "description": "false hides the Alberta signature on this scene"
+    },
+    "grid": {
+     "type": "boolean",
+     "description": "false hides the drifting dot grid"
+    },
+    "headline": {
+     "type": "string",
+     "description": "H1: 800 weight, 100 px fitted down to 72, two lines at most, line reveal"
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "people": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "portrait": {
+        "type": "string",
+        "description": "Asset id from spec.assets: a portrait (photo or generated) or a spot: vector; not a screenshot"
+       },
+       "job": {
+        "type": "string"
+       },
+       "cue": {
+        "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "number"
+         }
+        ]
+       }
+      }
+     },
+     "minItems": 1,
+     "maxItems": 6
+    }
+   },
+   "required": [
+    "type",
+    "people"
+   ],
+   "description": "Portrait row, greyscale to colour"
+  },
+  "story-counter": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "story-counter"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "description": "Extra seconds after the narration"
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, top-right in mono 28 (uppercase)"
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ]
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade",
+      "slide",
+      "wipe",
+      "zoom"
+     ],
+     "description": "Anything but cut uses the kit wipe (0.3 s power3.inOut)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "id": {
+     "type": "string"
+    },
+    "signature": {
+     "type": "boolean",
+     "description": "false hides the Alberta signature on this scene"
+    },
+    "grid": {
+     "type": "boolean",
+     "description": "false hides the drifting dot grid"
+    },
+    "headline": {
+     "type": "string",
+     "description": "H1: 800 weight, 100 px fitted down to 72, two lines at most, line reveal"
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "value": {
+        "type": "number"
+       },
+       "text": {
+        "type": "string",
+        "description": "Static text instead of a counted value"
+       },
+       "from": {
+        "type": "number"
+       },
+       "prefix": {
+        "type": "string"
+       },
+       "suffix": {
+        "type": "string"
+       },
+       "label": {
+        "type": "string"
+       },
+       "cue": {
+        "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "number"
+         }
+        ]
+       },
+       "warn": {
+        "type": "boolean",
+        "description": "Amber"
+       },
+       "count": {
+        "type": "boolean",
+        "description": "false shows the value without counting"
+       },
+       "duration": {
+        "type": "number",
+        "description": "Count-up seconds"
+       }
+      }
+     },
+     "minItems": 1,
+     "maxItems": 4
+    },
+    "status": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "text": {
+       "type": "string",
+       "description": "Status tag top right, at most about 29 characters; the headline wraps short of it"
+      },
+      "cue": {
+       "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+       "oneOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "number"
+        }
+       ]
+      }
+     },
+     "required": [
+      "text"
+     ]
+    },
+    "note": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "text": {
+       "type": "string"
+      },
+      "cue": {
+       "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+       "oneOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "number"
+        }
+       ]
+      },
+      "warn": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "text"
+     ]
+    }
+   },
+   "required": [
+    "type",
+    "items"
+   ],
+   "description": "Counters"
+  },
+  "story-cells": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "story-cells"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "description": "Extra seconds after the narration"
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, top-right in mono 28 (uppercase)"
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ]
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade",
+      "slide",
+      "wipe",
+      "zoom"
+     ],
+     "description": "Anything but cut uses the kit wipe (0.3 s power3.inOut)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "id": {
+     "type": "string"
+    },
+    "signature": {
+     "type": "boolean",
+     "description": "false hides the Alberta signature on this scene"
+    },
+    "grid": {
+     "type": "boolean",
+     "description": "false hides the drifting dot grid"
+    },
+    "headline": {
+     "type": "string",
+     "description": "H1: 800 weight, 100 px fitted down to 72, two lines at most, line reveal"
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "total": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "filled": {
+        "type": "integer",
+        "minimum": 0
+       }
+      },
+      "required": [
+       "total"
+      ]
+     },
+     "minItems": 1,
+     "maxItems": 8
+    },
+    "cue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "endCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "totalFormat": {
+     "type": "string",
+     "description": "Total line; {n} = filled cells, {m} = all cells"
+    },
+    "source": {
+     "type": "string"
+    },
+    "sourceCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    }
+   },
+   "required": [
+    "type",
+    "rows"
+   ],
+   "description": "Cell grid ('69 of 80')"
+  },
+  "story-clock": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "story-clock"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "description": "Extra seconds after the narration"
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, top-right in mono 28 (uppercase)"
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ]
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade",
+      "slide",
+      "wipe",
+      "zoom"
+     ],
+     "description": "Anything but cut uses the kit wipe (0.3 s power3.inOut)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "id": {
+     "type": "string"
+    },
+    "signature": {
+     "type": "boolean",
+     "description": "false hides the Alberta signature on this scene"
+    },
+    "grid": {
+     "type": "boolean",
+     "description": "false hides the drifting dot grid"
+    },
+    "headline": {
+     "type": "string",
+     "description": "H1: 800 weight, 100 px fitted down to 72, two lines at most, line reveal"
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "value": {
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "unit": {
+     "type": "string"
+    },
+    "valueCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "text": {
+     "type": "string"
+    },
+    "textCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "portrait": {
+     "type": "string",
+     "description": "Asset id from spec.assets: a portrait (photo or generated) or a spot: vector; not a screenshot"
+    },
+    "portraitCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "turns": {
+     "type": "number",
+     "minimum": 0
+    },
+    "ticks": {
+     "type": "integer",
+     "minimum": 8,
+     "maximum": 120
+    },
+    "endCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    }
+   },
+   "required": [
+    "type"
+   ],
+   "description": "Clock dial"
+  },
+  "story-stairs": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "story-stairs"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "description": "Extra seconds after the narration"
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, top-right in mono 28 (uppercase)"
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ]
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade",
+      "slide",
+      "wipe",
+      "zoom"
+     ],
+     "description": "Anything but cut uses the kit wipe (0.3 s power3.inOut)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "id": {
+     "type": "string"
+    },
+    "signature": {
+     "type": "boolean",
+     "description": "false hides the Alberta signature on this scene"
+    },
+    "grid": {
+     "type": "boolean",
+     "description": "false hides the drifting dot grid"
+    },
+    "headline": {
+     "type": "string",
+     "description": "H1: 800 weight, 100 px fitted down to 72, two lines at most, line reveal"
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "type": "string",
+        "description": "Default 'Step n'"
+       },
+       "text": {
+        "type": "string",
+        "description": "About 45 characters keeps the largest type with 4 steps (55 with 2-3, 40 with 5-6, 35 with 7-8)"
+       },
+       "cue": {
+        "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "number"
+         }
+        ]
+       }
+      },
+      "required": [
+       "text"
+      ]
+     },
+     "minItems": 1,
+     "maxItems": 8
+    },
+    "direction": {
+     "enum": [
+      "up",
+      "down"
+     ],
+     "default": "down",
+     "description": "up (default): step 1 at the bottom left, the steps rise to the top right; down: step 1 at the top left, the steps go down to the right"
+    },
+    "marker": {
+     "type": "boolean"
+    },
+    "stop": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "at": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "text": {
+       "type": "string"
+      },
+      "cue": {
+       "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+       "oneOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "number"
+        }
+       ]
+      }
+     },
+     "required": [
+      "at"
+     ]
+    },
+    "dimCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    }
+   },
+   "required": [
+    "type",
+    "items"
+   ],
+   "description": "Staircase steps"
+  },
+  "story-checklist": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "story-checklist"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "description": "Extra seconds after the narration"
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, top-right in mono 28 (uppercase)"
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ]
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade",
+      "slide",
+      "wipe",
+      "zoom"
+     ],
+     "description": "Anything but cut uses the kit wipe (0.3 s power3.inOut)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "id": {
+     "type": "string"
+    },
+    "signature": {
+     "type": "boolean",
+     "description": "false hides the Alberta signature on this scene"
+    },
+    "grid": {
+     "type": "boolean",
+     "description": "false hides the drifting dot grid"
+    },
+    "headline": {
+     "type": "string",
+     "description": "H1: 800 weight, 100 px fitted down to 72, two lines at most, line reveal"
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "cue": {
+        "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "number"
+         }
+        ]
+       }
+      },
+      "required": [
+       "text"
+      ]
+     },
+     "minItems": 1,
+     "maxItems": 8
+    },
+    "extra": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "text": {
+       "type": "string"
+      },
+      "cue": {
+       "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+       "oneOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "number"
+        }
+       ]
+      }
+     },
+     "required": [
+      "text"
+     ]
+    }
+   },
+   "required": [
+    "type",
+    "items"
+   ],
+   "description": "Checklist / safeguards"
+  },
+  "story-status": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "story-status"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "description": "Extra seconds after the narration"
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, top-right in mono 28 (uppercase)"
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ]
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade",
+      "slide",
+      "wipe",
+      "zoom"
+     ],
+     "description": "Anything but cut uses the kit wipe (0.3 s power3.inOut)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "id": {
+     "type": "string"
+    },
+    "signature": {
+     "type": "boolean",
+     "description": "false hides the Alberta signature on this scene"
+    },
+    "grid": {
+     "type": "boolean",
+     "description": "false hides the drifting dot grid"
+    },
+    "headline": {
+     "type": "string",
+     "description": "H1: 800 weight, 100 px fitted down to 72, two lines at most, line reveal"
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       },
+       "style": {
+        "enum": [
+         "solid",
+         "dashed"
+        ]
+       },
+       "cue": {
+        "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "number"
+         }
+        ]
+       }
+      },
+      "required": [
+       "text"
+      ]
+     },
+     "minItems": 1,
+     "maxItems": 4
+    },
+    "goLive": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "label": {
+       "type": "string"
+      },
+      "value": {
+       "type": "string"
+      },
+      "cue": {
+       "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+       "oneOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "number"
+        }
+       ]
+      }
+     }
+    }
+   },
+   "required": [
+    "type",
+    "rows"
+   ],
+   "description": "Status bars"
+  },
+  "story-decisions": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "story-decisions"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "description": "Extra seconds after the narration"
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, top-right in mono 28 (uppercase)"
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ]
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade",
+      "slide",
+      "wipe",
+      "zoom"
+     ],
+     "description": "Anything but cut uses the kit wipe (0.3 s power3.inOut)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "id": {
+     "type": "string"
+    },
+    "signature": {
+     "type": "boolean",
+     "description": "false hides the Alberta signature on this scene"
+    },
+    "grid": {
+     "type": "boolean",
+     "description": "false hides the drifting dot grid"
+    },
+    "headline": {
+     "type": "string",
+     "description": "H1: 800 weight, 100 px fitted down to 72, two lines at most, line reveal"
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "portrait": {
+     "type": "string",
+     "description": "Asset id from spec.assets: a portrait (photo or generated) or a spot: vector; not a screenshot"
+    },
+    "name": {
+     "type": "string"
+    },
+    "portraitCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "role": {
+     "type": "string"
+    },
+    "roleCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "heading": {
+     "type": "string"
+    },
+    "headingCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "state": {
+        "enum": [
+         "decided",
+         "open"
+        ]
+       },
+       "cue": {
+        "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "number"
+         }
+        ]
+       }
+      },
+      "required": [
+       "text",
+       "state"
+      ]
+     },
+     "minItems": 1,
+     "maxItems": 5
+    },
+    "footnote": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "text": {
+       "type": "string"
+      },
+      "cue": {
+       "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+       "oneOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "number"
+        }
+       ]
+      }
+     },
+     "required": [
+      "text"
+     ]
+    }
+   },
+   "required": [
+    "type",
+    "items"
+   ],
+   "description": "Decision cards"
+  },
+  "story-rhythm": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "story-rhythm"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "description": "Extra seconds after the narration"
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, top-right in mono 28 (uppercase)"
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ]
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade",
+      "slide",
+      "wipe",
+      "zoom"
+     ],
+     "description": "Anything but cut uses the kit wipe (0.3 s power3.inOut)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "id": {
+     "type": "string"
+    },
+    "signature": {
+     "type": "boolean",
+     "description": "false hides the Alberta signature on this scene"
+    },
+    "grid": {
+     "type": "boolean",
+     "description": "false hides the drifting dot grid"
+    },
+    "headline": {
+     "type": "string",
+     "description": "H1: 800 weight, 100 px fitted down to 72, two lines at most, line reveal"
+    },
+    "headlineCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "panels": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "kind": {
+        "enum": [
+         "day",
+         "evening",
+         "night",
+         "morning"
+        ]
+       },
+       "title": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       },
+       "cue": {
+        "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+        "oneOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "number"
+         }
+        ]
+       }
+      },
+      "required": [
+       "title"
+      ]
+     },
+     "minItems": 1,
+     "maxItems": 4
+    }
+   },
+   "required": [
+    "type",
+    "panels"
+   ],
+   "description": "Day / evening / morning panels"
+  },
+  "story-number": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "story-number"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "description": "Extra seconds after the narration"
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, top-right in mono 28 (uppercase)"
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ]
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade",
+      "slide",
+      "wipe",
+      "zoom"
+     ],
+     "description": "Anything but cut uses the kit wipe (0.3 s power3.inOut)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "id": {
+     "type": "string"
+    },
+    "signature": {
+     "type": "boolean",
+     "description": "false hides the Alberta signature on this scene"
+    },
+    "grid": {
+     "type": "boolean",
+     "description": "false hides the drifting dot grid"
+    },
+    "value": {
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "countUp": {
+     "type": "boolean"
+    },
+    "prefix": {
+     "type": "string"
+    },
+    "suffix": {
+     "type": "string"
+    },
+    "cue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "caption": {
+     "type": "string"
+    },
+    "captionCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "note": {
+     "type": "string"
+    },
+    "noteCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "segments": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 6
+    },
+    "segmentsEndCue": {
+     "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number"
+      }
+     ]
+    },
+    "dots": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "count": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 400
+      },
+      "filled": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "cue": {
+       "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+       "oneOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "number"
+        }
+       ]
+      },
+      "fillCue": {
+       "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+       "oneOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "number"
+        }
+       ]
+      },
+      "label": {
+       "type": "string"
+      },
+      "labelCue": {
+       "description": "Exact phrase from this scene's narration ('word#2' = 2nd occurrence) or seconds from the scene start",
+       "oneOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "number"
+        }
+       ]
+      }
+     },
+     "required": [
+      "count"
+     ]
+    }
+   },
+   "required": [
+    "type",
+    "value"
+   ],
+   "description": "Centred big number"
+  },
+  "story-end": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "const": "story-end"
+    },
+    "narration": {
+     "type": "string",
+     "description": "Voiced verbatim; the scene lasts as long as the narration plus lead and tail"
+    },
+    "duration": {
+     "type": "number",
+     "description": "Seconds, for a silent scene"
+    },
+    "hold": {
+     "type": "number",
+     "description": "Extra seconds after the narration"
+    },
+    "label": {
+     "type": "string",
+     "description": "Scene label, top-right in mono 28 (uppercase)"
+    },
+    "ground": {
+     "enum": [
+      "navy",
+      "sky",
+      "light",
+      "white",
+      "black"
+     ]
+    },
+    "wipe": {
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    },
+    "transition": {
+     "enum": [
+      "cut",
+      "fade",
+      "slide",
+      "wipe",
+      "zoom"
+     ],
+     "description": "Anything but cut uses the kit wipe (0.3 s power3.inOut)"
+    },
+    "chapter": {
+     "type": "string",
+     "description": "Starts a chapter of this name in the chapter list"
+    },
+    "id": {
+     "type": "string"
+    },
+    "signature": {
+     "type": "boolean",
+     "description": "false hides the Alberta signature on this scene"
+    },
+    "grid": {
+     "type": "boolean",
+     "description": "false hides the drifting dot grid"
+    },
+    "title": {
+     "type": "string"
+    },
+    "date": {
+     "type": "string"
+    },
+    "credits": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 0,
+     "maxItems": 7
+    },
+    "logo": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "type",
+    "title"
+   ],
+   "description": "End card"
+  }
+ }
+}

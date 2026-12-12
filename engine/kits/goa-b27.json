@@ -1,0 +1,5 @@
+{ "slug": "goa-b27", "title": "GoA Budget 2027 slide video",
+  "description": "Government of Alberta Budget 2027 review and Minister briefing slide videos: Archivo slides with hard cuts, dcRise build-ins and the bottom NARRATION band (3 px cyan rule, pale or navy fill, text sized by length).",
+  "defaultTheme": "b27-review",
+  "themes": [ { "name": "b27-review", "title": "B27 review", "pitch": "White content slides with navy openers, eyebrow and top-right signature (the business case review videos)." },
+              { "name": "b27-minister", "title": "B27 Minister briefing", "pitch": "Every slide navy, signature top left, briefing kicker top right, unclamped band." } ] }

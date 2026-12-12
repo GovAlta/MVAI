@@ -1,0 +1,1135 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://aide-motion-video/schemas/kits/goa-briefing.schema.json",
+ "title": "goa-briefing video spec",
+ "description": "Government of Alberta daily / plan briefing (family A) and screen tour (A2). See docs/kits/goa-briefing-briefing.md.",
+ "type": "object",
+ "required": [
+  "kit",
+  "scenes"
+ ],
+ "additionalProperties": true,
+ "properties": {
+  "kit": {
+   "const": "goa-briefing"
+  },
+  "theme": {
+   "enum": [
+    "briefing-light",
+    "briefing-dark"
+   ],
+   "default": "briefing-light"
+  },
+  "title": {
+   "type": "string"
+  },
+  "voice": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "provider": {
+     "type": "string",
+     "enum": ["elevenlabs", "google-ca", "google"],
+     "description": "Who voices the narration. elevenlabs (default for Unclassified, outside Canada); google-ca (Google Cloud Text-to-Speech in Montréal, in Canada: the default for Protected A and Protected B); google (Google global endpoint, cross-border, allowed up to Protected B)."
+    },
+    "model": {
+     "type": "string",
+     "maxLength": 60,
+     "description": "Google TTS model for google-ca / google (default gemini-3.1-flash-tts-preview, falling back to gemini-2.5-flash-tts). Ignored for elevenlabs (always eleven_v4)."
+    },
+    "name": {
+     "type": "string",
+     "description": "Voice name or id (see GET /api/v1/voices). ElevenLabs: name or id, engine always eleven_v4. Google: Charon, Kore, Puck, Aoede, Iapetus, Sulafat, Achird, Zephyr, Orus, Leda, Gacrux or Sadaltager (an ElevenLabs name is mapped: female to Kore, male to Charon).",
+     "default": "Matilda"
+    },
+    "speed": {
+     "type": "number",
+     "minimum": 0.8,
+     "maximum": 1.15,
+     "default": 1.0
+    },
+    "style": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 0.8,
+     "default": 0.2
+    }
+   }
+  },
+  "captions": {
+   "type": "boolean",
+   "description": "Burn captions (white Archivo on solid black boxes) and write VTT/SRT."
+  },
+  "style_check": {
+   "enum": [
+    "warn",
+    "strict",
+    "off"
+   ],
+   "default": "warn",
+   "description": "Writing checks on narration and on-screen text: ASD-STE100 Simplified Technical English (sentences of 25 words or fewer, instructions of 20 or fewer, active voice, approved simple words, no dashes or semicolon splices) and plain spoken-narration rules (no fragments, softeners, hype or rhetorical questions; numbers as words; acronyms spelled out once). warn (default) reports; strict refuses to build while an error remains; off skips. POST /api/v1/walkthrough/check runs them without building."
+  },
+  "kit_options": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "speakers": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/speaker"
+     },
+     "description": "Speakers by id, used by scene.speaker."
+    },
+    "speaker": {
+     "description": "Speaker in the header band: an id from kit_options.speakers, a plain name, or an inline object. Default: kit_options.speaker.",
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "$ref": "#/$defs/speaker"
+      }
+     ]
+    },
+    "progress": {
+     "type": "boolean",
+     "default": true,
+     "description": "The 8 px progress bar at y 1072 (family A scenes)."
+    },
+    "tour_ground": {
+     "enum": [
+      "dark",
+      "light"
+     ],
+     "default": "dark",
+     "description": "Default ground of tour, flow and tour-title scenes. Kit extension: the reference A2 tour is always dark (#0b2135); light is opt-in."
+    }
+   }
+  },
+  "assets": {
+   "type": "object",
+   "description": "Images used by scenes, keyed by an id you choose. Exactly one source per asset.",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "https image (png, jpg, webp, svg)."
+     },
+     "data": {
+      "type": "string",
+      "description": "data:image/...;base64,... inline image."
+     },
+     "upload": {
+      "type": "string",
+      "description": "Name of a file sent with the job: in images[] ({name, base64} or {name, url}) on the JSON API and MCP, or as the multipart field `asset:<name>`."
+     },
+     "generate": {
+      "type": "string",
+      "description": "Prompt for an AI illustration (gpt-image via Ent Tools, processed in the US). Shown with an 'AI-generated illustration' label. Never use for screenshots, people who exist, logos or data."
+     },
+     "video": {
+      "description": "A screen recording or clip shown inside the image frame (camera moves and callouts work on it). A file name attached with the job, or an object.",
+      "oneOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "upload": {
+          "type": "string",
+          "description": "file attached with the job (mp4, webm, mov)"
+         },
+         "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "https URL of the clip"
+         },
+         "from": {
+          "type": "number",
+          "description": "start second in the clip"
+         },
+         "to": {
+          "type": "number",
+          "description": "end second in the clip"
+         },
+         "fps": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 30,
+          "default": 15
+         },
+         "playback": {
+          "enum": [
+           "once",
+           "loop",
+           "fit"
+          ],
+          "default": "once",
+          "description": "once: play then hold the last frame; loop; fit: stretch the clip to the scene's length"
+         },
+         "speed": {
+          "type": "number",
+          "default": 1
+         },
+         "start": {
+          "type": "number",
+          "default": 0,
+          "description": "seconds into the scene before the clip starts"
+         }
+        }
+       }
+      ]
+     },
+     "screenshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "url"
+      ],
+      "properties": {
+       "url": {
+        "type": "string",
+        "format": "uri"
+       },
+       "width": {
+        "type": "integer",
+        "default": 1600
+       },
+       "height": {
+        "type": "integer",
+        "default": 1000
+       },
+       "selectors": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "string"
+        },
+        "description": "name → CSS selector; their boxes become named regions usable in `focus[].target`."
+       }
+      }
+     },
+     "kind": {
+      "enum": [
+       "screenshot",
+       "photo",
+       "illustration",
+       "diagram",
+       "logo",
+       "chart",
+       "vector"
+      ],
+      "default": "screenshot"
+     },
+     "alt": {
+      "type": "string",
+      "description": "What the image shows (accessibility and review)."
+     },
+     "credit": {
+      "type": "string",
+      "description": "Source or credit line shown small on screen."
+     },
+     "vector": {
+      "type": "string",
+      "description": "Built-in vector graphic: 'spot:<name>' (composed spot illustration) or 'icon:<name>' (any Lucide icon). Tinted to the theme. Browse with GET /api/v1/vectors?q=..."
+     }
+    }
+   }
+  },
+  "scenes": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "oneOf": [
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "type",
+       "title"
+      ],
+      "properties": {
+       "type": {
+        "const": "title"
+       },
+       "id": {
+        "type": "string"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Voiced verbatim. Scene length = 0.35 s + voice + 0.75 s."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 0.5,
+        "description": "Seconds, for a silent scene (title cards are usually silent, 6 s)."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "transition": {
+        "enum": [
+         "cut"
+        ],
+        "description": "This kit always cuts. Set \"cut\" so the voice starts 0.35 s in (other values only delay the voice)."
+       },
+       "chapter": {
+        "type": "string",
+        "description": "Chapter marker (FFMETADATA / VTT chapters) starting at this scene."
+       },
+       "kicker": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       },
+       "subtitle": {
+        "type": "string"
+       },
+       "variant": {
+        "enum": [
+         "briefing",
+         "tour"
+        ],
+        "default": "briefing",
+        "description": "briefing: full-bleed #0b2a45 card (84/800 title). tour: the A2 title on the tour ground."
+       },
+       "ground": {
+        "enum": [
+         "dark",
+         "light"
+        ],
+        "description": "tour variant only. Kit extension, opt-in: the reference A2 title is always dark (#0b2135)."
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "type",
+       "title"
+      ],
+      "properties": {
+       "type": {
+        "const": "bullets"
+       },
+       "id": {
+        "type": "string"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Voiced verbatim. Scene length = 0.35 s + voice + 0.75 s."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 0.5,
+        "description": "Seconds, for a silent scene (title cards are usually silent, 6 s)."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "transition": {
+        "enum": [
+         "cut"
+        ],
+        "description": "This kit always cuts. Set \"cut\" so the voice starts 0.35 s in (other values only delay the voice)."
+       },
+       "chapter": {
+        "type": "string",
+        "description": "Chapter marker (FFMETADATA / VTT chapters) starting at this scene."
+       },
+       "speaker": {
+        "description": "Speaker in the header band: an id from kit_options.speakers, a plain name, or an inline object. Default: kit_options.speaker.",
+        "oneOf": [
+         {
+          "type": "string"
+         },
+         {
+          "$ref": "#/$defs/speaker"
+         }
+        ]
+       },
+       "kicker": {
+        "type": "string",
+        "description": "Right side of the header band, small caps (22/600, #7fb3e0)."
+       },
+       "section": {
+        "type": "string",
+        "description": "Right side of the header band under the kicker (34/700 white)."
+       },
+       "title": {
+        "type": "string",
+        "description": "The H1 (60/800 #0b2a45; 36 px beside a picture)."
+       },
+       "bullets": {
+        "type": "array",
+        "maxItems": 9,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "text"
+         ],
+         "properties": {
+          "text": {
+           "type": "string",
+           "description": "The bullet line. The current (latest) bullet is set in 600 weight."
+          },
+          "sub": {
+           "type": "string",
+           "description": "Optional grey second line (30 px; 26 px when dense)."
+          },
+          "mark": {
+           "enum": [
+            "warn",
+            "open"
+           ],
+           "description": "Marker colour: warn = red #c8102e (risk), open = amber #f2a900 (open or to verify). Default blue #0070c4."
+          },
+          "cue": {
+           "description": "When the element appears: an exact phrase from this scene's narration (\"phrase#2\" = its 2nd occurrence) or seconds from the scene start.",
+           "oneOf": [
+            {
+             "type": "string",
+             "minLength": 1
+            },
+            {
+             "type": "number",
+             "minimum": 0
+            }
+           ]
+          }
+         }
+        },
+        "description": "Objects, not strings (the deck builder resolves each cue)."
+       },
+       "source": {
+        "type": "string",
+        "description": "Footer source line at y 872 (22 px #7b8794). Every slide should carry one."
+       },
+       "position": {
+        "type": "string",
+        "description": "Footer text at the right (for example \"3 / 12\")."
+       },
+       "dense": {
+        "type": "boolean",
+        "description": "Force the dense list (36 px bullets). Default: more than 5 bullets or more than 330 characters."
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "type"
+      ],
+      "properties": {
+       "type": {
+        "const": "picture"
+       },
+       "id": {
+        "type": "string"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Voiced verbatim. Scene length = 0.35 s + voice + 0.75 s."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 0.5,
+        "description": "Seconds, for a silent scene (title cards are usually silent, 6 s)."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "transition": {
+        "enum": [
+         "cut"
+        ],
+        "description": "This kit always cuts. Set \"cut\" so the voice starts 0.35 s in (other values only delay the voice)."
+       },
+       "chapter": {
+        "type": "string",
+        "description": "Chapter marker (FFMETADATA / VTT chapters) starting at this scene."
+       },
+       "speaker": {
+        "description": "Speaker in the header band: an id from kit_options.speakers, a plain name, or an inline object. Default: kit_options.speaker.",
+        "oneOf": [
+         {
+          "type": "string"
+         },
+         {
+          "$ref": "#/$defs/speaker"
+         }
+        ]
+       },
+       "kicker": {
+        "type": "string",
+        "description": "Right side of the header band, small caps (22/600, #7fb3e0)."
+       },
+       "section": {
+        "type": "string",
+        "description": "Right side of the header band under the kicker (34/700 white)."
+       },
+       "title": {
+        "type": "string",
+        "description": "The H1 (60/800 #0b2a45; 36 px beside a picture)."
+       },
+       "bullets": {
+        "type": "array",
+        "maxItems": 9,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "text"
+         ],
+         "properties": {
+          "text": {
+           "type": "string",
+           "description": "The bullet line. The current (latest) bullet is set in 600 weight."
+          },
+          "sub": {
+           "type": "string",
+           "description": "Optional grey second line (30 px; 26 px when dense)."
+          },
+          "mark": {
+           "enum": [
+            "warn",
+            "open"
+           ],
+           "description": "Marker colour: warn = red #c8102e (risk), open = amber #f2a900 (open or to verify). Default blue #0070c4."
+          },
+          "cue": {
+           "description": "When the element appears: an exact phrase from this scene's narration (\"phrase#2\" = its 2nd occurrence) or seconds from the scene start.",
+           "oneOf": [
+            {
+             "type": "string",
+             "minLength": 1
+            },
+            {
+             "type": "number",
+             "minimum": 0
+            }
+           ]
+          }
+         }
+        },
+        "description": "Objects, not strings (the deck builder resolves each cue)."
+       },
+       "source": {
+        "type": "string",
+        "description": "Footer source line at y 872 (22 px #7b8794). Every slide should carry one."
+       },
+       "position": {
+        "type": "string",
+        "description": "Footer text at the right (for example \"3 / 12\")."
+       },
+       "image": {
+        "type": "string",
+        "description": "Asset id of the screenshot or diagram image, letterboxed in the card."
+       },
+       "crop": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 4,
+        "maxItems": 4,
+        "description": "[x, y, w, h] in source pixels."
+       },
+       "diagram": {
+        "$ref": "#/$defs/diagram"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "type",
+       "tiles"
+      ],
+      "properties": {
+       "type": {
+        "const": "grid"
+       },
+       "id": {
+        "type": "string"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Voiced verbatim. Scene length = 0.35 s + voice + 0.75 s."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 0.5,
+        "description": "Seconds, for a silent scene (title cards are usually silent, 6 s)."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "transition": {
+        "enum": [
+         "cut"
+        ],
+        "description": "This kit always cuts. Set \"cut\" so the voice starts 0.35 s in (other values only delay the voice)."
+       },
+       "chapter": {
+        "type": "string",
+        "description": "Chapter marker (FFMETADATA / VTT chapters) starting at this scene."
+       },
+       "speaker": {
+        "description": "Speaker in the header band: an id from kit_options.speakers, a plain name, or an inline object. Default: kit_options.speaker.",
+        "oneOf": [
+         {
+          "type": "string"
+         },
+         {
+          "$ref": "#/$defs/speaker"
+         }
+        ]
+       },
+       "kicker": {
+        "type": "string",
+        "description": "Right side of the header band, small caps (22/600, #7fb3e0)."
+       },
+       "section": {
+        "type": "string",
+        "description": "Right side of the header band under the kicker (34/700 white)."
+       },
+       "title": {
+        "type": "string",
+        "description": "The H1 (60/800 #0b2a45; 36 px beside a picture)."
+       },
+       "bullets": {
+        "type": "array",
+        "maxItems": 9,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "text"
+         ],
+         "properties": {
+          "text": {
+           "type": "string",
+           "description": "The bullet line. The current (latest) bullet is set in 600 weight."
+          },
+          "sub": {
+           "type": "string",
+           "description": "Optional grey second line (30 px; 26 px when dense)."
+          },
+          "mark": {
+           "enum": [
+            "warn",
+            "open"
+           ],
+           "description": "Marker colour: warn = red #c8102e (risk), open = amber #f2a900 (open or to verify). Default blue #0070c4."
+          },
+          "cue": {
+           "description": "When the element appears: an exact phrase from this scene's narration (\"phrase#2\" = its 2nd occurrence) or seconds from the scene start.",
+           "oneOf": [
+            {
+             "type": "string",
+             "minLength": 1
+            },
+            {
+             "type": "number",
+             "minimum": 0
+            }
+           ]
+          }
+         }
+        },
+        "description": "Objects, not strings (the deck builder resolves each cue)."
+       },
+       "source": {
+        "type": "string",
+        "description": "Footer source line at y 872 (22 px #7b8794). Every slide should carry one."
+       },
+       "position": {
+        "type": "string",
+        "description": "Footer text at the right (for example \"3 / 12\")."
+       },
+       "tiles": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 12,
+        "description": "Screenshot tiles. At most 6 are shown (3 x 2, as screens.py); extra tiles are dropped with a kit warning, so split them into another grid scene.",
+        "items": {
+         "oneOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "image"
+           ],
+           "properties": {
+            "image": {
+             "type": "string",
+             "description": "Asset id."
+            },
+            "label": {
+             "type": "string",
+             "description": "Label band text (SemiBold 28 #222)."
+            },
+            "crop": {
+             "type": "array",
+             "items": {
+              "type": "number"
+             },
+             "minItems": 4,
+             "maxItems": 4,
+             "description": "[x, y, w, h] in source pixels."
+            }
+           }
+          }
+         ]
+        }
+       },
+       "cols": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 4
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "type",
+       "title"
+      ],
+      "properties": {
+       "type": {
+        "const": "tour"
+       },
+       "id": {
+        "type": "string"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Voiced verbatim. Scene length = 0.35 s + voice + 0.75 s."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 0.5,
+        "description": "Seconds, for a silent scene (title cards are usually silent, 6 s)."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "transition": {
+        "enum": [
+         "cut"
+        ],
+        "description": "This kit always cuts. Set \"cut\" so the voice starts 0.35 s in (other values only delay the voice)."
+       },
+       "chapter": {
+        "type": "string",
+        "description": "Chapter marker (FFMETADATA / VTT chapters) starting at this scene."
+       },
+       "kicker": {
+        "type": "string",
+        "description": "Small caps line over the title (24/600 accent)."
+       },
+       "title": {
+        "type": "string"
+       },
+       "status": {
+        "enum": [
+         "works",
+         "shows-empty",
+         "stub",
+         "error",
+         "blocked",
+         "not-built"
+        ],
+        "description": "Status chip: Works green, Shows empty grey, Stub purple, Error red, Blocked amber, Not built slate with white outline."
+       },
+       "note": {
+        "type": "string",
+        "description": "Short line under the chip (24/600, up to 6 lines; shrinks to 20 px, then ends in an ellipsis with a warning)."
+       },
+       "who": {
+        "type": "string",
+        "description": "WHO field: the persona or role signed in (up to 4 lines; shrinks to 20 px, then ends in an ellipsis with a warning)."
+       },
+       "screen": {
+        "type": "string",
+        "description": "SCREEN field: app and path (up to 5 lines; shrinks to 18 px, then ends in an ellipsis with a warning)."
+       },
+       "image": {
+        "type": "string",
+        "description": "Asset id of the screenshot (shown 1440 x 810 at 423,111; fit cover by default, top-anchored)."
+       },
+       "crop": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 4,
+        "maxItems": 4,
+        "description": "[x, y, w, h] in source pixels: the region shown, then fitted by `fit`. A 16:9 crop of a 16:10 capture (e.g. [0, 0, 1440, 810]) fills the frame with no bars."
+       },
+       "foot": {
+        "oneOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "array",
+          "items": {
+           "type": "string"
+          },
+          "maxItems": 2
+         }
+        ],
+        "description": "Up to two small lines at the bottom of the rail (shot id, capture)."
+       },
+       "ground": {
+        "enum": [
+         "dark",
+         "light"
+        ],
+        "description": "Kit extension, opt-in: the reference A2 tour and flow are always dark (#0b2135); light sets them on #f4f6f8."
+       },
+       "fit": {
+        "enum": [
+         "cover",
+         "contain"
+        ],
+        "default": "cover",
+        "description": "cover (default, the reference): fills the 16:9 frame, top-anchored, so a taller capture (16:10, 1440 x 900) loses its bottom edge. contain: the whole capture, letterboxed in the frame (side bars in the frame colour). Use crop to choose the region either way."
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "type",
+       "boxes"
+      ],
+      "properties": {
+       "type": {
+        "const": "flow"
+       },
+       "id": {
+        "type": "string"
+       },
+       "narration": {
+        "type": "string",
+        "description": "Voiced verbatim. Scene length = 0.35 s + voice + 0.75 s."
+       },
+       "duration": {
+        "type": "number",
+        "minimum": 0.5,
+        "description": "Seconds, for a silent scene (title cards are usually silent, 6 s)."
+       },
+       "hold": {
+        "type": "number",
+        "minimum": 0
+       },
+       "transition": {
+        "enum": [
+         "cut"
+        ],
+        "description": "This kit always cuts. Set \"cut\" so the voice starts 0.35 s in (other values only delay the voice)."
+       },
+       "chapter": {
+        "type": "string",
+        "description": "Chapter marker (FFMETADATA / VTT chapters) starting at this scene."
+       },
+       "kicker": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       },
+       "boxes": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 12,
+        "items": {
+         "oneOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "text"
+           ],
+           "properties": {
+            "text": {
+             "type": "string"
+            },
+            "cue": {
+             "description": "When the element appears: an exact phrase from this scene's narration (\"phrase#2\" = its 2nd occurrence) or seconds from the scene start.",
+             "oneOf": [
+              {
+               "type": "string",
+               "minLength": 1
+              },
+              {
+               "type": "number",
+               "minimum": 0
+              }
+             ]
+            }
+           }
+          }
+         ]
+        }
+       },
+       "tag": {
+        "enum": [
+         "works",
+         "shows-empty",
+         "stub",
+         "error",
+         "blocked",
+         "not-built"
+        ],
+        "description": "Optional status chip at the top right."
+       },
+       "diagram_tag": {
+        "oneOf": [
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "description": "Outlined tag at the top right; true = \"Diagram, not a screen\"."
+       },
+       "foot": {
+        "type": "string"
+       },
+       "ground": {
+        "enum": [
+         "dark",
+         "light"
+        ],
+        "description": "Kit extension, opt-in: the reference A2 tour and flow are always dark (#0b2135); light sets them on #f4f6f8."
+       }
+      }
+     }
+    ]
+   }
+  },
+  "classification": {
+   "type": "string",
+   "default": "Unclassified",
+   "description": "Security classification, drawn on every frame and recorded with the job. Unclassified unless the requester specifies otherwise (e.g. \"Protected A\"). Protected B or higher stops the build unless external_processing_ok is true (narration is voiced outside Canada)."
+  },
+  "marking": {
+   "type": "boolean",
+   "default": true,
+   "description": "Draw the classification marking on screen."
+  },
+  "marking_pos": {
+   "enum": [
+    "top-right",
+    "top-left",
+    "bottom-right",
+    "bottom-left"
+   ],
+   "default": "top-right",
+   "description": "Where the classification pill sits on every frame (default top-right)."
+  },
+  "external_processing_ok": {
+   "type": "boolean",
+   "description": "The content owner approved external processing (ElevenLabs narration) for a Protected B or higher spec."
+  },
+  "music": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "asset": {
+     "type": "string"
+    },
+    "volume_db": {
+     "type": "number",
+     "default": -24
+    }
+   },
+   "description": "Music bed, looped and ducked under the voice (the source: gain 0.3 = -10.5 dB, 2 s fade in, 4 s fade out, sidechain ducking)."
+  },
+  "format": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "fps": {
+     "enum": [
+      24,
+      30,
+      60
+     ],
+     "default": 30
+    }
+   }
+  },
+  "subtitle": {
+   "type": "string",
+   "description": "Film subtitle (job metadata; scenes carry their own on-screen text)."
+  },
+  "meta": {
+   "type": "object",
+   "description": "Free-form metadata kept with the spec (not drawn). The engine builds its own TL.meta from title, subtitle, kicker, audience and type."
+  },
+  "kicker": {
+   "type": "string",
+   "description": "Film kicker (job metadata, passed to the kit as TL.meta.kicker)."
+  },
+  "audience": {
+   "type": "string",
+   "description": "Intended audience (job metadata, passed to the kit as TL.meta.audience)."
+  },
+  "type": {
+   "type": "string",
+   "description": "Video type label (job metadata, TL.meta.type), e.g. \"explainer\"."
+  },
+  "accent": {
+   "type": "string",
+   "description": "Base-engine accent colour override. This kit uses its own palette and ignores it."
+  },
+  "footer": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Base-engine footer text. This kit draws its own chrome and ignores it."
+  },
+  "progress": {
+   "type": "boolean",
+   "description": "Base-engine progress rail. This kit draws its own chrome and ignores it (goa-briefing: use kit_options.progress)."
+  },
+  "terms": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "names and acronyms accepted as they are by the narration check (e.g. a system called MAX)"
+  }
+ },
+ "$defs": {
+  "speaker": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "name"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "role": {
+     "type": "string",
+     "description": "A plain job title."
+    },
+    "portrait": {
+     "type": "string",
+     "description": "Asset id of a portrait (shown in a 104 px circle, object-position 50% 18%)."
+    }
+   }
+  },
+  "diagram": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "steps"
+   ],
+   "description": "A step diagram drawn in the card (pipeline style): light blue boxes, 3 px #0070c4 borders, four to a row.",
+   "properties": {
+    "trigger": {
+     "oneOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "title"
+       ],
+       "properties": {
+        "title": {
+         "type": "string"
+        },
+        "note": {
+         "type": "string"
+        }
+       }
+      }
+     ],
+     "description": "Dashed box across the top."
+    },
+    "steps": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 12,
+     "items": {
+      "oneOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "title"
+        ],
+        "properties": {
+         "label": {
+          "type": "string"
+         },
+         "title": {
+          "type": "string"
+         },
+         "text": {
+          "type": "string"
+         },
+         "dashed": {
+          "type": "boolean"
+         }
+        }
+       }
+      ]
+     }
+    },
+    "per_row": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 6,
+     "default": 4
+    },
+    "foot": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}

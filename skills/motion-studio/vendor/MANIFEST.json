@@ -1,0 +1,500 @@
+[
+ {
+  "repo": "https://github.com/199-biotechnologies/motion-dev-animations-skill",
+  "path": "199-biotechnologies_motion-dev-animations-skill",
+  "vendored": "motion-studio/vendor/199-biotechnologies_motion-dev-animations-skill__motion-dev-animations-skill",
+  "name": "motion-dev-animations"
+ },
+ {
+  "repo": "https://github.com/AbubakrChan/product-launch-motion",
+  "path": "AbubakrChan_product-launch-motion",
+  "vendored": "motion-studio/vendor/AbubakrChan_product-launch-motion__product-launch-motion",
+  "name": "product-launch-motion"
+ },
+ {
+  "repo": "https://github.com/AbubakrChan/product-launch-motion",
+  "path": "AbubakrChan_product-launch-motion/legacy",
+  "vendored": "motion-studio/vendor/AbubakrChan_product-launch-motion__product-launch-motion-v1",
+  "name": "product-launch-motion-v1"
+ },
+ {
+  "repo": "https://github.com/Barty-Bart/motion-graphics",
+  "path": "Barty-Bart_motion-graphics/skills/explainer-default",
+  "vendored": "motion-studio/vendor/Barty-Bart_motion-graphics__explainer-default",
+  "name": "explainer-default"
+ },
+ {
+  "repo": "https://github.com/Barty-Bart/motion-graphics",
+  "path": "Barty-Bart_motion-graphics/skills/explainer-engaging",
+  "vendored": "motion-studio/vendor/Barty-Bart_motion-graphics__explainer-engaging",
+  "name": "explainer-engaging"
+ },
+ {
+  "repo": "https://github.com/Barty-Bart/motion-graphics",
+  "path": "Barty-Bart_motion-graphics/skills/explainer-high-energy",
+  "vendored": "motion-studio/vendor/Barty-Bart_motion-graphics__explainer-high-energy",
+  "name": "explainer-high-energy"
+ },
+ {
+  "repo": "https://github.com/Barty-Bart/motion-graphics",
+  "path": "Barty-Bart_motion-graphics/skills/motion-broll",
+  "vendored": "motion-studio/vendor/Barty-Bart_motion-graphics__motion-broll",
+  "name": "motion-broll"
+ },
+ {
+  "repo": "https://github.com/Barty-Bart/motion-graphics",
+  "path": "Barty-Bart_motion-graphics/skills/object-separation",
+  "vendored": "motion-studio/vendor/Barty-Bart_motion-graphics__object-separation",
+  "name": "object-separation"
+ },
+ {
+  "repo": "https://github.com/Barty-Bart/motion-graphics",
+  "path": "Barty-Bart_motion-graphics/skills/sound-effects",
+  "vendored": "motion-studio/vendor/Barty-Bart_motion-graphics__sound-effects",
+  "name": "sound-effects"
+ },
+ {
+  "repo": "https://github.com/LottieFiles/motion-design-skill",
+  "path": "LottieFiles_motion-design-skill/skills/motion-design",
+  "vendored": "motion-studio/vendor/LottieFiles_motion-design-skill__motion-design",
+  "name": "motion-design"
+ },
+ {
+  "repo": "https://github.com/buildwithhanif/claude-animation-skill",
+  "path": "buildwithhanif_claude-animation-skill/plugins/claude-animation/skills/claude-animation",
+  "vendored": "motion-studio/vendor/buildwithhanif_claude-animation-skill__claude-animation",
+  "name": "claude-animation"
+ },
+ {
+  "repo": "https://github.com/charlie947/motion-graphics-skills",
+  "path": "charlie947_motion-graphics-skills/skills/animated-chart",
+  "vendored": "motion-studio/vendor/charlie947_motion-graphics-skills__animated-chart",
+  "name": "animated-chart"
+ },
+ {
+  "repo": "https://github.com/charlie947/motion-graphics-skills",
+  "path": "charlie947_motion-graphics-skills/skills/apple-launch-film",
+  "vendored": "motion-studio/vendor/charlie947_motion-graphics-skills__apple-launch-film",
+  "name": "apple-launch-film"
+ },
+ {
+  "repo": "https://github.com/charlie947/motion-graphics-skills",
+  "path": "charlie947_motion-graphics-skills/skills/brand-intake",
+  "vendored": "motion-studio/vendor/charlie947_motion-graphics-skills__brand-intake",
+  "name": "brand-intake"
+ },
+ {
+  "repo": "https://github.com/charlie947/motion-graphics-skills",
+  "path": "charlie947_motion-graphics-skills/skills/launch-video",
+  "vendored": "motion-studio/vendor/charlie947_motion-graphics-skills__launch-video",
+  "name": "launch-video"
+ },
+ {
+  "repo": "https://github.com/charlie947/motion-graphics-skills",
+  "path": "charlie947_motion-graphics-skills/skills/loop-cover",
+  "vendored": "motion-studio/vendor/charlie947_motion-graphics-skills__loop-cover",
+  "name": "loop-cover"
+ },
+ {
+  "repo": "https://github.com/charlie947/motion-graphics-skills",
+  "path": "charlie947_motion-graphics-skills/skills/milestone-reveal",
+  "vendored": "motion-studio/vendor/charlie947_motion-graphics-skills__milestone-reveal",
+  "name": "milestone-reveal"
+ },
+ {
+  "repo": "https://github.com/charlie947/motion-graphics-skills",
+  "path": "charlie947_motion-graphics-skills/skills/model-showdown",
+  "vendored": "motion-studio/vendor/charlie947_motion-graphics-skills__model-showdown",
+  "name": "model-showdown"
+ },
+ {
+  "repo": "https://github.com/charlie947/motion-graphics-skills",
+  "path": "charlie947_motion-graphics-skills/skills/motion-brief-writer",
+  "vendored": "motion-studio/vendor/charlie947_motion-graphics-skills__motion-brief-writer",
+  "name": "motion-brief-writer"
+ },
+ {
+  "repo": "https://github.com/charlie947/motion-graphics-skills",
+  "path": "charlie947_motion-graphics-skills/skills/motion-effects",
+  "vendored": "motion-studio/vendor/charlie947_motion-graphics-skills__motion-effects",
+  "name": "motion-effects"
+ },
+ {
+  "repo": "https://github.com/charlie947/motion-graphics-skills",
+  "path": "charlie947_motion-graphics-skills/skills/motion-prompt-writer",
+  "vendored": "motion-studio/vendor/charlie947_motion-graphics-skills__motion-prompt-writer",
+  "name": "motion-prompt-writer"
+ },
+ {
+  "repo": "https://github.com/charlie947/motion-graphics-skills",
+  "path": "charlie947_motion-graphics-skills/skills/newsletter-promo",
+  "vendored": "motion-studio/vendor/charlie947_motion-graphics-skills__newsletter-promo",
+  "name": "newsletter-promo"
+ },
+ {
+  "repo": "https://github.com/charlie947/motion-graphics-skills",
+  "path": "charlie947_motion-graphics-skills/skills/reel-export",
+  "vendored": "motion-studio/vendor/charlie947_motion-graphics-skills__reel-export",
+  "name": "reel-export"
+ },
+ {
+  "repo": "https://github.com/charlie947/motion-graphics-skills",
+  "path": "charlie947_motion-graphics-skills/skills/reference-to-motion",
+  "vendored": "motion-studio/vendor/charlie947_motion-graphics-skills__reference-to-motion",
+  "name": "reference-to-motion"
+ },
+ {
+  "repo": "https://github.com/charlie947/motion-graphics-skills",
+  "path": "charlie947_motion-graphics-skills/skills/title-sequence-3d",
+  "vendored": "motion-studio/vendor/charlie947_motion-graphics-skills__title-sequence-3d",
+  "name": "title-sequence-3d"
+ },
+ {
+  "repo": "https://github.com/charlie947/motion-graphics-skills",
+  "path": "charlie947_motion-graphics-skills/skills/vox-explainer",
+  "vendored": "motion-studio/vendor/charlie947_motion-graphics-skills__vox-explainer",
+  "name": "vox-explainer"
+ },
+ {
+  "repo": "https://github.com/cth9191/animate",
+  "path": "cth9191_animate/plugins/animate/skills/animate",
+  "vendored": "motion-studio/vendor/cth9191_animate__animate",
+  "name": "animate"
+ },
+ {
+  "repo": "https://github.com/greensock/gsap-skills",
+  "path": "greensock_gsap-skills/skills/gsap-core",
+  "vendored": "motion-studio/vendor/greensock_gsap-skills__gsap-core",
+  "name": "gsap-core"
+ },
+ {
+  "repo": "https://github.com/greensock/gsap-skills",
+  "path": "greensock_gsap-skills/skills/gsap-frameworks",
+  "vendored": "motion-studio/vendor/greensock_gsap-skills__gsap-frameworks",
+  "name": "gsap-frameworks"
+ },
+ {
+  "repo": "https://github.com/greensock/gsap-skills",
+  "path": "greensock_gsap-skills/skills/gsap-performance",
+  "vendored": "motion-studio/vendor/greensock_gsap-skills__gsap-performance",
+  "name": "gsap-performance"
+ },
+ {
+  "repo": "https://github.com/greensock/gsap-skills",
+  "path": "greensock_gsap-skills/skills/gsap-plugins",
+  "vendored": "motion-studio/vendor/greensock_gsap-skills__gsap-plugins",
+  "name": "gsap-plugins"
+ },
+ {
+  "repo": "https://github.com/greensock/gsap-skills",
+  "path": "greensock_gsap-skills/skills/gsap-react",
+  "vendored": "motion-studio/vendor/greensock_gsap-skills__gsap-react",
+  "name": "gsap-react"
+ },
+ {
+  "repo": "https://github.com/greensock/gsap-skills",
+  "path": "greensock_gsap-skills/skills/gsap-scrolltrigger",
+  "vendored": "motion-studio/vendor/greensock_gsap-skills__gsap-scrolltrigger",
+  "name": "gsap-scrolltrigger"
+ },
+ {
+  "repo": "https://github.com/greensock/gsap-skills",
+  "path": "greensock_gsap-skills/skills/gsap-timeline",
+  "vendored": "motion-studio/vendor/greensock_gsap-skills__gsap-timeline",
+  "name": "gsap-timeline"
+ },
+ {
+  "repo": "https://github.com/greensock/gsap-skills",
+  "path": "greensock_gsap-skills/skills/gsap-utils",
+  "vendored": "motion-studio/vendor/greensock_gsap-skills__gsap-utils",
+  "name": "gsap-utils"
+ },
+ {
+  "repo": "https://github.com/haidrrrry/claude-remotion-skill",
+  "path": "haidrrrry_claude-remotion-skill/remotion-motion-graphics",
+  "vendored": "motion-studio/vendor/haidrrrry_claude-remotion-skill__remotion-motion-graphics",
+  "name": "remotion-motion-graphics"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/.claude/skills/captions-overlay",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__captions-overlay",
+  "name": "captions-overlay"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/.claude/skills/changelog-video",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__changelog-video",
+  "name": "changelog-video"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/.claude/skills/cut-the-curve",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__cut-the-curve",
+  "name": "cut-the-curve"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/.claude/skills/motion-doctrine",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__motion-doctrine",
+  "name": "motion-doctrine"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/.claude/skills/oversized-cursor",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__oversized-cursor",
+  "name": "oversized-cursor"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/.claude/skills/seam-craft",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__seam-craft",
+  "name": "seam-craft"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/skills/embedded-captions",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__embedded-captions",
+  "name": "embedded-captions"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/skills/faceless-explainer",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__faceless-explainer",
+  "name": "faceless-explainer"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/skills/figma",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__figma",
+  "name": "figma"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/skills/general-video",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__general-video",
+  "name": "general-video"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/skills/hyperframes",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__hyperframes",
+  "name": "hyperframes"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/skills/hyperframes-animation",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__hyperframes-animation",
+  "name": "hyperframes-animation"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/skills/hyperframes-audio",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__hyperframes-audio",
+  "name": "hyperframes-audio"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/skills/hyperframes-cli",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__hyperframes-cli",
+  "name": "hyperframes-cli"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/skills/hyperframes-core",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__hyperframes-core",
+  "name": "hyperframes-core"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/skills/hyperframes-creative",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__hyperframes-creative",
+  "name": "hyperframes-creative"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/skills/hyperframes-keyframes",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__hyperframes-keyframes",
+  "name": "hyperframes-keyframes"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/skills/hyperframes-registry",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__hyperframes-registry",
+  "name": "hyperframes-registry"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/skills/hyperframes-studio",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__hyperframes-studio",
+  "name": "hyperframes-studio"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/skills/media-use",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__media-use",
+  "name": "media-use"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/skills/motion-graphics",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__motion-graphics",
+  "name": "motion-graphics"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/skills/music-to-video",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__music-to-video",
+  "name": "music-to-video"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/skills/pr-to-video",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__pr-to-video",
+  "name": "pr-to-video"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/skills/product-launch-video",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__product-launch-video",
+  "name": "product-launch-video"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/skills/remotion-to-hyperframes",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__remotion-to-hyperframes",
+  "name": "remotion-to-hyperframes"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/skills/slideshow",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__slideshow",
+  "name": "slideshow"
+ },
+ {
+  "repo": "https://github.com/heygen-com/hyperframes",
+  "path": "heygen-com_hyperframes/skills/talking-head-recut",
+  "vendored": "motion-studio/vendor/heygen-com_hyperframes__talking-head-recut",
+  "name": "talking-head-recut"
+ },
+ {
+  "repo": "https://github.com/howseen-ai/claude-motion-design",
+  "path": "howseen-ai_claude-motion-design/skill/motion-design",
+  "vendored": "motion-studio/vendor/howseen-ai_claude-motion-design__motion-design",
+  "name": "motion-design"
+ },
+ {
+  "repo": "https://github.com/nateherkai/hyperframes-student-kit",
+  "path": "nateherkai_hyperframes-student-kit/.claude/skills/cut-mistakes",
+  "vendored": "motion-studio/vendor/nateherkai_hyperframes-student-kit__cut-mistakes",
+  "name": "cut-mistakes"
+ },
+ {
+  "repo": "https://github.com/nateherkai/hyperframes-student-kit",
+  "path": "nateherkai_hyperframes-student-kit/.claude/skills/cut-silences",
+  "vendored": "motion-studio/vendor/nateherkai_hyperframes-student-kit__cut-silences",
+  "name": "cut-silences"
+ },
+ {
+  "repo": "https://github.com/nateherkai/hyperframes-student-kit",
+  "path": "nateherkai_hyperframes-student-kit/.claude/skills/edit-video",
+  "vendored": "motion-studio/vendor/nateherkai_hyperframes-student-kit__edit-video",
+  "name": "edit-video"
+ },
+ {
+  "repo": "https://github.com/nateherkai/hyperframes-student-kit",
+  "path": "nateherkai_hyperframes-student-kit/.claude/skills/gsap",
+  "vendored": "motion-studio/vendor/nateherkai_hyperframes-student-kit__gsap",
+  "name": "gsap"
+ },
+ {
+  "repo": "https://github.com/nateherkai/hyperframes-student-kit",
+  "path": "nateherkai_hyperframes-student-kit/.claude/skills/hyperframes",
+  "vendored": "motion-studio/vendor/nateherkai_hyperframes-student-kit__hyperframes",
+  "name": "hyperframes"
+ },
+ {
+  "repo": "https://github.com/nateherkai/hyperframes-student-kit",
+  "path": "nateherkai_hyperframes-student-kit/.claude/skills/hyperframes-cli",
+  "vendored": "motion-studio/vendor/nateherkai_hyperframes-student-kit__hyperframes-cli",
+  "name": "hyperframes-cli"
+ },
+ {
+  "repo": "https://github.com/nateherkai/hyperframes-student-kit",
+  "path": "nateherkai_hyperframes-student-kit/.claude/skills/hyperframes-registry",
+  "vendored": "motion-studio/vendor/nateherkai_hyperframes-student-kit__hyperframes-registry",
+  "name": "hyperframes-registry"
+ },
+ {
+  "repo": "https://github.com/nateherkai/hyperframes-student-kit",
+  "path": "nateherkai_hyperframes-student-kit/.claude/skills/hyperframes-video-beats",
+  "vendored": "motion-studio/vendor/nateherkai_hyperframes-student-kit__hyperframes-video-beats",
+  "name": "hyperframes-video-beats"
+ },
+ {
+  "repo": "https://github.com/nateherkai/hyperframes-student-kit",
+  "path": "nateherkai_hyperframes-student-kit/.claude/skills/make-a-video",
+  "vendored": "motion-studio/vendor/nateherkai_hyperframes-student-kit__make-a-video",
+  "name": "make-a-video"
+ },
+ {
+  "repo": "https://github.com/nateherkai/hyperframes-student-kit",
+  "path": "nateherkai_hyperframes-student-kit/.claude/skills/motion-showreel",
+  "vendored": "motion-studio/vendor/nateherkai_hyperframes-student-kit__motion-showreel",
+  "name": "motion-showreel"
+ },
+ {
+  "repo": "https://github.com/nateherkai/hyperframes-student-kit",
+  "path": "nateherkai_hyperframes-student-kit/.claude/skills/short-form-edit",
+  "vendored": "motion-studio/vendor/nateherkai_hyperframes-student-kit__short-form-edit",
+  "name": "short-form-edit"
+ },
+ {
+  "repo": "https://github.com/nateherkai/hyperframes-student-kit",
+  "path": "nateherkai_hyperframes-student-kit/.claude/skills/short-form-video",
+  "vendored": "motion-studio/vendor/nateherkai_hyperframes-student-kit__short-form-video",
+  "name": "short-form-video"
+ },
+ {
+  "repo": "https://github.com/nateherkai/hyperframes-student-kit",
+  "path": "nateherkai_hyperframes-student-kit/.claude/skills/style-library",
+  "vendored": "motion-studio/vendor/nateherkai_hyperframes-student-kit__style-library",
+  "name": "style-library"
+ },
+ {
+  "repo": "https://github.com/nateherkai/hyperframes-student-kit",
+  "path": "nateherkai_hyperframes-student-kit/.claude/skills/video-storytelling",
+  "vendored": "motion-studio/vendor/nateherkai_hyperframes-student-kit__video-storytelling",
+  "name": "video-storytelling"
+ },
+ {
+  "repo": "https://github.com/nateherkai/hyperframes-student-kit",
+  "path": "nateherkai_hyperframes-student-kit/.claude/skills/website-to-hyperframes",
+  "vendored": "motion-studio/vendor/nateherkai_hyperframes-student-kit__website-to-hyperframes",
+  "name": "website-to-hyperframes"
+ },
+ {
+  "repo": "https://github.com/whaleyxbt/claude-motion",
+  "path": "whaleyxbt_claude-motion/.claude/skills/motion-design",
+  "vendored": "motion-studio/vendor/whaleyxbt_claude-motion__motion-design",
+  "name": "motion-design"
+ },
+ {
+  "repo": "https://github.com/whaleyxbt/claude-motion",
+  "path": "whaleyxbt_claude-motion/.claude/skills/review-loop",
+  "vendored": "motion-studio/vendor/whaleyxbt_claude-motion__review-loop",
+  "name": "review-loop"
+ },
+ {
+  "repo": "https://github.com/whaleyxbt/claude-motion",
+  "path": "whaleyxbt_claude-motion/.claude/skills/sound-design",
+  "vendored": "motion-studio/vendor/whaleyxbt_claude-motion__sound-design",
+  "name": "sound-design"
+ },
+ {
+  "repo": "https://github.com/whaleyxbt/claude-motion",
+  "path": "whaleyxbt_claude-motion/.claude/skills/web-sims",
+  "vendored": "motion-studio/vendor/whaleyxbt_claude-motion__web-sims",
+  "name": "web-sims"
+ }
+]

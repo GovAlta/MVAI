@@ -1,0 +1,404 @@
+{
+ "kit": "goa-kinetic",
+ "theme": "goa-dark",
+ "title": "Submit a travel expense claim",
+ "voice": {
+  "name": "Matilda"
+ },
+ "captions": false,
+ "style_check": "warn",
+ "classification": "Unclassified",
+ "assets": {
+  "dashboard": {
+   "upload": "ledger-dashboard.png",
+   "kind": "screenshot",
+   "alt": "Ledgerline dashboard with the New claim button (fictional app)"
+  },
+  "claim-form": {
+   "upload": "ledger-claim-form.png",
+   "kind": "screenshot",
+   "alt": "New travel claim form, trip details step"
+  },
+  "receipt": {
+   "upload": "ledger-receipt.png",
+   "kind": "screenshot",
+   "alt": "Add an expense, Receipt tab, with fields read from the photo"
+  },
+  "mileage": {
+   "upload": "ledger-mileage.png",
+   "kind": "screenshot",
+   "alt": "Add an expense, Mileage tab, with a route map"
+  },
+  "review": {
+   "upload": "ledger-review.png",
+   "kind": "screenshot",
+   "alt": "Review and submit page with expense totals"
+  },
+  "status": {
+   "upload": "ledger-status.png",
+   "kind": "screenshot",
+   "alt": "Claim status page with the progress tracker"
+  }
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "type": "walk_chapter",
+   "kicker": "Ledgerline workflow",
+   "title": "Submit a travel expense claim",
+   "subtitle": "For staff who travel for work",
+   "narration": "This video is for staff who travel for work. It shows how to submit a travel expense claim in Ledgerline. Three people take part. You make the claim, your manager approves it, and Finance pays it."
+  },
+  {
+   "type": "flow",
+   "label": "The workflow",
+   "narration": "Here is how a travel claim works. You start a new claim and add the trip details. You attach your receipts and add any driving. Then you submit the claim to your manager. Finally, you follow the claim until Finance pays it.",
+   "headline": "How a travel claim",
+   "headlineAccent": "works",
+   "headlineCue": "Here",
+   "headlineAccentCue": "works",
+   "steps": [
+    {
+     "label": "New claim",
+     "cue": "start"
+    },
+    {
+     "label": "Trip details",
+     "cue": "trip details"
+    },
+    {
+     "label": "Receipts",
+     "cue": "receipts"
+    },
+    {
+     "label": "Mileage",
+     "cue": "driving"
+    },
+    {
+     "label": "Submit",
+     "cue": "submit"
+    },
+    {
+     "label": "Track",
+     "cue": "follow"
+    }
+   ]
+  },
+  {
+   "id": "ch1",
+   "type": "walk_chapter",
+   "duration": 2.8,
+   "kicker": "Submit a travel expense claim",
+   "title": "Start the claim"
+  },
+  {
+   "id": "dashboard",
+   "type": "walk",
+   "image": "dashboard",
+   "narration": "Start by opening Ledgerline. The dashboard is the first page you see. Select New claim to start a claim.",
+   "actions": [
+    {
+     "do": "click",
+     "region": [
+      0.8706,
+      0.124,
+      0.1062,
+      0.049
+     ],
+     "cue": "New claim",
+     "then": "claim-form"
+    }
+   ],
+   "marking_pos": "bottom-right"
+  },
+  {
+   "id": "trip",
+   "type": "walk",
+   "image": "claim-form",
+   "narration": "Fill in the details of the trip. Choose the business purpose. Enter the departure and return dates. Then choose the cost centre. Select Continue to expenses.",
+   "actions": [
+    {
+     "do": "highlight",
+     "region": [
+      0.1969,
+      0.319,
+      0.2475,
+      0.045
+     ],
+     "cue": "business purpose"
+    },
+    {
+     "do": "highlight",
+     "region": [
+      0.1969,
+      0.41,
+      0.5106,
+      0.045
+     ],
+     "cue": "dates"
+    },
+    {
+     "do": "highlight",
+     "region": [
+      0.1969,
+      0.501,
+      0.2475,
+      0.045
+     ],
+     "cue": "cost centre"
+    },
+    {
+     "do": "click",
+     "region": [
+      0.57,
+      0.704,
+      0.1375,
+      0.041
+     ],
+     "cue": "Continue",
+     "box": true
+    }
+   ],
+   "marking_pos": "bottom-right"
+  },
+  {
+   "id": "ch2",
+   "type": "walk_chapter",
+   "duration": 2.8,
+   "kicker": "Submit a travel expense claim",
+   "title": "Add your expenses"
+  },
+  {
+   "id": "receipt",
+   "type": "walk",
+   "image": "receipt",
+   "narration": "Attach a photo of each receipt. The app reads the amount and the date from the photo. Then select Save expense. You must attach a receipt for each item over twenty five dollars.",
+   "actions": [
+    {
+     "do": "highlight",
+     "region": [
+      0.1938,
+      0.262,
+      0.3175,
+      0.291
+     ],
+     "cue": "photo"
+    },
+    {
+     "do": "highlight",
+     "region": [
+      0.5581,
+      0.437,
+      0.1931,
+      0.045
+     ],
+     "cue": "amount"
+    },
+    {
+     "do": "highlight",
+     "region": [
+      0.7656,
+      0.348,
+      0.1931,
+      0.045
+     ],
+     "cue": "date"
+    },
+    {
+     "do": "click",
+     "region": [
+      0.8625,
+      0.622,
+      0.0963,
+      0.041
+     ],
+     "cue": "Save expense",
+     "box": true
+    },
+    {
+     "do": "caption",
+     "text": "Receipts are required for items over $25",
+     "cue": "twenty five"
+    }
+   ],
+   "marking_pos": "bottom-right"
+  },
+  {
+   "id": "mileage",
+   "type": "walk",
+   "image": "mileage",
+   "narration": "If you drove, open the Mileage tab. Enter the start point and the end point. The app works out the kilometres and the mileage rate. Then select Add mileage.",
+   "actions": [
+    {
+     "do": "click",
+     "region": [
+      0.2412,
+      0.18,
+      0.0612,
+      0.035
+     ],
+     "cue": "Mileage tab"
+    },
+    {
+     "do": "highlight",
+     "region": [
+      0.6706,
+      0.265,
+      0.2881,
+      0.155
+     ],
+     "cue": "start point"
+    },
+    {
+     "do": "highlight",
+     "region": [
+      0.6706,
+      0.527,
+      0.2881,
+      0.119
+     ],
+     "cue": "works out"
+    },
+    {
+     "do": "click",
+     "region": [
+      0.87,
+      0.669,
+      0.0887,
+      0.041
+     ],
+     "cue": "Add mileage",
+     "box": true
+    }
+   ],
+   "marking_pos": "bottom-right"
+  },
+  {
+   "id": "ch3",
+   "type": "walk_chapter",
+   "duration": 2.8,
+   "kicker": "Submit a travel expense claim",
+   "title": "Submit and follow"
+  },
+  {
+   "id": "review",
+   "type": "walk",
+   "image": "review",
+   "narration": "Check the totals on the review page. Then select Submit claim. The claim goes to your manager for approval.",
+   "actions": [
+    {
+     "do": "highlight",
+     "region": [
+      0.1781,
+      0.48,
+      0.5238,
+      0.051
+     ],
+     "cue": "totals"
+    },
+    {
+     "do": "click",
+     "region": [
+      0.715,
+      0.441,
+      0.2619,
+      0.049
+     ],
+     "cue": "Submit claim",
+     "box": true
+    },
+    {
+     "do": "highlight",
+     "region": [
+      0.7306,
+      0.282,
+      0.2313,
+      0.02
+     ],
+     "cue": "manager"
+    }
+   ],
+   "marking_pos": "bottom-right"
+  },
+  {
+   "id": "status",
+   "type": "walk",
+   "image": "status",
+   "narration": "Follow the claim on the status page. The page shows when you submit the claim. It shows when your manager approves it. It also shows when Finance pays it. Finance pays claims in the next pay run after approval.",
+   "actions": [
+    {
+     "do": "highlight",
+     "region": [
+      0.1781,
+      0.199,
+      0.7987,
+      0.164
+     ],
+     "cue": "status page"
+    },
+    {
+     "do": "highlight",
+     "region": [
+      0.25,
+      0.23,
+      0.0844,
+      0.11
+     ],
+     "cue": "submit"
+    },
+    {
+     "do": "highlight",
+     "region": [
+      0.4,
+      0.23,
+      0.1656,
+      0.11
+     ],
+     "cue": "approves"
+    },
+    {
+     "do": "highlight",
+     "region": [
+      0.5906,
+      0.23,
+      0.3219,
+      0.11
+     ],
+     "cue": "pays"
+    },
+    {
+     "do": "caption",
+     "text": "Paid in the next pay run after approval",
+     "cue": "next pay run"
+    }
+   ],
+   "marking_pos": "bottom-right"
+  },
+  {
+   "type": "flow",
+   "label": "Who does what",
+   "narration": "To sum up, you submit the claim. Your manager approves it. Finance pays it in the next pay run.",
+   "headline": "Three people,",
+   "headlineAccent": "one claim",
+   "headlineCue": "sum",
+   "headlineAccentCue": "submit",
+   "steps": [
+    {
+     "label": "You submit",
+     "cue": "submit"
+    },
+    {
+     "label": "Manager approves",
+     "cue": "approves"
+    },
+    {
+     "label": "Finance pays",
+     "cue": "pays"
+    }
+   ]
+  }
+ ],
+ "kit_options": {
+  "signature": false
+ }
+}
